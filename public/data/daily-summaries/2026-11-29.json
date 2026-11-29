@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-29",
+  "generatedAt": "2026-11-29T03:35:02.313Z",
+  "title": "EU Climate & Energy Daily Briefing",
+  "subtitle": "Sunday, 29 November 2026 — Key developments from the last 24 hours",
+  "highlights": [
+    {
+      "headline": "Argentina's bid to stop Falklands oil drilling rejected",
+      "summary": "A joint venture between UK-Israeli companies is set to start exploring for oil and gas, but Argentina sought to block it as part of its claim to sovereignty.",
+      "tag": "ENERGY",
+      "color": "#E87722"
+    },
+    {
+      "headline": "Trump crackdown shatters US hopes for Guatemalans displaced by climate crisis",
+      "summary": "&lt;p&gt;As drought worsens, more climate migrants are trekking north – but as US deportations ramp up, rural Guatemalans are running out of options&lt;/p&gt;&lt;p&gt;The small plots of farmland in Caparrosa, an Indigenous Maya Ch’orti’ village in eastern Guatemala, are bone dry. It’s mid-June, and the rainy season should have started a month and a half ago, but it’s barely rained at all. The maize is just a few inches tall, and some plots are completely bare.&lt;/p&gt;&lt;p&gt;Lidia Molina is n",
+      "tag": "CLIMATE",
+      "color": "#2E8B57"
+    }
+  ],
+  "sections": [
+    {
+      "id": "eu_policy",
+      "title": "EU Policy & Legislation",
+      "items": []
+    },
+    {
+      "id": "energy",
+      "title": "Energy Transition",
+      "items": [
+        {
+          "title": "Argentina's bid to stop Falklands oil drilling rejected",
+          "link": "https://www.bbc.co.uk/news/articles/c84gnq3qq9rno?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "A joint venture between UK-Israeli companies is set to start exploring for oil and gas, but Argentina sought to block it as part of its claim to sovereignty.",
+          "published": "2026-11-28T18:01:05.000Z",
+          "score": 2
+        },
+        {
+          "title": "Albania: Clashes erupt at anti-government protest in Tirana",
+          "link": "https://www.dw.com/en/albania-clashes-erupt-at-anti-government-protest-in-tirana/a-80086581?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Thousands of people have protested in Albania&#039;s capital, Tirana, demanding Prime Minister Edi Rama&#039;s resignation. Clashes broke out as police used tear gas and water cannons against demonstrators.",
+          "published": "2026-11-28T16:34:00.000Z",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "title": "Climate & Environment",
+      "items": [
+        {
+          "title": "Trump crackdown shatters US hopes for Guatemalans displaced by climate crisis",
+          "link": "https://www.theguardian.com/world/2026/nov/28/guatemala-climate-crisis-trump-deportation-crackdown",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;As drought worsens, more climate migrants are trekking north – but as US deportations ramp up, rural Guatemalans are running out of options&lt;/p&gt;&lt;p&gt;The small plots of farmland in Caparrosa, an Indigenous Maya Ch’orti’ village in eastern Guatemala, are bone dry. It’s mid-June, and the rainy season should have started a month and a half ago, but it’s barely rained at all. The maize is just a few inches tall, and some plots are completely bare.&lt;/p&gt;&lt;p&gt;Lidia Molina is n",
+          "published": "2026-11-28T16:00:44.000Z",
+          "score": 7
+        },
+        {
+          "title": "AI-generated lawsuits flood German courts",
+          "link": "https://www.dw.com/en/ai-generated-lawsuits-flood-german-courts/a-80076247?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "German courts are being overwhelmed by AI-generated lawsuits, many riddled with errors and running to huge lengths. Some state justice ministers want to introduce a fee to stem the flow, but that brings its own problems.",
+          "published": "2026-11-28T14:13:00.000Z",
+          "score": 7
+        },
+        {
+          "title": "First hippo born at safari park in more than 40 years",
+          "link": "https://www.bbc.co.uk/news/videos/cm0qjlv9lelzo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "A hippo calf is born at Longleat Safari Park as part of a European breeding programme.",
+          "published": "2026-11-28T07:57:30.000Z",
+          "score": 4
+        },
+        {
+          "title": "No elevated lead levels in drinking water following Iowa explosion, EPA finds",
+          "link": "https://www.bbc.co.uk/news/articles/cm5y1kk1zgk2o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "The explosion was paused several times before the blast following public outcry and legal challenges over fears of health and environmental dangers.",
+          "published": "2026-11-28T21:24:22.000Z",
+          "score": 2
+        },
+        {
+          "title": "Macy's Thanksgiving Day Parade returns for 100th year after historic postponement",
+          "link": "https://www.bbc.co.uk/news/articles/cm62pnnv5q4po?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "After being delayed because of the weather, the parade made its way through New York City with giant balloons, marching bands and celebrity performers.",
+          "published": "2026-11-28T19:54:16.000Z",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Green Finance & Investment",
+      "items": []
+    },
+    {
+      "id": "eu_general",
+      "title": "Beyond Climate — Other Major EU News",
+      "items": [
+        {
+          "title": "As Spain votes, what could change for Europe?",
+          "link": "https://www.dw.com/en/as-spain-votes-what-could-change-for-europe/a-80035381?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Spain votes on Sunday. A loss for Pedro Sanchez and a shift to the right in Madrid could affect how one of the EU&#039;s largest countries approaches migration, defense and the war in Gaza.",
+          "published": "2026-11-28T11:24:00.000Z",
+          "score": 8
+        },
+        {
+          "title": "Ukraine&#039;s expertise comes in handy for international drone alliances",
+          "link": "https://www.dw.com/en/ukraine-s-expertise-comes-in-handy-for-international-drone-alliances/a-80075472?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Ukrainian expertise merged with Europe&#039;s financial and industrial clout: Germany and other countries are expanding drone partnerships with Ukraine and reshaping Europe&#039;s defense industry in the process.",
+          "published": "2026-11-28T12:52:00.000Z",
+          "score": 4
+        }
+      ]
+    },
+    {
+      "id": "other_world",
+      "title": "Beyond Climate & EU — World News Highlights",
+      "items": [
+        {
+          "title": "EU set to delay plug-in hybrid emissions rating update until 2030 - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOWlVKTkJrRVR4S194MVVYeUFLNGs1WDIwTVlXVHRNTkYyTFVHcXY0VThlTnlMWkJWX2E1NzVYTVhMbEdIU055UlZoLThZOUgxSnZpVDU0T3BsSkp6YXh5ZHV2V3BFdUtXQ1U0MVZSOFdCaGZBUnVZZ3FyUDlkWmdpQlBwWEY1aGdwdFAzWkVfS21RYjFrT2RNSGFzM0xRN190d0FBQU5mSzhyQmIzTHVTWTlIb2l4NmUzeVk1V1A4MHNXVkp5QTA0?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixwFBVV95cUxOWlVKTkJrRVR4S194MVVYeUFLNGs1WDIwTVlXVHRNTkYyTFVHcXY0VThlTnlMWkJWX2E1NzVYTVhMbEdIU055UlZoLThZOUgxSnZpVDU0T3BsSkp6YXh5ZHV2V3BFdUtXQ1U0MVZSOFdCaGZBUnVZZ3FyUDlkWmdpQlBwWEY1aGdwdFAzWkVfS21RYjFrT2RNSGFzM0xRN190d0FBQU5mSzhyQmIzTHVTWTlIb2l4NmUzeVk1V1A4MHNXVkp5QTA0?oc=5\" target=\"_blank\"&gt;EU set to delay plug-in hybrid emissions rating update until 2030&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-11-28T17:41:00.000Z",
+          "score": 8
+        },
+        {
+          "title": "Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdFJJZFV6OVpvVUVSUTJKRkYySFFhV3VQU3FsNGtBQVF3NG5LMUlfS0VPMXl1d2U1eU9uN1lMclhvVlozWjl1bkNiY3UxQ1ZOT2l0ZzJMS1pEOWFUay1jbEdOUFdVaWZFSFZCTkFYd20yMVRSdDZMZVpXcXRDYkpLaFhqZGoyMHhyUHB3Q0FQOS1qeTYxSzU0M1ZqNlBNREhJSzNUQVA2UUZPWU1OWmRyeG5VNFdCLVJkN0dhbG9JTEZXR0lYV29Zd253?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiygFBVV95cUxNdFJJZFV6OVpvVUVSUTJKRkYySFFhV3VQU3FsNGtBQVF3NG5LMUlfS0VPMXl1d2U1eU9uN1lMclhvVlozWjl1bkNiY3UxQ1ZOT2l0ZzJMS1pEOWFUay1jbEdOUFdVaWZFSFZCTkFYd20yMVRSdDZMZVpXcXRDYkpLaFhqZGoyMHhyUHB3Q0FQOS1qeTYxSzU0M1ZqNlBNREhJSzNUQVA2UUZPWU1OWmRyeG5VNFdCLVJkN0dhbG9JTEZXR0lYV29Zd253?oc=5\" target=\"_blank\"&gt;Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Re",
+          "published": "2026-11-28T22:43:55.000Z",
+          "score": 7
+        },
+        {
+          "title": "PODCAST: AI-savvy shoppers, migrant deaths cloud Spain's vote and Alaska beer row hits Supreme Court - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNNEU2RDNjV3B0QmlySF9BaGFYTWZhSV9KWW1LVlVZZUdVdjNVd05rQTNJaXdJT3F3LXFZR0JEQks4RGFkNVNKLUZVS2JqMHJSX3UwSWw5U3QzMFo0d0RmaVJVazVCdDdxZHM2Q1hvVzhXcGU4MlQ3VDVqanZNSU1INkdmalhtdDhMUHMtRmRPSDFCVzBFU1phalk0UFpDcXk0c1o2cENrYmJFNWgtdE5Ec3ZpRjhMOW5Ldk1Jelc5V1U5UQ?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwgFBVV95cUxNNEU2RDNjV3B0QmlySF9BaGFYTWZhSV9KWW1LVlVZZUdVdjNVd05rQTNJaXdJT3F3LXFZR0JEQks4RGFkNVNKLUZVS2JqMHJSX3UwSWw5U3QzMFo0d0RmaVJVazVCdDdxZHM2Q1hvVzhXcGU4MlQ3VDVqanZNSU1INkdmalhtdDhMUHMtRmRPSDFCVzBFU1phalk0UFpDcXk0c1o2cENrYmJFNWgtdE5Ec3ZpRjhMOW5Ldk1Jelc5V1U5UQ?oc=5\" target=\"_blank\"&gt;PODCAST: AI-savvy shoppers, migrant deaths cloud Spain's vote and Alaska beer row hits Supreme Court&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;R",
+          "published": "2026-11-28T15:12:34.000Z",
+          "score": 6
+        },
+        {
+          "title": "Netanyahu proposes Israeli unity government where rival Eisenkot becomes PM first",
+          "link": "https://www.bbc.co.uk/news/articles/cmd7122nrnygo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "Eisenkot has responded by inviting Netanyahu to \"genuine and accelerated negotiations\" at his hotel.",
+          "published": "2026-11-29T00:00:53.000Z",
+          "score": 2
+        },
+        {
+          "title": "'They just kept killing': Ex-president's murder trial to re-open memories of violent drug war",
+          "link": "https://www.bbc.co.uk/news/articles/cqlym41jnezgo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "It offers thousands of victims of Rodrigo Duterte's anti-drug campaign the accountability denied since the killings began.",
+          "published": "2026-11-28T23:14:55.000Z",
+          "score": 2
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "totalArticlesScanned": 390,
+    "articlesLast24h": 135,
+    "afterDedup": 119,
+    "feedsQueried": 19
+  }
+}

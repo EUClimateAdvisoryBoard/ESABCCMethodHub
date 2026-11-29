@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-28",
-  "generatedAt": "2026-11-28T22:45:37.845Z",
+  "date": "2026-11-29",
+  "generatedAt": "2026-11-29T03:35:02.313Z",
   "title": "EU Climate & Energy Daily Briefing",
-  "subtitle": "Saturday, 28 November 2026 — Key developments from the last 24 hours",
+  "subtitle": "Sunday, 29 November 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Kimmich sees red as Bayern Munich held, Paderborn thump Schalke - Reuters",
-      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxQeDh2aU5EXzVaa0dCOUlvNnRYSmQ0cXg3QUFjMVpXUUQ5Tl93R0xKOG1ta2RWSWpUeWNSQm5MenEycFFVbm1zMjBXMndla2RoNG1JczcxQVQ1TVJPbWZOc2JoR3Z6UFdJMzhWUWd3TlNkWUt0SXkxbVB0ejlSckNuLS16NnotWXktMmw5VzJMak9GdWRTTWdLMkp0bDk0UEZLM0ZrUHBHcW8xWERqMlE?oc=5\" target=\"_blank\"&gt;Kimmich sees red as Bayern Munich held, Paderborn thump Schalke&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "headline": "Argentina's bid to stop Falklands oil drilling rejected",
+      "summary": "A joint venture between UK-Israeli companies is set to start exploring for oil and gas, but Argentina sought to block it as part of its claim to sovereignty.",
       "tag": "ENERGY",
       "color": "#E87722"
     },
@@ -27,22 +27,6 @@
       "id": "energy",
       "title": "Energy Transition",
       "items": [
-        {
-          "title": "Kimmich sees red as Bayern Munich held, Paderborn thump Schalke - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeDh2aU5EXzVaa0dCOUlvNnRYSmQ0cXg3QUFjMVpXUUQ5Tl93R0xKOG1ta2RWSWpUeWNSQm5MenEycFFVbm1zMjBXMndla2RoNG1JczcxQVQ1TVJPbWZOc2JoR3Z6UFdJMzhWUWd3TlNkWUt0SXkxbVB0ejlSckNuLS16NnotWXktMmw5VzJMak9GdWRTTWdLMkp0bDk0UEZLM0ZrUHBHcW8xWERqMlE?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxQeDh2aU5EXzVaa0dCOUlvNnRYSmQ0cXg3QUFjMVpXUUQ5Tl93R0xKOG1ta2RWSWpUeWNSQm5MenEycFFVbm1zMjBXMndla2RoNG1JczcxQVQ1TVJPbWZOc2JoR3Z6UFdJMzhWUWd3TlNkWUt0SXkxbVB0ejlSckNuLS16NnotWXktMmw5VzJMak9GdWRTTWdLMkp0bDk0UEZLM0ZrUHBHcW8xWERqMlE?oc=5\" target=\"_blank\"&gt;Kimmich sees red as Bayern Munich held, Paderborn thump Schalke&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-11-28T16:51:43.000Z",
-          "score": 7
-        },
-        {
-          "title": "Hundreds of thousands still without power a day after US slammed with Thanksgiving storms",
-          "link": "https://www.bbc.co.uk/news/articles/cre3dj5n7dpwo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "Pennsylvania and neighbouring states remained badly affected on Friday after both coasts were lashed with wind and rain.",
-          "published": "2026-11-28T01:55:33.000Z",
-          "score": 4
-        },
         {
           "title": "Argentina's bid to stop Falklands oil drilling rejected",
           "link": "https://www.bbc.co.uk/news/articles/c84gnq3qq9rno?at_medium=RSS&amp;at_campaign=rss",
@@ -151,16 +135,8 @@
           "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdFJJZFV6OVpvVUVSUTJKRkYySFFhV3VQU3FsNGtBQVF3NG5LMUlfS0VPMXl1d2U1eU9uN1lMclhvVlozWjl1bkNiY3UxQ1ZOT2l0ZzJMS1pEOWFUay1jbEdOUFdVaWZFSFZCTkFYd20yMVRSdDZMZVpXcXRDYkpLaFhqZGoyMHhyUHB3Q0FQOS1qeTYxSzU0M1ZqNlBNREhJSzNUQVA2UUZPWU1OWmRyeG5VNFdCLVJkN0dhbG9JTEZXR0lYV29Zd253?oc=5",
           "source": "Reuters World (via Google News)",
           "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiygFBVV95cUxNdFJJZFV6OVpvVUVSUTJKRkYySFFhV3VQU3FsNGtBQVF3NG5LMUlfS0VPMXl1d2U1eU9uN1lMclhvVlozWjl1bkNiY3UxQ1ZOT2l0ZzJMS1pEOWFUay1jbEdOUFdVaWZFSFZCTkFYd20yMVRSdDZMZVpXcXRDYkpLaFhqZGoyMHhyUHB3Q0FQOS1qeTYxSzU0M1ZqNlBNREhJSzNUQVA2UUZPWU1OWmRyeG5VNFdCLVJkN0dhbG9JTEZXR0lYV29Zd253?oc=5\" target=\"_blank\"&gt;Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Re",
-          "published": "2026-11-28T20:40:28.000Z",
+          "published": "2026-11-28T22:43:55.000Z",
           "score": 7
-        },
-        {
-          "title": "'Poison seller' Kenneth Law apologises in court to the families of his victims",
-          "link": "https://www.bbc.co.uk/news/articles/cmx2898wq2qjo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "The Canadian man, who pleaded guilty to 14 counts of aiding and abetting suicide earlier this year, said he was remorseful for his actions.",
-          "published": "2026-11-28T00:56:55.000Z",
-          "score": 6
         },
         {
           "title": "PODCAST: AI-savvy shoppers, migrant deaths cloud Spain's vote and Alaska beer row hits Supreme Court - Reuters",
@@ -171,20 +147,28 @@
           "score": 6
         },
         {
-          "title": "Dozens killed in Myanmar military strikes on wedding venue and school",
-          "link": "https://www.bbc.co.uk/news/articles/cm752q30q5leo?at_medium=RSS&amp;at_campaign=rss",
+          "title": "Netanyahu proposes Israeli unity government where rival Eisenkot becomes PM first",
+          "link": "https://www.bbc.co.uk/news/articles/cmd7122nrnygo?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC World News",
-          "description": "Air strikes by Myanmar's military government have killed dozens of civilians across the South East Asian nation in recent days.",
-          "published": "2026-11-28T16:53:20.000Z",
+          "description": "Eisenkot has responded by inviting Netanyahu to \"genuine and accelerated negotiations\" at his hotel.",
+          "published": "2026-11-29T00:00:53.000Z",
+          "score": 2
+        },
+        {
+          "title": "'They just kept killing': Ex-president's murder trial to re-open memories of violent drug war",
+          "link": "https://www.bbc.co.uk/news/articles/cqlym41jnezgo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "It offers thousands of victims of Rodrigo Duterte's anti-drug campaign the accountability denied since the killings began.",
+          "published": "2026-11-28T23:14:55.000Z",
           "score": 2
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 396,
-    "articlesLast24h": 139,
-    "afterDedup": 129,
+    "totalArticlesScanned": 390,
+    "articlesLast24h": 135,
+    "afterDedup": 119,
     "feedsQueried": 19
   }
 }
