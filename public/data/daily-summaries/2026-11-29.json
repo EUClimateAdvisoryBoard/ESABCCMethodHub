@@ -1,12 +1,12 @@
 {
   "date": "2026-11-29",
-  "generatedAt": "2026-11-29T03:35:02.313Z",
+  "generatedAt": "2026-11-29T14:02:44.516Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Sunday, 29 November 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Argentina's bid to stop Falklands oil drilling rejected",
-      "summary": "A joint venture between UK-Israeli companies is set to start exploring for oil and gas, but Argentina sought to block it as part of its claim to sovereignty.",
+      "headline": "Houthis threaten Saudi Red Sea ports as coalition mounts 'military response' - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiywFBVV95cUxOTlZHa0o4YTdXZkgwYlJwQ2lmQ3ZvQ3FGOHZxcVZ5T281WGl5YUI1RE83NExhSmxEOVM2UEpjakoxWDhhMkdFY205VjNycnZuSGVKTlhJcjFsTXpvblVWRnJVVmF0ankyQXFQY0NiNU13aVU1cks5WFZNS2x4clpxZ1VzRmVuWVhUSElHT1JqZV94MjMwcGpwaF9QamRXRWtKRE41T19yQnVRZzVsR292NUZTbFl0NjNsMzItS0N0QWlVQUoxc3dJeFJRSQ?oc=5\" target=\"_blank\"&gt;Houthis threaten Saudi Red Sea ports as coalition mounts 'military response'&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/f",
       "tag": "ENERGY",
       "color": "#E87722"
     },
@@ -15,6 +15,12 @@
       "summary": "&lt;p&gt;As drought worsens, more climate migrants are trekking north – but as US deportations ramp up, rural Guatemalans are running out of options&lt;/p&gt;&lt;p&gt;The small plots of farmland in Caparrosa, an Indigenous Maya Ch’orti’ village in eastern Guatemala, are bone dry. It’s mid-June, and the rainy season should have started a month and a half ago, but it’s barely rained at all. The maize is just a few inches tall, and some plots are completely bare.&lt;/p&gt;&lt;p&gt;Lidia Molina is n",
       "tag": "CLIMATE",
       "color": "#2E8B57"
+    },
+    {
+      "headline": "Russell Investments Global Equity Fund;Y (RLGYX.O) | Stock Price &amp; Latest News - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTE80Q0QxQjgwRHUxc1ljZkYwMFh6NjFQVU5WVEctMFlYckJZSEVHWHFVVTE4bmxTeS1KR2RBb0ppcWhuYTBnMjFtRUxHVTFaaDJNQm1iYjN0aTdPZmp2eDI5VzJLQmphV1ZxbFNZSw?oc=5\" target=\"_blank\"&gt;Russell Investments Global Equity Fund;Y (RLGYX.O) | Stock Price &amp; Latest News&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "tag": "FINANCE",
+      "color": "#7C3AED"
     }
   ],
   "sections": [
@@ -27,6 +33,22 @@
       "id": "energy",
       "title": "Energy Transition",
       "items": [
+        {
+          "title": "Houthis threaten Saudi Red Sea ports as coalition mounts 'military response' - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOTlZHa0o4YTdXZkgwYlJwQ2lmQ3ZvQ3FGOHZxcVZ5T281WGl5YUI1RE83NExhSmxEOVM2UEpjakoxWDhhMkdFY205VjNycnZuSGVKTlhJcjFsTXpvblVWRnJVVmF0ankyQXFQY0NiNU13aVU1cks5WFZNS2x4clpxZ1VzRmVuWVhUSElHT1JqZV94MjMwcGpwaF9QamRXRWtKRE41T19yQnVRZzVsR292NUZTbFl0NjNsMzItS0N0QWlVQUoxc3dJeFJRSQ?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiywFBVV95cUxOTlZHa0o4YTdXZkgwYlJwQ2lmQ3ZvQ3FGOHZxcVZ5T281WGl5YUI1RE83NExhSmxEOVM2UEpjakoxWDhhMkdFY205VjNycnZuSGVKTlhJcjFsTXpvblVWRnJVVmF0ankyQXFQY0NiNU13aVU1cks5WFZNS2x4clpxZ1VzRmVuWVhUSElHT1JqZV94MjMwcGpwaF9QamRXRWtKRE41T19yQnVRZzVsR292NUZTbFl0NjNsMzItS0N0QWlVQUoxc3dJeFJRSQ?oc=5\" target=\"_blank\"&gt;Houthis threaten Saudi Red Sea ports as coalition mounts 'military response'&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/f",
+          "published": "2026-11-29T11:05:42.000Z",
+          "score": 7
+        },
+        {
+          "title": "Real Madrid suffer shock home defeat by Alaves as Bellingham sees red - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMHRnMjU1UEVsVjhIbjdvYlNtMUowRFJDS3l0eDJhem9DWlNVRTlKVnZRZGxELXFmQ1lGTm1WQTZCMU51OUt2LTV4ZzNtVTBuTVBTSXZRdlFGZ204aGpQLUZfZllhOUg1OTFLU2Y1QUtyMkFaTHI0ZVMydmZEMzdaaXg2QzgzRjN3Ykw2Q19LZGk1c3ZuaHpXLUZ5V2RfQTc5TjFSTFQwNTM2YzRUbTlVZA?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxPMHRnMjU1UEVsVjhIbjdvYlNtMUowRFJDS3l0eDJhem9DWlNVRTlKVnZRZGxELXFmQ1lGTm1WQTZCMU51OUt2LTV4ZzNtVTBuTVBTSXZRdlFGZ204aGpQLUZfZllhOUg1OTFLU2Y1QUtyMkFaTHI0ZVMydmZEMzdaaXg2QzgzRjN3Ykw2Q19LZGk1c3ZuaHpXLUZ5V2RfQTc5TjFSTFQwNTM2YzRUbTlVZA?oc=5\" target=\"_blank\"&gt;Real Madrid suffer shock home defeat by Alaves as Bellingham sees red&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-11-28T22:19:00.000Z",
+          "score": 7
+        },
         {
           "title": "Argentina's bid to stop Falklands oil drilling rejected",
           "link": "https://www.bbc.co.uk/news/articles/c84gnq3qq9rno?at_medium=RSS&amp;at_campaign=rss",
@@ -66,12 +88,12 @@
           "score": 7
         },
         {
-          "title": "First hippo born at safari park in more than 40 years",
-          "link": "https://www.bbc.co.uk/news/videos/cm0qjlv9lelzo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "A hippo calf is born at Longleat Safari Park as part of a European breeding programme.",
-          "published": "2026-11-28T07:57:30.000Z",
-          "score": 4
+          "title": "Farmers and traditional owners form unlikely alliance to prevent NT becoming datacentre ‘dumping ground’",
+          "link": "https://www.theguardian.com/australia-news/2026/nov/30/farmers-traditional-owners-alliance-nt-datacentres-ntwnfb",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;Regional communities fear they will pay price of urban datacentre backlash, with proposals including a hyperscale campus 370km south of Katherine&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;Get our &lt;a href=\"https://www.theguardian.com/email-newsletters?CMP=cvau_sfl\"&gt;daily political email&lt;/a&gt;, &lt;a href=\"https://app.adjust.com/w4u7jx3\"&gt;free app&lt;/a&gt; or &lt;a href=\"https://www.theguardian.com/australia-news/series/full-story?CMP=cvau_sfl\"&gt;daily news podcast&lt;/a&gt;&lt;",
+          "published": "2026-11-29T14:00:13.000Z",
+          "score": 2
         },
         {
           "title": "No elevated lead levels in drinking water following Iowa explosion, EPA finds",
@@ -94,29 +116,21 @@
     {
       "id": "finance",
       "title": "Green Finance & Investment",
-      "items": []
+      "items": [
+        {
+          "title": "Russell Investments Global Equity Fund;Y (RLGYX.O) | Stock Price &amp; Latest News - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE80Q0QxQjgwRHUxc1ljZkYwMFh6NjFQVU5WVEctMFlYckJZSEVHWHFVVTE4bmxTeS1KR2RBb0ppcWhuYTBnMjFtRUxHVTFaaDJNQm1iYjN0aTdPZmp2eDI5VzJLQmphV1ZxbFNZSw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTE80Q0QxQjgwRHUxc1ljZkYwMFh6NjFQVU5WVEctMFlYckJZSEVHWHFVVTE4bmxTeS1KR2RBb0ppcWhuYTBnMjFtRUxHVTFaaDJNQm1iYjN0aTdPZmp2eDI5VzJLQmphV1ZxbFNZSw?oc=5\" target=\"_blank\"&gt;Russell Investments Global Equity Fund;Y (RLGYX.O) | Stock Price &amp; Latest News&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-11-28T16:28:14.000Z",
+          "score": 2
+        }
+      ]
     },
     {
       "id": "eu_general",
       "title": "Beyond Climate — Other Major EU News",
-      "items": [
-        {
-          "title": "As Spain votes, what could change for Europe?",
-          "link": "https://www.dw.com/en/as-spain-votes-what-could-change-for-europe/a-80035381?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "Spain votes on Sunday. A loss for Pedro Sanchez and a shift to the right in Madrid could affect how one of the EU&#039;s largest countries approaches migration, defense and the war in Gaza.",
-          "published": "2026-11-28T11:24:00.000Z",
-          "score": 8
-        },
-        {
-          "title": "Ukraine&#039;s expertise comes in handy for international drone alliances",
-          "link": "https://www.dw.com/en/ukraine-s-expertise-comes-in-handy-for-international-drone-alliances/a-80075472?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "Ukrainian expertise merged with Europe&#039;s financial and industrial clout: Germany and other countries are expanding drone partnerships with Ukraine and reshaping Europe&#039;s defense industry in the process.",
-          "published": "2026-11-28T12:52:00.000Z",
-          "score": 4
-        }
-      ]
+      "items": []
     },
     {
       "id": "other_world",
@@ -139,6 +153,14 @@
           "score": 7
         },
         {
+          "title": "Spaniards vote in general election with PM Sanchez in tight race",
+          "link": "https://www.bbc.co.uk/news/articles/cxvg29m9393do?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "The prime minister called a snap election after MPs rejected planned changes to the country's housing laws.",
+          "published": "2026-11-29T08:04:28.000Z",
+          "score": 6
+        },
+        {
           "title": "PODCAST: AI-savvy shoppers, migrant deaths cloud Spain's vote and Alaska beer row hits Supreme Court - Reuters",
           "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNNEU2RDNjV3B0QmlySF9BaGFYTWZhSV9KWW1LVlVZZUdVdjNVd05rQTNJaXdJT3F3LXFZR0JEQks4RGFkNVNKLUZVS2JqMHJSX3UwSWw5U3QzMFo0d0RmaVJVazVCdDdxZHM2Q1hvVzhXcGU4MlQ3VDVqanZNSU1INkdmalhtdDhMUHMtRmRPSDFCVzBFU1phalk0UFpDcXk0c1o2cENrYmJFNWgtdE5Ec3ZpRjhMOW5Ldk1Jelc5V1U5UQ?oc=5",
           "source": "Reuters World (via Google News)",
@@ -147,28 +169,20 @@
           "score": 6
         },
         {
-          "title": "Netanyahu proposes Israeli unity government where rival Eisenkot becomes PM first",
-          "link": "https://www.bbc.co.uk/news/articles/cmd7122nrnygo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "Eisenkot has responded by inviting Netanyahu to \"genuine and accelerated negotiations\" at his hotel.",
-          "published": "2026-11-29T00:00:53.000Z",
-          "score": 2
-        },
-        {
-          "title": "'They just kept killing': Ex-president's murder trial to re-open memories of violent drug war",
-          "link": "https://www.bbc.co.uk/news/articles/cqlym41jnezgo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "It offers thousands of victims of Rodrigo Duterte's anti-drug campaign the accountability denied since the killings began.",
-          "published": "2026-11-28T23:14:55.000Z",
-          "score": 2
+          "title": "Neutral Switzerland set to vote to ease weapons exports - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONmdmalRpdXpxLXlVaW5EY1RZZlc1Z0tZY1BhczhiZHMzOE8zM3MtT0ZEN0Z3bFNmWDJqRkRLZjlSZlgxVmowdnBGVk5CYWZFZE5aWkN5WVI0VExjNFlydVp1R0lRNDZVeWZhRTJfazY5RDY2M3hPd1Bnb1EwOHlJbVdhZW16X3FlVVFqLU1RaGZlekc1dmUxQ090YXJ1elU3Z0tLeW5CRjJpVjlZdC02WVJn?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxONmdmalRpdXpxLXlVaW5EY1RZZlc1Z0tZY1BhczhiZHMzOE8zM3MtT0ZEN0Z3bFNmWDJqRkRLZjlSZlgxVmowdnBGVk5CYWZFZE5aWkN5WVI0VExjNFlydVp1R0lRNDZVeWZhRTJfazY5RDY2M3hPd1Bnb1EwOHlJbVdhZW16X3FlVVFqLU1RaGZlekc1dmUxQ090YXJ1elU3Z0tLeW5CRjJpVjlZdC02WVJn?oc=5\" target=\"_blank\"&gt;Neutral Switzerland set to vote to ease weapons exports&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-11-29T06:01:00.000Z",
+          "score": 6
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 390,
-    "articlesLast24h": 135,
-    "afterDedup": 119,
+    "totalArticlesScanned": 389,
+    "articlesLast24h": 140,
+    "afterDedup": 124,
     "feedsQueried": 19
   }
 }
