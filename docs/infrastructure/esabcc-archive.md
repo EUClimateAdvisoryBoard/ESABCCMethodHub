@@ -9,10 +9,10 @@ blue title band, dark footer) using the brand tokens in `tailwind.config.ts`.
 
 | File | Role |
 |---|---|
-| [`src/app/esabcc-archive/publications.ts`](../../src/app/esabcc-archive/publications.ts) | Publication records: metadata, download files, press release as structured verbatim text |
-| [`src/app/esabcc-archive/layout.tsx`](../../src/app/esabcc-archive/layout.tsx) | Official-site-style header, notice strip and footer |
-| [`src/app/esabcc-archive/page.tsx`](../../src/app/esabcc-archive/page.tsx) | Listing page |
-| [`src/app/esabcc-archive/[slug]/page.tsx`](../../src/app/esabcc-archive/%5Bslug%5D/page.tsx) | Publication page: downloads sidebar + press release text |
+| `src/app/esabcc-archive/publications.ts` | Publication records: metadata, download files, press release as structured verbatim text |
+| `src/app/esabcc-archive/layout.tsx` | Official-site-style header, notice strip and footer |
+| `src/app/esabcc-archive/page.tsx` | Listing page |
+| `src/app/esabcc-archive/[slug]/page.tsx` | Publication page: downloads sidebar + press release text |
 | `public/esabcc-archive/*.pdf` | The downloadable files |
 
 ## Making it public
