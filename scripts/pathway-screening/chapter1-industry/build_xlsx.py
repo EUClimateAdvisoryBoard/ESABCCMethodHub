@@ -128,8 +128,8 @@ for k, (pid, src, sc) in enumerate(PW):
 wp.row_dimensions[4].height = 62
 pos = {}; r = 5
 for it, comp, lab, unit in ITEMS:
-    for y in (2040, 2050):
-        wp.cell(r, 1, lab if y == 2040 else '').font = B if not lab.startswith(' ') else N
+    for y in (2020, 2040, 2050):   # 2020 = each model's own base year (its historic calibration), for comparison with statistics
+        wp.cell(r, 1, lab if y == 2020 else '').font = B if not lab.startswith(' ') else N
         wp.cell(r, 2, unit).font = N; wp.cell(r, 3, y).font = N
         for k, (pid, _, _) in enumerate(PW):
             j = 4 + k; key = f'"{pid}|{it}|{comp}|{y}"'
@@ -143,6 +143,12 @@ wp.column_dimensions['A'].width = 42; wp.column_dimensions['B'].width = 11; wp.c
 for k in range(len(PW)): wp.column_dimensions[CL(4 + k)].width = 14
 wp.freeze_panes = 'D5'
 
+# Eurostat references for the 2020 rows (energy balance nrg_bal_c, EU27, extracted 30 Nov 2026 via the dissemination API)
+EUROSTAT_REF = {
+ ('elec', 'direct'): (885.0, 834.9, 'FC_IND_E, electricity (E7000): final consumption, industry, energy use. Excludes non-energy use.'),
+ ('bio', 'total'): (369.9, 388.9, 'FC_IND_E, bioenergy (BIOE): Eurostat aggregate; larger than the sum of solid, liquid and gaseous biofuels plus renewable municipal waste (285.6 in 2024).'),
+ ('bio', 'fuel'): (257.8, 277.0, 'FC_IND_E: primary solid biofuels (R5110-5150_W6000RI, 264.7) + liquid biofuels (R5210/R5220/R5290, 4.8) + biogases (R5300, 7.5); 2024 values.'),
+}
 # Ranges
 wr = wb.create_sheet('Ranges', 1)
 wr.cell(1, 1, 'Ranges across pathways (formulas over sheet By pathway). n = pathways reporting the item. AI-compiled — pending Secretariat verification.').font = B
@@ -151,26 +157,34 @@ grp = [('ECL-compatible set (6 pathways)', e0, e1, EF), ('ECL +10 % set (14 path
 for gi, (gl, _, _, fill) in enumerate(grp):
     c0 = 4 + gi * 5; wr.merge_cells(start_row=2, start_column=c0, end_row=2, end_column=c0 + 3)
     c = wr.cell(2, c0, gl); c.font = B; c.fill = fill; c.alignment = Alignment(horizontal='center')
-for j, h in enumerate(['Item', 'Unit', 'Year', 'Min', 'Median', 'Max', 'n', '', 'Min', 'Median', 'Max', 'n'], 1):
+for j, h in enumerate(['Item', 'Unit', 'Year', 'Min', 'Median', 'Max', 'n', '', 'Min', 'Median', 'Max', 'n', '', 'Eurostat 2020', 'Eurostat 2024', 'Eurostat definition (nrg_bal_c, EU27, GWh/1000)'], 1):
     if h: c = wr.cell(3, j, h); c.font = H; c.fill = HF
 r = 4
 for it, comp, lab, unit in ITEMS:
-    for y in (2040, 2050):
+    for y in (2020, 2040, 2050):
         pr = pos[(it, comp, y)]
-        wr.cell(r, 1, lab if y == 2040 else '').font = B if not lab.startswith(' ') else N
+        wr.cell(r, 1, lab if y == 2020 else '').font = B if not lab.startswith(' ') else N
         wr.cell(r, 2, unit).font = N; wr.cell(r, 3, y).font = N
         for gi, (_, a, b, fill) in enumerate(grp):
             rng = f"'By pathway'!{a}{pr}:{b}{pr}"; c0 = 4 + gi * 5
             for j, fn in enumerate(['MIN', 'MEDIAN', 'MAX']):
                 c = wr.cell(r, c0 + j, f'=IF(COUNT({rng})=0,"–",{fn}({rng}))'); c.font = N; c.number_format = '#,##0'; c.fill = fill; c.alignment = Alignment(horizontal='right')
             c = wr.cell(r, c0 + 3, f'=COUNT({rng})'); c.font = N; c.fill = fill
+        if y == 2020:
+            for j in range(4, 13):
+                if wr.cell(r, j).value is not None and j not in (8,): wr.cell(r, j).font = Font(name=F, italic=True, color='6A6A6A')
+            ref = EUROSTAT_REF.get((it, comp))
+            if ref:
+                for j, v in ((14, ref[0]), (15, ref[1])): c = wr.cell(r, j, v); c.font = BL; c.number_format = '#,##0'
+                wr.cell(r, 16, ref[2]).font = N
         if y == 2050:
-            for j in range(1, 13): wr.cell(r, j).border = thin
+            for j in range(1, 17): wr.cell(r, j).border = thin
         r += 1
 wr.cell(r + 1, 1, '"–" = no pathway in the set reports the item. Medians over 1–2 pathways are shown for completeness only.').font = Font(name=F, italic=True, color='6A6A6A')
+wr.cell(r + 2, 1, '2020 rows (grey italics) = each scenario\'s own value for 2020, i.e. the historic level the model is calibrated to. Compare them with the Eurostat columns to see whether a 2040 value reflects a change or a different starting level.').font = Font(name=F, italic=True, color='6A6A6A')
 wr.column_dimensions['A'].width = 44; wr.column_dimensions['B'].width = 11; wr.column_dimensions['C'].width = 6
 for j in list(range(4, 8)) + list(range(9, 13)): wr.column_dimensions[CL(j)].width = 10
-wr.column_dimensions['H'].width = 3; wr.freeze_panes = 'D4'
+wr.column_dimensions['H'].width = 3; wr.column_dimensions['M'].width = 3; wr.column_dimensions['N'].width = 12; wr.column_dimensions['O'].width = 12; wr.column_dimensions['P'].width = 70; wr.freeze_panes = 'D4'
 
 # Definitions
 wf = wb.create_sheet('Definitions')
