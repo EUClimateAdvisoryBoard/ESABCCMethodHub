@@ -14,7 +14,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const pub = getPublication(params.slug);
-  return pub ? { title: pub.title, description: pub.summary } : {};
+  return pub ? { title: pub.title, description: pub.summary ?? pub.subtitle } : {};
 }
 
 function DownloadCard({ file }: { file: ArchiveFile }) {
@@ -67,7 +67,7 @@ export default function EsabccPublicationPage({ params }: { params: { slug: stri
           <p className="text-[13px] text-grey-600">
             Published <time dateTime={pub.date}>{formatDate(pub.date)}</time>
           </p>
-          <p className="mt-3 text-lg leading-relaxed text-tertiary-dark">{pub.summary}</p>
+          {pub.summary && <p className="mt-3 text-lg leading-relaxed text-tertiary-dark">{pub.summary}</p>}
 
           {pub.reportIsPlaceholder && (
             <div role="note" className="mt-6 rounded-sm border-l-4 border-accent-orange bg-surface-orange p-4 text-[14px] text-tertiary-dark">
@@ -76,13 +76,14 @@ export default function EsabccPublicationPage({ params }: { params: { slug: stri
             </div>
           )}
 
+          {pr && (
           <article className="mt-10 border-t border-grey-200 pt-8" aria-labelledby="press-release">
             <p className="text-[13px] font-semibold uppercase tracking-wider text-secondary">Press release</p>
             <h2 id="press-release" className="mt-2 text-2xl font-bold leading-snug text-primary">
               {pr.headline}
             </h2>
             {/* The standfirst usually doubles as the page lead; show it only if it differs. */}
-            {pr.standfirst !== pub.summary && (
+            {pr && pr.standfirst !== pub.summary && (
               <p className="mt-4 text-[17px] font-semibold leading-relaxed text-tertiary-dark">{pr.standfirst}</p>
             )}
 
@@ -129,6 +130,7 @@ export default function EsabccPublicationPage({ params }: { params: { slug: stri
               </p>
             </section>
           </article>
+          )}
         </div>
 
         {/* Sidebar: downloads */}
@@ -145,7 +147,7 @@ export default function EsabccPublicationPage({ params }: { params: { slug: stri
           </ul>
           <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 border-t border-grey-200 pt-4 text-[13px]">
             <dt className="text-grey-600">Type</dt>
-            <dd>{pub.type}</dd>
+            <dd>{pub.type ?? '—'}</dd>
             <dt className="text-grey-600">Published</dt>
             <dd>{formatDate(pub.date)}</dd>
           </dl>

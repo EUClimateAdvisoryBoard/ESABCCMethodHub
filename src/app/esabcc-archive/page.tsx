@@ -7,7 +7,7 @@ import TitleBand from './TitleBand';
 import { PUBLICATIONS, formatDate } from './publications';
 
 export default function EsabccArchiveIndex() {
-  const pubs = [...PUBLICATIONS].sort((a, b) => b.date.localeCompare(a.date));
+  const pubs = PUBLICATIONS;
   return (
     <>
       <TitleBand
@@ -24,7 +24,7 @@ export default function EsabccArchiveIndex() {
             <li key={p.slug} className="py-6">
               <article className="flex flex-col gap-2">
                 <p className="text-[13px] text-grey-600">
-                  <span className="font-semibold uppercase tracking-wide text-secondary">{p.type}</span>
+                  <span className="font-semibold uppercase tracking-wide text-secondary">{p.type ?? p.topic}</span>
                   <span aria-hidden> · </span>
                   <time dateTime={p.date}>{formatDate(p.date)}</time>
                 </p>
@@ -37,7 +37,7 @@ export default function EsabccArchiveIndex() {
                     {p.subtitle ? `: ${p.subtitle}` : ''}
                   </Link>
                 </h2>
-                <p className="max-w-3xl text-[15px] leading-relaxed">{p.summary}</p>
+                {p.summary && <p className="max-w-3xl text-[15px] leading-relaxed">{p.summary}</p>}
               </article>
             </li>
           ))}
