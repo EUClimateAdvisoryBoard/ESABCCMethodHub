@@ -23,7 +23,10 @@ import KeyboardShortcuts from '@/components/KeyboardShortcuts';
 export default function MethodHubChrome() {
   const pathname = usePathname() ?? '';
   const isPublicBallot = pathname === '/vote' || pathname.startsWith('/vote/');
-  if (isPublicBallot) return null;
+  // The ESABCC publication archive mimics the official website and must
+  // not show Method Hub navigation either.
+  const isEsabccArchive = pathname === '/esabcc-archive' || pathname.startsWith('/esabcc-archive/');
+  if (isPublicBallot || isEsabccArchive) return null;
   return (
     <>
       <MobileBottomNav />

@@ -80,7 +80,21 @@ const SITE_AUTH_BYPASS_PREFIXES = [
   '/vote',
 ];
 
+// ESABCC publication archive — a temporary public mirror of the official
+// website's publications while climate-advisory-board.europa.eu is down.
+// Opt-in: it stays behind the site password unless the deployment sets
+// ESABCC_ARCHIVE_PUBLIC=1. Only the archive pages open; the rest of the
+// Hub stays gated. (The archive PDFs under /esabcc-archive/*.pdf are
+// static files that the matcher below never gates, like every other PDF.)
+const ESABCC_ARCHIVE_PREFIX = '/esabcc-archive';
+
 function isSiteAuthBypass(pathname: string): boolean {
+  if (
+    process.env.ESABCC_ARCHIVE_PUBLIC === '1' &&
+    (pathname === ESABCC_ARCHIVE_PREFIX || pathname.startsWith(ESABCC_ARCHIVE_PREFIX + '/'))
+  ) {
+    return true;
+  }
   return SITE_AUTH_BYPASS_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(p + '/'),
   );

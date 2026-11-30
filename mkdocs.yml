@@ -205,6 +205,7 @@ nav:
       - Azure Whisper — meeting transcription: infrastructure/azure-whisper-transcription.md
       - Tech stack: infrastructure/tech-stack.md
       - Data & GDPR: infrastructure/data-gdpr.md
+      - ESABCC publication archive: infrastructure/esabcc-archive.md
   - Vision:
       - vision/index.md
       - Blueprint for EEA units: vision/blueprint.md
