@@ -5,7 +5,7 @@
   "description": "EU Climate Policy Navigator - Interactive analysis tool for EU climate legislation",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/build-extension-zip.mjs && node scripts/build-eu27-geojson.mjs && node scripts/build-policy-bodies-from-texts.mjs",
+    "prebuild": "node scripts/build-extension-zip.mjs && node scripts/build-esabcc-archive-files.mjs && node scripts/build-eu27-geojson.mjs && node scripts/build-policy-bodies-from-texts.mjs",
     "build:policy-bodies": "node scripts/build-policy-bodies-from-texts.mjs",
     "build:policy-targets": "node scripts/extract-policy-targets.mjs && node scripts/build-policy-targets.mjs",
     "build:target-indicators": "node scripts/build-target-indicators.mjs",

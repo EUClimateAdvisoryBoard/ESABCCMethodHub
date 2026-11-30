@@ -47,3 +47,6 @@ scratch/
 # Local pull from the UNFCCC Data Interface (scripts/esabcc-indicators/pull-unfccc-di.py).
 # Regenerate rather than commit — it is ~3 MB of upstream data, not source.
 unfccc-di-out/
+
+# Copied from esabcc-reports/ at build time (scripts/build-esabcc-archive-files.mjs)
+public/esabcc-archive/reports/

@@ -12,6 +12,13 @@
  * - The report file is a PLACEHOLDER (a one-page figure, "table2 heatmap
  *   panels"), not the Science-for-Policy brief. Swap the file and set
  *   `reportIsPlaceholder: false` once the final brief is available.
+ * - Earlier publications (`EARLIER` below) take slug, date, official URL
+ *   and PDF from `src/data/esabcc-reports.ts`. Titles and subtitles are
+ *   copied from each PDF's cover page (`pdftotext -f 1 -l 1`), not from
+ *   that file's shortened titles. PDFs are copied into
+ *   `public/esabcc-archive/reports/` at build time by
+ *   `scripts/build-esabcc-archive-files.mjs`; cover thumbnails in
+ *   `public/esabcc-archive/covers/` are page 1 rendered with `pdftoppm`.
  *
  * Compiled 2026-11-30. AI-compiled — pending Secretariat verification.
  */
@@ -34,14 +41,27 @@ export type Publication = {
   slug: string;
   /** ISO date of publication. */
   date: string;
-  type: string;
+  /**
+   * Document type, only where the document states it (cover or press
+   * release) or plainly is one (a two-page signed letter); otherwise omitted.
+   */
+  type?: string;
+  /** Topic label from the `category` field of `src/data/esabcc-reports.ts`. */
+  topic: string;
   title: string;
   subtitle?: string;
-  summary: string;
+  /** Verbatim lead text; only where a source text exists. */
+  summary?: string;
+  /** Cover thumbnail under /public; omitted until a real cover exists (a teal title tile is shown instead). */
+  cover?: string;
+  /** Page count of the main PDF, measured with pdfinfo. */
+  pages?: number;
   files: ArchiveFile[];
+  /** The publication's page on climate-advisory-board.europa.eu, where known. */
+  officialUrl?: string;
   /** True while the report file is a stand-in, which shows a warning box. */
-  reportIsPlaceholder: boolean;
-  pressRelease: {
+  reportIsPlaceholder?: boolean;
+  pressRelease?: {
     headline: string;
     standfirst: string;
     body: PressReleaseBlock[];
@@ -50,11 +70,12 @@ export type Publication = {
   };
 };
 
-export const PUBLICATIONS: Publication[] = [
+const NEW_PUBLICATIONS: Publication[] = [
   {
     slug: 'science-for-policy-brief-europes-choices-for-the-decade-ahead',
     date: '2026-11-27',
     type: 'Science-for-Policy brief',
+    topic: 'Climate policy framework',
     title: 'Europe’s choices for the decade ahead',
     subtitle: 'Why mitigation and adaptation must advance together',
     // Verbatim: press release, p. 1, standfirst.
@@ -62,7 +83,7 @@ export const PUBLICATIONS: Publication[] = [
       'The EU faces key decisions on emissions trading, climate resilience and the post-2030 climate and energy framework. Although these decisions follow separate legislative tracks, they must reinforce one another to enable the EU to meet its climate commitments, manage rising climate risks and strengthen its energy security.',
     files: [
       {
-        label: 'Science-for-Policy brief: Europe’s choices for the decade ahead',
+        label: 'Science-for-Policy brief',
         href: '/esabcc-archive/20261127_science-for-policy-brief_PLACEHOLDER.pdf',
         size: '70 KB',
         kind: 'report',
@@ -148,6 +169,139 @@ export const PUBLICATIONS: Publication[] = [
     },
   },
 ];
+
+const R = '/esabcc-archive/reports/';
+const O = 'https://climate-advisory-board.europa.eu/reports-and-publications/';
+
+/** Builds a record for a publication that has a single PDF. */
+function earlier(p: {
+  slug: string;
+  date: string;
+  topic: string;
+  title: string;
+  subtitle?: string;
+  type?: string;
+  pdf: string;
+  size: string;
+  pages: number;
+  official?: string;
+}): Publication {
+  return {
+    slug: p.slug,
+    date: p.date,
+    type: p.type,
+    topic: p.topic,
+    title: p.title,
+    subtitle: p.subtitle,
+    cover: `/esabcc-archive/covers/${p.slug}.jpg`,
+    pages: p.pages,
+    officialUrl: p.official ? O + p.official : undefined,
+    files: [{ label: p.type === 'Letter' ? 'Letter' : 'Full report', href: R + p.pdf, size: p.size, kind: 'report' }],
+  };
+}
+
+// Titles and subtitles: verbatim from each PDF's cover (or, for the two
+// letters, the "Subject:" line). Sizes and page counts: measured from the
+// files in esabcc-reports/.
+const EARLIER: Publication[] = [
+  earlier({
+    slug: 'acer-energy-infrastructure-2022', date: '2022-11-14', topic: 'Energy infrastructure', type: 'Letter',
+    title: 'Input to framework guidelines on scenarios for network development planning',
+    pdf: '20221114-lettertoacer.pdf', size: '142 KB', pages: 2,
+    official: 'towards-a-climate-neutral-and-climate-resilient-eu-energy-infrastructure-recommendations-to-acer',
+  }),
+  earlier({
+    slug: 'scenario-guidelines-2022', date: '2022-11-14', topic: 'Energy infrastructure',
+    title: 'Towards a climate-neutral and climate-resilient EU energy infrastructure',
+    subtitle: 'Advice on scenario guidelines for trans-European networks for energy',
+    pdf: '2022-11-14-adviceontene_scenarioguidelines.pdf', size: '1.0 MB', pages: 27,
+  }),
+  earlier({
+    slug: 'climate-targets-2023', date: '2023-01-16', topic: 'Climate targets', type: 'Key recommendations',
+    title: 'Setting climate targets based on scientific evidence and EU values',
+    subtitle: 'Initial recommendations to the European Commission',
+    pdf: 'setting-climate-targets-based-on.pdf', size: '97 KB', pages: 4,
+    official: 'setting-climate-targets-based-on-scientific-evidence-and-eu-values-initial-recommendations-to-the-european-commission',
+  }),
+  earlier({
+    slug: 'energy-crisis-2023', date: '2023-02-07', topic: 'Energy crisis',
+    title: 'Aligning policy responses to rising energy prices with EU’s long-term climate neutrality objective',
+    pdf: '2023-02-07-recommendationspolicyresponsesenergycrisisclimateneutrality.pdf', size: '1.6 MB', pages: 49,
+    official: 'addressing-the-energy-crisis-while-delivering-on-eus-climate-objectives-recommendations-to-policy-makers',
+  }),
+  earlier({
+    slug: 'decarbonised-energy-infrastructure-2023', date: '2023-03-15', topic: 'Energy infrastructure',
+    title: 'Towards a decarbonised and climate-resilient EU energy infrastructure',
+    subtitle: 'Recommendations on a harmonised EU energy system-wide cost–benefit analysis',
+    pdf: '2023-03-15-towards-a-decarbonised-and-climate-resilient-eu-energy-infrastructure.pdf', size: '1.0 MB', pages: 35,
+    official: 'towards-a-decarbonised-and-climate-resilient-eu-energy-infrastructure-recommendations-on-an-energy-system-wide-cost-benefit-analysis',
+  }),
+  earlier({
+    slug: '2040-climate-target-2023', date: '2023-06-15', topic: 'Climate targets',
+    title: 'Scientific advice for the determination of an EU-wide 2040 climate target and a greenhouse gas budget for 2030–2050',
+    pdf: 'scientific-advice-for-the-determination-of-an-eu-wide-2040-climate-target-and-a-greenhouse-gas-budget-for-2030-2050.pdf', size: '4.3 MB', pages: 110,
+  }),
+  earlier({
+    slug: 'eu-climate-neutrality-2024', date: '2024-01-18', topic: 'Climate neutrality', type: 'Assessment Report 2024',
+    title: 'Towards EU climate neutrality',
+    subtitle: 'Progress, policy gaps and opportunities',
+    pdf: 'esabcc_report_towards-eu-climate-neutrality.pdf', size: '12.5 MB', pages: 360,
+    official: 'towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities',
+  }),
+  earlier({
+    slug: 'ten-e-draft-scenarios-2024', date: '2024-06-27', topic: 'Energy infrastructure',
+    title: 'Towards climate-neutral and resilient energy networks across Europe',
+    subtitle: 'Advice on draft scenarios under the EU regulation on trans-European energy networks',
+    pdf: '20240627advice-on-draft-scenarios-under-ten-e-regulation_for-publication.pdf', size: '773 KB', pages: 34,
+    official: 'towards-climate-neutral-and-resilient-energy-networks-across-europe-advice-on-draft-scenarios-under-the-eu-regulation-on-trans-european-energy-networks',
+  }),
+  earlier({
+    slug: 'carbon-removals-2025', date: '2025-02-21', topic: 'Carbon removals',
+    title: 'Scaling up carbon dioxide removals',
+    subtitle: 'Recommendations for navigating opportunities and risks in the EU',
+    pdf: '2025-02-21-scaling-up-carbon-dioxide-removals-recommendations-for-navigating-opportunities-and-risks-in-the-eu.pdf', size: '10.5 MB', pages: 333,
+    official: 'scaling-up-carbon-dioxide-removals-recommendations-for-navigating-opportunities-and-risks-in-the-eu',
+  }),
+  earlier({
+    slug: 'climate-law-amendment-2025', date: '2025-06-02', topic: 'Climate law',
+    title: 'Scientific advice for amending the European Climate Law',
+    subtitle: 'Setting climate goals to strengthen EU strategic priorities',
+    pdf: '20250602_european-climate-law_advice-for-publication.pdf', size: '1.9 MB', pages: 61,
+    official: 'scientific-advice-for-amending-the-european-climate-law-setting-climate-goals-to-strengthen-eu-strategic-priorities',
+  }),
+  earlier({
+    slug: 'adaptation-2026', date: '2026-02-17', topic: 'Adaptation',
+    title: 'Strengthening Resilience to Climate Change',
+    subtitle: 'Recommendations for an effective EU adaptation policy framework',
+    pdf: '20260217_adaptation-report.pdf', size: '6.2 MB', pages: 169,
+    official: 'strengthening-resilience-to-climate-change-recommendations-for-an-effective-eu-adaptation-policy-framework',
+  }),
+  {
+    ...earlier({
+      slug: 'agri-food-2026', date: '2026-03-11', topic: 'Agri-food',
+      title: 'Climate adaptation and mitigation in the agri-food system',
+      subtitle: 'Recommendations for coherent EU policies',
+      pdf: '2026-03-1120260311_eu-agri-food-system-report.pdf', size: '6.9 MB', pages: 359,
+      official: 'climate-adaptation-and-mitigation-in-the-agri-food-system-recommendations-for-coherent-eu-policies',
+    }),
+    // The technical annex is published on the same official page, so it is
+    // offered as a second download here rather than as its own entry.
+    files: [
+      {
+        label: 'Full report',
+        href: R + '2026-03-1120260311_eu-agri-food-system-report.pdf',
+        size: '6.9 MB',
+        kind: 'report',
+      },
+      { label: 'Technical Annex', href: R + '2026-03-11-eu-agri-food-system-report_technical_annex.pdf', size: '436 KB', kind: 'report' },
+    ],
+  },
+];
+
+/** All publications, newest first. */
+export const PUBLICATIONS: Publication[] = [...NEW_PUBLICATIONS, ...EARLIER].sort((a, b) =>
+  b.date.localeCompare(a.date),
+);
 
 export function getPublication(slug: string): Publication | undefined {
   return PUBLICATIONS.find((p) => p.slug === slug);
