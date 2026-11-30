@@ -52,8 +52,8 @@ export type Publication = {
   subtitle?: string;
   /** Verbatim lead text; only where a source text exists. */
   summary?: string;
-  /** Cover thumbnail under /public. */
-  cover: string;
+  /** Cover thumbnail under /public; omitted until a real cover exists (a teal title tile is shown instead). */
+  cover?: string;
   /** Page count of the main PDF, measured with pdfinfo. */
   pages?: number;
   files: ArchiveFile[];
@@ -76,7 +76,6 @@ const NEW_PUBLICATIONS: Publication[] = [
     date: '2026-11-27',
     type: 'Science-for-Policy brief',
     topic: 'Climate policy framework',
-    cover: '/esabcc-archive/covers/science-for-policy-brief-2026.jpg',
     title: 'Europe’s choices for the decade ahead',
     subtitle: 'Why mitigation and adaptation must advance together',
     // Verbatim: press release, p. 1, standfirst.
@@ -84,7 +83,7 @@ const NEW_PUBLICATIONS: Publication[] = [
       'The EU faces key decisions on emissions trading, climate resilience and the post-2030 climate and energy framework. Although these decisions follow separate legislative tracks, they must reinforce one another to enable the EU to meet its climate commitments, manage rising climate risks and strengthen its energy security.',
     files: [
       {
-        label: 'Science-for-Policy brief: Europe’s choices for the decade ahead',
+        label: 'Science-for-Policy brief',
         href: '/esabcc-archive/20261127_science-for-policy-brief_PLACEHOLDER.pdf',
         size: '70 KB',
         kind: 'report',
@@ -197,7 +196,7 @@ function earlier(p: {
     cover: `/esabcc-archive/covers/${p.slug}.jpg`,
     pages: p.pages,
     officialUrl: p.official ? O + p.official : undefined,
-    files: [{ label: p.subtitle ? `${p.title}: ${p.subtitle}` : p.title, href: R + p.pdf, size: p.size, kind: 'report' }],
+    files: [{ label: p.type === 'Letter' ? 'Letter' : 'Full report', href: R + p.pdf, size: p.size, kind: 'report' }],
   };
 }
 
@@ -289,7 +288,7 @@ const EARLIER: Publication[] = [
     // offered as a second download here rather than as its own entry.
     files: [
       {
-        label: 'Climate adaptation and mitigation in the agri-food system: Recommendations for coherent EU policies',
+        label: 'Full report',
         href: R + '2026-03-1120260311_eu-agri-food-system-report.pdf',
         size: '6.9 MB',
         kind: 'report',
