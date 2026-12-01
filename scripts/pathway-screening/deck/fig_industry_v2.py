@@ -1,0 +1,53 @@
+"""Industry figure, version 2 (reviewer comments of 1 Dec 2026): evenly spaced time axis 2005-2050; 'EU inventory';
+'With existing measures' / 'With additional measures*' instead of WEM/WAM; sets spelled out, 'Advisory Board' instead of
+ESABCC; ECL +10 % shows only the pathways NOT already in the ECL set; no '2024: 528' label.
+Two variants: lines (one line per pathway through its reported years) and dots (values at 2030, 2040, 2050).
+Data and harmonisation exactly as in fig_sector.py (sector_dump.json + new_sector.json). AI-compiled - pending Secretariat verification."""
+import json, os, numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+H0 = os.path.dirname(os.path.abspath(__file__)); os.chdir(H0)
+exec(open('segoe.py').read()); plt.rcParams.update({'font.family': ['Selawik', 'DejaVu Sans'], 'font.size': 9})
+SD = json.load(open('sector_dump.json')); NEW = json.load(open('new_sector.json')); TR = json.load(open('trend.json'))['industry']
+ROWS = SD['rows'] + NEW; IA = SD['IA']['industry']; WW = SD['WW']; HIST = {int(k): v['industry'] for k, v in SD['H'].items()}
+INK = '#2c2d2d'; TRC = '#f59e2d'; GREY = '#5a5a5a'
+SETS = [('ecl', '#608c95', 'Compatible with the European Climate Law (ECL)', lambda r: r['ecl']),
+        ('red', '#b04545', 'Additional pathways within a 10% tolerance of the ECL limits', lambda r: r['red'] and not r['ecl']),
+        ('esabcc', '#2e422f', "Compatible with the Advisory Board's 2040 recommendation (90–95%)", lambda r: r['esabcc'])]
+IAMAP = {'S2': 'red', 'LIFE': 'esabcc'}
+YRS = (2020, 2030, 2040, 2050)
+
+def draw(mode):
+    f, ax = plt.subplots(figsize=(6.3, 3.9))
+    hy = sorted(HIST); ax.plot(hy, [HIST[y] for y in hy], color=INK, lw=2.0, zorder=5, solid_capstyle='round')
+    ax.text(2010.6, HIST[2011] + 40, 'EU inventory', fontsize=8, fontweight='bold', color=INK)
+    off = {'ecl': -0.55, 'red': 0.0, 'esabcc': 0.55}
+    for key, col, lab, sel in SETS:
+        mem = [r for r in ROWS if sel(r)]
+        series = [[(y, r.get(f'industry_{y}')) for y in YRS if r.get(f'industry_{y}') is not None] for r in mem]
+        series += [list(zip((2030, 2040, 2050), IA[s])) for s, k in IAMAP.items() if k == key and s in IA]
+        for pts in series:
+            if mode == 'lines':
+                ax.plot([p[0] for p in pts], [p[1] for p in pts], color=col, lw=1.0, alpha=0.85, zorder=3)
+            else:
+                pts = [p for p in pts if p[0] >= 2030]
+                ax.scatter([p[0] + off[key] for p in pts], [p[1] for p in pts], s=16, facecolor=col, edgecolor='white', lw=0.4, alpha=0.9, zorder=4)
+    # reference lines: Member States' projections (points at 2024, 2030, 2040, 2050 joined) and the inventory trend
+    for sc, ls in (('WEM', (0, (5, 3))), ('WAM', (0, (1.5, 2)))):
+        ys = [2024, 2030, 2040, 2050]; ax.plot(ys, [WW[sc]['industry'][str(y)] for y in ys], color=GREY, lw=1.2, ls=ls, zorder=2)
+    ty = np.array([2024, 2050]); ax.plot(ty, TR['slope'] * ty + TR['intercept'], color=TRC, lw=1.4, zorder=2)
+    lab = [(WW['WEM']['industry']['2050'], 'With existing\nmeasures', GREY), (WW['WAM']['industry']['2050'], 'With additional\nmeasures*', GREY), (TR['2050'], 'Trend', TRC)]
+    lab.sort()
+    for q in range(1, len(lab)):
+        if lab[q][0] - lab[q - 1][0] < 55: lab[q] = (lab[q - 1][0] + 55, lab[q][1], lab[q][2])
+    for v, t, c in lab: ax.text(2050.8, v, t, fontsize=7, color=c, va='center', fontweight='bold', linespacing=1.0)
+    ax.axhline(0, color=INK, lw=0.7); ax.set_xlim(2004, 2050.5); ax.set_ylim(-80, 950)
+    ax.set_xticks([2005, 2010, 2015, 2020, 2025, 2030, 2035, 2040, 2045, 2050]); ax.set_ylabel('Mt CO₂e', fontsize=8.5)
+    ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True)
+    for s in ('top', 'right'): ax.spines[s].set_visible(False)
+    h = [Line2D([], [], color=c, lw=1.6, label=l) if mode == 'lines' else Line2D([], [], marker='o', ls='', ms=5, mfc=c, mec='white', label=l) for _, c, l, _ in SETS]
+    f.legend(handles=h, loc='lower left', bbox_to_anchor=(0.06, 0.0), ncol=1, frameon=False, fontsize=7.2, handlelength=1.6)
+    f.subplots_adjust(left=0.10, right=0.86, top=0.97, bottom=0.26)
+    f.savefig(f'f3_industry_v2_{mode}.png', dpi=300, facecolor='white'); plt.close(f)
+for m in ('lines', 'dots'): draw(m)
+print('ok')
