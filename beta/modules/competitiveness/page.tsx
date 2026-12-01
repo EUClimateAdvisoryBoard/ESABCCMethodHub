@@ -49,6 +49,7 @@ import {
   Pillar,
   STATUS_META,
   Status,
+  benchmarkOf,
   fmt,
   fmtSigned,
   gapToComparatorPct,
@@ -73,7 +74,10 @@ const STATUS_C: Record<Status, string> = {
 };
 // Series colours for the value bars: EU in primary blue and comparators in slate.
 const SERIES_EU = '#004B7F';
+const SERIES_EU_EARLIER = '#7FA5BF';
 const SERIES_CMP = '#94A3B8';
+// Breakdown rows (partner splits, other vintages) are lighter and are not benchmarks.
+const SERIES_BREAKDOWN = '#CBD5E1';
 
 const STATUSES: Status[] = ['problem', 'watch', 'strength', 'context'];
 const DGS: Dg[] = ['GROW', 'TRADE', 'other'];
@@ -152,10 +156,11 @@ const TREND_GLYPH = { improving: '▲ improving', flat: '■ flat', worsening: '
 
 /** Horizontal value bars: the EU and its same-source comparators and target on one shared scale. */
 function ValueBars({ ind }: { ind: Indicator }) {
-  const rows: { label: string; value: number; year: string; kind: 'eu' | 'earlier' | 'cmp' | 'target' }[] = [
+  const rows: { label: string; value: number; year: string; kind: 'eu' | 'earlier' | 'cmp' | 'breakdown' | 'target' }[] = [
     { label: 'EU', value: ind.eu.value, year: ind.eu.year, kind: 'eu' },
     ...(ind.euEarlier ? [{ label: 'EU', value: ind.euEarlier.value, year: ind.euEarlier.year, kind: 'earlier' as const }] : []),
     ...ind.comparators.map((c) => ({ label: c.label, value: c.value, year: c.year, kind: 'cmp' as const })),
+    ...(ind.breakdown ?? []).map((c) => ({ label: c.label, value: c.value, year: c.year, kind: 'breakdown' as const })),
     ...(ind.target ? [{ label: 'Target', value: ind.target.value, year: ind.target.year, kind: 'target' as const }] : []),
   ];
   const max = Math.max(...rows.map((r) => Math.abs(r.value)), 1e-9);
@@ -163,7 +168,7 @@ function ValueBars({ ind }: { ind: Indicator }) {
     <div className="mt-3 space-y-1">
       {rows.map((r, i) => {
         const w = (Math.abs(r.value) / max) * 100;
-        const fill = r.kind === 'eu' ? SERIES_EU : r.kind === 'earlier' ? '#7FA5BF' : SERIES_CMP;
+        const fill = r.kind === 'eu' ? SERIES_EU : r.kind === 'earlier' ? SERIES_EU_EARLIER : r.kind === 'breakdown' ? SERIES_BREAKDOWN : SERIES_CMP;
         return (
           <div key={i} className="grid grid-cols-[88px_1fr_88px] items-center gap-2 text-[11px]">
             <span className="truncate text-tertiary" title={`${r.label} ${r.year}`}>
@@ -205,7 +210,7 @@ function IndicatorCard({ ind }: { ind: Indicator }) {
       <ValueBars ind={ind} />
       <dl className="mt-3 grid grid-cols-3 gap-2 text-[11px]">
         <div>
-          <dt className="text-tertiary-light">vs {ind.comparators[0]?.label ?? 'benchmark'}</dt>
+          <dt className="text-tertiary-light">vs {benchmarkOf(ind)?.label ?? 'benchmark'}</dt>
           <dd className="font-mono tabular-nums text-tertiary-dark">{gc === null ? '—' : fmtSigned(gc)}</dd>
         </div>
         <div>
@@ -396,7 +401,7 @@ function Dashboard() {
       </section>
 
       {/* ---------------------------------------------------- filters */}
-      <div className="sticky top-0 z-10 mt-12 border-y border-grey-200 bg-white/95 py-3 backdrop-blur">
+      <div className="mt-12 border-y border-grey-200 bg-white py-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-bold uppercase tracking-wide text-tertiary-light">Pillar</span>
           <FilterPill label="All" active={pillar === 'all'} onClick={() => setUrl({ pillar: 'all' })} />
@@ -508,7 +513,7 @@ function Dashboard() {
           <div className="space-y-2 text-[12.5px] leading-relaxed text-tertiary">
             <p>
               <strong className="text-tertiary-dark">Gap</strong> is the EU value minus the benchmark, in % of the benchmark, with the sign set so
-              that positive always means the EU is ahead. The first listed comparator is the benchmark. The ±{GAP_THRESHOLD_PCT} % band applies to both the
+              that positive always means the EU is ahead. The benchmark is the United States where the source gives a US value, and otherwise the first listed comparator. Light-grey rows are partner breakdowns or other vintages and never enter the rule. The ±{GAP_THRESHOLD_PCT} % band applies to both the
               comparator gap and the target gap, and the worse of the two is used.
             </p>
             <p>

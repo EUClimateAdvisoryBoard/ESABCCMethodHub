@@ -113,6 +113,12 @@ export type Indicator = {
   euEarlier: Point | null;
   /** Comparators from the same source and definition as the EU value. The first one is the benchmark. */
   comparators: { label: string; value: number; year: string }[];
+  /**
+   * Same-source context values that are NOT benchmarks (partner breakdowns,
+   * other vintages, sub-components). They are shown on the card but never
+   * enter the status rule.
+   */
+  breakdown?: { label: string; value: number; year: string }[];
   target: { value: number; year: string; label: string } | null;
   reportId: string;
   source: SourceRef;
@@ -141,7 +147,7 @@ export type Status = 'problem' | 'watch' | 'strength' | 'context';
 export const STATUS_META: Record<Status, { label: string; rule: string }> = {
   problem: {
     label: 'Problem',
-    rule: 'The EU is more than 10 % behind its benchmark comparator or its target, and the trend is not improving.',
+    rule: 'The EU is more than 10 % behind its benchmark comparator (the US where given) or its target, and the trend is not improving.',
   },
   watch: {
     label: 'Watch',
@@ -175,11 +181,20 @@ export function trendOf(ind: Indicator): Trend {
 }
 
 /**
+ * The benchmark comparator: the United States where the source gives one
+ * (the competitiveness debate's reference economy since the Draghi report),
+ * otherwise the first listed comparator.
+ */
+export function benchmarkOf(ind: Indicator): Indicator['comparators'][number] | null {
+  return ind.comparators.find((c) => /^(US|United States)\b/.test(c.label)) ?? ind.comparators[0] ?? null;
+}
+
+/**
  * Signed gap to the benchmark comparator in % of the comparator's value,
  * oriented so that positive always means "EU better". null without a comparator.
  */
 export function gapToComparatorPct(ind: Indicator): number | null {
-  const c = ind.comparators[0];
+  const c = benchmarkOf(ind);
   if (!c || c.value === 0) return null;
   const raw = ((ind.eu.value - c.value) / Math.abs(c.value)) * 100;
   return ind.higherIsBetter ? raw : -raw;
@@ -294,6 +309,9 @@ export function integrityErrors(
 /* ------------------------------------------------------------ formatting */
 
 export const fmt = (n: number, d = 1): string => {
+  // Sub-unit values (€/kWh, index 0–1) keep three significant digits so that
+  // 0.07 does not round to 0.1.
+  if (n !== 0 && Math.abs(n) < 1) return n.toLocaleString('en-GB', { maximumSignificantDigits: 3 });
   const digits = Math.abs(n) >= 100 ? 0 : d;
   return n.toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: digits });
 };
