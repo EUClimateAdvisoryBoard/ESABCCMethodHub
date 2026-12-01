@@ -37,7 +37,11 @@ def draw(mode):
         ys = [2024, 2030, 2040, 2050]; ax.plot(ys, [WW[sc]['industry'][str(y)] for y in ys], color=GREY, lw=1.2, ls=ls, zorder=2)
     th = np.array([2005, 2024]); ax.plot(th, TR['slope'] * th + TR['intercept'], color=TRC, lw=1.1, ls=(0, (3, 2)), zorder=4)   # fit over the inventory years
     ty = np.array([2024, 2050]); ax.plot(ty, TR['slope'] * ty + TR['intercept'], color=TRC, lw=1.4, zorder=2)                     # extrapolation
-    lab = [(WW['WEM']['industry']['2050'], 'With existing\nmeasures', GREY), (WW['WAM']['industry']['2050'], 'With additional\nmeasures*', GREY), (TR['2050'], 'Trend\n(fit 2005–2024)', TRC)]
+    # second trend: interpolation between the first and last inventory years (2005, 2024), i.e. the average annual pace, extended to 2050
+    IPC = '#8c5a2b'; sl = (HIST[2024] - HIST[2005]) / (2024 - 2005); ip = lambda y: HIST[2024] + sl * (y - 2024)
+    ax.plot([2005, 2024], [HIST[2005], HIST[2024]], color=IPC, lw=1.0, ls=(0, (3, 2)), zorder=4)
+    ax.plot([2024, 2050], [HIST[2024], ip(2050)], color=IPC, lw=1.4, zorder=2)
+    lab = [(WW['WEM']['industry']['2050'], 'With existing\nmeasures', GREY), (WW['WAM']['industry']['2050'], 'With additional\nmeasures*', GREY), (TR['2050'], 'Trend: regression\n2005–2024', TRC), (HIST[2024] + (HIST[2024] - HIST[2005]) / 19 * 26, 'Trend: average\npace 2005–2024', '#8c5a2b')]
     lab.sort()
     for q in range(1, len(lab)):
         if lab[q][0] - lab[q - 1][0] < 55: lab[q] = (lab[q - 1][0] + 55, lab[q][1], lab[q][2])
