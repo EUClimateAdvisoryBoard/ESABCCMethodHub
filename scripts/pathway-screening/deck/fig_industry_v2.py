@@ -35,13 +35,14 @@ def draw(mode):
     # reference lines: Member States' projections (points at 2024, 2030, 2040, 2050 joined) and the inventory trend
     for sc, ls in (('WEM', (0, (5, 3))), ('WAM', (0, (1.5, 2)))):
         ys = [2024, 2030, 2040, 2050]; ax.plot(ys, [WW[sc]['industry'][str(y)] for y in ys], color=GREY, lw=1.2, ls=ls, zorder=2)
-    ty = np.array([2024, 2050]); ax.plot(ty, TR['slope'] * ty + TR['intercept'], color=TRC, lw=1.4, zorder=2)
-    lab = [(WW['WEM']['industry']['2050'], 'With existing\nmeasures', GREY), (WW['WAM']['industry']['2050'], 'With additional\nmeasures*', GREY), (TR['2050'], 'Trend', TRC)]
+    th = np.array([2005, 2024]); ax.plot(th, TR['slope'] * th + TR['intercept'], color=TRC, lw=1.1, ls=(0, (3, 2)), zorder=4)   # fit over the inventory years
+    ty = np.array([2024, 2050]); ax.plot(ty, TR['slope'] * ty + TR['intercept'], color=TRC, lw=1.4, zorder=2)                     # extrapolation
+    lab = [(WW['WEM']['industry']['2050'], 'With existing\nmeasures', GREY), (WW['WAM']['industry']['2050'], 'With additional\nmeasures*', GREY), (TR['2050'], 'Trend\n(fit 2005–2024)', TRC)]
     lab.sort()
     for q in range(1, len(lab)):
         if lab[q][0] - lab[q - 1][0] < 55: lab[q] = (lab[q - 1][0] + 55, lab[q][1], lab[q][2])
-    for v, t, c in lab: ax.text(2050.8, v, t, fontsize=7, color=c, va='center', fontweight='bold', linespacing=1.0)
-    ax.axhline(0, color=INK, lw=0.7); ax.set_xlim(2004, 2050.5); ax.set_ylim(-80, 950)
+    for v, t, c in lab: ax.text(2051.6, v, t, fontsize=7, color=c, va='center', fontweight='bold', linespacing=1.0)
+    ax.axhline(0, color=INK, lw=0.7); ax.set_xlim(2004, 2051.3); ax.set_ylim(-80, 950)
     ax.set_xticks([2005, 2010, 2015, 2020, 2025, 2030, 2035, 2040, 2045, 2050]); ax.set_ylabel('Mt CO₂e', fontsize=8.5)
     ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True)
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
