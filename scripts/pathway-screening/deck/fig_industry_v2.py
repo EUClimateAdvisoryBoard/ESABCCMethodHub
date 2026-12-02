@@ -21,9 +21,11 @@ for r in ROWS:
 HISTS = {'industry': {int(k): v['industry'] for k, v in SD['H'].items()}, 'total': {int(k): v for k, v in SD['HN'].items() if int(k) >= 2005}}
 YL = {'industry': (-80, 950), 'total': (-450, 4300)}; UNIT = 'Mt CO₂e'
 INK = '#2c2d2d'; TRC = '#f59e2d'; GREY = '#5a5a5a'; ETSC = '#1f4e79'   # ETS cap lines: dark blue, three dash styles
-SETS = [('ecl', '#608c95', 'Compatible with the European Climate Law (ECL)', lambda r: r['ecl']),
-        ('red', '#b04545', 'Additional pathways within a 10% tolerance of the ECL limits', lambda r: r['red'] and not r['ecl']),
-        ('esabcc', '#2e422f', "Compatible with the Advisory Board's 2040 recommendation (90–95%)", lambda r: r['esabcc'])]
+# neutral set names (reviewer comment of 2 Dec 2026: avoid implying legal compliance); in the dots/lines variants the red set
+# shows only the pathways not already in the first set
+SETS = [('ecl', '#608c95', 'Net zero by 2050, 85–90% cut in 2040, within feasibility limits (6 pathways)', lambda r: r['ecl']),
+        ('red', '#b04545', 'Additional pathways with a 10% tolerance on the limits and net GHG ≤ 50 Mt in 2050 (8 pathways)', lambda r: r['red'] and not r['ecl']),
+        ('esabcc', '#2e422f', "Net zero by 2050, 90–95% cut in 2040, the Advisory Board's recommended range (9 pathways)", lambda r: r['esabcc'])]
 IAMAP = {'S2': 'red', 'LIFE': 'esabcc'}
 # neutral set names (reviewer comment: avoid implying legal compliance); criteria are economy-wide
 BLAB = {'ecl': 'Net zero by 2050, 85–90% cut in 2040, within feasibility limits (6 pathways)',

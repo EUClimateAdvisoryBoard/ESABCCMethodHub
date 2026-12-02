@@ -3,8 +3,11 @@
 REMIND-EU reports industry energy CO2 (Emi|CO2|Energy|Demand|+|Industry) NET of three removal terms that the model books
 to industry: BECCS in industry, CCS on synthetic fuels used in industry, and carbon stored in plastics made from biomass or
 synthetic feedstock. The gross variable (Emi|CO2|Gross|Energy|Demand|+|Industry) excludes them; fossil and process CCS stay
-netted, as in the inventory. The EC impact assessment and Agora report industry gross with removals separately, and the
-ESABCC 2023 REMIND 3.2 runs book BECCS to energy supply, so only the REMIND-EU runs need the switch.
+netted, as in the inventory. The EC impact assessment and Agora report industry gross with removals separately.
+OPEN POINT: the ESABCC 2023 REMIND 3.2 runs (767-780) publish only the net variable Emissions|CO2|Energy|Demand|Industry,
+with no gross variable and no industry BECCS split. Six of the seven are negative in 2050 as reported (-12 to -31 Mt; run
+779 is +7 Mt), so they are probably also net of industry removals, but they cannot be corrected from the published data
+and are left as reported (correction of 2 Dec 2026: an earlier note said they book BECCS to supply, based on run 779 only).
 
 Method: the removals are added back onto the stored, already harmonised values, scaled by each run's own harmonisation
 factor (inventory 2020 / model energy+process CO2 in 2020). The 2020 (base-year) value is unchanged.
