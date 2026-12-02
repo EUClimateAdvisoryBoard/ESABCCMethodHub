@@ -307,8 +307,10 @@ function ClashChip({ kind }: { kind: ClashKind }) {
 function EvidenceList({ items, label }: { items: Evidence[]; label: string }) {
   if (items.length === 0) return null;
   return (
-    <div className="mt-2">
-      <p className="text-[10.5px] font-bold uppercase tracking-wide text-tertiary-light">{label}</p>
+    <details className="mt-2">
+      <summary className="mh-focus cursor-pointer select-none text-[10.5px] font-bold uppercase tracking-wide text-primary">
+        {label} ({items.length})
+      </summary>
       <ul className="mt-1 space-y-1.5">
         {items.map((e, i) => (
           <li key={i} className="text-[12px] leading-snug text-tertiary">
@@ -321,7 +323,7 @@ function EvidenceList({ items, label }: { items: Evidence[]; label: string }) {
           </li>
         ))}
       </ul>
-    </div>
+    </details>
   );
 }
 
@@ -478,8 +480,23 @@ function Dashboard() {
         <StatTile label="Source fetched" value={`${fmt(verifiedShare, 0)} %`} sub="of records read from the retrieved primary text" />
       </div>
 
+      <nav aria-label="Sections" className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px]">
+        {[
+          ['#problems', '1 · Where the problems are'],
+          ['#board', '2 · Indicator board'],
+          ['#reports', '3 · What the reports say'],
+          ['#clashes', `4 · Clashes with climate policy (${CLASHES.length})`],
+          ['#solutions', `5 · Common solutions (${SOLUTIONS.length})`],
+          ['#method', '6 · Method'],
+        ].map(([href, label]) => (
+          <a key={href} href={href} className="mh-focus font-semibold text-primary underline decoration-grey-300 underline-offset-2 hover:decoration-primary">
+            {label}
+          </a>
+        ))}
+      </nav>
+
       {/* ---------------------------------------------- where the problems are */}
-      <section className="mt-12">
+      <section id="problems" className="mt-12 scroll-mt-20">
         <SectionHeading
           kicker="1 · Where the problems are"
           title="Pillar pressure ranking"
@@ -589,7 +606,7 @@ function Dashboard() {
       </div>
 
       {/* ------------------------------------------------- indicator board */}
-      <section className="mt-8">
+      <section id="board" className="scroll-mt-20 mt-8">
         <SectionHeading
           kicker="2 · Indicator board"
           title={pillar === 'all' ? 'Every sourced indicator' : PILLAR_META[pillar as Pillar].label}
@@ -607,7 +624,7 @@ function Dashboard() {
       </section>
 
       {/* -------------------------------------------- what the reports say */}
-      <section className="mt-12">
+      <section id="reports" className="scroll-mt-20 mt-12">
         <SectionHeading
           kicker="3 · What the reports say"
           title="Diagnosed problems, with the strengths beside them"
@@ -653,7 +670,7 @@ function Dashboard() {
       </section>
 
       {/* ------------------------------------------- clashes with climate policy */}
-      <section className="mt-12">
+      <section id="clashes" className="scroll-mt-20 mt-12">
         <SectionHeading
           kicker="4 · Where competitiveness meets climate policy"
           title="Tensions, mixed effects and alignments"
@@ -713,7 +730,7 @@ function Dashboard() {
       </section>
 
       {/* ------------------------------------------------- common solutions */}
-      <section className="mt-12">
+      <section id="solutions" className="scroll-mt-20 mt-12">
         <SectionHeading
           kicker="5 · Common solutions"
           title="Policy options that address both"
@@ -731,7 +748,7 @@ function Dashboard() {
       </section>
 
       {/* ------------------------------------------------------------ method */}
-      <section className="mt-12">
+      <section id="method" className="scroll-mt-20 mt-12">
         <SectionHeading kicker="6 · Method" title="How a status is computed" lede="The rules are deterministic and live in model.ts. The same numbers always give the same verdict, and nothing is set by hand." />
         <div className="grid gap-4 md:grid-cols-2">
           <ul className="space-y-2 text-[12.5px] leading-snug text-tertiary">

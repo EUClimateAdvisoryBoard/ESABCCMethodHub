@@ -43,6 +43,13 @@
  *     says which version is cited.
  *   - The IEA and ICCT sites blocked automated fetches. Their figures appear
  *     only as quoted by Commission or JRC documents.
+ *   - IEA ETP 2024 quotes in the industry solutions were read from a
+ *     third-party mirror (developmentaid.org) because iea.org returned 403.
+ *     They are downgraded from `verified` to `secondary` at merge.
+ *   - Several industry solutions overlap the pending Industrial Accelerator
+ *     Act proposal COM(2026) 100 (FDI value-added test, Union-origin rules,
+ *     auction scope, single permitting). They are framed as "adopt, calibrate
+ *     or condition", not as new ideas.
  *   - Industry-association and think-tank sources (ERT, Cefic, Bruegel, T&E,
  *     Agora …) are labelled as such.
  *
@@ -2883,4 +2890,1770 @@ export const CLASHES: Clash[] = [
   }
 ];
 
-export const SOLUTIONS: Solution[] = [];
+export const SOLUTIONS: Solution[] = [
+  {
+    "id": "condition-inbound-battery-ev-fdi-on-eu-value-added",
+    "title": "Admit Chinese battery and EV investment on EU-wide value-added conditions instead of blocking or competing for it",
+    "lever": "trade",
+    "addresses": [
+      "ev-demand-pull-vs-chinese-bev-imports",
+      "car-co2-2035-target-vs-auto-competitiveness"
+    ],
+    "pillars": [
+      "trade",
+      "dependencies",
+      "cleantech",
+      "innovation"
+    ],
+    "recommendation": "Adopt the value-added FDI chapter of the Industrial Accelerator Act (COM(2026) 100, Articles 17–23) as one EU-wide test for large greenfield investments in batteries, EVs, solar and critical raw materials, so that investors cannot play Member States against each other. Make approval and any EU or national subsidy conditional on measurable commitments (joint ventures or IP and know-how licensing, EU workforce and training, EU R&D spending, published EU sourcing strategy), verified by a single EU implementing act and monitored over the life of the plant. Pair the conditions with a clear welcome for investment that meets them, so that the capacity needed for the zero-emission transition is not delayed.",
+    "rationale": "The car CO2 standards create EU demand for battery-electric vehicles that Chinese producers are best placed to supply. Hosting that production in the EU keeps jobs and value added in the Union and supplies affordable EVs for the climate targets, while conditions on technology transfer and local sourcing aim to rebuild EU battery know-how rather than leave the EU as an assembly location. It avoids the two failure modes: closing the market (slower, dearer electrification) and unconditional openness (lasting dependency).",
+    "proposedBy": [
+      {
+        "claim": "For industries where the EU has a strategic interest in retaining know-how, Draghi recommends local-content requirements and requiring foreign producers to form joint ventures with EU companies.",
+        "quote": "The latter can be achieved by requiring foreign companies that want to produce in Europe to enter into joint ventures with local companies.",
+        "source": {
+          "label": "M. Draghi, The future of European competitiveness, Part A: A competitiveness strategy for Europe (September 2024)",
+          "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+          "date": "2024-09-09",
+          "locator": "Chapter 3, printed p. 41; PDF p. 43"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (former ECB President, for the European Commission)"
+      },
+      {
+        "claim": "Draghi notes that about half of announced EU battery investment is by non-EU firms and is mostly not in joint ventures, a missed opportunity for know-how transfer.",
+        "quote": "roughly half of the announced investment is from non-EU companies and, in most cases, projects are not taking place in the form of joint ventures.",
+        "source": {
+          "label": "M. Draghi, The future of European competitiveness, Part A: A competitiveness strategy for Europe (September 2024)",
+          "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+          "date": "2024-09-09",
+          "locator": "Chapter 3, printed p. 47; PDF p. 49"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (former ECB President, for the European Commission)"
+      },
+      {
+        "claim": "The Automotive Action Plan announces conditions for inbound automotive FDI, with the battery supply chain as a priority.",
+        "quote": "The conditions could include, for example, joint venture requirements, senior management requirements, facilitating agreements that support the needs of EU industry (such as off-take or license services and royalty agreements with foreign partners), licensing of technology or intellectual property, commitments to supply critical inputs.",
+        "source": {
+          "label": "European Commission, Industrial Action Plan for the European automotive sector, COM(2025) 95 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0095",
+          "date": "2025-03-05",
+          "locator": "Section on strengthening the contribution of foreign investments; PDF p. 18"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Automotive Action Plan COM(2025) 95"
+      },
+      {
+        "claim": "The Clean Industrial Deal proposes that Member States collectively attach conditions to foreign investment, starting with automotive and renewable manufacturing.",
+        "quote": "Member States could collectively consider conditions such as ownership of the equipment, EU sourced inputs, EU-based staff recruitment, the need for joint ventures or intellectual property transfers, starting with some strategic sectors, such as for example, the automotive or renewable manufacturing.",
+        "source": {
+          "label": "European Commission, The Clean Industrial Deal: A joint roadmap for competitiveness and decarbonisation, COM(2025) 85 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0085",
+          "date": "2025-02-26",
+          "locator": "Section 6.3; PDF p. 19"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Clean Industrial Deal COM(2025) 85"
+      },
+      {
+        "claim": "The IAA proposal requires FDI above EUR 100 million in batteries, EVs, solar and CRM processing from countries holding over 40 % of global capacity to meet four of six value-added conditions, one of which (at least 50 % EU workforce) is mandatory.",
+        "quote": "Investment Authorities shall only approve foreign direct investments made directly by foreign investors that fulfil either four or more of the following six conditions:",
+        "source": {
+          "label": "European Commission, Proposal for a Regulation on the acceleration of industrial capacity and decarbonisation in strategic sectors (Industrial Accelerator Act), COM(2026) 100 final, 2026/0068(COD) (proposal, not adopted)",
+          "url": "https://publications.europa.eu/resource/celex/52026PC0100",
+          "date": "2026-03-04",
+          "locator": "Article 18(2) (with Article 17(1)–(2) on scope and Article 18(3) on the mandatory workforce condition); PDF p. 48"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Industrial Accelerator Act proposal COM(2026) 100"
+      },
+      {
+        "claim": "Bruegel recommends conditional engagement: neither blocking Chinese EV investment nor absorbing it passively, but using single-market access as leverage.",
+        "quote": "Europe should not passively absorb Chinese capital, nor should it seek to block it outright. Instead, it must shape the terms of engagement to align foreign investment with the EU’s climate, industrial and security objectives.",
+        "source": {
+          "label": "Bruegel (S. Tagliapietra, C. Trasi, G. Sebastian), A smart European strategy for electric vehicle investment from China, Policy Brief 21/2025",
+          "url": "https://www.bruegel.org/sites/default/files/2025-07/PB%2021%202025.pdf",
+          "date": "2025-07",
+          "locator": "Executive summary, p. 1; PDF p. 1"
+        },
+        "confidence": "verified",
+        "who": "Bruegel (Brussels economic think tank)"
+      },
+      {
+        "claim": "Bruegel recommends that all state aid and EU funding for such investment be contingent on measurable investor commitments.",
+        "quote": "All state aid and EU-level funding (eg Innovation Fund, Horizon Europe, IPCEIs, EIB) should be made contingent on measurable commitments by investors.",
+        "source": {
+          "label": "Bruegel (S. Tagliapietra, C. Trasi, G. Sebastian), A smart European strategy for electric vehicle investment from China, Policy Brief 21/2025",
+          "url": "https://www.bruegel.org/sites/default/files/2025-07/PB%2021%202025.pdf",
+          "date": "2025-07",
+          "locator": "Section 4.2; PDF p. 17"
+        },
+        "confidence": "verified",
+        "who": "Bruegel (Brussels economic think tank)"
+      },
+      {
+        "claim": "Rhodium identifies tying local-content or employment commitments to state aid as the WTO-safer route compared with explicit local-content rules, but notes it lets investors shop around between Member States.",
+        "quote": "One option is for policymakers to tie local content or other requirements like employment commitments to state aid packages—in short, making access to European subsidies conditional on certain investment criteria.",
+        "source": {
+          "label": "Rhodium Group, Terms and Conditions Apply: Regulating Chinese EV Manufacturing Investment in Europe (research note)",
+          "url": "https://rhg.com/research/terms-and-conditions-apply-regulating-chinese-ev-manufacturing-investment-in-europe/",
+          "date": "2024-10-01",
+          "locator": "Section \"Conditioning Chinese EV investment\""
+        },
+        "confidence": "verified",
+        "who": "Rhodium Group (independent research firm)"
+      },
+      {
+        "claim": "The Delors Centre supports the IAA approach but judges its leverage weak as drafted and calls for tighter, enforceable conditions backed by trade policy.",
+        "quote": "Making selective conditionality effective will require tighter and more enforceable conditions, targeted trade policy to reduce outside options, and a coherent industrial policy framework capable of supporting domestic actors.",
+        "source": {
+          "label": "Jacques Delors Centre (J. Jansen, A. Leichthammer), Selective Conditionality: The EU’s Emerging Approach to Foreign Investment, policy brief",
+          "url": "https://www.delorscentre.eu/fileadmin/2_Research/1_About_our_research/2_Research_centres/6_Jacques_Delors_Centre/Publications/20260511_Policy_Brief_FDI_Jansen_Leichthammer.pdf",
+          "date": "2026-05-11",
+          "locator": "Summary, p. 1; PDF p. 1"
+        },
+        "confidence": "verified",
+        "who": "Jacques Delors Centre, Hertie School (Berlin think tank)"
+      }
+    ],
+    "esabccRecIds": [],
+    "tradeoffs": "WTO and trade law: explicit local-content rules face national-treatment constraints (Rhodium), and the IAA exempts investors covered by EU free-trade or partnership agreements (Article 17(3)), so the regime bites mainly on Chinese investors; China may treat it as discriminatory and retaliate. Effectiveness: Beijing has reportedly told automakers to keep advanced technology at home (Rhodium), so investors may decline joint ventures and supply from China or third countries instead, and the Delors Centre judges the leverage limited as drafted. Deployment cost: delayed or cancelled plants would slow the supply of affordable EVs, which matters for meeting the car CO2 targets. Fiscal: conditions linked to subsidies only work where Member States can pay, which favours fiscally strong states. Climate integrity: neutral if approvals are fast; negative if review times or refusals delay capacity. Administrative burden falls on new national Investment Authorities.",
+    "confidence": "verified"
+  },
+  {
+    "id": "ev-demand-support-tied-to-footprint-and-eu-value-added",
+    "title": "Tie EV purchase, leasing and corporate-fleet support to vehicle footprint and EU value added, coordinated at EU level",
+    "lever": "regulation",
+    "addresses": [
+      "ev-demand-pull-vs-chinese-bev-imports",
+      "car-co2-2025-penalties-vs-investment-capacity",
+      "car-co2-2035-target-vs-auto-competitiveness",
+      "road-transport-electrification-cuts-oil-import-bill"
+    ],
+    "pillars": [
+      "cleantech",
+      "trade",
+      "single-market",
+      "energy"
+    ],
+    "recommendation": "Issue the planned Commission Recommendation on demand-side incentives as an EU template that ranks vehicles by a life-cycle environmental score (production emissions, efficiency, size), on the model of the French score environnemental, and that adds a bounded top-up for vehicles and batteries produced in the EU. Apply the same criteria in the corporate-fleet regulation and in Social Climate Fund social-leasing schemes, so that the 60 % of registrations bought by companies and the lower-income households reached by leasing both shift to zero-emission vehicles. Keep the core eligibility test environmental, so that it remains non-discriminatory and favours small, efficient cars.",
+    "rationale": "Demand support raises battery-electric sales, which helps manufacturers meet the 2025–2027 and later CO2 targets without weakening them and without diverting money into penalties, and it cuts the oil import bill. Basing the support on production emissions and efficiency rewards cleaner and nearer supply chains, which in practice favours EU-made vehicles, so the same public money serves the climate target and EU value added rather than mostly financing imports.",
+    "proposedBy": [
+      {
+        "claim": "The Automotive Action Plan calls for coordinated national incentive schemes designed to support environmentally sustainable and resilient European production, leading to a Commission Recommendation.",
+        "quote": "By now, important lessons have been learnt regarding the effectiveness of such schemes, allowing to optimize their design and support more environmentally sustainable and strategically resilient European production.",
+        "source": {
+          "label": "European Commission, Industrial Action Plan for the European automotive sector, COM(2025) 95 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0095",
+          "date": "2025-03-05",
+          "locator": "Section \"Better coordinating Member States’ incentive schemes\"; PDF p. 9"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Automotive Action Plan COM(2025) 95"
+      },
+      {
+        "claim": "The Action Plan identifies corporate fleets as the largest buyer segment and announces a legislative proposal that takes sustainability and resilience criteria into account.",
+        "quote": "Vehicles purchased by undertakings currently make up around 60% of car registrations in the EU.",
+        "source": {
+          "label": "European Commission, Industrial Action Plan for the European automotive sector, COM(2025) 95 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0095",
+          "date": "2025-03-05",
+          "locator": "Section \"Accelerating the uptake of zero-emission vehicles in corporate fleets\"; PDF p. 8"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Automotive Action Plan COM(2025) 95"
+      },
+      {
+        "claim": "Bruegel recommends EU guidance and funding conditions that steer national EV incentives towards sustainability and supply-chain resilience, and non-price criteria in the corporate-fleet law.",
+        "quote": "Encourage member states to align EV incentives with non-price criteria: the EU should promote the adoption of purchase incentives that favour vehicle sustainability and supply chain resilience.",
+        "source": {
+          "label": "Bruegel (S. Tagliapietra, C. Trasi, G. Sebastian), A smart European strategy for electric vehicle investment from China, Policy Brief 21/2025",
+          "url": "https://www.bruegel.org/sites/default/files/2025-07/PB%2021%202025.pdf",
+          "date": "2025-07",
+          "locator": "Section 4.1; PDF p. 17"
+        },
+        "confidence": "verified",
+        "who": "Bruegel (Brussels economic think tank)"
+      },
+      {
+        "claim": "Bruegel cites the French ecological bonus as the only national scheme aligned with sustainability criteria and notes that its thresholds disqualify most imported Chinese EVs.",
+        "quote": "Its ecological bonus excludes vehicles that do not meet specific environmental performance thresholds – criteria that disqualify most imported Chinese EVs",
+        "source": {
+          "label": "Bruegel (S. Tagliapietra, C. Trasi, G. Sebastian), A smart European strategy for electric vehicle investment from China, Policy Brief 21/2025",
+          "url": "https://www.bruegel.org/sites/default/files/2025-07/PB%2021%202025.pdf",
+          "date": "2025-07",
+          "locator": "Section 3.5; PDF p. 13"
+        },
+        "confidence": "verified",
+        "who": "Bruegel (Brussels economic think tank)"
+      },
+      {
+        "claim": "The current French scheme requires a minimum environmental score and pays a higher coefficient when the vehicle and its battery are produced in Europe.",
+        "quote": "The level of enhancement is more important when the vehicle is produced in Europe",
+        "source": {
+          "label": "French Government, Service-Public.fr, Premium \"boost Electric passenger vehicles\" (official English-language page, machine-translated by the site; verified by the site 20 November 2026)",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F39188?lang=en",
+          "date": "2026-11-20",
+          "locator": "Section \"European vehicle production\"; eligibility list states the minimum score of 60"
+        },
+        "confidence": "verified",
+        "who": "French Government (national scheme, cited as a working precedent)"
+      },
+      {
+        "claim": "The IAA proposal would apply a \"made in the European Union\" criterion to financial support for corporate cars and vans.",
+        "quote": "the ‘made in the European Union’ criterion for providing financial support for the uptake of corporate cars and vans shall comply with the criteria set out in Part II of Annex III to this Regulation.",
+        "source": {
+          "label": "European Commission, Proposal for a Regulation on the acceleration of industrial capacity and decarbonisation in strategic sectors (Industrial Accelerator Act), COM(2026) 100 final, 2026/0068(COD) (proposal, not adopted)",
+          "url": "https://publications.europa.eu/resource/celex/52026PC0100",
+          "date": "2026-03-04",
+          "locator": "Article 13; PDF p. 45"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Industrial Accelerator Act proposal COM(2026) 100"
+      },
+      {
+        "claim": "The ESABCC recommends that ZEV incentives prioritise energy- and resource-efficient vehicles.",
+        "quote": "EU policies that incentivise the uptake of ZEVs should prioritise the uptake of energy- and resource-efficient ZEVs.",
+        "source": {
+          "label": "ESABCC, Towards EU climate neutrality: progress, policy gaps and opportunities (Assessment Report 2024)",
+          "url": "https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities",
+          "date": "2024-01-18",
+          "locator": "Transport chapter, Recommendation T3; PDF p. 104"
+        },
+        "confidence": "verified",
+        "who": "European Scientific Advisory Board on Climate Change (ESABCC)"
+      }
+    ],
+    "esabccRecIds": [
+      "t3-efficient-zev-incentives",
+      "w3-social-climate-synergies"
+    ],
+    "tradeoffs": "WTO: an environmental score based on production emissions and transport distance is arguably origin-neutral, but an explicit \"made in Europe\" top-up (as in the IAA Article 13 and the French coefficient) is origin-based and exposed to national-treatment challenges; Bruegel notes that explicit \"Buy European\" requirements raise compatibility issues with the WTO Government Procurement Agreement and with FTAs. Deployment cost: excluding cheaper imports means fewer EVs per euro of subsidy, unless the score is designed so that low-cost, small EU-made models qualify. Fiscal: purchase support is costly and has been stop-start in several Member States; Social Climate Fund money is finite and also needed for buildings. Climate integrity: support must not become a substitute for the CO2 standards; the IAA Article 14 proposal to give \"made in EU\" small ZEVs extra credit under Regulation (EU) 2019/631 would weaken fleet targets if credits are generous. Distribution: price caps and income targeting are needed so that support does not flow mainly to high-income buyers.",
+    "confidence": "verified"
+  },
+  {
+    "id": "eu-battery-and-clean-tech-manufacturing-fund",
+    "title": "Pool battery and clean-tech manufacturing support into one EU instrument that covers part of the operating-cost gap",
+    "lever": "finance",
+    "addresses": [
+      "car-co2-2035-target-vs-auto-competitiveness",
+      "ev-demand-pull-vs-chinese-bev-imports",
+      "nzia-resilience-criteria-vs-deployment-cost",
+      "solar-deployment-on-chinese-modules"
+    ],
+    "pillars": [
+      "investment",
+      "cleantech",
+      "dependencies",
+      "single-market"
+    ],
+    "recommendation": "In the next MFF, consolidate the Battery Booster, the Innovation Fund manufacturing calls and related lines into a single EU clean-tech manufacturing instrument with one application procedure, focused on batteries and other technologies where the EU has a lead or a strategic case. Allow it to fund both capital and time-limited production (operating) support, award it competitively per unit of output, and attach the value-added and diversification conditions of solution 1 to any beneficiary. Funding at EU level, rather than through national state aid, avoids a subsidy race between Member States.",
+    "rationale": "EU factories face much higher capital costs than Chinese ones, so the domestic share of the EV and storage value chain will not grow on market terms alone. A common EU instrument lowers that gap for the battery cells on which car decarbonisation depends, which supports both the car CO2 targets (affordable batteries) and the 30–40 % of vehicle value added that sits in the battery. Funding at EU level also lets demand-side resilience criteria (solutions 2 and 4) be met with less deployment-cost penalty.",
+    "proposedBy": [
+      {
+        "claim": "Draghi recommends that the next MFF streamline clean-tech manufacturing funds, concentrate on technologies such as batteries, and offer a single point of entry with capex and opex support.",
+        "quote": "Support under the EU budget should offer companies a single point of entry with a uniform application procedure and awarding conditions, and should feature support for both capital expenditure and operational expenditure.",
+        "source": {
+          "label": "M. Draghi, The future of European competitiveness, Part A: A competitiveness strategy for Europe (September 2024)",
+          "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+          "date": "2024-09-09",
+          "locator": "Chapter 3, printed p. 51; PDF p. 53"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (former ECB President, for the European Commission)"
+      },
+      {
+        "claim": "The Automotive Action Plan announces EUR 1.8 billion over two years for EU battery manufacturing from the Innovation Fund and considers EU direct production support.",
+        "quote": "The Commission will make available EUR 1.8 billion in the next two years for supporting companies manufacturing batteries in the EU by mobilizing resources from the Innovation Fund.",
+        "source": {
+          "label": "European Commission, Industrial Action Plan for the European automotive sector, COM(2025) 95 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0095",
+          "date": "2025-03-05",
+          "locator": "Section \"Battery manufacturing – Battery Booster\"; PDF p. 13"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Automotive Action Plan COM(2025) 95"
+      },
+      {
+        "claim": "The Action Plan considers EU-level production support for battery makers, combinable with state aid.",
+        "quote": "The Commission will look into EU direct production support to companies manufacturing batteries in the EU.",
+        "source": {
+          "label": "European Commission, Industrial Action Plan for the European automotive sector, COM(2025) 95 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0095",
+          "date": "2025-03-05",
+          "locator": "Section \"Battery manufacturing – Battery Booster\"; PDF p. 13"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Automotive Action Plan COM(2025) 95"
+      },
+      {
+        "claim": "The IEA finds that clean-tech factories cost far more to build in Europe than in China.",
+        "quote": "Costs in the United States and Europe are between 65% and 195% more expensive per unit of output capacity.",
+        "source": {
+          "label": "IEA, Energy Technology Perspectives 2024 (full report; text read from a third-party mirror of the IEA PDF because iea.org returned 403 to this client)",
+          "url": "https://www.iea.org/reports/energy-technology-perspectives-2024",
+          "date": "2024-10",
+          "locator": "Chapter 2; PDF p. 66"
+        },
+        "confidence": "verified",
+        "who": "International Energy Agency (IEA)"
+      },
+      {
+        "claim": "The IEA industry survey finds that the size of the domestic market, not only cost, drives where clean-tech manufacturing locates.",
+        "quote": "An IEA industry survey of more than 50 companies highlights the importance of other factors besides cost, notably the size of the domestic market.",
+        "source": {
+          "label": "IEA, Energy Technology Perspectives 2024 (full report; text read from a third-party mirror of the IEA PDF because iea.org returned 403 to this client)",
+          "url": "https://www.iea.org/reports/energy-technology-perspectives-2024",
+          "date": "2024-10",
+          "locator": "Executive summary / Chapter 2 key findings; PDF p. 30"
+        },
+        "confidence": "verified",
+        "who": "International Energy Agency (IEA)"
+      },
+      {
+        "claim": "The ESABCC recommends continued EU support for low-emission industrial technologies at each stage of development.",
+        "quote": "Dedicated EU policies should (continue to) provide support for the development and deployment of new, low-emission industrial technologies at each stage of their development.",
+        "source": {
+          "label": "ESABCC, Towards EU climate neutrality: progress, policy gaps and opportunities (Assessment Report 2024)",
+          "url": "https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities",
+          "date": "2024-01-18",
+          "locator": "Industry chapter, Recommendation I3; PDF p. 83"
+        },
+        "confidence": "verified",
+        "who": "European Scientific Advisory Board on Climate Change (ESABCC)"
+      }
+    ],
+    "esabccRecIds": [
+      "i3-low-emission-industrial-tech",
+      "kr11-scale-climate-investment"
+    ],
+    "tradeoffs": "Fiscal cost: operating support for mass manufacturing is open-ended unless capped per unit and time-limited; it competes with deployment funding inside a constrained MFF, and the EU has no agreed successor to the RRF borrowing. Picking winners: concentrating funds risks backing firms that still fail (Draghi himself notes EU clean-tech producers announcing cuts and relocations). WTO: production subsidies contingent on local content are prohibited under the SCM Agreement; output-based subsidies without local-content conditions are actionable but not prohibited and may draw countervailing duties abroad. Climate integrity: positive if it lowers EU battery costs; negative if money is diverted from deployment or if subsidised capacity is sold at a premium that slows EV uptake. Overlap: industrial decarbonisation funding through ETS revenue is handled in the pricing half of this analysis.",
+    "confidence": "verified"
+  },
+  {
+    "id": "resilience-criteria-in-auctions-with-capped-eu-funded-premium",
+    "title": "Apply resilience and sustainability criteria in renewable auctions within an explicit cost cap, and fund the premium so deployment volume is protected",
+    "lever": "energy-system",
+    "addresses": [
+      "nzia-resilience-criteria-vs-deployment-cost",
+      "solar-deployment-on-chinese-modules",
+      "wind-deployment-lead-market-for-eu-turbine-makers"
+    ],
+    "pillars": [
+      "cleantech",
+      "dependencies",
+      "energy"
+    ],
+    "recommendation": "Keep the NZIA non-price criteria (resilience, sustainability, cybersecurity, ability to deliver) in renewable auctions, but publish per Member State the measured cost difference that the criteria add and keep the existing disproportionate-cost escape clause binding. Fund the cost premium for the resilience share of auctions from an EU-level budget line rather than from national budgets, so that the criteria do not reduce the gigawatts auctioned. Use the 2027 Commission assessment of the criteria to decide whether the IAA proposal to raise the share from 30 % to 40 % of auctioned volume should go ahead, based on observed cost and deployment effects.",
+    "rationale": "Non-price criteria create a predictable market for EU-made wind and, potentially, solar equipment and reduce a single-supplier dependency, which supports competitiveness and security of supply. Funding the premium at EU level and capping it means the climate side does not pay through fewer installations, which is the main risk the JRC and the NZIA itself identify.",
+    "proposedBy": [
+      {
+        "claim": "The NZIA already applies non-price criteria to at least 30 % of auctioned volume (or 6 GW a year), with an escape clause where costs rise by more than 15 % per auction.",
+        "quote": "Estimated cost differences above 15 % per auction, based on objective and verifiable data, may be presumed by Member States to be disproportionate.",
+        "source": {
+          "label": "Regulation (EU) 2024/1735 (Net-Zero Industry Act), OJ text as adopted (no consolidated version with later amendments in force at retrieval; IAA amendments are proposals only)",
+          "url": "https://publications.europa.eu/resource/celex/32024R1735",
+          "date": "2024-06-13",
+          "locator": "Article 26(5); Article 26(7) sets the 30 % / 6 GW scope"
+        },
+        "confidence": "verified",
+        "who": "EU co-legislators, Net-Zero Industry Act (Regulation (EU) 2024/1735)"
+      },
+      {
+        "claim": "The IAA proposal would extend the criteria to at least 40 % of auctioned volume or 8 GW a year, raise the cost escape threshold to 20 %, and cap additional consumer compensation in support schemes at 15 % of product cost.",
+        "quote": "Paragraphs 1 to 5 shall apply to at least 40% of the volume auctioned per year per Member State or alternatively to at least 8 Gigawatt per year per Member State.",
+        "source": {
+          "label": "European Commission, Proposal for a Regulation on the acceleration of industrial capacity and decarbonisation in strategic sectors (Industrial Accelerator Act), COM(2026) 100 final, 2026/0068(COD) (proposal, not adopted)",
+          "url": "https://publications.europa.eu/resource/celex/52026PC0100",
+          "date": "2026-03-04",
+          "locator": "Article 34(5)(g), amending NZIA Article 26(7); see also Article 34(5)(f) and new NZIA Article 28a(3); PDF p. 62"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Industrial Accelerator Act proposal COM(2026) 100"
+      },
+      {
+        "claim": "The Clean Industrial Deal calls for non-price sustainability and resilience criteria and EU content requirements consistent with the EU’s international commitments.",
+        "quote": "Targeted mandates and non-price criteria for sustainability, resilience as well as EU content requirements in line with the Union’s international legal commitments can align national spending with the EU’s broader decarbonisation and competitiveness agenda",
+        "source": {
+          "label": "European Commission, The Clean Industrial Deal: A joint roadmap for competitiveness and decarbonisation, COM(2025) 85 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0085",
+          "date": "2025-02-26",
+          "locator": "Section 3.1; PDF p. 8"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Clean Industrial Deal COM(2025) 85"
+      },
+      {
+        "claim": "Draghi recommends a minimum local-production quota in public procurement and CfD auctions, combined with EU-level criteria for innovation and sustainability.",
+        "quote": "the report recommends introducing an explicit minimum quota for the local production of selected products and components in public procurement and in CfD auctions and other forms of local production offtake.",
+        "source": {
+          "label": "M. Draghi, The future of European competitiveness, Part A: A competitiveness strategy for Europe (September 2024)",
+          "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+          "date": "2024-09-09",
+          "locator": "Chapter 3, printed p. 51; PDF p. 53"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (former ECB President, for the European Commission)"
+      },
+      {
+        "claim": "The Wind Power Action Plan supports non-price award criteria but asks that their budgetary impact be weighed.",
+        "quote": "The use of these elements in auction design should take into consideration the budgetary impact for Member States and the need for simplicity.",
+        "source": {
+          "label": "European Commission, European Wind Power Action Plan, COM(2023) 669 final",
+          "url": "https://publications.europa.eu/resource/celex/52023DC0669",
+          "date": "2023-10-24",
+          "locator": "Section II, Improved auction design; PDF p. 12"
+        },
+        "confidence": "verified",
+        "who": "European Commission, European Wind Power Action Plan COM(2023) 669"
+      },
+      {
+        "claim": "The JRC, citing the IEA, advises balancing the added costs of local PV manufacturing against its benefits, and reports that EU-made modules remain far dearer than compliant alternatives.",
+        "quote": "Policy makers should consider striking a fine balance between the additional costs and benefits of local manufacturing, weighing key priorities such as job creation and energy security",
+        "source": {
+          "label": "JRC, Clean Energy Technology Observatory: Photovoltaics in the European Union – 2025 Status Report (JRC144141)",
+          "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC144141/JRC144141_01.pdf",
+          "date": "2025",
+          "locator": "Section 4.1.1, PDF p. 50"
+        },
+        "confidence": "verified",
+        "who": "Joint Research Centre (JRC), Clean Energy Technology Observatory"
+      },
+      {
+        "claim": "The ESABCC asks that RES support schemes balance least-cost deployment at scale against nurturing innovation.",
+        "quote": "find a balance between least-cost RES at scale and nurturing technological innovation",
+        "source": {
+          "label": "ESABCC, Towards EU climate neutrality: progress, policy gaps and opportunities (Assessment Report 2024)",
+          "url": "https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities",
+          "date": "2024-01-18",
+          "locator": "Energy supply chapter, Recommendation E4; PDF p. 10"
+        },
+        "confidence": "verified",
+        "who": "European Scientific Advisory Board on Climate Change (ESABCC)"
+      }
+    ],
+    "esabccRecIds": [
+      "e4-renewables-growth-support",
+      "kr3-renewables-investment-outlook"
+    ],
+    "tradeoffs": "Deployment-cost premium: the JRC reports a fully EU-made PV module at 25.5 EUR ct/Wp for a scaled plant against a current market price of 8.7 EUR ct/Wp, so for solar the premium is large and the criteria may not rescue EU module making at all (the JRC cites a study finding that neither pre-qualification nor award criteria produce a favourable situation for EU manufacturing); the case is stronger for wind, where EU makers are competitive. Fiscal: an EU-funded premium needs new EU budget money; without it, national budgets buy fewer gigawatts. WTO: resilience criteria framed as diversification (no more than 50 % from any single third country) are less exposed than EU-content rules, but both can be challenged; the IAA treats FTA and GPA partners as EU origin for procurement, which limits exposure. Climate integrity: risk of slower deployment if the escape clause is not used when costs rise; the higher IAA thresholds (20 % cost, 40 % volume) increase that risk.",
+    "confidence": "verified"
+  },
+  {
+    "id": "multi-year-wind-auction-pipeline-with-indexation",
+    "title": "Publish binding multi-year wind auction schedules with indexation and penalties for non-delivery",
+    "lever": "energy-system",
+    "addresses": [
+      "wind-deployment-lead-market-for-eu-turbine-makers",
+      "renewables-build-out-cuts-fossil-import-bill",
+      "nzia-resilience-criteria-vs-deployment-cost"
+    ],
+    "pillars": [
+      "cleantech",
+      "energy",
+      "investment"
+    ],
+    "recommendation": "Require each Member State to publish, and keep updated on the EU auctions platform, a rolling auction calendar with volumes for at least five years that is consistent with its NECP renewables trajectory. Standardise contract design so that two-sided CfDs include price indexation for input costs and penalties for non-execution, and avoid uncapped negative bidding that loads risk onto the supply chain. Report shortfalls against the published volumes in the annual State of the Energy Union.",
+    "rationale": "Wind is a clean technology in which EU manufacturers still lead, but their investment in factories depends on visible, steady order books. A predictable auction pipeline delivers the renewables needed for the climate target and for lower fossil imports while giving EU turbine and component makers the demand certainty to expand at home rather than lose share.",
+    "proposedBy": [
+      {
+        "claim": "The Wind Power Action Plan commits to an EU digital platform publishing Member States’ auction planning.",
+        "quote": "The Commission will set up an interactive EU digital platform on which the auction planning of the Member States will be published.",
+        "source": {
+          "label": "European Commission, European Wind Power Action Plan, COM(2023) 669 final",
+          "url": "https://publications.europa.eu/resource/celex/52023DC0669",
+          "date": "2023-10-24",
+          "locator": "Action 2; PDF p. 11"
+        },
+        "confidence": "verified",
+        "who": "European Commission, European Wind Power Action Plan COM(2023) 669"
+      },
+      {
+        "claim": "The Action Plan links auction visibility to manufacturers’ ability to invest in capacity.",
+        "quote": "This would help industry better plan their investments in manufacturing capacity, increase their bankability and bolster their business case.",
+        "source": {
+          "label": "European Commission, European Wind Power Action Plan, COM(2023) 669 final",
+          "url": "https://publications.europa.eu/resource/celex/52023DC0669",
+          "date": "2023-10-24",
+          "locator": "Action 2; PDF p. 11"
+        },
+        "confidence": "verified",
+        "who": "European Commission, European Wind Power Action Plan COM(2023) 669"
+      },
+      {
+        "claim": "The Action Plan calls for penalty clauses for non-execution and price indexation in auctions.",
+        "quote": "This should include penalty clauses for non-execution of projects and price indexation to help industry to better cope with cost increases due to inflation",
+        "source": {
+          "label": "European Commission, European Wind Power Action Plan, COM(2023) 669 final",
+          "url": "https://publications.europa.eu/resource/celex/52023DC0669",
+          "date": "2023-10-24",
+          "locator": "Action 4; PDF p. 13"
+        },
+        "confidence": "verified",
+        "who": "European Commission, European Wind Power Action Plan COM(2023) 669"
+      },
+      {
+        "claim": "The ESABCC recommends stable, long-term RES support schemes and use of NECPs to reveal auction volumes against the climate-neutrality pathway.",
+        "quote": "investment outlook should be reinforced through the 2023–2024 NECP process, which can reveal national ambitions regarding RES investments including, for example, volumes of auctions measured against the pace of progress required to achieve climate neutrality by 2050.",
+        "source": {
+          "label": "ESABCC, Towards EU climate neutrality: progress, policy gaps and opportunities (Assessment Report 2024)",
+          "url": "https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities",
+          "date": "2024-01-18",
+          "locator": "Energy supply chapter, Recommendation E4; PDF p. 49"
+        },
+        "confidence": "verified",
+        "who": "European Scientific Advisory Board on Climate Change (ESABCC)"
+      },
+      {
+        "claim": "Draghi records that EU turbine makers still serve most domestic demand but have lost global share to China.",
+        "quote": "Europe retains primacy in wind turbine assembly – serving 85% of domestic demand and acting as a net exporter – it has lost significant market shares to China in last few years, declining from 58% in 2017 to 30% in 2022.",
+        "source": {
+          "label": "M. Draghi, The future of European competitiveness, Part A: A competitiveness strategy for Europe (September 2024)",
+          "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+          "date": "2024-09-09",
+          "locator": "Chapter 3, printed p. 46; PDF p. 48"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (former ECB President, for the European Commission)"
+      },
+      {
+        "claim": "The IEA stresses that predictable end-user demand is essential for clean-tech industrial strategies.",
+        "quote": "While predictable end-user demand is essential, clean energy transitions will be more affordable and sustainable if recycling, re-use and other forms of material efficiency are given high priority within industrial strategies.",
+        "source": {
+          "label": "IEA, Energy Technology Perspectives 2024 (full report; text read from a third-party mirror of the IEA PDF because iea.org returned 403 to this client)",
+          "url": "https://www.iea.org/reports/energy-technology-perspectives-2024",
+          "date": "2024-10",
+          "locator": "Chapter 6, PAGE | 472; PDF p. 474"
+        },
+        "confidence": "verified",
+        "who": "International Energy Agency (IEA)"
+      }
+    ],
+    "esabccRecIds": [
+      "e4-renewables-growth-support",
+      "kr3-renewables-investment-outlook"
+    ],
+    "tradeoffs": "Fiscal: indexation and two-sided CfDs shift input-cost risk to consumers or budgets; if power prices fall, CfD payments rise. Cost: avoiding negative bidding gives up revenue some governments use to lower bills. Binding schedules reduce flexibility to react to grid constraints or cost spikes and need to be backed by grid build-out to avoid curtailment. WTO: none for the schedule itself; any EU-content element sits under solution 4. Climate integrity: strongly positive if volumes match the NECP trajectory; the risk is that published volumes are set below what the 2030 target needs.",
+    "confidence": "verified"
+  },
+  {
+    "id": "stable-heat-pump-demand-and-electricity-tariffs",
+    "title": "Give heat pumps stable multi-year support and heat-pump electricity tariffs as the EPBD boiler phase-out is transposed",
+    "lever": "energy-system",
+    "addresses": [
+      "epbd-fossil-boiler-phase-out-lead-market-for-eu-heat-pumps"
+    ],
+    "pillars": [
+      "cleantech",
+      "energy",
+      "skills"
+    ],
+    "recommendation": "Use the EPBD transposition and national building renovation plans to set multi-year (at least five-year) heat-pump support programmes with published budgets instead of annual stop-start grants, financed in part by the Social Climate Fund for lower-income households. Encourage Member States to cut the running-cost disadvantage of heat pumps through network-tariff design, such as dedicated heat-pump tariffs or bill refunds as in Denmark, and to extend permitting acceleration to heat networks and large heat pumps. The energy-tax side (Energy Taxation Directive) is covered in the pricing half of this analysis and is not repeated here.",
+    "rationale": "The EPBD steers heating away from fossil boilers, and heat pumps are a technology with substantial EU manufacturing and few raw-material dependencies, so stable demand builds an EU lead market while cutting gas use and emissions. The sales collapse after 2022 shows that the link only holds if demand is predictable and running costs are competitive with gas.",
+    "proposedBy": [
+      {
+        "claim": "The JRC reports that industry asks for long-term predictability of support.",
+        "quote": "Industrial stakeholders have expressed a need for robust support and long-term predictability from the policymakers to accelerate this transition effectively.",
+        "source": {
+          "label": "JRC, Clean Energy Technology Observatory: Heat Pumps in the European Union – 2025 Status Report (JRC144191)",
+          "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC144191/JRC144191_01.pdf",
+          "date": "2025",
+          "locator": "Conclusions; PDF p. 58"
+        },
+        "confidence": "verified",
+        "who": "Joint Research Centre (JRC), Clean Energy Technology Observatory"
+      },
+      {
+        "claim": "The JRC concludes that a lower electricity-to-gas price ratio is needed in several markets.",
+        "quote": "A faster uptake of heat pumps requires a lower electricity-gas price ratio in several markets.",
+        "source": {
+          "label": "JRC, Clean Energy Technology Observatory: Heat Pumps in the European Union – 2025 Status Report (JRC144191)",
+          "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC144191/JRC144191_01.pdf",
+          "date": "2025",
+          "locator": "Conclusions; PDF p. 58"
+        },
+        "confidence": "verified",
+        "who": "Joint Research Centre (JRC), Clean Energy Technology Observatory"
+      },
+      {
+        "claim": "The JRC cites Denmark’s bill refund for heat-pump households as an example of tariff-based support.",
+        "quote": "In Denmark, households with heat pumps can apply for a refund on their electricity bill, resulting in a tariff that can be up to 30-40% lower than the standard rate.",
+        "source": {
+          "label": "JRC, Clean Energy Technology Observatory: Heat Pumps in the European Union – 2025 Status Report (JRC144191)",
+          "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC144191/JRC144191_01.pdf",
+          "date": "2025",
+          "locator": "Section on technology trends; PDF p. 20"
+        },
+        "confidence": "verified",
+        "who": "Joint Research Centre (JRC), Clean Energy Technology Observatory"
+      },
+      {
+        "claim": "The ESABCC recommends a conducive framework for heat pumps covering pricing, taxation, system integration and supply chains including skills.",
+        "quote": "To maintain the current rate of heat pump uptake and, where relevant, shift to innovative district heating, EU policies should create a conducive framework including carbon pricing, energy taxation",
+        "source": {
+          "label": "ESABCC, Towards EU climate neutrality: progress, policy gaps and opportunities (Assessment Report 2024)",
+          "url": "https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities",
+          "date": "2024-01-18",
+          "locator": "Buildings chapter, Recommendation B3; PDF p. 130"
+        },
+        "confidence": "verified",
+        "who": "European Scientific Advisory Board on Climate Change (ESABCC)"
+      },
+      {
+        "claim": "Draghi recommends extending permitting acceleration to heat networks and heat generators.",
+        "quote": "The report recommends extending acceleration measures and emergency regulation to heat networks, heat generators, and hydrogen and carbon capture and storage infrastructure.",
+        "source": {
+          "label": "M. Draghi, The future of European competitiveness, Part A: A competitiveness strategy for Europe (September 2024)",
+          "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+          "date": "2024-09-09",
+          "locator": "Chapter 3, printed p. 50; PDF p. 52"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (former ECB President, for the European Commission)"
+      }
+    ],
+    "esabccRecIds": [
+      "b3-heat-pumps-district-heating",
+      "b1-ets2-epbd-implementation",
+      "s1-skills-investment"
+    ],
+    "tradeoffs": "Fiscal: multi-year grant programmes lock in spending; network-tariff discounts shift costs to other electricity users unless funded. Distribution: grants tend to go to owner-occupiers who could afford the switch anyway unless targeted. Trade: stable EU demand will also be met by Asian manufacturers and by non-EU brands with EU plants; the JRC notes that the EU heat-pump trade balance turned negative in 2020, so demand alone does not guarantee EU production. Climate integrity: positive; the risk is only of public money supporting oversized or badly installed systems without quality and skills requirements. Overlap: the electricity/gas price ratio is driven mainly by taxes and levies, which belong to the pricing half (ETD revision).",
+    "confidence": "verified"
+  },
+  {
+    "id": "crm-joint-purchasing-stockpiles-offtake-and-recycling",
+    "title": "Secure critical raw materials through joint purchasing, an EU stockpile, offtake de-risking and binding recycling targets",
+    "lever": "trade",
+    "addresses": [
+      "crma-supply-security-vs-clean-tech-deployment-speed",
+      "ev-demand-pull-vs-chinese-bev-imports",
+      "permitting-acceleration-shared-bottleneck"
+    ],
+    "pillars": [
+      "dependencies",
+      "cleantech",
+      "trade",
+      "regulation"
+    ],
+    "recommendation": "Give the Critical Raw Materials Centre announced in RESourceEU a clear mandate and budget for joint purchasing and an EU-level stockpile of battery and magnet materials, and use contracts for difference or guarantees to de-risk offtake agreements between EU users and Strategic Projects. Require Member States to resource their CRMA single points of contact so the 27- and 15-month permit deadlines are met, and introduce material-specific recycling and recovery targets (for example for lithium and rare earths) in the next CRMA and battery-law reviews.",
+    "rationale": "Clean-tech deployment depends on raw materials whose supply is concentrated in a few countries. Pooled purchasing, stockpiles and recycling reduce the risk that supply shocks halt EV, wind and storage deployment, while offtake de-risking makes EU extraction, processing and recycling projects bankable. Recycling also lowers primary-material demand and the environmental footprint of the transition.",
+    "proposedBy": [
+      {
+        "claim": "Draghi proposes an EU Critical Raw Material Platform for joint purchasing and EU-level stockpiles.",
+        "quote": "The platform would leverage Europe’s market power by aggregating demand for the joint purchasing of critical materials (following the model used in South Korea and Japan) and coordinating the negotiation of joint purchases with producer countries.",
+        "source": {
+          "label": "M. Draghi, The future of European competitiveness, Part A: A competitiveness strategy for Europe (September 2024)",
+          "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+          "date": "2024-09-09",
+          "locator": "Chapter 4, printed p. 57; PDF p. 59"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (former ECB President, for the European Commission)"
+      },
+      {
+        "claim": "Draghi recommends mandated staff resources for permitting of Strategic Projects.",
+        "quote": "the report recommends additional actions to accelerate the pace of permitting, for example increasing administrative capacity by mandating pre-defined staff resources to be allocated to Strategic Projects.",
+        "source": {
+          "label": "M. Draghi, The future of European competitiveness, Part A: A competitiveness strategy for Europe (September 2024)",
+          "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+          "date": "2024-09-09",
+          "locator": "Chapter 4, printed p. 58; PDF p. 60"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (former ECB President, for the European Commission)"
+      },
+      {
+        "claim": "The Clean Industrial Deal announces a Critical Raw Material Centre for joint purchasing, with possible stockpile coordination.",
+        "quote": "the Commission will set up a dedicated EU Critical Raw Material Centre to jointly purchase raw materials on behalf of interested companies and in cooperation with the Member States.",
+        "source": {
+          "label": "European Commission, The Clean Industrial Deal: A joint roadmap for competitiveness and decarbonisation, COM(2025) 85 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0085",
+          "date": "2025-02-26",
+          "locator": "Section 5.1; PDF p. 15"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Clean Industrial Deal COM(2025) 85"
+      },
+      {
+        "claim": "RESourceEU gives the Centre a mandate for joint purchasing and stockpiles from 2026.",
+        "quote": "To ensure the viability of projects and to develop the stockpiles, the Centre will have the necessary mandate to undertake joint purchasing operations and matchmake demand and supply.",
+        "source": {
+          "label": "European Commission, RESourceEU Action Plan, COM(2025) 945 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0945",
+          "date": "2025-12-03",
+          "locator": "Section on the European Critical Raw Materials Centre; PDF p. 4"
+        },
+        "confidence": "verified",
+        "who": "European Commission, RESourceEU Action Plan COM(2025) 945"
+      },
+      {
+        "claim": "RESourceEU asks Member States to resource their administrations to meet CRMA permit deadlines.",
+        "quote": "all Member States should provide their administration with the necessary resources to abide by the CRMA permitting timelines for Strategic Projects.",
+        "source": {
+          "label": "European Commission, RESourceEU Action Plan, COM(2025) 945 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0945",
+          "date": "2025-12-03",
+          "locator": "Section on permitting, PDF p. 7"
+        },
+        "confidence": "verified",
+        "who": "European Commission, RESourceEU Action Plan COM(2025) 945"
+      },
+      {
+        "claim": "The ECA recommends binding recycling targets for individual critical raw materials.",
+        "quote": "consider, where technically feasible, introducing binding recycling targets for individual critical raw materials, and realistic collection and recovery targets for waste containing critical raw materials",
+        "source": {
+          "label": "European Court of Auditors, Special report 04/2026: Critical raw materials for the energy transition",
+          "url": "https://www.eca.europa.eu/ECAPublications/SR-2026-04/SR-2026-04_EN.pdf",
+          "date": "2026",
+          "locator": "Recommendation 4(b); PDF p. 11"
+        },
+        "confidence": "verified",
+        "who": "European Court of Auditors (ECA)"
+      },
+      {
+        "claim": "The ECA recommends prioritising Strategic Projects with EU offtake agreements.",
+        "quote": "while prioritising projects that have offtake agreements with EU-based customers",
+        "source": {
+          "label": "European Court of Auditors, Special report 04/2026: Critical raw materials for the energy transition",
+          "url": "https://www.eca.europa.eu/ECAPublications/SR-2026-04/SR-2026-04_EN.pdf",
+          "date": "2026",
+          "locator": "Recommendation 5; PDF p. 12"
+        },
+        "confidence": "verified",
+        "who": "European Court of Auditors (ECA)"
+      }
+    ],
+    "esabccRecIds": [
+      "i1-circular-economy-ceap2",
+      "kr12-energy-material-demand-reduction"
+    ],
+    "tradeoffs": "Fiscal: stockpiles tie up capital and carry storage and price risk; offtake CfDs create contingent liabilities. Market: an EU buyer can push up world prices or crowd out private contracts if poorly designed. Environment and social acceptance: faster mining permits raise water, biodiversity and local-consent concerns, which almost half of Member States named as the primary obstacle to domestic extraction in the ECA survey (SR 04/2026, paragraph 71); climate integrity is not at risk, but nature protection can be. Recycling targets raise costs for battery and magnet makers until volumes grow. WTO: joint purchasing and stockpiling are generally compatible; export-restriction responses by producer countries are a risk.",
+    "confidence": "verified"
+  },
+  {
+    "id": "digital-one-stop-permitting-with-deadlines",
+    "title": "Make digital one-stop permitting with binding deadlines the norm for renewables, grids and clean-tech factories",
+    "lever": "governance",
+    "addresses": [
+      "permitting-acceleration-shared-bottleneck",
+      "renewables-build-out-cuts-fossil-import-bill",
+      "wind-deployment-lead-market-for-eu-turbine-makers",
+      "crma-supply-security-vs-clean-tech-deployment-speed"
+    ],
+    "pillars": [
+      "regulation",
+      "energy",
+      "cleantech",
+      "digital"
+    ],
+    "recommendation": "Enforce full transposition of the RED III permitting rules, and adopt the IAA proposal for a single national digital access point and a single permit-granting procedure for manufacturing projects, with completeness checks within 45 days. Make renewables acceleration areas backed by strategic environmental assessment the default route, and fund extra permitting staff through higher administrative fees or EU technical support. Track permitting times per Member State against the legal deadlines, publicly, so that delays become visible.",
+    "rationale": "The same administrative bottleneck slows the renewables needed for the climate target and for cheaper power and the factories that matter for competitiveness. Faster, more predictable permits cut capital costs and lead times for both, without lowering any emissions target; assessments done at the level of an acceleration area can keep environmental protection.",
+    "proposedBy": [
+      {
+        "claim": "Draghi recommends digitalising permitting and resourcing permitting authorities.",
+        "quote": "Greater focus is also needed on digitalising national permitting processes across the EU and addressing permitting authorities’ lack of resources.",
+        "source": {
+          "label": "M. Draghi, The future of European competitiveness, Part A: A competitiveness strategy for Europe (September 2024)",
+          "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+          "date": "2024-09-09",
+          "locator": "Chapter 3, printed p. 50; PDF p. 52"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (former ECB President, for the European Commission)"
+      },
+      {
+        "claim": "Draghi proposes last-resort national authorities to decide where local authorities miss a set deadline.",
+        "quote": "This revised legislation should appoint last-resort national authorities to ensure the permitting of projects in the event that there is no answer from local authorities after a predetermined time (e.g. 45 days).",
+        "source": {
+          "label": "M. Draghi, The future of European competitiveness, Part A: A competitiveness strategy for Europe (September 2024)",
+          "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+          "date": "2024-09-09",
+          "locator": "Chapter 3, printed p. 50; PDF p. 52"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (former ECB President, for the European Commission)"
+      },
+      {
+        "claim": "Draghi proposes making acceleration areas and strategic environmental assessments the rule for renewables.",
+        "quote": "Another potential avenue would be for the EU to make renewable acceleration areas and strategic environmental assessments the rule for renewables expansion, replacing individual assessments per project.",
+        "source": {
+          "label": "M. Draghi, The future of European competitiveness, Part A: A competitiveness strategy for Europe (September 2024)",
+          "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+          "date": "2024-09-09",
+          "locator": "Chapter 3, printed p. 50; PDF p. 52"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (former ECB President, for the European Commission)"
+      },
+      {
+        "claim": "The Clean Industrial Deal records slow RED III transposition and calls for one-stop shops and digitalised permitting.",
+        "quote": "so far only seven Member States notified full transposition of the more streamlined permitting rules in the new Renewable Energy Directive.",
+        "source": {
+          "label": "European Commission, The Clean Industrial Deal: A joint roadmap for competitiveness and decarbonisation, COM(2025) 85 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0085",
+          "date": "2025-02-26",
+          "locator": "Section 2.2; PDF p. 6"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Clean Industrial Deal COM(2025) 85"
+      },
+      {
+        "claim": "The Clean Industrial Deal states that digitalisation speeds permitting and improves predictability.",
+        "quote": "Digitalisation plays an important role in the permitting process. It can speed up procedures and give greater timing predictability.",
+        "source": {
+          "label": "European Commission, The Clean Industrial Deal: A joint roadmap for competitiveness and decarbonisation, COM(2025) 85 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0085",
+          "date": "2025-02-26",
+          "locator": "Section 2.2; PDF p. 6"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Clean Industrial Deal COM(2025) 85"
+      },
+      {
+        "claim": "The IAA proposal requires a single application and single procedure for industrial manufacturing permits.",
+        "quote": "Member States shall establish a single permit-granting procedure based on a single application covering all permits required for industrial manufacturing projects.",
+        "source": {
+          "label": "European Commission, Proposal for a Regulation on the acceleration of industrial capacity and decarbonisation in strategic sectors (Industrial Accelerator Act), COM(2026) 100 final, 2026/0068(COD) (proposal, not adopted)",
+          "url": "https://publications.europa.eu/resource/celex/52026PC0100",
+          "date": "2026-03-04",
+          "locator": "Article 5(1); Article 4 (single access points); Articles 25–27 (industrial manufacturing acceleration areas); PDF p. 40"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Industrial Accelerator Act proposal COM(2026) 100"
+      },
+      {
+        "claim": "The ESABCC recommends speeding up permitting as part of addressing technology-specific investment risks.",
+        "quote": "EU policies should address technology-specific risks and funding gaps by speeding up permitting, removing regulatory uncertainties, and providing tailored financial incentives and solutions where investments are not yet profitable with the current carbon price trajectory",
+        "source": {
+          "label": "ESABCC, Towards EU climate neutrality: progress, policy gaps and opportunities (Assessment Report 2024)",
+          "url": "https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities",
+          "date": "2024-01-18",
+          "locator": "Chapter 2 (key recommendations), printed p. 27; PDF p. 28"
+        },
+        "confidence": "verified",
+        "who": "European Scientific Advisory Board on Climate Change (ESABCC)"
+      }
+    ],
+    "esabccRecIds": [
+      "kr3-renewables-investment-outlook",
+      "e4-renewables-growth-support"
+    ],
+    "tradeoffs": "Environmental integrity: broad presumptions of overriding public interest and limited exemptions from nature directives (as Draghi suggests) risk biodiversity harm and legal challenge; acceleration areas only protect nature if the strategic assessment is thorough. Public acceptance: shorter consultation can provoke local opposition that later delays projects. Fiscal: extra staff and digital systems cost money, though fees can recover part. Tacit approval is not available in all national legal systems. Climate integrity: positive; WTO: no issue.",
+    "confidence": "verified"
+  },
+  {
+    "id": "proportionate-reporting-single-climate-data-set",
+    "title": "Keep simplified reporting but protect one standard, digital set of climate data points for transition finance",
+    "lever": "governance",
+    "addresses": [
+      "omnibus-sustainability-reporting-burden-vs-transition-finance-data"
+    ],
+    "pillars": [
+      "regulation",
+      "investment",
+      "digital"
+    ],
+    "recommendation": "In the revised ESRS and the voluntary SME standard, retain the core ESRS E1 climate data points (emissions, targets, transition plan, energy) as one common data set, and make that same set the default that banks and large customers may request from smaller firms under the value-chain cap. Deliver the structured digital formats foreseen in Omnibus I so that the data are filed once and reused, and base the scope review on the measured data needs of lenders and supervisors, including a simplified regime for firms between 500 and 1 000 employees as the ECB suggested.",
+    "rationale": "Firms named reporting cost as a burden, and Omnibus I cut the scope sharply. A small, standard, machine-readable climate data set keeps most of the cost saving while preserving the emissions and transition-plan data that banks and supervisors use to price transition risk and direct finance to decarbonisation, so simplification does not starve transition finance of information.",
+    "proposedBy": [
+      {
+        "claim": "The ECB recommends retaining most ESRS E1 climate data points in the simplified standards.",
+        "quote": "the ECB recommends that most data points under ESRS E1 (climate change) should be retained, along with the most important data points under ESRS E4 (biodiversity and ecosystems).",
+        "source": {
+          "label": "Opinion of the European Central Bank on the Omnibus I proposals (CON/2025/10), OJ C/2025/3667",
+          "url": "https://publications.europa.eu/resource/celex/52025AB0010",
+          "date": "2025-07-08",
+          "locator": "Paragraph 3.4.2"
+        },
+        "confidence": "verified",
+        "who": "European Central Bank (opinion CON/2025/10)"
+      },
+      {
+        "claim": "The ECB proposes a broader scope combined with simplified, proportionate standards for medium-large firms.",
+        "quote": "This option would have the benefit of combining a broad scope of undertakings subject to reporting requirements with simplified and proportionate sustainability reporting standards.",
+        "source": {
+          "label": "Opinion of the European Central Bank on the Omnibus I proposals (CON/2025/10), OJ C/2025/3667",
+          "url": "https://publications.europa.eu/resource/celex/52025AB0010",
+          "date": "2025-07-08",
+          "locator": "Paragraph 3.1.8"
+        },
+        "confidence": "verified",
+        "who": "European Central Bank (opinion CON/2025/10)"
+      },
+      {
+        "claim": "Draghi recommends harmonised templates, de minimis thresholds and one reporting interface rather than only scope cuts.",
+        "quote": "Measures should include requiring harmonised reporting templates, de minimis reporting thresholds, and centralised reporting requirements using one multilingual interface.",
+        "source": {
+          "label": "M. Draghi, The future of European competitiveness, Part A: A competitiveness strategy for Europe (September 2024)",
+          "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+          "date": "2024-09-09",
+          "locator": "Section on simplification, printed p. 69; PDF p. 71"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (former ECB President, for the European Commission)"
+      },
+      {
+        "claim": "Omnibus I itself asks the Commission to report on standardised digital data formats for sharing sustainability data, including digital VSME reports.",
+        "quote": "providing harmonised, standardised and structured digital data formats for efficient business-to-business sharing of activity data, such as electronic invoices or digital VSME reports",
+        "source": {
+          "label": "Directive (EU) 2026/470 (Omnibus I) amending the CSRD and CSDDD, OJ text of the amending act (pre-consolidation)",
+          "url": "https://publications.europa.eu/resource/celex/32026L0470",
+          "date": "2026",
+          "locator": "Recital 28"
+        },
+        "confidence": "verified",
+        "who": "EU co-legislators, Omnibus I Directive (EU) 2026/470"
+      },
+      {
+        "claim": "Omnibus I requires a review of the new scope based on the data needed to mobilise green investment.",
+        "quote": "the Commission should assess the appropriateness of the new scope of Directive (EU) 2022/2464 as amended by this Directive.",
+        "source": {
+          "label": "Directive (EU) 2026/470 (Omnibus I) amending the CSRD and CSDDD, OJ text of the amending act (pre-consolidation)",
+          "url": "https://publications.europa.eu/resource/celex/32026L0470",
+          "date": "2026",
+          "locator": "Recital 34"
+        },
+        "confidence": "verified",
+        "who": "EU co-legislators, Omnibus I Directive (EU) 2026/470"
+      }
+    ],
+    "esabccRecIds": [
+      "adaptation-2026-corporate-disclosure",
+      "f1-investment-gap-overview"
+    ],
+    "tradeoffs": "Burden: any retained data point is a cost that the Draghi report and Omnibus I sought to cut; a common data set requested via the value chain re-imports some cost to SMEs. Coverage: the Omnibus scope cut is already law, so this solution limits but does not reverse the data loss (the ECB estimates the original CSRD covered only around 37 % of CO2 emissions produced by undertakings in the Union, paragraph 3.1 of its opinion). Data quality: voluntary and simplified reports are subject to self-selection and lighter assurance. Fiscal: low. Climate integrity: positive relative to further cuts; neutral relative to the pre-Omnibus regime. WTO: none.",
+    "confidence": "verified"
+  },
+  {
+    "id": "cbam-export-leakage-conditional-bridge",
+    "title": "Close the CBAM export gap with a temporary, decarbonisation-conditional instrument that hands over to investment support",
+    "lever": "trade",
+    "addresses": [
+      "cbam-export-leakage",
+      "ets1-free-allocation-phaseout-cbam-sectors"
+    ],
+    "pillars": [
+      "trade",
+      "energy",
+      "investment"
+    ],
+    "recommendation": "Adopt the Temporary Decarbonisation Fund (COM(2025) 990) as a strictly time-limited bridge for exporters of CBAM goods, with payments conditional on verified decarbonisation investment, as the proposal already requires. Do not replace it with unconditional free allocation for the exported share. Instead, sequence it into investment support for export-oriented plants (CCfD auctions under the Industrial Decarbonisation Bank) before 2034, and test any permanent export adjustment against WTO subsidy rules before it is legislated.",
+    "rationale": "Exporters of CBAM goods keep the market share that a full carbon cost would cost them in third markets, which protects output and jobs, while conditionality and the hand-over to investment support keep the price signal and the decarbonisation incentive that an unconditional rebate would remove. The UBA assessment finds rebate-type options protect faster but weaken incentives unless conditional, and investment-type options preserve the signal but act later, so a sequence of the two serves both goals.",
+    "proposedBy": [
+      {
+        "claim": "The Commission proposes a Union fund for industry facing a remaining leakage risk, with support conditional on decarbonisation investments, as a bridge pending a long-term solution.",
+        "quote": "Support granted by the Fund will be conditional on decarbonisation investments.",
+        "source": {
+          "label": "European Commission, COM(2025) 990 final, proposal establishing the Temporary Decarbonisation Fund (Council doc. ST 17043/25)",
+          "url": "https://data.consilium.europa.eu/doc/document/ST-17043-2025-INIT/en/pdf",
+          "date": "2025-12-17",
+          "locator": "Explanatory memorandum, section 1, PDF p. 3"
+        },
+        "confidence": "verified",
+        "who": "European Commission (Temporary Decarbonisation Fund proposal)"
+      },
+      {
+        "claim": "The Fund is framed as transitional, pending a long-term solution in the ETS review.",
+        "quote": "providing a transitional, targeted financial measure addressing certain risks pending the long-term solution",
+        "source": {
+          "label": "European Commission, COM(2025) 990 final, proposal establishing the Temporary Decarbonisation Fund (Council doc. ST 17043/25)",
+          "url": "https://data.consilium.europa.eu/doc/document/ST-17043-2025-INIT/en/pdf",
+          "date": "2025-12-17",
+          "locator": "Explanatory memorandum, section 1, PDF p. 3"
+        },
+        "confidence": "verified",
+        "who": "European Commission (Temporary Decarbonisation Fund proposal)"
+      },
+      {
+        "claim": "Draghi asks to revisit the treatment of exports in CBAM, but says exporter compensation must be tested against trade rules and could trigger offsetting tariffs.",
+        "quote": "Compensating exporting industries for increasing ETS costs, in particular for exports to countries with higher product carbon footprints, would have to be assessed against the rules of the international trading system, including the possibility that importers may react by imposing an offsetting tariff.",
+        "source": {
+          "label": "Draghi report, The future of European competitiveness, Part B: In-depth analysis and recommendations (September 2024)",
+          "url": "https://commission.europa.eu/document/download/ec1409c1-d4b4-4882-8bdd-3519f86bbb92_en?filename=The%20future%20of%20European%20competitiveness_%20In-depth%20analysis%20and%20recommendations_0.pdf",
+          "date": "2024-09-09",
+          "locator": "Section 1, Chapter 4 (energy-intensive industries), proposal 7, PDF p. 111"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (Part B)"
+      },
+      {
+        "claim": "ERT asks for a permanent export solution that keeps full free allocation for exported production; this is the unconditional variant this solution does not recommend.",
+        "quote": "Establish a permanent CBAM export solution that maintains full free allocation for the share of EU production destined for exports",
+        "source": {
+          "label": "European Round Table for Industry (ERT) [industry association], Future of carbon pricing",
+          "url": "https://ert.eu/wp-content/uploads/2026/06/2026-05-29-ERT-Paper-Future-of-carbon-pricing.pdf",
+          "date": "2026-05-29",
+          "locator": "Executive summary bullet list, PDF p. 2"
+        },
+        "confidence": "verified",
+        "who": "European Round Table for Industry (ERT) [industry association]"
+      },
+      {
+        "claim": "UBA finds no single superior option and suggests a sequenced combination of short-term protection and long-term investment support.",
+        "quote": "A sequenced combination of options may offer a path forward, securing effective short-term protection while preserving long term decarbonisation incentives.",
+        "source": {
+          "label": "German Environment Agency (UBA), Climate Change 43/2026, Export Carbon Leakage: Assessment of different policy options in the context of CBAM (interim report) [government agency; assessment, not a recommendation]",
+          "url": "https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-07/43_2026_CC.pdf",
+          "date": "2026-07",
+          "locator": "Abstract, PDF p. 5"
+        },
+        "confidence": "verified",
+        "who": "German Environment Agency (UBA) [assessment, not a recommendation]"
+      }
+    ],
+    "esabccRecIds": [
+      "c2-free-allocation-alternatives",
+      "i2-carbon-leakage-alternatives"
+    ],
+    "tradeoffs": "Climate integrity: Draghi notes that supporting emission-intensive exports would go against the objective of incentivising greener production elsewhere (Part B, PDF p. 104), and UBA finds rebate and free-allocation options tend to weaken decarbonisation incentives unless robust conditionality is imposed (abstract, PDF p. 5). ESABCC (2024, PDF p. 218) notes that extending CBAM would still leave the issue of EU exporters unresolved and points to innovation and climate diplomacy rather than to export rebates, so the ESABCC mapping covers the search for alternatives to free allocation, not export rebates as such. Trade law: any export compensation risks being treated as an export subsidy, and importers may respond with offsetting tariffs (Draghi, PDF p. 111). Fiscal: the ECA reports that the Commission estimates TDF revenue at EUR 632 million against expenditure of EUR 265 million, and that the accompanying staff working document did not estimate the additional decarbonisation investment the Fund would trigger (ECA Opinion 13/2026, paras 12 and 14), so its value for money is unproven. Distribution: support flows to the largest exporters of basic materials.",
+    "confidence": "verified"
+  },
+  {
+    "id": "cbam-downstream-extension-anti-circumvention",
+    "title": "Extend CBAM to at-risk steel- and aluminium-intensive downstream goods and enforce anti-circumvention, keeping the 50-tonne de minimis",
+    "lever": "trade",
+    "addresses": [
+      "cbam-downstream-and-circumvention",
+      "cbam-simplification-omnibus",
+      "ets1-free-allocation-phaseout-cbam-sectors"
+    ],
+    "pillars": [
+      "trade",
+      "single-market",
+      "regulation"
+    ],
+    "recommendation": "Adopt the targeted downstream extension of COM(2025) 989 (the impact assessment's option 2: steel- and aluminium-intensive goods with high leakage risk) together with its anti-circumvention safeguards, and keep the single 50-tonne mass threshold of Regulation (EU) 2025/2083 with its annual review. Decide the treatment of post-consumer scrap so that it does not penalise recycled inputs, and keep complex chemical value chains out of scope until a feasible method exists.",
+    "rationale": "Closing the downstream gap removes the dual cost-push that rewards importing finished goods instead of making them in the EU, which protects EU manufacturing value chains. It also keeps the carbon price on embedded emissions, which is the condition for phasing out free allocation without leakage. The 50-tonne threshold keeps the burden on small importers low while at least 99 % of embedded emissions stay in scope.",
+    "proposedBy": [
+      {
+        "claim": "The Commission states that downstream producers face a dual cost-push that would encourage relocation.",
+        "quote": "EU producers of these downstream products are faced with a dual cost-push, which would incentivise relocation",
+        "source": {
+          "label": "European Commission, COM(2025) 989 final, proposal extending CBAM to downstream goods and anti-circumvention (Council doc. ST 16973/25)",
+          "url": "https://data.consilium.europa.eu/doc/document/ST-16973-2025-INIT/en/pdf",
+          "date": "2025-12-17",
+          "locator": "Explanatory memorandum, section 1, PDF p. 3"
+        },
+        "confidence": "verified",
+        "who": "European Commission (CBAM downstream proposal)"
+      },
+      {
+        "claim": "The impact assessment prefers a balanced extension (option 2).",
+        "quote": "The impact assessment concludes that option 2 is the preferred option, given the objective to maximise the environmental benefits while limiting the costs in terms of additional complexity and administrative burden.",
+        "source": {
+          "label": "European Commission, COM(2025) 989 final, proposal extending CBAM to downstream goods and anti-circumvention (Council doc. ST 16973/25)",
+          "url": "https://data.consilium.europa.eu/doc/document/ST-16973-2025-INIT/en/pdf",
+          "date": "2025-12-17",
+          "locator": "Explanatory memorandum, Impact assessment, PDF p. 8"
+        },
+        "confidence": "verified",
+        "who": "European Commission (CBAM downstream proposal)"
+      },
+      {
+        "claim": "The adopted simplification sets a de minimis threshold designed to keep at least 99 % of embedded emissions in scope.",
+        "quote": "ensuring that at least 99 % of emissions embedded in imported goods remain within the scope of the CBAM",
+        "source": {
+          "label": "Regulation (EU) 2025/2083 amending Regulation (EU) 2023/956 (CBAM simplification), as adopted (CELEX 32025R2083)",
+          "url": "https://publications.europa.eu/resource/celex/32025R2083",
+          "date": "2025-10-08",
+          "locator": "Recital on the single mass-based threshold"
+        },
+        "confidence": "verified",
+        "who": "EU co-legislators (CBAM simplification, Regulation (EU) 2025/2083)"
+      },
+      {
+        "claim": "Draghi supports a possible CBAM scope expansion balanced against administrative feasibility.",
+        "quote": "expansion must strike a balance between administrative feasibility and the risk of downstream carbon leakage",
+        "source": {
+          "label": "Draghi report, The future of European competitiveness, Part B: In-depth analysis and recommendations (September 2024)",
+          "url": "https://commission.europa.eu/document/download/ec1409c1-d4b4-4882-8bdd-3519f86bbb92_en?filename=The%20future%20of%20European%20competitiveness_%20In-depth%20analysis%20and%20recommendations_0.pdf",
+          "date": "2024-09-09",
+          "locator": "Section 1, Chapter 4, proposal 7, PDF p. 110"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (Part B)"
+      },
+      {
+        "claim": "Industry also asks for a downstream extension, limited to products at real leakage risk.",
+        "quote": "Expand CBAM to downstream products at factual risk of carbon leakage to preserve Europe’s industrial value chains",
+        "source": {
+          "label": "European Round Table for Industry (ERT) [industry association], Future of carbon pricing",
+          "url": "https://ert.eu/wp-content/uploads/2026/06/2026-05-29-ERT-Paper-Future-of-carbon-pricing.pdf",
+          "date": "2026-05-29",
+          "locator": "Executive summary bullet list, PDF p. 2"
+        },
+        "confidence": "verified",
+        "who": "European Round Table for Industry (ERT) [industry association]"
+      },
+      {
+        "claim": "ESABCC recommends monitoring CBAM with a view to expanding it to more products and sectors.",
+        "quote": "the European Commission should monitor the introduction of the CBAM carefully, with a view to expanding it to more products and sectors, as stipulated in the CBAM regulation",
+        "source": {
+          "label": "ESABCC, Towards EU climate neutrality: progress, policy gaps and opportunities (Assessment Report 2024); text as retrieved by the r2-clash-industry agent and copied here",
+          "url": "https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities",
+          "date": "2024-01-18",
+          "locator": "Chapter 10, Recommendation C2, PDF p. 209"
+        },
+        "confidence": "verified",
+        "who": "ESABCC (Assessment Report 2024, Recommendation C2)"
+      }
+    ],
+    "esabccRecIds": [
+      "c2-free-allocation-alternatives",
+      "i2-carbon-leakage-alternatives"
+    ],
+    "tradeoffs": "Administrative burden rises for importers and customs as more product lines enter scope, which is why the Commission preferred option 2 over a broad extension (COM(2025) 989, PDF p. 8). The Commission also notes that including post-consumer scrap as a precursor could disincentivise the circular economy (PDF p. 9). ERT argues that complex value chains such as chemicals make effective CBAM protection practically infeasible (ERT, PDF p. 6), so the extension cannot cover every downstream good. Trading partners may contest the extension, and downstream EU users pay higher input prices. The de minimis threshold leaves up to 1 % of embedded emissions unpriced and needs the annual review against splitting of consignments.",
+    "confidence": "verified"
+  },
+  {
+    "id": "idb-eu-wide-ccfd-auctions",
+    "title": "Fund an EU-wide Industrial Decarbonisation Bank that auctions carbon contracts for difference from ETS revenue",
+    "lever": "finance",
+    "addresses": [
+      "industrial-decarbonisation-bank-ets-revenue",
+      "innovation-fund-revenue-recycling",
+      "ets-review-2026-relief-vs-certainty",
+      "ets1-free-allocation-phaseout-cbam-sectors"
+    ],
+    "pillars": [
+      "investment",
+      "cleantech",
+      "energy"
+    ],
+    "recommendation": "Legislate the Industrial Decarbonisation Bank in the ETS review (COM(2026) 616) with a ring-fenced allowance volume, and run its main window as EU-wide competitive auctions of carbon contracts for difference (EUR per tonne abated, paid only on verified abatement), with an auction calendar published years ahead. Keep the Innovation Fund for first-of-a-kind technologies so that the 2028–2030 funding gap identified in the impact assessment is closed, and add CBAM revenue to the Bank as ESABCC and Draghi suggest.",
+    "rationale": "CCfDs hedge investors against carbon-price swings and pay only once emissions are cut, so they turn the cost of the ETS into bankable revenue for clean production, which addresses both the investment-certainty problem and the leakage pressure from the free-allocation phase-out. EU-wide auctions select the cheapest abatement across the single market, unlike national schemes that require investment at home.",
+    "proposedBy": [
+      {
+        "claim": "Draghi proposes earmarking ETS revenue for energy-intensive industry decarbonisation, including through CCfDs.",
+        "quote": "The earmarking of ETS revenues for affected industries could cover additional costs linked to their decarbonisation (e.g. CCfDs for CCS/CCU, plant upgrades, hydrogen, etc.).",
+        "source": {
+          "label": "Draghi report, The future of European competitiveness, Part B: In-depth analysis and recommendations (September 2024)",
+          "url": "https://commission.europa.eu/document/download/ec1409c1-d4b4-4882-8bdd-3519f86bbb92_en?filename=The%20future%20of%20European%20competitiveness_%20In-depth%20analysis%20and%20recommendations_0.pdf",
+          "date": "2024-09-09",
+          "locator": "Section 1, Chapter 4, proposal 5, PDF p. 108"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (Part B)"
+      },
+      {
+        "claim": "Draghi notes that CCfDs pay only after abatement is delivered.",
+        "quote": "CCfDs only pay to successful bidders once companies have made the investment effectively reducing carbon emissions.",
+        "source": {
+          "label": "Draghi report, The future of European competitiveness, Part B: In-depth analysis and recommendations (September 2024)",
+          "url": "https://commission.europa.eu/document/download/ec1409c1-d4b4-4882-8bdd-3519f86bbb92_en?filename=The%20future%20of%20European%20competitiveness_%20In-depth%20analysis%20and%20recommendations_0.pdf",
+          "date": "2024-09-09",
+          "locator": "Section 1, Chapter 4, proposal 6, PDF p. 109"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (Part B)"
+      },
+      {
+        "claim": "The Clean Industrial Deal proposes a EUR 100 billion Industrial Decarbonisation Bank.",
+        "quote": "the Commission will propose an Industrial Decarbonisation Bank aiming for EUR 100 billion in funding based on funds in the Innovation Fund, additional revenues resulting from parts of the ETS as well as the revision of InvestEU.",
+        "source": {
+          "label": "European Commission, The Clean Industrial Deal: A joint roadmap for competitiveness and decarbonisation, COM(2025) 85 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0085",
+          "date": "2025-02-26",
+          "locator": "Section 4 (financing), PDF p. 11"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Clean Industrial Deal COM(2025) 85"
+      },
+      {
+        "claim": "The Bank is to use reserved ETS allowances and carbon contracts for difference.",
+        "quote": "It will use ETS allowances reserved for this purpose as part of the architecture of the EU ETS to support projects with carbon emission reduction as a metric to enable technology-neutral support across industrial sectors, including through carbon contracts for difference.",
+        "source": {
+          "label": "European Commission, The Clean Industrial Deal: A joint roadmap for competitiveness and decarbonisation, COM(2025) 85 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0085",
+          "date": "2025-02-26",
+          "locator": "Section 4 (financing), PDF p. 12"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Clean Industrial Deal COM(2025) 85"
+      },
+      {
+        "claim": "The ETS review proposes the Bank with EUR 100 billion and requires Member States to spend half of national ETS revenue on ETS-sector decarbonisation.",
+        "quote": "Member States will be required to spend 50% of their national ETS revenues on investments to decarbonise ETS sectors.",
+        "source": {
+          "label": "European Commission press release IP/26/1596 (Electrification Action Plan and ETS review)",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1596",
+          "date": "2026-07-17",
+          "locator": "Section: The ETS Review"
+        },
+        "confidence": "verified",
+        "who": "European Commission, ETS review press release IP/26/1596"
+      },
+      {
+        "claim": "Bruegel supports a strong EU-level decarbonisation bank to turn the ETS into cap-and-invest.",
+        "quote": "the expansion of EU-level initiatives through the creation of a strong industrial decarbonisation bank to scale up low-carbon investment, can turn the ETS from a cap-and-trade into a cap-and-invest framework",
+        "source": {
+          "label": "Bruegel [think tank], Mramor & Tagliapietra, Europe's emissions trading system is an ally, not an enemy, of industrial competitiveness, Analysis 03/2026",
+          "url": "https://www.bruegel.org/analysis/europes-emissions-trading-system-ally-not-enemy-industrial-competitiveness",
+          "date": "2026-01-22",
+          "locator": "p. 7"
+        },
+        "confidence": "verified",
+        "who": "Bruegel [think tank]"
+      },
+      {
+        "claim": "Industry supports EU-wide IDB auctions with CAPEX and temporary OPEX support.",
+        "quote": "The Industrial Decarbonisation Bank recently announced by the Commission could play an important role by organising EU-wide auctions that avoid lengthy State aid procedures and provide both CAPEX and temporary OPEX support for the best projects.",
+        "source": {
+          "label": "European Round Table for Industry (ERT) [industry association], Future of carbon pricing",
+          "url": "https://ert.eu/wp-content/uploads/2026/06/2026-05-29-ERT-Paper-Future-of-carbon-pricing.pdf",
+          "date": "2026-05-29",
+          "locator": "Section on ETS revenues, PDF p. 14"
+        },
+        "confidence": "verified",
+        "who": "European Round Table for Industry (ERT) [industry association]"
+      }
+    ],
+    "esabccRecIds": [
+      "i3-low-emission-industrial-tech",
+      "c6-expand-climate-revenue",
+      "kr11-scale-climate-investment"
+    ],
+    "tradeoffs": "Fiscal: the Bank competes with other uses of auction revenue; the impact assessment notes competing claims on ETS auction revenues (SWD(2026) 616 Part 1, PDF p. 44) and calls its own abatement-cost estimate of the Bank illustrative because the actual impact depends on the final design (PDF p. 34). Climate integrity: CCfDs can lock in support for technologies such as CCS that ESABCC wants targeted at no- or limited-alternative uses, and the strike price must not subsidise abatement the ETS would have delivered anyway. Distribution: EU-wide least-cost auctions concentrate awards where renewables are cheap; the first European Hydrogen Bank auction awarded all seven projects in the Iberian Peninsula and Scandinavia (Draghi Part B, PDF p. 109), which is efficient but can widen regional gaps. Governance: ERT opposes further centralising national revenue (ERT, PDF p. 14). Demand is real: Innovation Fund calls were oversubscribed up to 20 times (SWD(2026) 616 Part 3, PDF p. 155).",
+    "confidence": "verified"
+  },
+  {
+    "id": "green-lead-markets-steel-cement",
+    "title": "Create lead markets for low-carbon steel and cement with a carbon-intensity label tied to public and private procurement",
+    "lever": "regulation",
+    "addresses": [
+      "ets1-free-allocation-phaseout-cbam-sectors",
+      "ets-review-2026-relief-vs-certainty"
+    ],
+    "pillars": [
+      "cleantech",
+      "investment",
+      "single-market"
+    ],
+    "recommendation": "Adopt the voluntary carbon-intensity label for steel (from ETS and CBAM data) and the cement label under the Construction Products Regulation, and then require public buyers, through the revision of the Public Procurement Directives, to apply minimum low-carbon criteria for steel and cement in large works contracts. Extend the criteria to private demand where the material share of product value is small, for example steel in cars, as Draghi suggests.",
+    "rationale": "A labelled green premium lets producers earn a return on decarbonisation investment from the market, so less protection is needed from free allocation and early movers are rewarded even if the carbon-price path is softened. Using one methodology built on ETS and CBAM data avoids a patchwork of national schemes in the single market.",
+    "proposedBy": [
+      {
+        "claim": "Draghi proposes product carbon-footprint labelling and standardised low-carbon criteria in public procurement.",
+        "quote": "Stimulate demand for green products by promoting transparency (e.g. by defining EU standards, such as labelling, for measuring and communicating Product Carbon Footprints (PCFs)). Introduce standardised low-carbon and environmental sustainability criteria for public procurement",
+        "source": {
+          "label": "Draghi report, The future of European competitiveness, Part B: In-depth analysis and recommendations (September 2024)",
+          "url": "https://commission.europa.eu/document/download/ec1409c1-d4b4-4882-8bdd-3519f86bbb92_en?filename=The%20future%20of%20European%20competitiveness_%20In-depth%20analysis%20and%20recommendations_0.pdf",
+          "date": "2024-09-09",
+          "locator": "Section 1, Chapter 4, proposal 8, PDF p. 111"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (Part B)"
+      },
+      {
+        "claim": "Draghi identifies the right lead markets as downstream sectors where the material input share is small.",
+        "quote": "Appropriate ‘lead markets’ to raise demand for low-carbon EII production are generally downstream industries in which the EII input share in total production value is relatively small (dilluting the required price premium)",
+        "source": {
+          "label": "Draghi report, The future of European competitiveness, Part B: In-depth analysis and recommendations (September 2024)",
+          "url": "https://commission.europa.eu/document/download/ec1409c1-d4b4-4882-8bdd-3519f86bbb92_en?filename=The%20future%20of%20European%20competitiveness_%20In-depth%20analysis%20and%20recommendations_0.pdf",
+          "date": "2024-09-09",
+          "locator": "Section 1, Chapter 4, proposal 8, PDF p. 111"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (Part B)"
+      },
+      {
+        "claim": "The Clean Industrial Deal links product labels to public procurement so that producers capture a green premium.",
+        "quote": "Product labelling for industrial products, accompanied by the right incentives, is a powerful tool to speed-up the transition to decarbonised manufacturing and ensure that the manufacturers can reap the “green premium” and generate a return on their decarbonisation investments. Linking this label to public procurement, will encourage manufacturers to use it.",
+        "source": {
+          "label": "European Commission, The Clean Industrial Deal: A joint roadmap for competitiveness and decarbonisation, COM(2025) 85 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0085",
+          "date": "2025-02-26",
+          "locator": "Section 3 (lead markets), PDF p. 9"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Clean Industrial Deal COM(2025) 85"
+      },
+      {
+        "claim": "The label is to build on ETS data and the CBAM methodology, starting with steel.",
+        "quote": "The Industrial Decarbonisation Accelerator Act will develop a voluntary label on the carbon intensity of industrial products, while avoiding duplication, based on a simple methodology with ETS data and building on the CBAM methodology.",
+        "source": {
+          "label": "European Commission, The Clean Industrial Deal: A joint roadmap for competitiveness and decarbonisation, COM(2025) 85 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0085",
+          "date": "2025-02-26",
+          "locator": "Section 3 (lead markets), PDF p. 9"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Clean Industrial Deal COM(2025) 85"
+      },
+      {
+        "claim": "ESABCC recommends exploring standards and public procurement alongside price signals.",
+        "quote": "it would be prudent to explore other policy measures to support the demand management and efficiency of materials, such as through spatial planning (see also Section 7.5), standards or public procurement.",
+        "source": {
+          "label": "ESABCC, Towards EU climate neutrality: progress, policy gaps and opportunities (Assessment Report 2024); text as retrieved by the r2-clash-industry agent and copied here",
+          "url": "https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities",
+          "date": "2024-01-18",
+          "locator": "Chapter 5, Recommendation I2, PDF p. 82"
+        },
+        "confidence": "verified",
+        "who": "ESABCC (Assessment Report 2024, Recommendation I2)"
+      }
+    ],
+    "esabccRecIds": [
+      "i2-carbon-leakage-alternatives"
+    ],
+    "tradeoffs": "Fiscal: low-carbon criteria raise the cost of public works, and the premium falls on public budgets and, through private criteria, on consumers. Climate integrity: a label is only as good as its method; a scale that rewards relative improvement or scrap use without guarding against reshuffling of low-carbon output between customers can certify little real abatement, so the method must be tied to verified ETS and CBAM data as the Commission proposes. Trade and single market: if criteria are combined with European-preference rules they may be challenged by trading partners and raise prices; if they are national they fragment the market. Volumes from public procurement alone are limited, which is why Draghi points to downstream private lead markets. Status of the Industrial Decarbonisation Accelerator Act and of the steel label was not verified in this pass.",
+    "confidence": "verified"
+  },
+  {
+    "id": "shift-taxes-levies-off-electricity",
+    "title": "Adopt the Energy Taxation Directive recast and cut electricity taxes and non-energy levies so electricity is taxed below fossil fuels",
+    "lever": "pricing",
+    "addresses": [
+      "etd-revision-blocked",
+      "ets1-electricity-price-pass-through"
+    ],
+    "pillars": [
+      "energy",
+      "regulation",
+      "single-market"
+    ],
+    "recommendation": "Conclude the 2021 Energy Taxation Directive recast in Council, with fossil fuels in the highest band and electricity in the lowest. Pending unanimity, issue and follow up the Commission recommendation announced in the Clean Industrial Deal and the Affordable Energy Action Plan, so that Member States lower electricity excise towards the EUR 0.5/MWh business minimum, remove non-energy levies from bills and move levies that finance energy policy to the general budget, financed where possible by removing fossil-fuel tax exemptions. If unanimity fails, use enhanced cooperation among willing Member States, as Draghi suggests.",
+    "rationale": "Taxes and levies, not only the ETS, make electricity expensive relative to gas, which slows the electrification that both cuts emissions and reduces fossil-import exposure. Rebalancing taxes offsets part of the ETS1 pass-through into power prices without weakening the carbon price itself, and aligns the implicit carbon price across fuels.",
+    "proposedBy": [
+      {
+        "claim": "The Commission asks Member States to conclude the ETD and to lower electricity taxation and remove unrelated levies.",
+        "quote": "Member States should also lower taxation levels on electricity and eliminate levies that finance policies unrelated to energy.",
+        "source": {
+          "label": "European Commission, The Clean Industrial Deal: A joint roadmap for competitiveness and decarbonisation, COM(2025) 85 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0085",
+          "date": "2025-02-26",
+          "locator": "Section 2 (affordable energy), PDF p. 5"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Clean Industrial Deal COM(2025) 85"
+      },
+      {
+        "claim": "The Action Plan lists the specific options for lowering electricity taxes and levies.",
+        "quote": "(iii) eliminate levies that are not energy-related;29 and (iv) shift levies that finance energy policies to the general budget.",
+        "source": {
+          "label": "European Commission, Action Plan for Affordable Energy, COM(2025) 79 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0079",
+          "date": "2025-02-26",
+          "locator": "Section 2.1(b) Taxes and levies, action box, PDF p. 9"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Action Plan for Affordable Energy COM(2025) 79"
+      },
+      {
+        "claim": "The Commission states that current electricity taxation slows electrification.",
+        "quote": "High taxes on electricity increase bills and the current structure of taxation does not disincentivise the use of fossil fuels over the use of electricity, therefore slowing down electrification and demand for cheap homegrown electricity.",
+        "source": {
+          "label": "European Commission, Action Plan for Affordable Energy, COM(2025) 79 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0079",
+          "date": "2025-02-26",
+          "locator": "Section 2.1(b) Taxes and levies, PDF p. 8"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Action Plan for Affordable Energy COM(2025) 79"
+      },
+      {
+        "claim": "Draghi proposes a common maximum level of surcharges, via a subset of Member States if unanimity fails.",
+        "quote": "Propose a common maximum level of surcharges (including the different taxes, levies and network charges) across the EU. Legislative reform in this area is subject to unanimity, but cooperation among a sub-set of Member States or guidance on energy taxation may also be considered.",
+        "source": {
+          "label": "Draghi report, The future of European competitiveness, Part B: In-depth analysis and recommendations (September 2024)",
+          "url": "https://commission.europa.eu/document/download/ec1409c1-d4b4-4882-8bdd-3519f86bbb92_en?filename=The%20future%20of%20European%20competitiveness_%20In-depth%20analysis%20and%20recommendations_0.pdf",
+          "date": "2024-09-09",
+          "locator": "Section 1, Chapter 1 (energy), horizontal proposal 1, PDF p. 38"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (Part B)"
+      },
+      {
+        "claim": "The 2026 Electrification Action Plan proposal aims to ensure electricity is not taxed more heavily than gas.",
+        "quote": "The proposal also seeks to make sure that electricity is not taxed more heavily than gas.",
+        "source": {
+          "label": "European Commission press release IP/26/1596 (Electrification Action Plan and ETS review)",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1596",
+          "date": "2026-07-17",
+          "locator": "Section: The Electrification Action Plan"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Electrification Action Plan (IP/26/1596)"
+      },
+      {
+        "claim": "The ETD recast would tax fossil fuels highest and electricity lowest.",
+        "quote": "Conventional fossil fuels, such as gas oil and petrol will be taxed at the highest rate and electricity at the lowest rate.",
+        "source": {
+          "label": "European Parliament Legislative Train, Revision of the Energy Taxation Directive (information updated 20/11/2026)",
+          "url": "https://www.europarl.europa.eu/legislative-train/theme-a-european-green-deal/file-revision-of-the-energy-taxation-directive",
+          "date": "2026-11-20",
+          "locator": "Narrative, main changes"
+        },
+        "confidence": "verified",
+        "who": "European Parliament (Legislative Train summary of the ETD recast)"
+      },
+      {
+        "claim": "ESABCC recommends adopting the ETD reform and aligning taxation with emission reduction.",
+        "quote": "Recommendation C5. The EU should adopt the proposed reform of the ETD and consider further options for aligning taxation and incentives to reduce emissions.",
+        "source": {
+          "label": "ESABCC, Towards EU climate neutrality: progress, policy gaps and opportunities (Assessment Report 2024); text as retrieved by the r2-clash-industry agent and copied here",
+          "url": "https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities",
+          "date": "2024-01-18",
+          "locator": "Chapter 10, Recommendation C5, PDF p. 212"
+        },
+        "confidence": "verified",
+        "who": "ESABCC (Assessment Report 2024, Recommendation C5)"
+      }
+    ],
+    "esabccRecIds": [
+      "c5-adopt-etd-reform",
+      "kr2-adopt-pending-greendeal",
+      "b3-heat-pumps-district-heating"
+    ],
+    "tradeoffs": "Fiscal: lower electricity taxes and moving levies to the general budget cost public revenue; the Commission itself says such support should be targeted to minimise fiscal costs (COM(2025) 79, PDF p. 9). Political: the ETD needs unanimity and has been blocked, with some ministers citing competitiveness (EP Legislative Train). Climate integrity: cutting electricity taxes without raising fossil-fuel taxation narrows the price gap but does not add a carbon signal, and blanket cuts also subsidise electricity use that could be saved; ESABCC goes further and suggests taxing electricity by its carbon content (PDF p. 212). Distribution: flat cuts benefit large consumers most; ending fossil exemptions raises costs for some users, including commercial transport and heating, which needs targeted compensation.",
+    "confidence": "verified"
+  },
+  {
+    "id": "harmonised-conditional-indirect-cost-compensation",
+    "title": "Give indirect-cost compensation an EU-funded harmonised floor, conditioned on efficiency and decarbonisation investment",
+    "lever": "governance",
+    "addresses": [
+      "indirect-cost-compensation-uneven",
+      "ets1-electricity-price-pass-through",
+      "cisaf-state-aid-fiscal-asymmetry"
+    ],
+    "pillars": [
+      "energy",
+      "single-market"
+    ],
+    "recommendation": "In the ETS review, create the harmonised indirect-cost-compensation fund that the impact assessment assessed as option ICC2 (about 5 % of auction revenue), paying a common minimum compensation to eligible electro-intensive installations wherever they are located, with national State aid allowed on top within the Guidelines. Keep the electricity-efficiency benchmarks of the amended Guidelines and add a CISAF-style condition that a share of the aid be reinvested in electrification, flexibility or clean power contracts. Pay the compensation on the basis of emission factors that reflect the falling carbon content of the regional power mix.",
+    "rationale": "Compensation offsets the carbon cost passed through electricity prices, which is the main ETS1 channel to industry, while leaving the carbon price intact for power generators. An EU floor removes the advantage that firms in fiscally strong Member States enjoy, and efficiency and reinvestment conditions keep the incentive to electrify and decarbonise.",
+    "proposedBy": [
+      {
+        "claim": "The impact assessment designed an EU-level harmonised compensation fund to reduce single-market distortion. It did not choose it as the preferred option.",
+        "quote": "on a harmonised basis in order to reduce distortion of the single market and provide a level playing field for industry.",
+        "source": {
+          "label": "European Commission, SWD(2026) 616, impact assessment accompanying the ETS review, Part 1 (main report)",
+          "url": "http://publications.europa.eu/resource/cellar/8230d7bd-8413-11f1-bf5e-01aa75ed71a1.0001.02/DOC_1",
+          "date": "2026-07-17",
+          "locator": "Section 5 (policy options), PDF p. 44 (printed p. 39)"
+        },
+        "confidence": "verified",
+        "who": "European Commission (ETS review impact assessment, option ICC2)"
+      },
+      {
+        "claim": "The suggested size of the fund is 5 % of auction revenue.",
+        "quote": "In option ICC2, it is suggested to limit the ICC fund to 5% of total auction revenues",
+        "source": {
+          "label": "European Commission, SWD(2026) 616, impact assessment, Part 4 (Annex 12: carbon leakage)",
+          "url": "http://publications.europa.eu/resource/cellar/8230d7bd-8413-11f1-bf5e-01aa75ed71a1.0001.02/DOC_4",
+          "date": "2026-07-17",
+          "locator": "Annex 12, PDF p. 33 (printed p. 32)"
+        },
+        "confidence": "verified",
+        "who": "European Commission (ETS review impact assessment, Annex 12)"
+      },
+      {
+        "claim": "Draghi asks for EU-harmonised conditions for price relief to avoid relocation driven by unequal national spending capacity.",
+        "quote": "Conditions for such price relief have to be harmonised at the EU level to ensure a level playing field between Member States (avoiding relocation due to the uneven spending capacity of Member States or an unclear approach to what is allowed under State aid guidelines).",
+        "source": {
+          "label": "Draghi report, The future of European competitiveness, Part B: In-depth analysis and recommendations (September 2024)",
+          "url": "https://commission.europa.eu/document/download/ec1409c1-d4b4-4882-8bdd-3519f86bbb92_en?filename=The%20future%20of%20European%20competitiveness_%20In-depth%20analysis%20and%20recommendations_0.pdf",
+          "date": "2024-09-09",
+          "locator": "Section 1, Chapter 1 (energy), horizontal proposal 2, PDF p. 39"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (Part B)"
+      },
+      {
+        "claim": "Draghi asks that relief preserve efficiency incentives.",
+        "quote": "Price relief should be designed to preserve incentives for the necessary flexibility of industrial demand and energy efficiency investments.",
+        "source": {
+          "label": "Draghi report, The future of European competitiveness, Part B: In-depth analysis and recommendations (September 2024)",
+          "url": "https://commission.europa.eu/document/download/ec1409c1-d4b4-4882-8bdd-3519f86bbb92_en?filename=The%20future%20of%20European%20competitiveness_%20In-depth%20analysis%20and%20recommendations_0.pdf",
+          "date": "2024-09-09",
+          "locator": "Section 1, Chapter 1 (energy), horizontal proposal 2, PDF p. 39"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (Part B)"
+      },
+      {
+        "claim": "The Guidelines limit aid to efficient processes through an electricity-consumption efficiency benchmark.",
+        "quote": "The electricity consumption efficiency benchmark ensures that support to inefficient production processes remains limited",
+        "source": {
+          "label": "Commission Communication C/2026/196 amending the ETS State aid Guidelines (indirect cost compensation), OJ C 5.1.2026 (CELEX 52026XC00196)",
+          "url": "https://publications.europa.eu/resource/celex/52026XC00196",
+          "date": "2026-01-05",
+          "locator": "Amended point (27) of the Guidelines"
+        },
+        "confidence": "verified",
+        "who": "European Commission (amended ETS State aid Guidelines C/2026/196)"
+      },
+      {
+        "claim": "CISAF already conditions electricity price relief on reinvestment of half of the aid.",
+        "quote": "Beneficiaries of aid must be required to allocate at least 50 % of the aid amount under this measure to such investments in new or modernised assets.",
+        "source": {
+          "label": "Commission Communication C/2025/3602, Clean Industrial Deal State Aid Framework (CISAF), OJ C 4.7.2025 (CELEX 52025XC03602)",
+          "url": "https://publications.europa.eu/resource/celex/52025XC03602",
+          "date": "2025-07-04",
+          "locator": "Section 4.5, point (121)"
+        },
+        "confidence": "verified",
+        "who": "European Commission (CISAF, temporary electricity price relief)"
+      }
+    ],
+    "esabccRecIds": [],
+    "tradeoffs": "The Commission did not prefer this option: its preferred package continues to encourage compensation via national State aid while calling for it to contribute to decarbonisation (SWD(2026) 616 Part 1, PDF p. 103). The case for harmonisation is weaker than it looks: Annex 12 finds that, in general, Member States that do not currently compensate have little need to do so (Part 4, PDF p. 33), although it lists Spain, Austria, Italy, Romania, Slovakia and Portugal as paying little relative to indirect emissions. Fiscal: 5 % of auction revenue is diverted from decarbonisation spending, and Bruegel criticises the use of revenue derogations to compensate carbon-intensive industry for indirect costs (Bruegel, p. 6). Climate integrity: compensation lowers the effective carbon cost of electricity for recipients; ESABCC's energy-crisis advice (energy-crisis-2023-root-causes) warns against subsidising prices rather than tackling root causes, so no ESABCC recommendation is mapped as support. Compensation addresses only the carbon share of power prices (Part 4, PDF p. 52), not network charges or gas-driven prices. Administrative burden rises where firms receive both EU and national support (Part 4).",
+    "confidence": "verified"
+  },
+  {
+    "id": "eu-level-funding-to-curb-state-aid-fragmentation",
+    "title": "Back CISAF with EU-level funding and auctions-as-a-service so decarbonisation support does not depend on national fiscal space",
+    "lever": "governance",
+    "addresses": [
+      "cisaf-state-aid-fiscal-asymmetry",
+      "industrial-decarbonisation-bank-ets-revenue"
+    ],
+    "pillars": [
+      "single-market",
+      "investment",
+      "cleantech"
+    ],
+    "recommendation": "In the 2028–2034 MFF, give the European Competitiveness Fund's clean-transition window enough volume to co-fund the Industrial Decarbonisation Bank, and require that national top-ups to EU auctions (auctions-as-a-service) be open to the EU ranking rather than ring-fenced for domestic sites where possible. Tie the CISAF approvals for industrial decarbonisation aid to these common instruments, and report national aid against a single-market distortion indicator in the State Aid Scoreboard. Consider, as ESABCC suggests, a structural common fiscal capacity to finance it.",
+    "rationale": "When support depends on national budgets, firms in fiscally strong Member States decarbonise with more help, which distorts the single market and leaves climate investment hostage to national fiscal space. EU-level funding with common rules keeps the volume of support while selecting projects where abatement is cheapest, which serves both cohesion of the single market and cost-effective decarbonisation.",
+    "proposedBy": [
+      {
+        "claim": "Draghi argues for a more prominent EU-level component in decarbonisation funding.",
+        "quote": "There are strong arguments in favour of a more prominent EU-level component in decarbonisation funding. Competition in bidding processes requires a sufficient number of participants in the auction.",
+        "source": {
+          "label": "Draghi report, The future of European competitiveness, Part B: In-depth analysis and recommendations (September 2024)",
+          "url": "https://commission.europa.eu/document/download/ec1409c1-d4b4-4882-8bdd-3519f86bbb92_en?filename=The%20future%20of%20European%20competitiveness_%20In-depth%20analysis%20and%20recommendations_0.pdf",
+          "date": "2024-09-09",
+          "locator": "Section 1, Chapter 4, proposal 6, PDF p. 108"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (Part B)"
+      },
+      {
+        "claim": "Draghi notes that national auctions tie investment to the funding country.",
+        "quote": "Auctions at the national level tend to come with the requirement that investment be made in the respective country.",
+        "source": {
+          "label": "Draghi report, The future of European competitiveness, Part B: In-depth analysis and recommendations (September 2024)",
+          "url": "https://commission.europa.eu/document/download/ec1409c1-d4b4-4882-8bdd-3519f86bbb92_en?filename=The%20future%20of%20European%20competitiveness_%20In-depth%20analysis%20and%20recommendations_0.pdf",
+          "date": "2024-09-09",
+          "locator": "Section 1, Chapter 4, proposal 6, PDF p. 108"
+        },
+        "confidence": "verified",
+        "who": "Draghi report (Part B)"
+      },
+      {
+        "claim": "The Commission invites Member States to pool resources through auctions-as-a-service.",
+        "quote": "The Commission also invites Member States to make more use of grants- and auctions-as-a service as a proven model to pool EU and national resources in a harmonised and State aid compatible competitive selection.",
+        "source": {
+          "label": "European Commission, The Clean Industrial Deal: A joint roadmap for competitiveness and decarbonisation, COM(2025) 85 final",
+          "url": "https://publications.europa.eu/resource/celex/52025DC0085",
+          "date": "2025-02-26",
+          "locator": "Section 4 (financing), PDF p. 12"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Clean Industrial Deal COM(2025) 85"
+      },
+      {
+        "claim": "The impact assessment finds national State aid approaches inherently fragmented and limited by national fiscal constraints.",
+        "quote": "national approaches will remain inherently fragmented, lacking the ability to exploit the economies of scale and efficient allocation of resources the single EU market can provide, and will be limited by national fiscal constraints.",
+        "source": {
+          "label": "European Commission, SWD(2026) 616, impact assessment, Part 3 (Annex 9: Industrial Decarbonisation Bank)",
+          "url": "http://publications.europa.eu/resource/cellar/8230d7bd-8413-11f1-bf5e-01aa75ed71a1.0001.02/DOC_3",
+          "date": "2026-07-17",
+          "locator": "Annex 9, PDF p. 156 (printed p. 155)"
+        },
+        "confidence": "verified",
+        "who": "European Commission (ETS review impact assessment, Annex 9)"
+      },
+      {
+        "claim": "ESABCC recommends a structural common fiscal capacity to reduce single-market fragmentation.",
+        "quote": "A structural common fiscal capacity based on a common debt (see recommendation F4) would help to mitigate the risk of fragmenting the single market.",
+        "source": {
+          "label": "ESABCC, Towards EU climate neutrality: progress, policy gaps and opportunities (Assessment Report 2024); text as retrieved by the r2-clash-industry agent and copied here",
+          "url": "https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities",
+          "date": "2024-01-18",
+          "locator": "Recommendation F5, PDF p. 238"
+        },
+        "confidence": "verified",
+        "who": "ESABCC (Assessment Report 2024, Recommendation F5)"
+      }
+    ],
+    "esabccRecIds": [
+      "f5-reorient-subsidy-savings",
+      "f4-rrf-common-debt-continuation",
+      "kr11-scale-climate-investment"
+    ],
+    "tradeoffs": "Fiscal and political: common debt and a larger EU budget are contested; the impact assessment notes the European Competitiveness Fund proposes EUR 26.2 billion for clean transition and industrial decarbonisation out of EUR 234 billion, with a broader scope than the Innovation Fund and an open legislative outcome (SWD(2026) 616 Part 3, PDF p. 156). Industry (ERT, PDF p. 14) opposes centralising national ETS revenue. Distribution: least-cost EU selection concentrates projects in regions with cheap renewables and storage sites, which can conflict with cohesion goals; the ECB box shows aid is already unevenly spread, reflecting differences in fiscal capacity (ECB Economic Bulletin 4/2026), but it makes no recommendation, so it is used here as diagnosis only. Climate integrity is neutral to positive if selection is by tonnes abated.",
+    "confidence": "verified"
+  },
+  {
+    "id": "ets-investment-certainty-msr-conditional-free-allocation",
+    "title": "Protect ETS investment certainty: manage price volatility through the MSR and make any extra free allocation conditional on decarbonisation",
+    "lever": "pricing",
+    "addresses": [
+      "ets-review-2026-relief-vs-certainty",
+      "ets1-firm-performance-evidence",
+      "ets1-free-allocation-phaseout-cbam-sectors"
+    ],
+    "pillars": [
+      "investment",
+      "energy",
+      "cleantech"
+    ],
+    "recommendation": "In the 2026 ETS review, keep the post-2030 cap on a trajectory consistent with the 2040 target and handle price volatility through the reformed Market Stability Reserve (the April 2026 end of invalidation, with a buffer above 400 million allowances) rather than by repeated changes to the cap or the CBAM factor. Make every allowance of free allocation granted beyond the legislated phase-out conditional on a verified decarbonisation plan and investments, as the review proposes for part of free allocation, and publish the rules for 2031–2040 early.",
+    "rationale": "Ex-post evidence finds that the ETS so far has had negligible or positive effects on firm productivity and investment, so a predictable price is not the main competitiveness risk, while repeated loosening penalises early movers who invested on the expected price. Volatility management through a rule-based reserve and conditional relief gives incumbents breathing space without removing the signal.",
+    "proposedBy": [
+      {
+        "claim": "ESABCC calls for early clarity on post-2030 ETS design to give investment certainty, including the future design of the MSR.",
+        "quote": "Recommendation C1. Discussion on carbon pricing in the sectors covered by the EU ETS needs to begin urgently, given the need to provide certainty for long-term investments.",
+        "source": {
+          "label": "ESABCC, Towards EU climate neutrality: progress, policy gaps and opportunities (Assessment Report 2024); text as retrieved by the r2-clash-industry agent and copied here",
+          "url": "https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities",
+          "date": "2024-01-18",
+          "locator": "Chapter 10, Recommendation C1, PDF p. 208"
+        },
+        "confidence": "verified",
+        "who": "ESABCC (Assessment Report 2024, Recommendation C1)"
+      },
+      {
+        "claim": "Bruegel asks policymakers not to water down the ETS and to make free allocation conditional on decarbonisation investment.",
+        "quote": "Rather than watering down the ETS, policymakers should thus implement three conditions to encourage investment: 1) oblige companies to invest in decarbonisation initiatives to be eligible for free allocation",
+        "source": {
+          "label": "Bruegel [think tank], Mramor & Tagliapietra, Europe's emissions trading system is an ally, not an enemy, of industrial competitiveness, Analysis 03/2026",
+          "url": "https://www.bruegel.org/analysis/europes-emissions-trading-system-ally-not-enemy-industrial-competitiveness",
+          "date": "2026-01-22",
+          "locator": "p. 8"
+        },
+        "confidence": "verified",
+        "who": "Bruegel [think tank]"
+      },
+      {
+        "claim": "The Commission proposes an MSR reform for predictability and lower volatility.",
+        "quote": "The Commission also proposes a reform of the Market Stability Reserve (MSR) to further strengthen market stability and predictability for investments, maintain liquidity and reduce excessive price volatility.",
+        "source": {
+          "label": "European Commission press release IP/26/1596 (Electrification Action Plan and ETS review)",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1596",
+          "date": "2026-07-17",
+          "locator": "Section: The ETS Review"
+        },
+        "confidence": "verified",
+        "who": "European Commission (ETS review, MSR reform)"
+      },
+      {
+        "claim": "The review makes part of continued free allocation conditional on decarbonisation investment.",
+        "quote": "The proposal combines the continuation of free allocation with making a part conditional on decarbonisation investments to strike a balance between preventing carbon leakage and strengthening incentives to invest in decarbonisation measures.",
+        "source": {
+          "label": "European Commission, COM(2026) 616 final, proposal amending Directive 2003/87/EC (ETS review)",
+          "url": "http://publications.europa.eu/resource/cellar/757bd24a-8413-11f1-bf5e-01aa75ed71a1.0001.03/DOC_1",
+          "date": "2026-07-17",
+          "locator": "Explanatory memorandum, stakeholder consultation"
+        },
+        "confidence": "verified",
+        "who": "European Commission (ETS review COM(2026) 616)"
+      },
+      {
+        "claim": "Industry, while seeking a lower LRF after 2030, asks for no change before 2030 for regulatory stability.",
+        "quote": "to ensure regulatory stability, no changes to the LRF should be made during the remainder of the current trading period (i.e. until the end of 2030).",
+        "source": {
+          "label": "European Round Table for Industry (ERT) [industry association], Future of carbon pricing",
+          "url": "https://ert.eu/wp-content/uploads/2026/06/2026-05-29-ERT-Paper-Future-of-carbon-pricing.pdf",
+          "date": "2026-05-29",
+          "locator": "Section on the cap trajectory, PDF p. 8"
+        },
+        "confidence": "verified",
+        "who": "European Round Table for Industry (ERT) [industry association]"
+      }
+    ],
+    "esabccRecIds": [
+      "c1-ets-cap-to-zero",
+      "kr7-ets-fit-for-net-zero",
+      "c2-free-allocation-alternatives"
+    ],
+    "tradeoffs": "This option is partly in tension with the Commission's own relief package (a lower post-2030 linear reduction factor, international credits and slower CBAM phase-out), which many stakeholders back to contain prices (COM(2026) 616, consultation section). A firmer cap means a higher expected carbon price, which feeds into electricity prices for industry and households unless solutions 5 and 6 offset it. A reserve that releases allowances to cap prices adds supply and can weaken cap integrity if its triggers are loose. Conditionality adds administrative work for operators and authorities. Evidence limits: the evaluation finds no large-scale systematic investment leakage so far (SWD(2026) 616 Part 5, PDF p. 144), but also reports small but increasingly significant evidence of carbon leakage in recent analyses, so past results do not guarantee future ones at higher prices.",
+    "confidence": "verified"
+  },
+  {
+    "id": "ets2-revenue-social-climate-fund-affordability",
+    "title": "Start ETS2 in 2028 with its price safeguards and front-load Social Climate Fund investment for vulnerable households and micro-enterprises",
+    "lever": "finance",
+    "addresses": [
+      "ets2-start-and-price-effects"
+    ],
+    "pillars": [
+      "energy",
+      "single-market"
+    ],
+    "recommendation": "Keep the 2028 start of ETS2 and its price-stability mechanisms (frontloaded auctions, the dedicated reserve and the release of extra allowances at about EUR 45/t in 2020 prices) rather than postponing again. Front-load Social Climate Fund disbursement under Regulation (EU) 2023/955 so that investment in heat pumps, renovation and clean mobility for vulnerable households and micro-enterprises starts before the price arrives, with temporary direct income support within the 37.5 % ceiling. Direct the large ETS2 revenue retained by Member States to the same targets.",
+    "rationale": "ETS2 replaces divergent national carbon prices with one EU price and, over time, shields the economy from fossil-price shocks, while its revenue is large enough to offset the regressive effects if it is targeted. Investment support that arrives before the price lowers the cost of compliance for households and small firms and so protects political acceptance, which is the main risk to the instrument.",
+    "proposedBy": [
+      {
+        "claim": "The Fund is designed to support vulnerable households, micro-enterprises and transport users with temporary income support and investment.",
+        "quote": "The specific objectives of the Fund shall be to support vulnerable households, vulnerable micro-enterprises and vulnerable transport users, through temporary direct income support and through measures and investments intended to increase the energy efficiency of buildings",
+        "source": {
+          "label": "Regulation (EU) 2023/955 establishing a Social Climate Fund, as adopted (CELEX 32023R0955; original act, no consolidated version located on Cellar)",
+          "url": "https://publications.europa.eu/resource/celex/32023R0955",
+          "date": "2023-05-10",
+          "locator": "Article 3(2) (original act, pre-consolidation)"
+        },
+        "confidence": "verified",
+        "who": "EU co-legislators (Social Climate Fund Regulation (EU) 2023/955)"
+      },
+      {
+        "claim": "DG ECFIN finds ETS2 revenue sufficient to fully compensate regressive impacts.",
+        "quote": "The additional revenues generated by ETS2 should be sufficient to fully compensate regressive impacts.",
+        "source": {
+          "label": "European Commission DG ECFIN, Trends in carbon intensity and the macroeconomic role of the EU Emissions Trading System (Special Issue, Autumn 2025 Economic Forecast)",
+          "url": "https://economy-finance.ec.europa.eu/trends-carbon-intensity-and-macroeconomic-role-eu-emissions-trading-system_en",
+          "date": "2025-11-17",
+          "locator": "Section on distributional effects"
+        },
+        "confidence": "verified",
+        "who": "European Commission DG ECFIN"
+      },
+      {
+        "claim": "DG ECFIN describes the ETS2 safeguards against excessive prices.",
+        "quote": "additional allowances will be released from the reserve when the ETS2 carbon price reaches EUR 45 per ton CO 2 in 2020 prices",
+        "source": {
+          "label": "European Commission DG ECFIN, Trends in carbon intensity and the macroeconomic role of the EU Emissions Trading System (Special Issue, Autumn 2025 Economic Forecast)",
+          "url": "https://economy-finance.ec.europa.eu/trends-carbon-intensity-and-macroeconomic-role-eu-emissions-trading-system_en",
+          "date": "2025-11-17",
+          "locator": "Section on ETS2 price-stability design"
+        },
+        "confidence": "verified",
+        "who": "European Commission DG ECFIN"
+      },
+      {
+        "claim": "The Commission names the Social Climate Fund as a tool to lower upfront costs of electrification.",
+        "quote": "ETS financial instruments, including the Social Climate Fund and the Industrial Decarbonisation Bank",
+        "source": {
+          "label": "European Commission press release IP/26/1596 (Electrification Action Plan and ETS review)",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1596",
+          "date": "2026-07-17",
+          "locator": "Section: The Electrification Action Plan"
+        },
+        "confidence": "verified",
+        "who": "European Commission, Electrification Action Plan (IP/26/1596)"
+      },
+      {
+        "claim": "ESABCC recommends adequately targeting and resourcing the Social Climate Fund.",
+        "quote": "the measures compensating for regressive impacts of climate policy instruments, such as the Social Climate Fund and Just Transition Fund, should be adequately targeted and resourced",
+        "source": {
+          "label": "ESABCC, Towards EU climate neutrality: progress, policy gaps and opportunities (Assessment Report 2024); text as retrieved by the r2-clash-industry agent and copied here",
+          "url": "https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities",
+          "date": "2024-01-18",
+          "locator": "Recommendation W3 (summary at the start of Chapter 11), PDF p. 229"
+        },
+        "confidence": "verified",
+        "who": "ESABCC (Assessment Report 2024, Recommendation W3)"
+      }
+    ],
+    "esabccRecIds": [
+      "w3-social-climate-synergies",
+      "c3-ets2-post-2030-reform",
+      "b1-ets2-epbd-implementation"
+    ],
+    "tradeoffs": "Distribution: the price effect is most significant for the two lowest income deciles (DG ECFIN), and the Social Climate Fund (EUR 65 billion over 2026–2032 according to DG ECFIN) is a fraction of total ETS2 revenue, so compensation depends on how Member States use their retained share. Income support is capped at 37.5 % of each Social Climate Plan (Regulation (EU) 2023/955, Art. 8(2)), so investment must carry most of the relief. Climate integrity: the price-release mechanism caps the signal in the early years, and the one-year postponement to 2028 already delays the incentive; German industry (BDI, via Clean Energy Wire) says the delay prolongs disadvantages for smaller firms already under a national price. Fiscal: front-loading needs bridging finance if revenue only arrives from 2028. Whether the Social Climate Fund start date moved with the ETS2 postponement was not verified.",
+    "confidence": "verified"
+  }
+];
