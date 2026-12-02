@@ -12,12 +12,6 @@ SD = json.load(open('sector_dump.json')); NEW = json.load(open('new_sector.json'
 ROWS = SD['rows'] + NEW; WW = SD['WW']
 # REMIND-EU runs on a gross basis for industry: the removals the model books to industry (BECCS, CCS on synthetic fuels,
 # carbon stored in plastics) are added back, see remind_gross.py. Other models already report industry gross.
-# Member States' projections (WEM/WAM) report 1.A.2 as one category; the figure's industry scope excludes mining, construction
-# and off-road machinery (1.A.2.g.iii, v, vii). APPROXIMATION: scale WEM/WAM by the 2024 inventory ratio of the two scopes.
-_E = json.load(open('decomp_data/emis_eurostat.json')); _G = json.load(open('decomp_data/crt_1A2g_subcategories.json'))
-_full = sum(_E[c]['2024'] for c in ('CRF1A2', 'CRF2A', 'CRF2B', 'CRF2C', 'CRF2E', 'CRF2H'))
-WWSCALE = (_full - sum(_G[c]['2024'] for c in ('1.A.2.g.iii.', '1.A.2.g.v.', '1.A.2.g.vii.'))) / _full   # 527.5 / 545.5 = 0.967
-for _sc in ('WEM', 'WAM'): WW[_sc]['industry'] = {y: v * WWSCALE for y, v in WW[_sc]['industry'].items()}
 GROSS = json.load(open('remind_gross.json'))['rows']
 for r in ROWS:
     g = GROSS.get(str(r['id']))
@@ -25,6 +19,14 @@ for r in ROWS:
         for y, a_ in g['add_back'].items():
             if r.get(f'industry_{y}') is not None: r[f'industry_{y}'] += a_
 HISTS = {'industry': {int(k): v['industry'] for k, v in SD['H'].items()}, 'total': {int(k): v for k, v in SD['HN'].items() if int(k) >= 2005}}
+# Member States' projections (WEM/WAM) harmonised to the 2024 inventory, as the pathways are to their base year:
+# value(y) x inventory(2024) / projection(2024). This covers both the scope difference (the projections report all of 1.A.2,
+# the figure excludes mining, construction and off-road machinery, 18 Mt in 2024) and the projections' older starting data
+# (submitted March 2025, so 2024 is a projected year for most Member States).
+WWHARM = {}
+for _sc in ('WEM', 'WAM'):
+    WWHARM[_sc] = HISTS['industry'][2024] / WW[_sc]['industry']['2024']   # WEM 527.5 / 575.6 = 0.916; WAM 527.5 / 572.2 = 0.922
+    WW[_sc]['industry'] = {y: v * WWHARM[_sc] for y, v in WW[_sc]['industry'].items()}
 YL = {'industry': (-80, 950), 'total': (-450, 4300)}; UNIT = 'Mt CO₂e'
 INK = '#2c2d2d'; TRC = '#f59e2d'; GREY = '#5a5a5a'; ETSC = '#1f4e79'   # ETS cap lines: dark blue, three dash styles
 # neutral set names (reviewer comment of 2 Dec 2026: avoid implying legal compliance); in the dots/lines variants the red set
@@ -98,7 +100,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None):
             ys = list(range(2030, 2051)); ax.plot(ys, [EC[k][str(y)] for y in ys], color=ETSC, lw=1.3, ls=ls, zorder=3)
         ax.text(2024.6, 20, 'Industry part of\nthe ETS cap\n(ETS installations\nonly: about 55–75%\nof the industry\nemissions shown)', fontsize=6.0, color=ETSC, va='bottom', ha='left', linespacing=1.05)
     for sc, ls in (('WEM', (0, (5, 3))), ('WAM', (0, (1.5, 2)))):
-        ys = [2024, 2030, 2040, 2050]; ax.plot(ys, [WW[sc][sk][str(y)] for y in ys], color=GREY, lw=1.2, ls=ls, zorder=2)
+        ys = [2024, 2030, 2040, 2050]; ax.plot(ys, [WW[sc][sk][str(y)] for y in ys], color=GREY, lw=1.2, ls=ls, zorder=3.6)
     th = np.array([2005, 2024]); ax.plot(th, TR['slope'] * th + TR['intercept'], color=TRC, lw=1.1, ls=(0, (3, 2)), zorder=4)   # fit over the inventory years
     ty = np.array([2024, 2050]); ax.plot(ty, TR['slope'] * ty + TR['intercept'], color=TRC, lw=1.4, zorder=2)                     # extrapolation
     # second trend: interpolation between the first and last inventory years (2005, 2024), i.e. the average annual pace, extended to 2050
