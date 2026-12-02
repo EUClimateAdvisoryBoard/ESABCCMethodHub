@@ -1,84 +1,63 @@
 {
-  "date": "2026-12-01",
-  "generatedAt": "2026-12-01T07:35:25.531Z",
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-02T08:34:45.720Z",
   "title": "EU Climate & Energy Daily Briefing",
-  "subtitle": "Tuesday, 1 December 2026 — Key developments from the last 24 hours",
+  "subtitle": "Wednesday, 2 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Highlights - Exchange of views with the Commission : Outcome of the UN Biodiversity Conference - Committee on the Environment, Public Health and Food Safety",
-      "summary": "&lt;div style=\"float:left; margin:0px 5px 0px 0px;\"&gt;&lt;img src=\"https://www.europarl.europa.eu/resources/library/images/20261124PHT49068/20261124PHT49068-ms.jpeg\" width=\"180\" alt=\"Blue butterfly on a plant surrounded by greenery\" title=\"Polyommatus butterfly, symbol of Yerevan CBD COP 17 © Abode Stock\"/&gt;&lt;/div&gt;&lt;div&gt;On 1 December 2026, ENVI Members will exchange views with the Commission on the outcomes of CBD COP17, held in Yerevan, Armenia (9 October - 31 October 2026), attend",
-      "tag": "EU POLICY",
-      "color": "#007B6C"
-    },
-    {
-      "headline": "US energy projects are getting dirtier as House considers fast-track approvals",
-      "summary": "&lt;p&gt;Bulk of projects awaiting grid connection are battery and solar – but planet-heating gas shows biggest recent growth&lt;/p&gt;&lt;p&gt;The largest rollback of US environmental laws in a generation will, proponents argue, unleash a barrage of new clean power that has been stuck in regulatory delays. But recently the mix of upcoming energy projects has changed – by getting dirtier and worse for the environment.&lt;/p&gt;&lt;p&gt;A contentious permitting bill, already passed by the US Sena",
+      "headline": "US green energy booms, defying Trump rollbacks",
+      "summary": "Despite the Trump administration&#039;s efforts to wind back solar and wind energy, an oil crisis and rush to cash in on tax credits have helped renewables outpace fossil fuels — for now.",
       "tag": "ENERGY",
       "color": "#E87722"
     },
     {
-      "headline": "Q&#038;A: What does right-wing victory in Spain mean for climate and energy?",
-      "summary": "After a snap election in Spain, the centre-left government of prime minister Pedro Sánchez is set to be replaced by&#8230; The post Q&amp;A: What does right-wing victory in Spain mean for climate and energy? appeared first on Carbon Brief.",
+      "headline": "AMENDMENTS 4 - 32 - Draft opinion amending Regulations (EU) No 1380/2013, (EU) No 1308/2013, (EU) 2023/1115 and (EU) 2024/1348 of the European Parliament and of the Council, and Council Regulation (EU) 2023/2720 as regards adaptation of certain requirements and reduction of administrative burden in the Union outermost regions - PE798.503v01-00",
+      "summary": "AMENDMENTS 4 - 32 - Draft opinion amending Regulations (EU) No 1380/2013, (EU) No 1308/2013, (EU) 2023/1115 and (EU) 2024/1348 of the European Parliament and of the Council, and Council Regulation (EU) 2023/2720 as regards adaptation of certain requirements and reduction of administrative burden in the Union outermost regions&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Stefan Köhler&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/pr",
       "tag": "CLIMATE",
       "color": "#2E8B57"
-    },
-    {
-      "headline": "Nvidia-backed UK quantum start-up Riverlane valued at $1.2 billion after fund raising - Reuters",
-      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMixgFBVV95cUxNcFVmTDl6R2Y3MXN3ajJpd2VidXd1T0dZTEpHZW9wSUI3ZlFRc3Atb1R0dmtneEVuRzRJa01mbUU1VjVDbURZaml1SXd2R2lKN3NfSU5Sb0ppOXNGX1JFZTdqTG5vSW9FYVRnQlBENjQ2TWd0TGY5cW9xaGpod2ZmY1JKUlhwZVFWZXNhZFVMZ1JsNHV6MnduUHdqV2Jxal9tRnE4ZlZtR3lkTHBKdkRyOXVvd295SGpuYmRBeUhPZTY3UXhKWGc?oc=5\" target=\"_blank\"&gt;Nvidia-backed UK quantum start-up Riverlane valued at $1.2 billion after fund raising&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;",
-      "tag": "FINANCE",
-      "color": "#7C3AED"
     }
   ],
   "sections": [
     {
       "id": "eu_policy",
       "title": "EU Policy & Legislation",
-      "items": [
-        {
-          "title": "Highlights - Exchange of views with the Commission : Outcome of the UN Biodiversity Conference - Committee on the Environment, Public Health and Food Safety",
-          "link": "https://www.europarl.europa.eu/committees/en/product/product-details/20261124CAN79952",
-          "source": "EU Parliament ENVI Committee",
-          "description": "&lt;div style=\"float:left; margin:0px 5px 0px 0px;\"&gt;&lt;img src=\"https://www.europarl.europa.eu/resources/library/images/20261124PHT49068/20261124PHT49068-ms.jpeg\" width=\"180\" alt=\"Blue butterfly on a plant surrounded by greenery\" title=\"Polyommatus butterfly, symbol of Yerevan CBD COP 17 © Abode Stock\"/&gt;&lt;/div&gt;&lt;div&gt;On 1 December 2026, ENVI Members will exchange views with the Commission on the outcomes of CBD COP17, held in Yerevan, Armenia (9 October - 31 October 2026), attend",
-          "published": "2026-11-30T13:15:05.000Z",
-          "score": 27
-        }
-      ]
+      "items": []
     },
     {
       "id": "energy",
       "title": "Energy Transition",
       "items": [
         {
-          "title": "US energy projects are getting dirtier as House considers fast-track approvals",
-          "link": "https://www.theguardian.com/us-news/2026/nov/30/affordable-energy-projects-environment-gas-datacenters",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Bulk of projects awaiting grid connection are battery and solar – but planet-heating gas shows biggest recent growth&lt;/p&gt;&lt;p&gt;The largest rollback of US environmental laws in a generation will, proponents argue, unleash a barrage of new clean power that has been stuck in regulatory delays. But recently the mix of upcoming energy projects has changed – by getting dirtier and worse for the environment.&lt;/p&gt;&lt;p&gt;A contentious permitting bill, already passed by the US Sena",
-          "published": "2026-11-30T17:00:01.000Z",
+          "title": "US green energy booms, defying Trump rollbacks",
+          "link": "https://www.dw.com/en/us-green-energy-booms-defying-trump-rollbacks/a-79998622?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Despite the Trump administration&#039;s efforts to wind back solar and wind energy, an oil crisis and rush to cash in on tax credits have helped renewables outpace fossil fuels — for now.",
+          "published": "2026-12-01T10:41:00.000Z",
           "score": 7
         },
         {
-          "title": "Japan's 57 firms form alliance to build nuclear fusion reactor by 2030s - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZHlIUHBpNjlTU2Y3NkVMTlc1R0NkbUR1Q014ZjhHRkxWMThCYzB5Y2J1elpfbFNxM2d2T3NVNWpLdjBlXy1fTXFCT1c0aXNmazhEODBUMkNLaEY3S0QybHpRZXV3TkxQR2NmbjNhUDlLb3ExYlMta2J2LWw2LXV4TnN0bUtiQ2pRWFpzaGdkeHN6enpNQzFtcy1RN3JmaXdoakhPamxJYVJ6V2pSR2Qwb0RweVFtQXFKYnZN?oc=5",
+          "title": "US LNG investor MidOcean spends almost $3 bln in Santos share buying - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONFNYRU1QXzd2TDV1bGZBclpLWEdTQU5vSV9hdDhrOEM3ZU9xV0Z6eGJGQjItSm0tWEpYMVZiR3BvVk9rT0RCLTlIQTRfdzBsUnZmSHdmYUhEeDBlQjR3cmlVWWo1cnI5ZERHMTFZLXVHSTBnLVZHRG0wX09Ha3otMEdSNl9zSlBmR0RuM2lvbDRXenRrUXZSd1JuZVJvMkUwMWtuUkdUc0N3bkFtUGEydA?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZHlIUHBpNjlTU2Y3NkVMTlc1R0NkbUR1Q014ZjhHRkxWMThCYzB5Y2J1elpfbFNxM2d2T3NVNWpLdjBlXy1fTXFCT1c0aXNmazhEODBUMkNLaEY3S0QybHpRZXV3TkxQR2NmbjNhUDlLb3ExYlMta2J2LWw2LXV4TnN0bUtiQ2pRWFpzaGdkeHN6enpNQzFtcy1RN3JmaXdoakhPamxJYVJ6V2pSR2Qwb0RweVFtQXFKYnZN?oc=5\" target=\"_blank\"&gt;Japan's 57 firms form alliance to build nuclear fusion reactor by 2030s&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-11-30T11:00:18.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxONFNYRU1QXzd2TDV1bGZBclpLWEdTQU5vSV9hdDhrOEM3ZU9xV0Z6eGJGQjItSm0tWEpYMVZiR3BvVk9rT0RCLTlIQTRfdzBsUnZmSHdmYUhEeDBlQjR3cmlVWWo1cnI5ZERHMTFZLXVHSTBnLVZHRG0wX09Ha3otMEdSNl9zSlBmR0RuM2lvbDRXenRrUXZSd1JuZVJvMkUwMWtuUkdUc0N3bkFtUGEydA?oc=5\" target=\"_blank\"&gt;US LNG investor MidOcean spends almost $3 bln in Santos share buying&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-01T22:42:00.000Z",
           "score": 7
         },
         {
-          "title": "Denmark's CIP agrees $990 million Mexico solar financing deal - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWXBhLXRza1lQaUNDR3J1QWgwTzRYU0tmOWF2aVlUUldvWXVTYlpfMy1DX3FzQXpxSHJaRjNNWjhDcEt5YW1ET0JpUlhDbkp6bEVidlNuMmRNelpQbW4zQ0hoazhKRE8yR2NxODlmRU5IX1FmZ3BxcE1ocjI5MURkS0NHTlFmdXlXdmRUWFlvY1pwWTV3TnNzUWM1Q0lsQmdQMFB2V1RHeDRUMXc3V1Jxbg?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxOWXBhLXRza1lQaUNDR3J1QWgwTzRYU0tmOWF2aVlUUldvWXVTYlpfMy1DX3FzQXpxSHJaRjNNWjhDcEt5YW1ET0JpUlhDbkp6bEVidlNuMmRNelpQbW4zQ0hoazhKRE8yR2NxODlmRU5IX1FmZ3BxcE1ocjI5MURkS0NHTlFmdXlXdmRUWFlvY1pwWTV3TnNzUWM1Q0lsQmdQMFB2V1RHeDRUMXc3V1Jxbg?oc=5\" target=\"_blank\"&gt;Denmark's CIP agrees $990 million Mexico solar financing deal&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-11-30T17:55:13.000Z",
-          "score": 7
-        },
-        {
-          "title": "Rosebank will only earn pocket money for the UK. Burnham must ask himself: is it really worth the backlash? | Polly Toynbee",
-          "link": "https://www.theguardian.com/commentisfree/2026/nov/30/rosebank-andy-burnham-backlash",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;The PM and his energy secretary are more damned if they do than if they don’t. So they may as well show some conviction&lt;/p&gt;&lt;p&gt;Before Christmas, Miatta Fahnbulleh, the energy secretary, must decide: to drill or not to drill in the North Sea’s Rosebank oil and gas field? Of course it will be equally Andy Burnham’s decision. Yes or no, there is no in-between.&lt;/p&gt;&lt;p&gt;In the broader context, the real-world effects on the economy, public finances, jobs, usable oil and t",
-          "published": "2026-11-30T16:26:38.000Z",
+          "title": "Greece-Cyprus-Israel power cable faces political and financial hurdles",
+          "link": "https://www.dw.com/en/greece-cyprus-israel-power-cable-faces-political-and-financial-hurdles/a-80105761?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "An electricity interconnector between Greece, Cyprus and Israel promises greater energy security. But opposition from Turkey and doubts over the project&#039;s financial viability have delayed its implementation.",
+          "published": "2026-12-01T12:46:00.000Z",
           "score": 4
+        },
+        {
+          "title": "India's coal-fired power generation rises for eighth month in November - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNTGFGTlhSNjZ4NzRpekhYYUJjeEJZSkxZRWx2dHZWVTcwUGh6YlkxNjZGcjlaRG15UGhhNXA1NmxLOVBlZGY3Z3NQbHV2ZTRGTzNZMVFmRXdoUXRTLWtWVEwwcFpSQ1ZnOE84aVNqVU1RYWxDa2IxazY0a3o5TUZrMm8ySFFGUG9UbU8tc0tsOWp3SkRvZkFVMVZlN3lpOElWTmtUWmNVV1JPeVhsZGxN?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirwFBVV95cUxNTGFGTlhSNjZ4NzRpekhYYUJjeEJZSkxZRWx2dHZWVTcwUGh6YlkxNjZGcjlaRG15UGhhNXA1NmxLOVBlZGY3Z3NQbHV2ZTRGTzNZMVFmRXdoUXRTLWtWVEwwcFpSQ1ZnOE84aVNqVU1RYWxDa2IxazY0a3o5TUZrMm8ySFFGUG9UbU8tc0tsOWp3SkRvZkFVMVZlN3lpOElWTmtUWmNVV1JPeVhsZGxN?oc=5\" target=\"_blank\"&gt;India's coal-fired power generation rises for eighth month in November&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-01T09:24:49.000Z",
+          "score": 2
         }
       ]
     },
@@ -87,43 +66,43 @@
       "title": "Climate & Environment",
       "items": [
         {
-          "title": "Q&#038;A: What does right-wing victory in Spain mean for climate and energy?",
-          "link": "https://www.carbonbrief.org/qa-what-does-right-wing-victory-in-spain-mean-for-climate-and-energy",
+          "title": "AMENDMENTS 4 - 32 - Draft opinion amending Regulations (EU) No 1380/2013, (EU) No 1308/2013, (EU) 2023/1115 and (EU) 2024/1348 of the European Parliament and of the Council, and Council Regulation (EU) 2023/2720 as regards adaptation of certain requirements and reduction of administrative burden in the Union outermost regions - PE798.503v01-00",
+          "link": "https://www.europarl.europa.eu/doceo/document/ENVI-AM-798503_EN.pdf",
+          "source": "EU Parliament ENVI Committee",
+          "description": "AMENDMENTS 4 - 32 - Draft opinion amending Regulations (EU) No 1380/2013, (EU) No 1308/2013, (EU) 2023/1115 and (EU) 2024/1348 of the European Parliament and of the Council, and Council Regulation (EU) 2023/2720 as regards adaptation of certain requirements and reduction of administrative burden in the Union outermost regions&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Stefan Köhler&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/pr",
+          "published": "2026-12-01T10:13:07.000Z",
+          "score": 22
+        },
+        {
+          "title": "Commissioner Roswall's speech at a Press Point during a visit of the Belpaire building",
+          "link": "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2656",
+          "source": "European Commission",
+          "description": "European Commission Speech Brussels, 01 Dec 2026 Ladies and gentlemen,\r\nAs you know we are putting the finishing touches on the new Circular Economy Act.\r\nTo me this building perfectly captures what we are tryin...",
+          "published": "2026-12-01T16:04:06.000Z",
+          "score": 16
+        },
+        {
+          "title": "Climate change has made powerful El Niño ‘6.5 times more likely’",
+          "link": "https://www.carbonbrief.org/climate-change-has-made-powerful-el-nino-6-5-times-more-likely",
           "source": "Carbon Brief",
-          "description": "After a snap election in Spain, the centre-left government of prime minister Pedro Sánchez is set to be replaced by&#8230; The post Q&amp;A: What does right-wing victory in Spain mean for climate and energy? appeared first on Carbon Brief.",
-          "published": "2026-11-30T16:53:56.000Z",
+          "description": "The “super El Niño” currently underway in the Pacific Ocean has been made stronger and more likely by human-caused climate&#8230; The post Climate change has made powerful El Niño ‘6.5 times more likely’ appeared first on Carbon Brief.",
+          "published": "2026-12-01T13:12:09.000Z",
           "score": 13
         },
         {
-          "title": "London council raises fly-tipping fines to £5k",
-          "link": "https://www.bbc.co.uk/news/articles/cmqlq9zpv64zo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "Brent is the latest London council to increase fines for littering and fly-tipping.",
-          "published": "2026-12-01T06:12:52.000Z",
-          "score": 8
-        },
-        {
-          "title": "A simple way Democrats can ease energy prices – and fight the climate crisis | Aaron Regunberg",
-          "link": "https://www.theguardian.com/commentisfree/2026/nov/30/democrats-energy-prices-climate-crisis",
+          "title": "‘This civilisation is going to collapse’: the philosopher rethinking the fight against climate catastrophe",
+          "link": "https://www.theguardian.com/lifeandstyle/2026/dec/01/civilisation-is-going-to-collapse-philosopher-rethinking-fight-against-climate-catastrophe",
           "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;An excess profit tax on fossil fuels would ease pain at the pump and limit rank profiteering as oil companies rake in cash&lt;/p&gt;&lt;p&gt;There’s no single explanation for the voter angst that just delivered Democrats their best midterm results since Watergate. But if you had to identify one particularly potent dynamic, Americans’ pain at the pump is an obvious choice, especially viewed in the context of US oil companies’ soaring profits.&lt;/p&gt;&lt;p&gt;While consumers were dealin",
-          "published": "2026-11-30T11:00:59.000Z",
+          "description": "&lt;p&gt;Worried that the future will be full of floods, fires, famines and wars? So is the former Extinction Rebellion activist Rupert Read. But he has some ideas for averting dystopia – even if populist politicians won’t play ball&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Talking to Rupert Read is terrifying and inspiring. Terrifying because he can come out with a statement like: “It is now true beyond reasonable doubt that this civilisation is going to collapse.” But inspiring because Read is one ",
+          "published": "2026-12-01T10:59:04.000Z",
           "score": 7
         },
         {
-          "title": "Burnt fields, no crops and hospitals without water: El Niño-fuelled drought grips Pacific islands",
-          "link": "https://www.theguardian.com/world/2026/dec/01/el-nino-drought-grips-pacific-fiji-tonga-solomon-islands-extreme-weather",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Fiji, Tonga and Solomon Islands among nations facing severe water shortages spurred by the extreme weather phenomenon &lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Fijian farmer Lavenia Kaumaitotoya invested years of work with her husband turning a humble back yard into a 7.2-hectare (18-acre) horticultural business. But within a matter of hours in October, it was reduced to ash.&lt;/p&gt;&lt;p&gt;A fast-moving fire, fuelled by months of dry weather amid the &lt;a href=\"https://www.theguardian.",
-          "published": "2026-12-01T02:13:11.000Z",
-          "score": 7
-        },
-        {
-          "title": "The Hotspot | British horse racing takes the reins in challenge against climate crisis",
-          "link": "https://www.theguardian.com/sport/2026/nov/30/horse-racing-climate-crisis-sustainability-strategy-the-hotspot-newsletter",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;With droughts threatening meetings, will the sport’s new sustainability strategy build a greener, more resilient future?&lt;/p&gt;&lt;p&gt;“I always think: how do you eat an elephant?” Katie Carr says of her role as head of environmental sustainability at the British Horseracing Authority. “The answer is bite by bite, because if you try to do it all at once, you will never get anywhere.”&lt;/p&gt;&lt;p&gt;Horse racing is Britain’s second-biggest spectator sport, behind only professional",
-          "published": "2026-11-30T10:32:06.000Z",
+          "title": "UN chief calls for drastic change of course on climate change - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVHplM1pHeFhoT3VvQ01qMGN6UF9qTnhkVEs2WWx0NmN5c2FydzFHZmJqTnVHZ3ZqYmJRMTBoMXFYQVVvTEltcHdxbEVWRXVlcExYZ2IyZnJfaVZVdzdhdUptNkNHYzRyZVdlYzNhTll1anVzWVVod3BYV1pXTF9KdEl4MUc0Q0NDUnZKOVdTT2dTWWJtRVhfZWJWTHBjNDBBNHFoWnB4djNnZw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVHplM1pHeFhoT3VvQ01qMGN6UF9qTnhkVEs2WWx0NmN5c2FydzFHZmJqTnVHZ3ZqYmJRMTBoMXFYQVVvTEltcHdxbEVWRXVlcExYZ2IyZnJfaVZVdzdhdUptNkNHYzRyZVdlYzNhTll1anVzWVVod3BYV1pXTF9KdEl4MUc0Q0NDUnZKOVdTT2dTWWJtRVhfZWJWTHBjNDBBNHFoWnB4djNnZw?oc=5\" target=\"_blank\"&gt;UN chief calls for drastic change of course on climate change&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-01T18:46:54.000Z",
           "score": 7
         }
       ]
@@ -131,59 +110,42 @@
     {
       "id": "finance",
       "title": "Green Finance & Investment",
-      "items": [
-        {
-          "title": "Nvidia-backed UK quantum start-up Riverlane valued at $1.2 billion after fund raising - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNcFVmTDl6R2Y3MXN3ajJpd2VidXd1T0dZTEpHZW9wSUI3ZlFRc3Atb1R0dmtneEVuRzRJa01mbUU1VjVDbURZaml1SXd2R2lKN3NfSU5Sb0ppOXNGX1JFZTdqTG5vSW9FYVRnQlBENjQ2TWd0TGY5cW9xaGpod2ZmY1JKUlhwZVFWZXNhZFVMZ1JsNHV6MnduUHdqV2Jxal9tRnE4ZlZtR3lkTHBKdkRyOXVvd295SGpuYmRBeUhPZTY3UXhKWGc?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixgFBVV95cUxNcFVmTDl6R2Y3MXN3ajJpd2VidXd1T0dZTEpHZW9wSUI3ZlFRc3Atb1R0dmtneEVuRzRJa01mbUU1VjVDbURZaml1SXd2R2lKN3NfSU5Sb0ppOXNGX1JFZTdqTG5vSW9FYVRnQlBENjQ2TWd0TGY5cW9xaGpod2ZmY1JKUlhwZVFWZXNhZFVMZ1JsNHV6MnduUHdqV2Jxal9tRnE4ZlZtR3lkTHBKdkRyOXVvd295SGpuYmRBeUhPZTY3UXhKWGc?oc=5\" target=\"_blank\"&gt;Nvidia-backed UK quantum start-up Riverlane valued at $1.2 billion after fund raising&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;",
-          "published": "2026-11-30T08:40:28.000Z",
-          "score": 2
-        }
-      ]
+      "items": []
     },
     {
       "id": "eu_general",
       "title": "Beyond Climate — Other Major EU News",
       "items": [
         {
-          "title": "DRAFT MOTION FOR A RESOLUTION on the draft Commission regulation amending Annex II to Regulation (EC) No 396/2005 of the European Parliament and of the Council as regards maximum residue levels for acetamiprid in or on certain products - PE798.549v01-00",
-          "link": "https://www.europarl.europa.eu/doceo/document/ENVI-RD-798549_EN.pdf",
+          "title": "Video of a committee meeting - Tuesday, 1 December 2026 - 15:15 - Committee on the Environment, Public Health and Food Safety",
+          "link": "https://multimedia.europarl.europa.eu/en/committees_20261201-1430-COMMITTEE-ENVI_vd",
           "source": "EU Parliament ENVI Committee",
-          "description": "DRAFT MOTION FOR A RESOLUTION on the draft Commission regulation amending Annex II to Regulation (EC) No 396/2005 of the European Parliament and of the Council as regards maximum residue levels for acetamiprid in or on certain products&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Sirpa Pietikäinen, Marie Toussaint, Anja Hazekamp, Michal Wiezik, Christophe Clergeau&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;",
-          "published": "2026-11-30T15:54:08.000Z",
-          "score": 22
-        },
-        {
-          "title": "Highlights - Joint debate on the 2025 discharge of the General budget of the EU - Committee on the Environment, Public Health and Food Safety",
-          "link": "https://www.europarl.europa.eu/committees/en/product/product-details/20261126CAN79978",
-          "source": "EU Parliament ENVI Committee",
-          "description": "&lt;div style=\"float:left; margin:0px 5px 0px 0px;\"&gt;&lt;img src=\"https://www.europarl.europa.eu/resources/library/images/20250903PHT30120/20250903PHT30120-ms.jpeg\" width=\"180\" alt=\"EU budget\" title=\"EU Budget.jpeg © Image used under the license from Adobe Stock\"/&gt;&lt;/div&gt;&lt;div&gt;On 30 November, ENVI will hold a joint debate on two draft opinions on the 2025 discharge in respect of the implementation of the General budget of the EU for the Commission and for the Agencies under ENVI r",
-          "published": "2026-11-30T13:10:01.000Z",
-          "score": 22
-        },
-        {
-          "title": "Video of a committee meeting - Monday, 30 November 2026 - 16:00 - Committee on the Environment, Public Health and Food Safety",
-          "link": "https://multimedia.europarl.europa.eu/en/committees_20261130-1600-COMMITTEE-ENVI_vd",
-          "source": "EU Parliament ENVI Committee",
-          "description": "Length of video : 150'&lt;br /&gt;&lt;br /&gt;Disclaimer : The interpretation of debates serves to facilitate communication and does not constitute an authentic record of proceedings. Only the original speech or the revised written translation is authentic.&lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
-          "published": "2026-11-30T17:12:37.000Z",
+          "description": "Length of video : 135'&lt;br /&gt;&lt;br /&gt;Disclaimer : The interpretation of debates serves to facilitate communication and does not constitute an authentic record of proceedings. Only the original speech or the revised written translation is authentic.&lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
+          "published": "2026-12-01T16:35:48.000Z",
           "score": 18
         },
         {
-          "title": "Highlights - Draft report vote on Environmental Omnibus - Committee on the Environment, Public Health and Food Safety",
-          "link": "https://www.europarl.europa.eu/committees/en/product/product-details/20261127CAN80004",
-          "source": "EU Parliament ENVI Committee",
-          "description": "&lt;div style=\"float:left; margin:0px 5px 0px 0px;\"&gt;&lt;img src=\"https://www.europarl.europa.eu/resources/library/images/20210610PHT05903/20210610PHT05903-ms.jpeg\" width=\"180\" alt=\"Recycling of batteries\" title=\"Batteries recycled © Image used under the license from Adobe Stock\"/&gt;&lt;/div&gt;&lt;div&gt;On 1 December, ENVI Members will vote on two draft reports by Ms Susana Solís Pérez (EPP) on the proposals for a Regulation and a Directive simplifying certain requirements and reducing admi",
-          "published": "2026-11-30T13:14:32.000Z",
-          "score": 18
+          "title": "EU says Cyprus is ready for Schengen membership - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYm9nSW5ZcE81aWV3RVFiOS10Z3RqWm9ScXV6T2JmZ3o2YUhIdWdfNUcxX2JXdW02WkZhYkFUcE9BbG1IcDJaNkpoMDE3VzdXekM5M2VtdW5idk1lM1N5b1N6a25mNVlRQW9FcWdqUEZtNnlQUEpJcUU2N0N2NExub09yME5mU2VmZWdKZjlpLTkyMDA?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMikwFBVV95cUxOYm9nSW5ZcE81aWV3RVFiOS10Z3RqWm9ScXV6T2JmZ3o2YUhIdWdfNUcxX2JXdW02WkZhYkFUcE9BbG1IcDJaNkpoMDE3VzdXekM5M2VtdW5idk1lM1N5b1N6a25mNVlRQW9FcWdqUEZtNnlQUEpJcUU2N0N2NExub09yME5mU2VmZWdKZjlpLTkyMDA?oc=5\" target=\"_blank\"&gt;EU says Cyprus is ready for Schengen membership&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-01T16:41:43.000Z",
+          "score": 8
         },
         {
-          "title": "Estonia shuts border with Russia over alleged Russian sabotage plot",
-          "link": "https://www.dw.com/en/estonia-shuts-border-with-russia-over-alleged-russian-sabotage-plot/a-80102441?maca=en-rss-en-all-1573-xml-mrss",
+          "title": "EXCLUSIVE: EU proactively addressing UK Scotch tariff dispute in its India trade talks - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQT3EwcllLcVdmcG9lcVVkVXVHQ0ZaZm1KR1VoMERjV0FELW5IVW5EMUZvZGZ5ZTV5V2pyMmVhakJTRGlJVFUzeFZhTkRmZmZ5UEJYRHRsWVVUODNudEhNZ0dzZGduZUlxNzF3dXhTRUZHaVJSWXFRR01QLWFYTUN1bkl6bXJMcG93UXJhU3dJVUFZcXU5ZFhBNnFBVUtwSVJ2Rl9fSVpHY0dZMGZyVEh0Wmdud3lSdUdUcjNjag?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxQT3EwcllLcVdmcG9lcVVkVXVHQ0ZaZm1KR1VoMERjV0FELW5IVW5EMUZvZGZ5ZTV5V2pyMmVhakJTRGlJVFUzeFZhTkRmZmZ5UEJYRHRsWVVUODNudEhNZ0dzZGduZUlxNzF3dXhTRUZHaVJSWXFRR01QLWFYTUN1bkl6bXJMcG93UXJhU3dJVUFZcXU5ZFhBNnFBVUtwSVJ2Rl9fSVpHY0dZMGZyVEh0Wmdud3lSdUdUcjNjag?oc=5\" target=\"_blank\"&gt;EXCLUSIVE: EU proactively addressing UK Scotch tariff dispute in its India trade talks&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-01T12:10:03.000Z",
+          "score": 8
+        },
+        {
+          "title": "NATO: Russian provocations, Ukraine funding and US troop levels on agenda as ministers gather for summit",
+          "link": "https://www.dw.com/en/nato-russian-provocations-ukraine-funding-and-us-troop-levels-on-agenda-as-ministers-gather-for-summit/live-80113178?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
-          "description": "Estonia said the border would be closed for 6 months and could be reopened if Russia ends its &quot;aggressive acts&quot; against European countries.",
-          "published": "2026-11-30T20:54:00.000Z",
+          "description": "NATO foreign ministers are gathering in Brussels to discuss how to confront Moscow as the war in Ukraine drags on and the US challenges the alliance from within. Follow DW for the latest.",
+          "published": "2026-12-02T07:47:00.000Z",
           "score": 4
         }
       ]
@@ -193,52 +155,52 @@
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
-          "title": "EU joins Dutch in urging US not to impose export controls law - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVmZvZTFtNkw4SXNxVmlDMjNjaGJVS1dLSnU2NnBlWVZDWVZPVXNsbUQwV0lMODJhajdGR1dfUVJnYVF6b1JtSWlXTkpZYnIwSjJZb0xBMlRTcGw5Vy1tTjB2RTdFX291TjFxdW5MLTFKejlKZGNXWWUyQmVaTjhTM3FLUk5rQVY2M2VaRlZ0YjF1UUtNWW95WWgyZmxSMVlkTkE?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiogFBVV95cUxQVmZvZTFtNkw4SXNxVmlDMjNjaGJVS1dLSnU2NnBlWVZDWVZPVXNsbUQwV0lMODJhajdGR1dfUVJnYVF6b1JtSWlXTkpZYnIwSjJZb0xBMlRTcGw5Vy1tTjB2RTdFX291TjFxdW5MLTFKejlKZGNXWWUyQmVaTjhTM3FLUk5rQVY2M2VaRlZ0YjF1UUtNWW95WWgyZmxSMVlkTkE?oc=5\" target=\"_blank\"&gt;EU joins Dutch in urging US not to impose export controls law&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-11-30T16:54:57.000Z",
-          "score": 12
-        },
-        {
-          "title": "What Spain's election means for Europe",
-          "link": "https://www.bbc.co.uk/news/articles/c9kgmz28x484o?at_medium=RSS&amp;at_campaign=rss",
+          "title": "India wants a bigger parliament – but who wins, who loses?",
+          "link": "https://www.bbc.co.uk/news/articles/c60qjpp72l3go?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC World News",
-          "description": "Spain's is one of a series of elections that could reshape the continent if voters elsewhere follow its lead and embrace parties of the right.",
-          "published": "2026-11-30T19:23:04.000Z",
+          "description": "India's delimitation will redraw electoral boundaries and test the balance between population and federal fairness.",
+          "published": "2026-12-02T01:15:13.000Z",
           "score": 8
         },
         {
-          "title": "India news: Bill to redraw electoral map goes to vote",
-          "link": "https://www.dw.com/en/india-news-bill-to-redraw-electoral-map-goes-to-vote/live-80103006?maca=en-rss-en-all-1573-xml-mrss",
+          "title": "NBA&#039;s €10-billion European bet — will it pay off?",
+          "link": "https://www.dw.com/en/nba-s-€10-billion-european-bet-will-it-pay-off/a-80095886?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
-          "description": "With Parliament set to debate the delimitation bill, Opposition leader Rahul Gandhi has urged lawmakers to show political courage. DW has more.",
-          "published": "2026-12-01T06:52:00.000Z",
+          "description": "The NBA is pushing a €10-billion plan to aid development of a European league by 2027 — but opposition from EuroLeague, skeptical economists and an unclear format raise serious doubts over its prospects.",
+          "published": "2026-12-02T07:41:00.000Z",
           "score": 8
         },
         {
-          "title": "Senegal's president says he is open to dissolving parliament amid budget standoff - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOcktmTzR1dU05V25vcEp1N005WEtXbjlWc1RFbkplNV9XMGZNWFZKVkx5SGVUTXlLb041eGY0UlQwNXJna1JPdm1jQXV0T3Bqd0NGMTROSzlBeEhIM3ZJQ3NHYzJsRzZ4WUx5WE5rVTdLS2JPbVJkWklBOXVRa0ppWDNSSlBEbFJaaDJsU2pBcjI3MDFoazhDbG9ZRWZLUk9hQ3Z2S293Q1NTMFdmWm1fR1JNRTdfTHJYNnhCdWV3WV9kMmh4?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixAFBVV95cUxOcktmTzR1dU05V25vcEp1N005WEtXbjlWc1RFbkplNV9XMGZNWFZKVkx5SGVUTXlLb041eGY0UlQwNXJna1JPdm1jQXV0T3Bqd0NGMTROSzlBeEhIM3ZJQ3NHYzJsRzZ4WUx5WE5rVTdLS2JPbVJkWklBOXVRa0ppWDNSSlBEbFJaaDJsU2pBcjI3MDFoazhDbG9ZRWZLUk9hQ3Z2S293Q1NTMFdmWm1fR1JNRTdfTHJYNnhCdWV3WV9kMmh4?oc=5\" target=\"_blank\"&gt;Senegal's president says he is open to dissolving parliament amid budget standoff&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&g",
-          "published": "2026-11-30T10:14:53.000Z",
+          "title": "India news: Rajya Sabha debates parliament expansion after Lok Sabha nod",
+          "link": "https://www.dw.com/en/india-news-rajya-sabha-debates-parliament-expansion-after-lok-sabha-nod/live-80112968?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "A 16-hour time-frame has been allocated in the Rajya Sabha upper house of Indian Parliament for deliberations on the controversial bill to redraw India&#039;s political map. DW has the latest.",
+          "published": "2026-12-02T06:48:00.000Z",
           "score": 8
         },
         {
-          "title": "European stocks rise as tech rebound, Spain lift mood - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPc1J2Nms4NE9KOFlfXzF5dUZCblZBYWJhWWVUU3lSckRvRW1xVXFBTWxnTk5henZ0al8yVzkzdW9HakVQVEs5d0NiX0lra1RGV0w2a0p5c3N4N1BiRFBhOTQ3Vm12Z0xLcG9qVlFmMjI2QWtCUFlaTUM1Y1VQc3R5UEFoZ2NCMnRiUjZ5Q3NGaUNXWXp6T1BLVG9yZS1KRmhJUHhCT2VuRWZoUQ?oc=5",
+          "title": "Indian parliament's lower house approves bill to expand legislatures in win for Modi - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbDFyOENPQnZTZHhnTy1LWFkybEk4Yk1uQVhULWRYT29mcjNkRkhPUUN3WUhrOFFfQUNfZUU4VDVPbzF5d0pfQ29ST2V3eVh3Vi1hNF9FYld4eWZZeG5tT3loN2dnc2hyQkpUTnQxS3FOSkFiWEJJaTFDZ0cyTmVnV2h4RTMxNklLNk9ZQ21aSVBWVThNTVprMzBmcHZDT2h3OS0yVkl6aFlvS1VtNFN4MHFJeU1ubTlfRlFXNmd5U3Jtd3hmWmVN?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxPc1J2Nms4NE9KOFlfXzF5dUZCblZBYWJhWWVUU3lSckRvRW1xVXFBTWxnTk5henZ0al8yVzkzdW9HakVQVEs5d0NiX0lra1RGV0w2a0p5c3N4N1BiRFBhOTQ3Vm12Z0xLcG9qVlFmMjI2QWtCUFlaTUM1Y1VQc3R5UEFoZ2NCMnRiUjZ5Q3NGaUNXWXp6T1BLVG9yZS1KRmhJUHhCT2VuRWZoUQ?oc=5\" target=\"_blank\"&gt;European stocks rise as tech rebound, Spain lift mood&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-11-30T10:19:29.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixwFBVV95cUxNbDFyOENPQnZTZHhnTy1LWFkybEk4Yk1uQVhULWRYT29mcjNkRkhPUUN3WUhrOFFfQUNfZUU4VDVPbzF5d0pfQ29ST2V3eVh3Vi1hNF9FYld4eWZZeG5tT3loN2dnc2hyQkpUTnQxS3FOSkFiWEJJaTFDZ0cyTmVnV2h4RTMxNklLNk9ZQ21aSVBWVThNTVprMzBmcHZDT2h3OS0yVkl6aFlvS1VtNFN4MHFJeU1ubTlfRlFXNmd5U3Jtd3hmWmVN?oc=5\" target=\"_blank\"&gt;Indian parliament's lower house approves bill to expand legislatures in win for Modi&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;",
+          "published": "2026-12-01T10:39:00.000Z",
+          "score": 8
+        },
+        {
+          "title": "Euro zone manufacturing growth at 4-1/2-year high in November but supply strains push up prices, PMI shows - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPMXpwNGhuSV9ZM3M0Y2piOWVQblA2enVjclVRall3dE5uLV9TbUV0SThZcW9Za3VSaHRBblJ5WXNqU3UxdUZNaVp2UDRyQWNYeGtZNjFnTWxKd2RwYjhTWE50NGp1N2ZhMjhMb0YzVjdHMVZXRmxTdzVYN29KNUZHb1RnTDIwMjRDUUxkeTFkZ2ZPcVh5Rmw4N0ZpZEZ6ZFpVb052NVYwTmdyRzlzcFpZMzUzejhCX3l5STN1ZE1nVjJ4RTg5?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixAFBVV95cUxPMXpwNGhuSV9ZM3M0Y2piOWVQblA2enVjclVRall3dE5uLV9TbUV0SThZcW9Za3VSaHRBblJ5WXNqU3UxdUZNaVp2UDRyQWNYeGtZNjFnTWxKd2RwYjhTWE50NGp1N2ZhMjhMb0YzVjdHMVZXRmxTdzVYN29KNUZHb1RnTDIwMjRDUUxkeTFkZ2ZPcVh5Rmw4N0ZpZEZ6ZFpVb052NVYwTmdyRzlzcFpZMzUzejhCX3l5STN1ZE1nVjJ4RTg5?oc=5\" target=\"_blank\"&gt;Euro zone manufacturing growth at 4-1/2-year high in November but supply strains push up prices, PMI shows&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f",
+          "published": "2026-12-01T09:11:17.000Z",
           "score": 8
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 390,
-    "articlesLast24h": 165,
-    "afterDedup": 153,
+    "totalArticlesScanned": 396,
+    "articlesLast24h": 164,
+    "afterDedup": 155,
     "feedsQueried": 19
   }
 }
