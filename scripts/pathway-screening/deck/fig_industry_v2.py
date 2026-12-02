@@ -92,7 +92,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
             ax.fill_between(grid, lo, hi, color=tint(col, 0.72), lw=0, zorder=2 + 0.1 * lev)
             for pts in series: ax.plot([p[0] for p in pts], [p[1] for p in pts], color=col, lw=0.3, alpha=0.9, zorder=2.05 + 0.1 * lev)
             for b_ in (lo, hi): ax.plot(grid, b_, color=col, lw=1.0, zorder=3.5)
-    if mode == 'box':   # overlaid transparent box-and-whiskers per set at 2030/2040/2050 (box 25-75th, whiskers min-max, line median)
+    if mode == 'box':   # narrow transparent box-and-whiskers side by side per set at 2030/2040/2050 (box 25-75th, whiskers min-max, line median)
         from matplotlib.colors import to_rgba
         RSEL = {'ecl': lambda r: r['ecl'], 'red': lambda r: r['red'], 'esabcc': lambda r: r['esabcc']}
         for lev, key in enumerate(rsets):
@@ -101,7 +101,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
                 v = [r[f'{sk}_{y}'] for r in mem if r.get(f'{sk}_{y}') is not None]
                 v += [IA[s_][(y - 2030) // 10] for s_, k in IAMAP.items() if s_ in IA and (k == key or (key == 'red' and k == 'ecl'))]
                 c = BCOL[key]
-                b = ax.boxplot([v], positions=[y], widths=2.6, whis=(0, 100), patch_artist=True, showfliers=False, manage_ticks=False, zorder=3 + lev)
+                b = ax.boxplot([v], positions=[y + (lev - (len(rsets) - 1) / 2) * 1.5], widths=1.0, whis=(0, 100), patch_artist=True, showfliers=False, manage_ticks=False, zorder=3 + lev)
                 for e in b['boxes']: e.set(facecolor=to_rgba(c, 0.35), edgecolor=c, lw=1.2)
                 for e in b['whiskers'] + b['caps']: e.set(color=c, lw=1.2)
                 for e in b['medians']: e.set(color=c, lw=2.2)
