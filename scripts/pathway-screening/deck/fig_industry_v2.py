@@ -12,6 +12,12 @@ SD = json.load(open('sector_dump.json')); NEW = json.load(open('new_sector.json'
 ROWS = SD['rows'] + NEW; WW = SD['WW']
 # REMIND-EU runs on a gross basis for industry: the removals the model books to industry (BECCS, CCS on synthetic fuels,
 # carbon stored in plastics) are added back, see remind_gross.py. Other models already report industry gross.
+# Member States' projections (WEM/WAM) report 1.A.2 as one category; the figure's industry scope excludes mining, construction
+# and off-road machinery (1.A.2.g.iii, v, vii). APPROXIMATION: scale WEM/WAM by the 2024 inventory ratio of the two scopes.
+_E = json.load(open('decomp_data/emis_eurostat.json')); _G = json.load(open('decomp_data/crt_1A2g_subcategories.json'))
+_full = sum(_E[c]['2024'] for c in ('CRF1A2', 'CRF2A', 'CRF2B', 'CRF2C', 'CRF2E', 'CRF2H'))
+WWSCALE = (_full - sum(_G[c]['2024'] for c in ('1.A.2.g.iii.', '1.A.2.g.v.', '1.A.2.g.vii.'))) / _full   # 527.5 / 545.5 = 0.967
+for _sc in ('WEM', 'WAM'): WW[_sc]['industry'] = {y: v * WWSCALE for y, v in WW[_sc]['industry'].items()}
 GROSS = json.load(open('remind_gross.json'))['rows']
 for r in ROWS:
     g = GROSS.get(str(r['id']))
