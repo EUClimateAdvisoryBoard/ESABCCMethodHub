@@ -156,7 +156,7 @@ hy = sorted(HIST); ax.plot(hy, [HIST[y] for y in hy], color=INK, lw=2.0)
 for (nm, d), ls in zip(REF.items(), ((0, (5, 3)), (0, (1.5, 2)))):
     ys = sorted(d); ax.plot(ys, [d[y] for y in ys], color=GREY, lw=1.1, ls=ls)
 ax.plot([2005, 2050], [trend(2005), trend(2050)], color=TRC, lw=1.0, alpha=0.8)
-ax.set_xlim(2004, 2051); ax.set_ylim(-20, 950); ax.set_ylabel('Mt CO₂e'); style(ax); ax.axhline(0, color=INK, lw=0.6)
+ax.set_xlim(2004, 2051); ax.set_ylim(0, 950); ax.set_ylabel('Mt CO₂e'); style(ax); ax.axhline(0, color=INK, lw=0.6)
 from matplotlib.patches import Patch
 h = [Patch(color=FC, alpha=0.12, label='all 23: min–max'), Patch(color=FC, alpha=0.30, label='10–90th'), Patch(color=FC, alpha=0.55, label='25–75th'),
      Line2D([], [], color='#3a5a63', lw=1.6, label='median of all'), Line2D([], [], color=COL['ecl'], lw=1.3, label='median 85–90% set'),

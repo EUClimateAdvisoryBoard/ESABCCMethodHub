@@ -27,7 +27,8 @@ WWHARM = {}
 for _sc in ('WEM', 'WAM'):
     WWHARM[_sc] = HISTS['industry'][2024] / WW[_sc]['industry']['2024']   # WEM 527.5 / 575.6 = 0.916; WAM 527.5 / 572.2 = 0.922
     WW[_sc]['industry'] = {y: v * WWHARM[_sc] for y, v in WW[_sc]['industry'].items()}
-YL = {'industry': (-80, 950), 'total': (-450, 4300)}; UNIT = 'Mt CO₂e'
+YL = {'industry': (0, 950),   # industry axis from 0: all plotted values are positive (REMIND-EU gross)
+      'industry_': None, 'total': (-450, 4300)}; UNIT = 'Mt CO₂e'
 INK = '#2c2d2d'; TRC = '#f59e2d'; GREY = '#5a5a5a'; ETSC = '#1f4e79'   # ETS cap lines: dark blue, three dash styles
 # neutral set names (reviewer comment of 2 Dec 2026: avoid implying legal compliance); in the dots/lines variants the red set
 # shows only the pathways not already in the first set
@@ -40,6 +41,8 @@ BLAB = {'ecl': 'Net zero by 2050, 85–90% cut in 2040, within feasibility limit
         'red': 'As above with a 10% tolerance on the limits and net GHG ≤ 50 Mt in 2050 (14 pathways)',
         'esabcc': "Net zero by 2050, 90–95% cut in 2040, the Advisory Board's recommended range (9 pathways)"}
 YRS = (2020, 2030, 2040, 2050)
+BOFF = 0.8      # distance between the two sets' dot columns, years
+INV_LEGEND = True   # 'EU inventory' in the legend instead of a label on the line (2 Dec 2026)
 BOXES = False   # 'box' mode: True = box-and-whiskers with dots; False = narrow dot columns only (reviewer choice, 2 Dec 2026)
 # band variant colours (ESABCC hues, brighter so overlapping areas do not blend to grey); red/teal/green are distinguishable
 # for most colour-vision deficiencies by lightness as well as hue, and each area also has its own outline
@@ -55,7 +58,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
     TR = TRA[sk]; IA = SD['IA'][sk]; HIST = HISTS[sk]; sc_ = (YL[sk][1] - YL[sk][0]) / 1030   # scale of the y range relative to the industry chart
     f, ax = plt.subplots(figsize=size)
     hy = sorted(HIST); ax.plot(hy, [HIST[y] for y in hy], color=INK, lw=2.0, zorder=5, solid_capstyle='round')
-    ax.text(2010.6, HIST[2011] + 40 * sc_, 'EU inventory', fontsize=8, fontweight='bold', color=INK)
+    if not INV_LEGEND: ax.text(2010.6, HIST[2011] + 40 * sc_, 'EU inventory', fontsize=8, fontweight='bold', color=INK)
     off = {'ecl': -1.0, 'red': 0.0, 'esabcc': 1.0}; DOTS = {}
     if mode == 'range':   # one or two full sets as a shaded range with its outline only, no individual pathways
         from matplotlib.colors import to_rgba
@@ -103,19 +106,20 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
                 v += [IA[s_][(y - 2030) // 10] for s_, k in IAMAP.items() if s_ in IA and (k == key or (key == 'red' and k == 'ecl'))]
                 c = BCOL[key]
                 if not BOXES: b = {'boxes': [], 'whiskers': [], 'caps': [], 'medians': []}
-                else: b = ax.boxplot([v], positions=[y + (lev - (len(rsets) - 1) / 2) * 1.5], widths=1.0, whis=(0, 100), patch_artist=True, showfliers=False, manage_ticks=False, zorder=3 + lev)
+                else: b = ax.boxplot([v], positions=[y + (lev - (len(rsets) - 1) / 2) * BOFF], widths=1.0, whis=(0, 100), patch_artist=True, showfliers=False, manage_ticks=False, zorder=3 + lev)
                 for e in b['boxes']: e.set(facecolor=to_rgba(c, 0.35), edgecolor=c, lw=1.2)
                 for e in b['whiskers'] + b['caps']: e.set(color=c, lw=1.2)
                 for e in b['medians']: e.set(color=c, lw=2.2)
                 # individual pathways as small dots, spread narrowly within the box width
-                xb = y + (lev - (len(rsets) - 1) / 2) * 1.5; vs = sorted(v)
+                xb = y + (lev - (len(rsets) - 1) / 2) * BOFF; vs = sorted(v)
                 # vertical column; a dot within 10 Mt of the previous one is nudged sideways (alternating), so none is hidden
                 dx = []; side = 1; prev = None
                 for v_ in vs:
                     if prev is not None and abs(v_ - prev) < 10 * sc_ and (not dx or dx[-1] == 0): side = -side; dx.append(0.22 * side)
                     else: dx.append(0.0)
                     prev = v_
-                ax.scatter([xb + d for d in dx], vs, s=(7 if BOXES else 13), facecolor=c, edgecolor='white', lw=0.35, zorder=6 + lev)
+                ax.scatter([xb + d for d in dx], vs, s=(7 if BOXES else 13), facecolor=c, edgecolor='white', lw=0.35, zorder=6 + lev, clip_on=False)
+                if not BOXES: ax.plot([xb - 0.36, xb + 0.36], [np.median(v)] * 2, color=tuple(0.55 * q for q in to_rgba(c)[:3]), lw=1.8, solid_capstyle='butt', zorder=9, clip_on=False)   # median
     if mode == 'dsets':   # dots for chosen full sets (red = all 14 pathways), offsets centred on the year
         RSEL = {'ecl': lambda r: r['ecl'], 'red': lambda r: r['red'], 'esabcc': lambda r: r['esabcc']}
         DCOL = {k: c for k, c, _, _ in SETS}
@@ -130,7 +134,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
                     if prev is not None and abs(v - prev) < 12 * sc_: side = -side; dx = 0.3 * side
                     else: dx = 0.0
                     prev = v
-                    ax.scatter(y + o + dx, v, s=14, facecolor=DCOL[key], edgecolor='white', lw=0.4, alpha=0.95, zorder=4)
+                    ax.scatter(y + o + dx, v, s=14, facecolor=DCOL[key], edgecolor='white', lw=0.4, alpha=0.95, zorder=4, clip_on=False)
     for key, col, lab, sel in (SETS if mode not in ('band', 'range', 'dsets', 'box') else []):
         mem = [r for r in ROWS if sel(r)]
         # the first value is the pathway's base year, harmonised to the inventory: 2020 for all except Agora (2000), whose base year is 2018
@@ -148,7 +152,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
                     if prev is not None and abs(v - prev[0]) < 12 * sc_: side = -prev[1] if prev[1] else 1; dx = 0.35 * side
                     else: dx = 0.0
                     prev = (v, (dx > 0) - (dx < 0) if dx else (1 if prev is None or prev[1] <= 0 else -1) * 0)
-                    ax.scatter(y + off[key] + dx, v, s=13, facecolor=col, edgecolor='white', lw=0.4, alpha=0.95, zorder=4)
+                    ax.scatter(y + off[key] + dx, v, s=13, facecolor=col, edgecolor='white', lw=0.4, alpha=0.95, zorder=4, clip_on=False)
     # reference lines: Member States' projections (points at 2024, 2030, 2040, 2050 joined) and the inventory trend
     if ets:   # EU ETS cap cases, part attributed to industry (ETS scope), from ets/ets_industry_cap.json
         EC = json.load(open('ets/ets_industry_cap.json'))['industry_cap']
@@ -178,7 +182,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
         from matplotlib.patches import Patch
         from matplotlib.colors import to_rgba
         h = ([Patch(facecolor=to_rgba(BCOL[k], 0.35), edgecolor=BCOL[k], label=RLAB[k]) for k in rsets] if BOXES else
-             [Line2D([], [], marker='o', ls='', ms=4.5, mfc=BCOL[k], mec='white', label=RLAB[k]) for k in rsets])
+             [Line2D([], [], marker='o', ls='', ms=4.5, mfc=BCOL[k], mec='white', label=RLAB[k]) for k in rsets] + [Line2D([], [], color='#444', lw=1.8, label='median of each set (darker line)')])
         if BOXES: f.text(0.06 + 0.012, 0.012, 'Dots: pathways · box: 25th–75th percentile · line: median · whiskers: lowest and highest pathway', fontsize=6.3, color='#6b6b6b')
     elif mode == 'dsets':
         DCOL = {k: c for k, c, _, _ in SETS}
@@ -193,11 +197,12 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
         h = [Patch(facecolor=tuple(0.72 + 0.28 * x for x in to_rgba(BCOL[k])[:3]), edgecolor=BCOL[k], label=l) for k, (_, _, l, _) in zip(('ecl', 'red', 'esabcc'), SETS)]
     else:
         h = [Line2D([], [], color=c, lw=1.6, label=l) if mode == 'lines' else Line2D([], [], marker='o', ls='', ms=5, mfc=c, mec='white', label=l) for _, c, l, _ in SETS]
-    f.legend(handles=h, loc='lower left', bbox_to_anchor=(0.06, 0.035 if mode == 'box' else 0.0), ncol=1, frameon=False, fontsize=7.2, handlelength=1.6)
+    if INV_LEGEND: h = [Line2D([], [], color=INK, lw=2.0, label='EU inventory')] + h
+    f.legend(handles=h, loc='lower left', bbox_to_anchor=(0.06, 0.035 if mode == 'box' and BOXES else 0.0), ncol=1, frameon=False, fontsize=7.2, handlelength=1.6)
     if ets:
         h2 = [Line2D([], [], color=ETSC, lw=1.3, ls=ls, label=f'ETS cap, industry part: {k}') for k, ls in zip(('Current Directive', 'EC proposal', 'EP compromise'), ('-', (0, (5, 2)), (0, (2, 1.5))))]
         f.legend(handles=h2, loc='lower left', bbox_to_anchor=(0.60, 0.0), ncol=1, frameon=False, fontsize=7.2, handlelength=2.4)
-    f.subplots_adjust(left=0.10 * 6.3 / size[0], right=1 - 0.14 * 6.3 / size[0], top=0.97, bottom=(0.26 if mode not in ('range', 'dsets', 'box') else 0.14 + 0.04 * len(rsets) + (0.03 if mode == 'box' else 0)))
+    f.subplots_adjust(left=0.10 * 6.3 / size[0], right=1 - 0.14 * 6.3 / size[0], top=0.97, bottom=(0.04 if INV_LEGEND else 0) + (0.26 if mode not in ('range', 'dsets', 'box') else 0.14 + 0.04 * len(rsets) + (0.03 if mode == 'box' else 0)))
     f.savefig(out or (f'f3_industry_v2_{mode}' + ('_ets' if ets else '') + '.png'), dpi=300, facecolor='white'); plt.close(f)
 for m in ('lines', 'dots'): draw(m)
 draw('dots', ets=True)
