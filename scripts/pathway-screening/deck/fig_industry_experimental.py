@@ -54,6 +54,19 @@ def jitter(vals, base, w=0.32):
     order = np.argsort(vals); xs = np.empty(len(vals)); n = len(vals)
     for i, j in enumerate(order): xs[j] = base + (i - (n - 1) / 2) * (2 * w / max(n - 1, 1))
     return xs
+def box(ax, v, x, c):
+    # box-and-whisker: box 25-75th percentile, whiskers to the lowest and highest pathway, line at the median
+    from matplotlib.colors import to_rgb
+    b = ax.boxplot([v], positions=[x], widths=0.62, whis=(0, 100), patch_artist=True, showfliers=False, manage_ticks=False)
+    for e in b['boxes']: e.set(facecolor=tuple(0.68 + 0.32 * q for q in to_rgb(c)), edgecolor=c, lw=1.1)
+    for e in b['whiskers'] + b['caps']: e.set(color=c, lw=1.1)
+    for e in b['medians']: e.set(color=c, lw=2.4)
+def legend_box(f, extra=()):
+    from matplotlib.patches import Patch
+    from matplotlib.colors import to_rgb
+    h = [Patch(facecolor=tuple(0.68 + 0.32 * q for q in to_rgb(COL[k])), edgecolor=COL[k], label=LAB[k]) for k in ('ecl', 'red', 'esabcc')] + list(extra)
+    f.legend(handles=h, loc='lower center', bbox_to_anchor=(0.5, 0.0), ncol=min(len(h), 4), frameon=False, fontsize=7.2, handletextpad=0.4, columnspacing=1.2)
+    f.text(0.5, 0.025 + 0.05 * (1 + (len(h) - 1) // 4), 'Box: 25th–75th percentile · line: median · whiskers: lowest and highest pathway', ha='center', fontsize=6.5, color='#6b6b6b')
 SIZE = (7.9, 3.95); OUT = 'deck_v2/annex_exp_{}.png'
 
 # ---- E1: % below 2005
@@ -61,8 +74,7 @@ f, ax = plt.subplots(figsize=SIZE)
 for i, y in enumerate((2030, 2040, 2050)):
     for j, cat in enumerate(('ecl', 'red', 'esabcc')):
         v = [100 * (1 - p['pts'][y] / INV05) for p in P if p['cat'] == cat]
-        x0 = i * 4 + j; ax.scatter(jitter(v, x0, 0.28), v, s=16, color=COL[cat], edgecolor='white', lw=0.4, zorder=3)
-        ax.plot([x0 - 0.36, x0 + 0.36], [np.median(v)] * 2, color=COL[cat], lw=2.2, zorder=4)
+        x0 = i * 4 + j; box(ax, v, x0, COL[cat])
     for (nm, d), mk in zip(REF.items(), ('s', 'D')):
         r = 100 * (1 - d[y] / INV05); ax.scatter(i * 4 + 1, r, marker=mk, s=26, facecolor='white', edgecolor=GREY, lw=1.2, zorder=5)
     ax.scatter(i * 4 + 1, 100 * (1 - trend(y) / INV05), marker='_', s=420, color=TRC, lw=2, zorder=5)
@@ -70,9 +82,9 @@ ax.axhline(100 * (1 - INV24 / INV05), color=INK, lw=0.9, ls=(0, (4, 2)))
 ax.text(10.9, 100 * (1 - INV24 / INV05) + 1.5, f'2024: {100 * (1 - INV24 / INV05):.0f}% below 2005', ha='right', fontsize=7, color=INK)
 ax.set_xticks([1, 5, 9]); ax.set_xticklabels(['2030', '2040', '2050']); ax.set_xlim(-0.8, 10.8); ax.set_ylim(30, 102)
 ax.set_ylabel('% below 2005 industry emissions'); style(ax)
-legend_sets(f, [Line2D([], [], color='#777', lw=2.2, label='median'), Line2D([], [], marker='s', ls='', mfc='white', mec=GREY, label='existing measures'),
+legend_box(f, [Line2D([], [], marker='s', ls='', mfc='white', mec=GREY, label='existing measures'),
                 Line2D([], [], marker='D', ls='', mfc='white', mec=GREY, label='additional measures*'), Line2D([], [], color=TRC, lw=2, label='trend')])
-f.subplots_adjust(left=0.08, right=0.98, top=0.96, bottom=0.2); f.savefig(OUT.format('pct'), dpi=300, facecolor='white'); plt.close(f)
+f.subplots_adjust(left=0.08, right=0.98, top=0.96, bottom=0.25); f.savefig(OUT.format('pct'), dpi=300, facecolor='white'); plt.close(f)
 
 # ---- E2: required annual pace
 f, ax = plt.subplots(figsize=SIZE)
@@ -80,16 +92,15 @@ PER = [(2024, 2030), (2030, 2040), (2040, 2050)]
 for i, (a, b) in enumerate(PER):
     for j, cat in enumerate(('ecl', 'red', 'esabcc')):
         v = [((INV24 if a == 2024 else p['pts'][a]) - p['pts'][b]) / (b - a) for p in P if p['cat'] == cat]
-        x0 = i * 4 + j; ax.scatter(jitter(v, x0, 0.28), v, s=16, color=COL[cat], edgecolor='white', lw=0.4, zorder=3)
-        ax.plot([x0 - 0.36, x0 + 0.36], [np.median(v)] * 2, color=COL[cat], lw=2.2, zorder=4)
+        x0 = i * 4 + j; box(ax, v, x0, COL[cat])
 hp = (INV05 - INV24) / 19
 ax.axhspan(0, hp, color='#f2f2f2', zorder=0); ax.axhline(hp, color=INK, lw=1.0, ls=(0, (4, 2)))
 ax.text(10.9, hp + 0.8, f'average pace 2005–2024: {hp:.0f} Mt per year', ha='right', fontsize=7, color=INK)
 ax.set_xticks([1, 5, 9]); ax.set_xticklabels(['2024–2030', '2030–2040', '2040–2050']); ax.set_xlim(-0.8, 10.8)
 ax.set_ylabel('Average reduction, Mt CO₂e per year'); style(ax)
 ax.text(-0.6, ax.get_ylim()[1] * 0.97, '2024–2030 starts from the 2024 inventory (528 Mt)', fontsize=6.5, color='#6b6b6b', va='top')
-legend_sets(f, [Line2D([], [], color='#777', lw=2.2, label='median')])
-f.subplots_adjust(left=0.08, right=0.98, top=0.96, bottom=0.17); f.savefig(OUT.format('pace'), dpi=300, facecolor='white'); plt.close(f)
+legend_box(f)
+f.subplots_adjust(left=0.08, right=0.98, top=0.96, bottom=0.21); f.savefig(OUT.format('pace'), dpi=300, facecolor='white'); plt.close(f)
 
 # ---- E3: ladder
 f, ax = plt.subplots(figsize=SIZE)
