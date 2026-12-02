@@ -17,6 +17,10 @@ SETS = [('ecl', '#608c95', 'Compatible with the European Climate Law (ECL)', lam
         ('red', '#b04545', 'Additional pathways within a 10% tolerance of the ECL limits', lambda r: r['red'] and not r['ecl']),
         ('esabcc', '#2e422f', "Compatible with the Advisory Board's 2040 recommendation (90–95%)", lambda r: r['esabcc'])]
 IAMAP = {'S2': 'red', 'LIFE': 'esabcc'}
+# neutral set names (reviewer comment: avoid implying legal compliance); criteria are economy-wide
+BLAB = {'ecl': 'Net zero by 2050, 85–90% cut in 2040, within feasibility limits (6 pathways)',
+        'red': 'As above with a 10% tolerance on the limits and net GHG ≤ 50 Mt in 2050 (14 pathways)',
+        'esabcc': "Net zero by 2050, 90–95% cut in 2040, the Advisory Board's recommended range (9 pathways)"}
 YRS = (2020, 2030, 2040, 2050)
 BASEYR = {2000: 2018}   # Agora publishes 2018 as its base year; sector_dump stores it in the 2020 slot
 
@@ -26,7 +30,24 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None):
     hy = sorted(HIST); ax.plot(hy, [HIST[y] for y in hy], color=INK, lw=2.0, zorder=5, solid_capstyle='round')
     ax.text(2010.6, HIST[2011] + 40 * sc_, 'EU inventory', fontsize=8, fontweight='bold', color=INK)
     off = {'ecl': -1.0, 'red': 0.0, 'esabcc': 1.0}; DOTS = {}
-    for key, col, lab, sel in SETS:
+    if mode == 'band':   # IPCC-style: shaded range across each set (min to max at the reported years), with very fine pathway lines
+        # widest set first; each band also gets a thin outline so the three ranges stay readable where they overlap
+        BSETS = [('red', '#b04545', lambda r: r['red'], 0.12), ('ecl', '#608c95', lambda r: r['ecl'], 0.25), ('esabcc', '#4f7a3a', lambda r: r['esabcc'], 0.22)]
+        for key, col, sel, al in BSETS:
+            mem = [r for r in ROWS if sel(r)]
+            series = [[(BASEYR.get(r['id'], 2020) if y == 2020 else y, r.get(f'{sk}_{y}')) for y in YRS if r.get(f'{sk}_{y}') is not None] for r in mem]
+            # the EC impact-assessment scenarios report from 2030 only; they are harmonised to the inventory, so they start from the 2020 inventory
+            # value here (otherwise the band would jump where they enter in 2030)
+            series += [[(2020, HIST[2020])] + list(zip((2030, 2040, 2050), IA[s_])) for s_, k in IAMAP.items() if k == key and s_ in IA]
+            series = [p for p in series if len(p) >= 2]   # a pathway needs two reported years to be interpolated
+            if not series: continue
+            grid = np.arange(2018, 2051)
+            interp = [np.interp(grid, [p[0] for p in pts], [p[1] for p in pts], left=np.nan, right=np.nan) for pts in series]
+            A = np.array(interp); lo = np.nanmin(A, axis=0); hi = np.nanmax(A, axis=0)
+            ax.fill_between(grid, lo, hi, color=col, alpha=al, lw=0, zorder=2)
+            for b_ in (lo, hi): ax.plot(grid, b_, color=col, lw=0.8, zorder=3)
+            for pts in series: ax.plot([p[0] for p in pts], [p[1] for p in pts], color=col, lw=0.35, alpha=0.7, zorder=3)
+    for key, col, lab, sel in (SETS if mode != 'band' else []):
         mem = [r for r in ROWS if sel(r)]
         # the first value is the pathway's base year, harmonised to the inventory: 2020 for all except Agora (2000), whose base year is 2018
         series = [[(BASEYR.get(r['id'], 2020) if y == 2020 else y, r.get(f'{sk}_{y}')) for y in YRS if r.get(f'{sk}_{y}') is not None] for r in mem]
@@ -68,7 +89,11 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None):
     ax.set_xticks([2005, 2010, 2015, 2020, 2025, 2030, 2035, 2040, 2045, 2050]); ax.set_ylabel('Mt CO₂e', fontsize=8.5)
     ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True)
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
-    h = [Line2D([], [], color=c, lw=1.6, label=l) if mode == 'lines' else Line2D([], [], marker='o', ls='', ms=5, mfc=c, mec='white', label=l) for _, c, l, _ in SETS]
+    if mode == 'band':
+        from matplotlib.patches import Patch
+        h = [Patch(facecolor=(0.376, 0.549, 0.584, 0.25), edgecolor='#608c95', label=BLAB['ecl']), Patch(facecolor=(0.69, 0.27, 0.27, 0.12), edgecolor='#b04545', label=BLAB['red']), Patch(facecolor=(0.31, 0.478, 0.227, 0.22), edgecolor='#4f7a3a', label=BLAB['esabcc'])]
+    else:
+        h = [Line2D([], [], color=c, lw=1.6, label=l) if mode == 'lines' else Line2D([], [], marker='o', ls='', ms=5, mfc=c, mec='white', label=l) for _, c, l, _ in SETS]
     f.legend(handles=h, loc='lower left', bbox_to_anchor=(0.06, 0.0), ncol=1, frameon=False, fontsize=7.2, handlelength=1.6)
     if ets:
         h2 = [Line2D([], [], color=ETSC, lw=1.3, ls=ls, label=f'ETS cap, industry part: {k}') for k, ls in zip(('Current Directive', 'EC proposal', 'EP compromise'), ('-', (0, (5, 2)), (0, (2, 1.5))))]
@@ -77,9 +102,12 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None):
     f.savefig(out or (f'f3_industry_v2_{mode}' + ('_ets' if ets else '') + '.png'), dpi=300, facecolor='white'); plt.close(f)
 for m in ('lines', 'dots'): draw(m)
 draw('dots', ets=True)
+draw('band', out='f3_industry_v2_band.png'); draw('band', sk='total', out='f3_total_v2_band.png')
 # deck versions (slide aspect about 2:1)
 os.makedirs('deck_v2', exist_ok=True)
 draw('dots', sk='total', size=(7.9, 3.95), out='deck_v2/f3_total_v2.png')
 draw('dots', sk='industry', size=(7.9, 3.95), out='deck_v2/f3_industry_v2.png')
 draw('dots', ets=True, sk='industry', size=(7.9, 3.95), out='deck_v2/f3_industry_v2_ets.png')
+draw('band', sk='total', size=(7.9, 3.95), out='deck_v2/f3_total_v2_band.png')
+draw('band', sk='industry', size=(7.9, 3.95), out='deck_v2/f3_industry_v2_band.png')
 print('ok')
