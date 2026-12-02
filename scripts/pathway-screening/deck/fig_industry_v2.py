@@ -10,7 +10,7 @@ H0 = os.path.dirname(os.path.abspath(__file__)); os.chdir(H0)
 exec(open('segoe.py').read()); plt.rcParams.update({'font.family': ['Selawik', 'DejaVu Sans'], 'font.size': 9})
 SD = json.load(open('sector_dump.json')); NEW = json.load(open('new_sector.json')); TR = json.load(open('trend.json'))['industry']
 ROWS = SD['rows'] + NEW; IA = SD['IA']['industry']; WW = SD['WW']; HIST = {int(k): v['industry'] for k, v in SD['H'].items()}
-INK = '#2c2d2d'; TRC = '#f59e2d'; GREY = '#5a5a5a'
+INK = '#2c2d2d'; TRC = '#f59e2d'; GREY = '#5a5a5a'; ETSC = '#1f4e79'   # ETS cap lines: dark blue, three dash styles
 SETS = [('ecl', '#608c95', 'Compatible with the European Climate Law (ECL)', lambda r: r['ecl']),
         ('red', '#b04545', 'Additional pathways within a 10% tolerance of the ECL limits', lambda r: r['red'] and not r['ecl']),
         ('esabcc', '#2e422f', "Compatible with the Advisory Board's 2040 recommendation (90–95%)", lambda r: r['esabcc'])]
@@ -18,7 +18,7 @@ IAMAP = {'S2': 'red', 'LIFE': 'esabcc'}
 YRS = (2020, 2030, 2040, 2050)
 BASEYR = {2000: 2018}   # Agora publishes 2018 as its base year; sector_dump stores it in the 2020 slot
 
-def draw(mode):
+def draw(mode, ets=False):
     f, ax = plt.subplots(figsize=(6.3, 3.9))
     hy = sorted(HIST); ax.plot(hy, [HIST[y] for y in hy], color=INK, lw=2.0, zorder=5, solid_capstyle='round')
     ax.text(2010.6, HIST[2011] + 40, 'EU inventory', fontsize=8, fontweight='bold', color=INK)
@@ -42,6 +42,11 @@ def draw(mode):
                     prev = (v, (dx > 0) - (dx < 0) if dx else (1 if prev is None or prev[1] <= 0 else -1) * 0)
                     ax.scatter(y + off[key] + dx, v, s=13, facecolor=col, edgecolor='white', lw=0.4, alpha=0.95, zorder=4)
     # reference lines: Member States' projections (points at 2024, 2030, 2040, 2050 joined) and the inventory trend
+    if ets:   # EU ETS cap cases, part attributed to industry (ETS scope), from ets/ets_industry_cap.json
+        EC = json.load(open('ets/ets_industry_cap.json'))['industry_cap']
+        for (k, ls) in zip(EC, ('-', (0, (5, 2)), (0, (2, 1.5)))):
+            ys = list(range(2030, 2051)); ax.plot(ys, [EC[k][str(y)] for y in ys], color=ETSC, lw=1.3, ls=ls, zorder=3)
+        ax.text(2031.0, 268, 'Industry part of the ETS cap (ETS installations only:\nabout 55–75% of the industry emissions shown, 2025)', fontsize=6.3, color=ETSC, va='bottom', ha='left')
     for sc, ls in (('WEM', (0, (5, 3))), ('WAM', (0, (1.5, 2)))):
         ys = [2024, 2030, 2040, 2050]; ax.plot(ys, [WW[sc]['industry'][str(y)] for y in ys], color=GREY, lw=1.2, ls=ls, zorder=2)
     th = np.array([2005, 2024]); ax.plot(th, TR['slope'] * th + TR['intercept'], color=TRC, lw=1.1, ls=(0, (3, 2)), zorder=4)   # fit over the inventory years
@@ -61,7 +66,11 @@ def draw(mode):
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
     h = [Line2D([], [], color=c, lw=1.6, label=l) if mode == 'lines' else Line2D([], [], marker='o', ls='', ms=5, mfc=c, mec='white', label=l) for _, c, l, _ in SETS]
     f.legend(handles=h, loc='lower left', bbox_to_anchor=(0.06, 0.0), ncol=1, frameon=False, fontsize=7.2, handlelength=1.6)
+    if ets:
+        h2 = [Line2D([], [], color=ETSC, lw=1.3, ls=ls, label=f'ETS cap, industry part: {k}') for k, ls in zip(('Current Directive', 'EC proposal', 'EP compromise'), ('-', (0, (5, 2)), (0, (2, 1.5))))]
+        f.legend(handles=h2, loc='lower left', bbox_to_anchor=(0.60, 0.0), ncol=1, frameon=False, fontsize=7.2, handlelength=2.4)
     f.subplots_adjust(left=0.10, right=0.86, top=0.97, bottom=0.26)
-    f.savefig(f'f3_industry_v2_{mode}.png', dpi=300, facecolor='white'); plt.close(f)
+    f.savefig(f'f3_industry_v2_{mode}' + ('_ets' if ets else '') + '.png', dpi=300, facecolor='white'); plt.close(f)
 for m in ('lines', 'dots'): draw(m)
+draw('dots', ets=True)
 print('ok')

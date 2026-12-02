@@ -1,0 +1,29 @@
+{
+ "_note": "Industry share of ETS emissions in the selected scenario pathways that report an ETS split. REMIND-EU (Schreyer et al. 2025): Emi|GHG|ETS|+|Industry / sum of positive ETS sector emissions (Energy Supply, Energy Waste, Extraction, Industry, Transport, Waste; negative entries = removals counted as 0; industry <= 0 -> share 0). JRC CETO 2024: (industry combustion r13 + process r69 + coke ovens and blast furnaces r10 + non-CO2 r82) / total ETS emissions r3, sheet ETS of ceto2024_EU27_summary_5years.xlsx.",
+ "share": {
+  "Schreyer 07_NZ_CCS180_highImp": {
+   "2025": 0.2831,
+   "2030": 0.3041,
+   "2035": 0.3285,
+   "2040": 0.341,
+   "2045": 0.0,
+   "2050": 0.0
+  },
+  "Schreyer 07_NZ_CCS350_highImp": {
+   "2025": 0.2835,
+   "2030": 0.3052,
+   "2035": 0.351,
+   "2040": 0.4675,
+   "2045": 0.0,
+   "2050": 0.0
+  },
+  "CETO 2024": {
+   "2025": 0.3803,
+   "2030": 0.4311,
+   "2035": 0.4117,
+   "2040": 0.2927,
+   "2045": 0.2839,
+   "2050": 0.3585
+  }
+ }
+}
