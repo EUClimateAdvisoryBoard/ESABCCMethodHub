@@ -38,6 +38,9 @@ BLAB = {'ecl': 'Net zero by 2050, 85–90% cut in 2040, within feasibility limit
         'red': 'As above with a 10% tolerance on the limits and net GHG ≤ 50 Mt in 2050 (14 pathways)',
         'esabcc': "Net zero by 2050, 90–95% cut in 2040, the Advisory Board's recommended range (9 pathways)"}
 YRS = (2020, 2030, 2040, 2050)
+# band variant colours (ESABCC hues, brighter so overlapping areas do not blend to grey); red/teal/green are distinguishable
+# for most colour-vision deficiencies by lightness as well as hue, and each area also has its own outline
+BCOL = {'ecl': '#2f8ca3', 'red': '#d0473c', 'esabcc': '#5a9a3a'}
 TREND2 = False   # average-pace trend line: dropped on 2 Dec 2026 (reviewers agreed to show the regression only)
 BASEYR = {2000: 2018}   # Agora publishes 2018 as its base year; sector_dump stores it in the 2020 slot
 
@@ -49,8 +52,14 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None):
     off = {'ecl': -1.0, 'red': 0.0, 'esabcc': 1.0}; DOTS = {}
     if mode == 'band':   # IPCC-style: shaded range across each set (min to max at the reported years), with very fine pathway lines
         # widest set first; each band also gets a thin outline so the three ranges stay readable where they overlap
-        BSETS = [('red', '#b04545', lambda r: r['red'], 0.12), ('ecl', '#608c95', lambda r: r['ecl'], 0.25), ('esabcc', '#4f7a3a', lambda r: r['esabcc'], 0.22)]
-        for key, col, sel, al in BSETS:
+        # one area per set, each set its own pathways (red = the additional pathways only, as in the dots variant); brighter
+        # colours so the overlaps stay readable instead of blending to grey
+        # opaque light tints (no alpha blending, which turned the teal/red overlap grey); each set's outline is drawn on top of
+        # all fills, so every range stays readable where the areas overlap
+        from matplotlib.colors import to_rgb
+        tint = lambda c, w: tuple(w + (1 - w) * x for x in to_rgb(c))
+        BSETS = [('ecl', BCOL['ecl'], lambda r: r['ecl'], 0), ('red', BCOL['red'], lambda r: r['red'] and not r['ecl'], 1), ('esabcc', BCOL['esabcc'], lambda r: r['esabcc'], 2)]
+        for key, col, sel, lev in BSETS:
             mem = [r for r in ROWS if sel(r)]
             series = [[(BASEYR.get(r['id'], 2020) if y == 2020 else y, r.get(f'{sk}_{y}')) for y in YRS if r.get(f'{sk}_{y}') is not None] for r in mem]
             # the EC impact-assessment scenarios report from 2030 only; they are harmonised to the inventory, so they start from the 2020 inventory
@@ -61,9 +70,9 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None):
             grid = np.arange(2018, 2051)
             interp = [np.interp(grid, [p[0] for p in pts], [p[1] for p in pts], left=np.nan, right=np.nan) for pts in series]
             A = np.array(interp); lo = np.nanmin(A, axis=0); hi = np.nanmax(A, axis=0)
-            ax.fill_between(grid, lo, hi, color=col, alpha=al, lw=0, zorder=2)
-            for b_ in (lo, hi): ax.plot(grid, b_, color=col, lw=0.8, zorder=3)
-            for pts in series: ax.plot([p[0] for p in pts], [p[1] for p in pts], color=col, lw=0.35, alpha=0.7, zorder=3)
+            ax.fill_between(grid, lo, hi, color=tint(col, 0.72), lw=0, zorder=2 + 0.1 * lev)
+            for pts in series: ax.plot([p[0] for p in pts], [p[1] for p in pts], color=col, lw=0.3, alpha=0.9, zorder=2.05 + 0.1 * lev)
+            for b_ in (lo, hi): ax.plot(grid, b_, color=col, lw=1.0, zorder=3.5)
     for key, col, lab, sel in (SETS if mode != 'band' else []):
         mem = [r for r in ROWS if sel(r)]
         # the first value is the pathway's base year, harmonised to the inventory: 2020 for all except Agora (2000), whose base year is 2018
@@ -109,7 +118,8 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None):
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
     if mode == 'band':
         from matplotlib.patches import Patch
-        h = [Patch(facecolor=(0.376, 0.549, 0.584, 0.25), edgecolor='#608c95', label=BLAB['ecl']), Patch(facecolor=(0.69, 0.27, 0.27, 0.12), edgecolor='#b04545', label=BLAB['red']), Patch(facecolor=(0.31, 0.478, 0.227, 0.22), edgecolor='#4f7a3a', label=BLAB['esabcc'])]
+        from matplotlib.colors import to_rgba
+        h = [Patch(facecolor=tuple(0.72 + 0.28 * x for x in to_rgba(BCOL[k])[:3]), edgecolor=BCOL[k], label=l) for k, (_, _, l, _) in zip(('ecl', 'red', 'esabcc'), SETS)]
     else:
         h = [Line2D([], [], color=c, lw=1.6, label=l) if mode == 'lines' else Line2D([], [], marker='o', ls='', ms=5, mfc=c, mec='white', label=l) for _, c, l, _ in SETS]
     f.legend(handles=h, loc='lower left', bbox_to_anchor=(0.06, 0.0), ncol=1, frameon=False, fontsize=7.2, handlelength=1.6)
