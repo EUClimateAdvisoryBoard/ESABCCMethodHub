@@ -317,3 +317,125 @@ export const fmt = (n: number, d = 1): string => {
 };
 
 export const fmtSigned = (n: number): string => `${n > 0 ? '+' : n < 0 ? '−' : '±'}${fmt(Math.abs(n), 0)} %`;
+
+/* ======================================================= round 2 (v2) */
+
+/**
+ * Where a competitiveness problem meets a climate policy. `kind` is the
+ * reading the evidence supports: 'tension' (the climate instrument worsens
+ * the competitiveness problem), 'alignment' (it helps), or 'mixed' (both,
+ * through different channels). Following the workspace's steel-man rule,
+ * every clash carries counter-evidence where any was found, and alignments
+ * are recorded as carefully as tensions.
+ */
+export type ClashKind = 'tension' | 'alignment' | 'mixed';
+
+export const CLASH_META: Record<ClashKind, { label: string; title: string }> = {
+  tension: { label: 'Tension', title: 'The evidence indicates the climate instrument worsens this competitiveness problem.' },
+  mixed: { label: 'Mixed', title: 'The instrument helps through one channel and hurts through another.' },
+  alignment: { label: 'Alignment', title: 'The evidence indicates the climate instrument helps EU competitiveness here.' },
+};
+
+export type Evidence = {
+  claim: string;
+  quote: string | null;
+  source: SourceRef;
+  confidence: Confidence;
+};
+
+export type Clash = {
+  id: string;
+  policy: { name: string; ref: string; url: string };
+  kind: ClashKind;
+  pillars: Pillar[];
+  /** Round-1 problem / indicator / strength ids this touches (must resolve). */
+  competitivenessRefs: string[];
+  mechanism: string;
+  evidence: Evidence[];
+  counterEvidence: Evidence[];
+  quantified: { metric: string; value: string; source: SourceRef } | null;
+  confidence: Confidence;
+};
+
+export type Lever =
+  | 'pricing'
+  | 'regulation'
+  | 'finance'
+  | 'trade'
+  | 'energy-system'
+  | 'innovation'
+  | 'skills'
+  | 'governance';
+
+export const LEVER_LABEL: Record<Lever, string> = {
+  pricing: 'Carbon pricing',
+  regulation: 'Regulation',
+  finance: 'Finance & state aid',
+  trade: 'Trade',
+  'energy-system': 'Energy system',
+  innovation: 'Innovation',
+  skills: 'Skills',
+  governance: 'Governance',
+};
+
+/**
+ * A common solution: a policy option that serves both the competitiveness
+ * and the climate objective. The recommendation text is AI-drafted and is
+ * labelled as such in the UI; `proposedBy` records who in the literature
+ * already argues for it, with sources. `esabccRecIds` must resolve in the
+ * Recommendations registry (src/data/esabcc-recommendations.ts).
+ */
+export type Solution = {
+  id: string;
+  title: string;
+  lever: Lever;
+  addresses: string[];
+  pillars: Pillar[];
+  recommendation: string;
+  rationale: string;
+  proposedBy: (Evidence & { who: string })[];
+  esabccRecIds: string[];
+  tradeoffs: string;
+  confidence: Confidence;
+};
+
+/** Tally of clash kinds per pillar, for the clash matrix. */
+export function clashMatrix(clashes: Clash[]): Record<Pillar, Record<ClashKind, number>> {
+  const out = Object.fromEntries(
+    PILLARS.map((p) => [p, { tension: 0, mixed: 0, alignment: 0 }]),
+  ) as Record<Pillar, Record<ClashKind, number>>;
+  for (const c of clashes) for (const p of c.pillars) out[p][c.kind] += 1;
+  return out;
+}
+
+/**
+ * Cross-reference integrity for round 2: every competitivenessRef must
+ * resolve to a round-1 record, every solution must address at least one
+ * existing clash, and every ESABCC recommendation id must resolve.
+ */
+export function integrityErrorsV2(
+  clashes: Clash[],
+  solutions: Solution[],
+  knownCompIds: Set<string>,
+  knownRecIds: Set<string>,
+): string[] {
+  const errs: string[] = [];
+  const clashIds = new Set<string>();
+  for (const c of clashes) {
+    if (clashIds.has(c.id)) errs.push(`clash ${c.id}: duplicate id`);
+    clashIds.add(c.id);
+    for (const r of c.competitivenessRefs) if (!knownCompIds.has(r)) errs.push(`clash ${c.id}: unknown ref ${r}`);
+    if (c.evidence.length === 0) errs.push(`clash ${c.id}: no evidence`);
+    for (const e of [...c.evidence, ...c.counterEvidence]) if (!e.source.url) errs.push(`clash ${c.id}: evidence without URL`);
+  }
+  const solIds = new Set<string>();
+  for (const s of solutions) {
+    if (solIds.has(s.id)) errs.push(`solution ${s.id}: duplicate id`);
+    solIds.add(s.id);
+    if (s.addresses.length === 0) errs.push(`solution ${s.id}: addresses no clash`);
+    for (const a of s.addresses) if (!clashIds.has(a)) errs.push(`solution ${s.id}: unknown clash ${a}`);
+    for (const r of s.esabccRecIds) if (!knownRecIds.has(r)) errs.push(`solution ${s.id}: unknown ESABCC rec ${r}`);
+    if (s.proposedBy.length === 0) errs.push(`solution ${s.id}: no source proposes it`);
+  }
+  return errs;
+}

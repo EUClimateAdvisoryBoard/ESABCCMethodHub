@@ -23,6 +23,18 @@
  *                       Eurostat has no comparator) as the primary-data
  *                       backbone; source.url is the exact query URL.
  *
+ * ROUND 2 (2026-12-02), gap-fill, two further agents under the same rules:
+ *   r2-structural       Draghi report (2024) and Letta report (2024), OECD
+ *                       productivity database via SDMX (same-source EU vs US),
+ *                       DG GROW simplification / omnibus savings, and State of
+ *                       the Digital Decade 2026;
+ *   r2-energy           Energy prices and costs report COM(2025) 72, Affordable
+ *                       Energy Action Plan COM(2025) 79, ACER 2026 market
+ *                       monitoring, the 2025 Carbon Market Report, and Eurostat
+ *                       employment in energy-intensive industries.
+ * The round-2 clashes with climate policy and the common solutions live in
+ * clashes.generated.ts.
+ *
  * Rules applied: comparators and earlier points come from the same source and
  * definition as the EU value (no splicing); shares use the 0–100 scale; quotes
  * are verbatim extracts of at most about 60 words; and every record carries a
@@ -64,6 +76,14 @@ export const COMPILED = '2026-12-01';
  *     covers cloud, data analytics or AI take-up combined, not AI alone (the
  *     agent's own note says so), so scoring AI alone against it would overstate
  *     the gap.
+ *   - Round 2: EU/US price ratios (aeap-industrial-electricity-price-ratio,
+ *     iea-eii-electricity-eu-vs-us-china, eu-us-gas-price-multiple) are scored
+ *     against US parity (ratio = 1 by definition, so no new number is
+ *     introduced), and their EU/China and EU/Japan ratios are moved to
+ *     breakdown. The 2015 US point of acer-industrial-electricity-eu-vs-us is
+ *     moved to breakdown. The "target" on aeap-projected-import-bill-savings
+ *     was removed, because it is the Commission's 2040 projection path, not a
+ *     target.
  *   - Where both DG GROW agents listed asmcr-2026 under different URLs (COM
  *     copy against Council copy), the first was kept. Locators of the
  *     dependencies agent's items refer to the PDF linked on each item.
@@ -402,6 +422,108 @@ export const REPORTS: Report[] = [
     "year": 2026,
     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_eu27_2020sitc?format=JSON&lang=EN&sinceTimePeriod=2024-01&partner=US&sitc06=TOTAL&stk_flow=EXP&indic_et=TRD_VAL&geo=EU27_2020",
     "docRef": "dataset updated 2026-11-13"
+  },
+  {
+    "id": "draghi-2024",
+    "title": "The future of European competitiveness (Draghi report), Part A: A competitiveness strategy for Europe; Part B: In-depth analysis and recommendations",
+    "dg": "other",
+    "year": 2024,
+    "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+    "docRef": "Part A doi:10.2872/9356120; Part B at https://commission.europa.eu/document/download/ec1409c1-d4b4-4882-8bdd-3519f86bbb92_en?filename=The%20future%20of%20European%20competitiveness_%20In-depth%20analysis%20and%20recommendations_0.pdf"
+  },
+  {
+    "id": "letta-2024",
+    "title": "Much more than a market: Speed, Security, Solidarity (Letta report on the future of the Single Market)",
+    "dg": "other",
+    "year": 2024,
+    "url": "https://institutdelors.eu/content/uploads/2025/04/Much-more-than-a-market.pdf",
+    "docRef": "Presented to the European Council, 18 April 2024. The Council-hosted copy (consilium.europa.eu/media/ny3j24sm/...) returned a 403 bot check; text read from the Institut Jacques Delors copy."
+  },
+  {
+    "id": "oecd-pdb",
+    "title": "OECD Productivity Database (DSD_PDB@DF_PDB v2.0), SDMX API, GDP per hour worked",
+    "dg": "other",
+    "year": 2026,
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,2.0/EU27_2020+USA.A.GDPHRS.......?startPeriod=2014&format=csvfilewithlabels"
+  },
+  {
+    "id": "oecd-naag",
+    "title": "OECD National Accounts at a Glance (DSD_NAAG@DF_NAAG_I and DF_NAAG_III_GFCF), SDMX API",
+    "dg": "other",
+    "year": 2026,
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAAG@DF_NAAG_III_GFCF,1.0/A.EU+USA+CHN+JPN..........?startPeriod=2015&format=csvfilewithlabels"
+  },
+  {
+    "id": "commission-simplification",
+    "title": "European Commission, Simplification topic page (omnibus proposals, savings tracker)",
+    "dg": "other",
+    "year": 2026,
+    "url": "https://commission.europa.eu/topics/competitiveness/simplification_en",
+    "docRef": "Web page carrying a 31 July 2026 status line; retrieved 2026-12-02"
+  },
+  {
+    "id": "omnibus-i-ii-press-release",
+    "title": "Commission simplifies rules on sustainability and EU investments, delivering over EUR 6 billion in administrative relief (press release IP/25/614)",
+    "dg": "other",
+    "year": 2025,
+    "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_614/IP",
+    "docRef": "IP/25/614, 26 February 2025"
+  },
+  {
+    "id": "epc-2025",
+    "title": "Report on energy prices and costs in Europe (6th report, self-described 2024 edition)",
+    "dg": "other",
+    "year": 2025,
+    "url": "https://energy.ec.europa.eu/data-and-analysis/energy-prices-and-costs-europe_en",
+    "docRef": "COM(2025) 72 final (DG ENER); underlying study Trinomics et al. (2024)"
+  },
+  {
+    "id": "aeap-2025",
+    "title": "Action Plan for Affordable Energy",
+    "dg": "other",
+    "year": 2025,
+    "url": "https://publications.europa.eu/resource/celex/52025DC0079",
+    "docRef": "COM(2025) 79 final (DG ENER)"
+  },
+  {
+    "id": "acer-key-developments-2026",
+    "title": "Key developments in EU electricity and gas markets, 2026 Monitoring Report",
+    "dg": "other",
+    "year": 2026,
+    "url": "https://www.acer.europa.eu/sites/default/files/documents/Publications/2026-ACER-Gas-Electricity-Key-Developments.pdf",
+    "docRef": "ACER, 16 March 2026"
+  },
+  {
+    "id": "carbon-market-report-2025",
+    "title": "Report on the functioning of the European carbon market in 2025",
+    "dg": "other",
+    "year": 2026,
+    "url": "https://ec.europa.eu/transparency/documents-register/api/files/COM(2026)596_0/090166e53689632f",
+    "docRef": "COM(2026) 596 final; SWD(2026) 329 final; Council ST 15651/26 (DG CLIMA)"
+  },
+  {
+    "id": "ecb-eb-2026-1-electricity-box",
+    "title": "Drivers of electricity prices across households and energy-intensive industries and their importance for the EU's decarbonisation objectives",
+    "dg": "other",
+    "year": 2026,
+    "url": "https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202601_02~a552b71378.en.html",
+    "docRef": "ECB Economic Bulletin, Issue 1/2026, Box 2"
+  },
+  {
+    "id": "cefic-closures-radar-2026",
+    "title": "European Chemical Closures & Investments Radar 2022-2025",
+    "dg": "other",
+    "year": 2026,
+    "url": "https://cefic.org/app/uploads/2026/01/European-Chemical-Closures-and-Investments-Radar-2022-2025.pdf",
+    "docRef": "Industry association report (Cefic, prepared by Roland Berger)"
+  },
+  {
+    "id": "iea-electricity-2026",
+    "title": "IEA Electricity 2026, Prices chapter",
+    "dg": "other",
+    "year": 2026,
+    "url": "https://www.iea.org/reports/electricity-2026/prices",
+    "docRef": "none (page blocked by bot challenge; snippet only)"
   }
 ];
 
@@ -3282,6 +3404,828 @@ export const INDICATORS: Indicator[] = [
     },
     "confidence": "verified",
     "note": "This counts demand for trade defence, which the report reads as a sign of unfair trade pressure. Chemicals accounted for over a third of 2025 initiations. Measures in force rose from 199 to 232."
+  },
+  {
+    "id": "oecd-gdp-per-hour-eu-pct-us",
+    "pillar": "productivity",
+    "name": "GDP per hour worked, current prices and PPPs, EU27 as a share of the US level (OECD Productivity Database)",
+    "unit": "% of US level",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 80.5,
+      "year": "2025"
+    },
+    "euEarlier": {
+      "value": 79.6,
+      "year": "2019"
+    },
+    "comparators": [
+      {
+        "label": "US",
+        "value": 100.0,
+        "year": "2025"
+      }
+    ],
+    "target": null,
+    "reportId": "oecd-pdb",
+    "source": {
+      "label": "OECD Productivity Database, GDPHRS, USD_PPP_H, current prices (V), EU27_2020 and USA",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,2.0/EU27_2020+USA.A.GDPHRS.......?startPeriod=2014&format=csvfilewithlabels",
+      "date": "2026-12-02",
+      "locator": "Series GDPHRS / USD_PPP_H / PRICE_BASE=V; EU27 84.30 and US 104.74 USD per hour (2025); 2019: 60.12 and 75.56"
+    },
+    "confidence": "verified",
+    "note": "Ratio derived by this agent from two OECD series with the same definition (EU 84.30 / US 104.74 USD PPP per hour in 2025 = 80.5 %; 2024 = 81.3 %; 2019 = 79.6 %; 2015 = 73.1 %). Current-PPP level ratios move with PPP benchmark revisions, so the trend in this ratio should not be read as real catch-up; the real-growth indicator oecd-gdp-per-hour-real-growth shows the EU growing more slowly. The ASMCR KPI 1 (AMECO, GDP in PPS per hour) gives 78.5 % for 2024; the two sources should not be spliced."
+  },
+  {
+    "id": "oecd-gdp-per-hour-real-growth",
+    "pillar": "productivity",
+    "name": "Average annual growth of real GDP per hour worked, 2015-2025 (OECD Productivity Database, chain-linked volumes)",
+    "unit": "% per year",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 0.68,
+      "year": "2015-2025"
+    },
+    "euEarlier": null,
+    "comparators": [
+      {
+        "label": "US",
+        "value": 1.58,
+        "year": "2015-2025"
+      }
+    ],
+    "target": null,
+    "reportId": "oecd-pdb",
+    "source": {
+      "label": "OECD Productivity Database, GDPHRS, USD_PPP_H, chain-linked volume rebased 2020 (LR)",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,2.0/EU27_2020+USA.A.GDPHRS.......?startPeriod=2014&format=csvfilewithlabels",
+      "date": "2026-12-02",
+      "locator": "Series GDPHRS / USD_PPP_H / PRICE_BASE=LR; EU27 60.11 (2015) to 64.33 (2025); US 73.20 (2015) to 85.60 (2025)"
+    },
+    "confidence": "verified",
+    "note": "Compound annual growth computed by this agent from the OECD level series (same source and definition for both). Over 2020-2025 the gap is wider: EU 0.37 %/yr against US 1.35 %/yr. Single-year 2025 growth: EU 1.37 %, US 1.77 % (OECD growth series GY). The round-1 Eurostat indicator eu-real-labour-productivity-per-hour carries no US comparator; this fills that gap."
+  },
+  {
+    "id": "oecd-real-gdp-per-capita-eu-pct-us",
+    "pillar": "productivity",
+    "name": "Real GDP per capita (constant 2020 prices and PPPs), EU as a share of the US level (OECD National Accounts at a Glance)",
+    "unit": "% of US level",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 68.5,
+      "year": "2025"
+    },
+    "euEarlier": {
+      "value": 71.4,
+      "year": "2015"
+    },
+    "comparators": [
+      {
+        "label": "US",
+        "value": 100.0,
+        "year": "2025"
+      }
+    ],
+    "target": null,
+    "reportId": "oecd-naag",
+    "source": {
+      "label": "OECD NAAG Chapter 1, B1GQ_R_POP, USD_PPP_PS, chain-linked volume, reference year 2020",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAAG@DF_NAAG_I,1.0/A.EU+USA..........?startPeriod=2015&format=csvfilewithlabels",
+      "date": "2026-12-02",
+      "locator": "EU 50 513 and US 73 786 USD per person (2025); EU 43 930 and US 61 502 (2015)"
+    },
+    "confidence": "verified",
+    "note": "Ratio derived by this agent from one OECD dataflow for both areas. The OECD area code is 'EU' (label 'European Union'); its exact composition was not checked in the metadata. In current PPPs the ratio reads 71.8 % (2025) against 63.6 % (2015), so the direction depends on the price basis; the constant-price ratio is the appropriate one for relative growth. Draghi Part A (PDF p. 14) reports a per-capita PPP gap rising from 31 % in 2002 to 34 % 'today', on a different basis."
+  },
+  {
+    "id": "oecd-gfcf-pct-gdp-vs-us",
+    "pillar": "investment",
+    "name": "Gross fixed capital formation, total economy (OECD National Accounts at a Glance)",
+    "unit": "% of GDP",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 21.48,
+      "year": "2025"
+    },
+    "euEarlier": {
+      "value": 20.01,
+      "year": "2015"
+    },
+    "comparators": [
+      {
+        "label": "US",
+        "value": 21.55,
+        "year": "2025"
+      },
+      {
+        "label": "Japan",
+        "value": 27.78,
+        "year": "2025"
+      },
+      {
+        "label": "China",
+        "value": 39.87,
+        "year": "2024"
+      }
+    ],
+    "target": null,
+    "reportId": "oecd-naag",
+    "source": {
+      "label": "OECD NAAG Chapter 3, P51G, PT_B1GQ, current prices",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAAG@DF_NAAG_III_GFCF,1.0/A.EU+USA+CHN+JPN..........?startPeriod=2015&format=csvfilewithlabels",
+      "date": "2026-12-02",
+      "locator": "MEASURE=P51G, UNIT_MEASURE=PT_B1GQ, areas EU, USA, JPN, CHN"
+    },
+    "confidence": "verified",
+    "note": "Fills the round-1 gap 'US gross fixed capital formation % of GDP'. On the total-economy measure, the EU and US investment rates are almost equal; the EU-US difference lies in the composition (see oecd-ipp-share-of-gfcf) and in residential versus productive investment, which Draghi Part A (PDF p. 65) stresses by defining productive investment as GFCF minus residential investment. EU peak was 22.14 % in 2023."
+  },
+  {
+    "id": "oecd-ipp-share-of-gfcf",
+    "pillar": "investment",
+    "name": "Intellectual property products (R&D, software, databases) as a share of gross fixed capital formation (OECD NAAG)",
+    "unit": "% of GFCF",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 20.48,
+      "year": "2025"
+    },
+    "euEarlier": {
+      "value": 19.85,
+      "year": "2015"
+    },
+    "comparators": [
+      {
+        "label": "US",
+        "value": 31.38,
+        "year": "2025"
+      },
+      {
+        "label": "Japan",
+        "value": 26.81,
+        "year": "2024"
+      }
+    ],
+    "target": null,
+    "reportId": "oecd-naag",
+    "source": {
+      "label": "OECD NAAG Chapter 3, P51G_N117G, PT_P51G, current prices",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAAG@DF_NAAG_III_GFCF,1.0/A.EU+USA+CHN+JPN..........?startPeriod=2015&format=csvfilewithlabels",
+      "date": "2026-12-02",
+      "locator": "MEASURE=P51G_N117G, UNIT_MEASURE=PT_P51G"
+    },
+    "confidence": "verified",
+    "note": "Composition of investment: the US share rose from 25.8 % (2015) to 31.4 % (2025) while the EU share stayed around 20 %. Dwellings take 23.5 % of EU GFCF against 17.7 % in the US (2025, P51G_N111G). This is consistent with Draghi Part A (PDF p. 30), which attributes the productive-investment gap mainly to tangible ICT, software, databases and intellectual property."
+  },
+  {
+    "id": "draghi-gdp-per-capita-gap-ppp",
+    "pillar": "productivity",
+    "name": "EU-US gap in GDP per capita at PPP, as stated in the Draghi report",
+    "unit": "% below US level",
+    "higherIsBetter": false,
+    "eu": {
+      "value": 34.0,
+      "year": "2023"
+    },
+    "euEarlier": {
+      "value": 31.0,
+      "year": "2002"
+    },
+    "comparators": [],
+    "target": null,
+    "reportId": "draghi-2024",
+    "source": {
+      "label": "Draghi report, The future of European competitiveness, Part A (September 2024)",
+      "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+      "date": "2024-09-09",
+      "locator": "Chapter 1, PDF p. 14 (printed p. 12), and Figure 4"
+    },
+    "confidence": "verified",
+    "note": "The report states that the gap 'has risen from 31% in 2002 to 34% today'; 'today' is read as 2023 from Figure 4 (GDP per capita, 2023). It also gives a GDP-level gap (2015 prices) widening from slightly more than 15 % in 2002 to 30 % in 2023, and says around 70 % of the per-capita gap is explained by lower productivity. Footnote 02 warns that the gap in any year is 'only indicative'."
+  },
+  {
+    "id": "draghi-investment-share-need",
+    "pillar": "investment",
+    "name": "EU investment share of GDP against the level the Draghi report says is needed",
+    "unit": "% of GDP",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 22.0,
+      "year": "2023"
+    },
+    "euEarlier": null,
+    "comparators": [],
+    "target": {
+      "value": 27.0,
+      "year": "not stated",
+      "label": "About 27 % of GDP (EUR 750-800 bn a year of additional investment, 4.4-4.7 % of 2023 GDP)"
+    },
+    "reportId": "draghi-2024",
+    "source": {
+      "label": "Draghi report, The future of European competitiveness, Part A (September 2024)",
+      "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+      "date": "2024-09-09",
+      "locator": "Chapter 5, Financing investments, PDF p. 65 (printed p. 63)"
+    },
+    "confidence": "verified",
+    "note": "The report says the share would need to 'jump from around 22% of GDP today to around 27%'. Both values are rounded ('around'); 'today' is read as 2023 because the 4.4-4.7 % is expressed relative to 2023 GDP. The 27 % is a need estimate, not an adopted EU target. The EUR 750-800 bn is described as 'based on the latest Commission estimates'."
+  },
+  {
+    "id": "simplification-net-annual-savings",
+    "pillar": "regulation",
+    "name": "Net annual administrative cost savings from omnibus and other simplification proposals since 1 January 2025 (Commission estimate)",
+    "unit": "EUR bn per year",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 22.0,
+      "year": "2026-07"
+    },
+    "euEarlier": null,
+    "comparators": [],
+    "target": {
+      "value": 37.5,
+      "year": "2029",
+      "label": "Cut recurring administrative costs by EUR 37.5 bn by the end of the 2024-2029 mandate (alongside -25 % burden for all businesses, -35 % for SMEs)"
+    },
+    "reportId": "commission-simplification",
+    "source": {
+      "label": "European Commission, Simplification topic page",
+      "url": "https://commission.europa.eu/topics/competitiveness/simplification_en",
+      "date": "2026-07-31",
+      "locator": "Section 'What savings can be expected?'"
+    },
+    "confidence": "verified",
+    "note": "The value is 'over EUR 22 billion' (a lower bound) from 1 January 2025 to 31 July 2026, plus EUR 5.6 bn in one-off costs removed. These are ex ante estimates for proposals, many not yet adopted, not measured savings. The same page also says the twelve omnibus proposals of January 2025 to June 2026 reduce recurrent costs by EUR 14 bn, a narrower scope; the two figures are not contradictory but must not be mixed. The first package (Omnibus I and II, IP/25/614, 26 Feb 2025) was 'conservatively estimated' at around EUR 6.3 bn a year. Several omnibus proposals amend climate-relevant law (CSRD, CSDDD, Taxonomy, CBAM), so this indicator bears directly on the clash analysis."
+  },
+  {
+    "id": "sdd-ict-specialists-employed",
+    "pillar": "skills",
+    "name": "ICT specialists in employment (Digital Decade KPI)",
+    "unit": "million persons",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 10.5,
+      "year": "2025"
+    },
+    "euEarlier": {
+      "value": 10.2,
+      "year": "2024"
+    },
+    "comparators": [],
+    "target": {
+      "value": 20.0,
+      "year": "2030",
+      "label": "Digital Decade target: 20 million ICT specialists in employment"
+    },
+    "reportId": "sdd-2026",
+    "source": {
+      "label": "State of the Digital Decade 2026, Annex 1 (Council ST 10476/26 ADD 1 REV 1)",
+      "url": "https://data.consilium.europa.eu/doc/document/ST-10476-2026-ADD-1-REV-1/en/pdf",
+      "date": "2026-06-17",
+      "locator": "Section 3.1.2 ICT Specialists, PDF p. 65; also COM(2026) 288, PDF p. 26"
+    },
+    "confidence": "verified",
+    "note": "The annex says 10.5 million is 'around 78% of the ideal trajectory value', that about 12.2 million are expected by 2030 on the baseline (61 % of target), and that the full target would be reached only in 2052. The share of total employment is 5.0 % (round-1 indicator eu-ict-specialists-share-employment covers the share; this indicator carries the headcount target)."
+  },
+  {
+    "id": "sdd-unicorns-eu-target",
+    "pillar": "digital",
+    "name": "Number of unicorns in the EU (Digital Decade KPI)",
+    "unit": "companies",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 324,
+      "year": "2025"
+    },
+    "euEarlier": {
+      "value": 294,
+      "year": "2024"
+    },
+    "comparators": [
+      {
+        "label": "US",
+        "value": 1886,
+        "year": "2025"
+      },
+      {
+        "label": "China",
+        "value": 452,
+        "year": "2025"
+      }
+    ],
+    "target": {
+      "value": 500,
+      "year": "2030",
+      "label": "Target of 500 unicorns (2023 Communication on EU-level trajectories)"
+    },
+    "reportId": "sdd-2026",
+    "source": {
+      "label": "State of the Digital Decade 2026, Annex 1 (Council ST 10476/26 ADD 1 REV 1)",
+      "url": "https://data.consilium.europa.eu/doc/document/ST-10476-2026-ADD-1-REV-1/en/pdf",
+      "date": "2026-06-17",
+      "locator": "Section 2.2.4 Unicorns, PDF pp. 52 and 54"
+    },
+    "confidence": "verified",
+    "note": "324 is 64.8 % of the target; the baseline projects 440 by 2030 and the target being reached in 2033. Overlaps conceptually with round-1 eis-unicorns-count (EIS, different source and count); do not splice. The US and China comparators are raw counts in economies of different size; see sdd-unicorns-per-gdp."
+  },
+  {
+    "id": "sdd-unicorns-per-gdp",
+    "pillar": "investment",
+    "name": "Unicorns per USD 100 billion of GDP (2025 values)",
+    "unit": "unicorns per USD 100 bn GDP",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 1.54,
+      "year": "2025"
+    },
+    "euEarlier": null,
+    "comparators": [
+      {
+        "label": "US",
+        "value": 6.16,
+        "year": "2025"
+      },
+      {
+        "label": "China",
+        "value": 2.33,
+        "year": "2025"
+      },
+      {
+        "label": "Japan",
+        "value": 0.37,
+        "year": "2025"
+      },
+      {
+        "label": "UK",
+        "value": 4.45,
+        "year": "2025"
+      }
+    ],
+    "target": null,
+    "reportId": "sdd-2026",
+    "source": {
+      "label": "State of the Digital Decade 2026, Annex 1 (Council ST 10476/26 ADD 1 REV 1)",
+      "url": "https://data.consilium.europa.eu/doc/document/ST-10476-2026-ADD-1-REV-1/en/pdf",
+      "date": "2026-06-17",
+      "locator": "Section 2.2.4, Figure 13, PDF p. 54"
+    },
+    "confidence": "verified",
+    "note": "The annex also gives Israel 7.04, Canada 3.24 and South Korea 1.99, and concludes the EU 'generates fewer than one-fourth as many unicorns per unit of GDP' as the US."
+  },
+  {
+    "id": "sdd-cloud-take-up",
+    "pillar": "digital",
+    "name": "Enterprises using cloud computing services (Digital Decade KPI 'Cloud take-up')",
+    "unit": "% of enterprises",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 46.7,
+      "year": "2025"
+    },
+    "euEarlier": {
+      "value": 34.0,
+      "year": "2021"
+    },
+    "comparators": [],
+    "target": null,
+    "reportId": "sdd-2026",
+    "source": {
+      "label": "State of the Digital Decade 2026, COM(2026) 288 (Council ST 10476/26)",
+      "url": "https://data.consilium.europa.eu/doc/document/ST-10476-2026-INIT/en/pdf",
+      "date": "2026-06-17",
+      "locator": "Section 2.2, Figure 3 (DESI 2022 vs DESI 2026), PDF p. 9; Annex 1, PDF p. 23"
+    },
+    "confidence": "verified",
+    "note": "No target attached on purpose. The annex compares cloud uptake with 'the 2030 target of 75%', but the Digital Decade target (Decision (EU) 2022/2481) covers take-up of cloud, big data or AI combined, so scoring cloud alone against 75 % would overstate the gap; this follows the round-1 merge curation for AI. The communication also notes a 36-point cloud gap between large firms and SMEs (PDF p. 20)."
+  },
+  {
+    "id": "eu-labour-limiting-production-industry",
+    "pillar": "skills",
+    "name": "Manufacturing firms citing labour as a factor limiting production (EU business survey, quarterly, unadjusted; annual mean)",
+    "unit": "% of firms",
+    "higherIsBetter": false,
+    "eu": {
+      "value": 16.9,
+      "year": "2026"
+    },
+    "euEarlier": {
+      "value": 17.4,
+      "year": "2019"
+    },
+    "comparators": [],
+    "target": null,
+    "reportId": "eurostat-api",
+    "source": {
+      "label": "Eurostat ei_bsin_q_r2, indic BS-FLP3-PC, EU27_2020, NSA",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bsin_q_r2?geo=EU27_2020&indic=BS-FLP3-PC&s_adj=NSA&sinceTimePeriod=2015-Q1",
+      "date": "2026-11-27",
+      "locator": "Mean of 2026-Q1 to Q4 (16.3, 15.8, 17.9, 17.7) and of 2019-Q1 to Q4"
+    },
+    "confidence": "verified",
+    "note": "Annual means computed by this agent from quarterly values. 2015 mean was 7.9 %; the series peaked at 30.4 % in 2022-Q3. So labour constraints are back to their pre-pandemic level, roughly double their 2015 level. A survey of perceived constraints, not a vacancy count; it does not separate skills mismatch from overall tightness."
+  },
+  {
+    "id": "eu-labour-limiting-business-services",
+    "pillar": "skills",
+    "name": "Services firms citing labour as the main factor limiting business (EU business survey, quarterly, unadjusted; annual mean)",
+    "unit": "% of firms",
+    "higherIsBetter": false,
+    "eu": {
+      "value": 20.2,
+      "year": "2026"
+    },
+    "euEarlier": {
+      "value": 20.0,
+      "year": "2019"
+    },
+    "comparators": [],
+    "target": null,
+    "reportId": "eurostat-api",
+    "source": {
+      "label": "Eurostat ei_bsse_q_r2, indic BS-FLB3-PC, EU27_2020, NSA",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bsse_q_r2?geo=EU27_2020&indic=BS-FLB3-PC&s_adj=NSA&sinceTimePeriod=2015-Q1",
+      "date": "2026-11-27",
+      "locator": "Mean of 2026-Q1 to Q4 (20.8, 18.8, 21.8, 19.5) and of 2019-Q1 to Q4"
+    },
+    "confidence": "verified",
+    "note": "Annual means computed by this agent. 2015 mean 10.8 %; peak 36.1 % in 2022-Q3; 2025 mean 23.6 %. Easing since 2023 but still about double the 2015 level."
+  },
+  {
+    "id": "draghi-stem-graduates-per-million",
+    "pillar": "skills",
+    "name": "STEM graduates per million inhabitants per year, as stated in the Draghi report",
+    "unit": "graduates per million inhabitants",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 850,
+      "year": "not stated"
+    },
+    "euEarlier": null,
+    "comparators": [
+      {
+        "label": "US (more than)",
+        "value": 1100,
+        "year": "not stated"
+      }
+    ],
+    "target": null,
+    "reportId": "draghi-2024",
+    "source": {
+      "label": "Draghi report, The future of European competitiveness, Part A (September 2024)",
+      "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+      "date": "2024-09-09",
+      "locator": "Chapter 2, Closing skills gaps, PDF p. 38 (printed p. 36)"
+    },
+    "confidence": "verified",
+    "note": "The report says 'around 850' for the EU and 'more than 1,100' for the US, with no reference year or underlying source in the sentence; the US figure is a lower bound. Rounded values only; treat as context."
+  },
+  {
+    "id": "acer-industrial-electricity-eu-vs-us",
+    "pillar": "energy",
+    "name": "Average nominal end-user electricity price for large industrial consumers, EU-27 vs United States",
+    "unit": "€/MWh",
+    "higherIsBetter": false,
+    "eu": {
+      "value": 151,
+      "year": "2025-H1"
+    },
+    "euEarlier": {
+      "value": 98,
+      "year": "2015"
+    },
+    "comparators": [
+      {
+        "label": "US",
+        "value": 74,
+        "year": "2025-H1"
+      }
+    ],
+    "breakdown": [
+      {
+        "label": "US",
+        "value": 62,
+        "year": "2015"
+      }
+    ],
+    "target": null,
+    "reportId": "acer-key-developments-2026",
+    "source": {
+      "label": "ACER, Key developments in EU electricity and gas markets, 2026 Monitoring Report",
+      "url": "https://www.acer.europa.eu/sites/default/files/documents/Publications/2026-ACER-Gas-Electricity-Key-Developments.pdf",
+      "date": "2026-03-16",
+      "locator": "p. 12, chart 'Average nominal electricity end-user price evolution for industrial sector, EU-27, United States and China, 2015-2025'"
+    },
+    "confidence": "verified",
+    "note": "Values read from the chart data labels, which ACER annotates as an EU premium of +58 % (2015), +172 % (2022: EU 215 vs US 79) and +104 % (2025-H1); the labelled ratios reconcile with the values. The EU figure uses Eurostat nrg_pc_205 band IF (70 000-149 999 MWh, large industry) and the US figure uses EIA data, so it is not the same band as round-1 indicator eu-industrial-electricity-price-band-id. ACER also plots China (Inner Mongolia proxy, IEA data) without readable labels, so no China value is taken."
+  },
+  {
+    "id": "aeap-industrial-electricity-price-ratios",
+    "pillar": "energy",
+    "name": "EU industrial retail electricity price as a multiple of the price in the US, China and Japan (Commission estimate)",
+    "unit": "ratio (EU price / partner price)",
+    "higherIsBetter": false,
+    "eu": {
+      "value": 2.2,
+      "year": "2024-Q2"
+    },
+    "euEarlier": null,
+    "comparators": [
+      {
+        "label": "US (parity = 1, by definition)",
+        "value": 1,
+        "year": "2024-Q2"
+      }
+    ],
+    "breakdown": [
+      {
+        "label": "EU / China ratio",
+        "value": 2.0,
+        "year": "2024-Q2"
+      },
+      {
+        "label": "EU / Japan ratio",
+        "value": 1.2,
+        "year": "2024-Q2"
+      }
+    ],
+    "target": null,
+    "reportId": "aeap-2025",
+    "source": {
+      "label": "COM(2025) 79 final, Action Plan for Affordable Energy (Cellar PDF; communication, no consolidation applies)",
+      "url": "https://publications.europa.eu/resource/celex/52025DC0079",
+      "date": "2025-02-26",
+      "locator": "p. 1, footnote 3 and Figure 1"
+    },
+    "confidence": "verified",
+    "note": "The eu value is the EU/US ratio. The single same-source comparison across the US, China and Japan that was found. Quote from footnote 3: 'EU electricity retail prices for industry were in Q2 2024 2.2 times those in the US, twice those in China and 1.2 times higher than in Japan (historically lower).' The consumption band is not stated. Figure 1 shows the ratios for 2019-2024 as a chart only."
+  },
+  {
+    "id": "iea-eii-electricity-eu-vs-us-china",
+    "pillar": "energy",
+    "name": "EU electricity price for energy-intensive industries relative to the US and China (IEA)",
+    "unit": "ratio (EU price / partner price)",
+    "higherIsBetter": false,
+    "eu": {
+      "value": 2.0,
+      "year": "2025"
+    },
+    "euEarlier": null,
+    "comparators": [
+      {
+        "label": "US (parity = 1, by definition)",
+        "value": 1,
+        "year": "2025"
+      }
+    ],
+    "breakdown": [
+      {
+        "label": "EU / China ratio (approx.)",
+        "value": 1.5,
+        "year": "2025"
+      }
+    ],
+    "target": null,
+    "reportId": "iea-electricity-2026",
+    "source": {
+      "label": "IEA, Electricity 2026, Prices: 'Affordability and competitiveness take centre stage'",
+      "url": "https://www.iea.org/reports/electricity-2026/prices",
+      "date": "2026",
+      "locator": "Prices chapter (search snippet only)"
+    },
+    "confidence": "snippet",
+    "note": "Search snippet: EU prices for energy-intensive industries 'again averaging over twice US levels and nearly 50% above those in China, similar to 2024'. The values 2.0 and 1.5 are lower bounds and approximations of 'over twice' and 'nearly 50% above'. iea.org returned a 403 Cloudflare challenge, so the page could not be verified. Do not publish this as verified."
+  },
+  {
+    "id": "eu-us-gas-price-multiple",
+    "pillar": "energy",
+    "name": "EU wholesale gas price as a multiple of the US (Henry Hub) price",
+    "unit": "ratio (EU price / US price)",
+    "higherIsBetter": false,
+    "eu": {
+      "value": 3,
+      "year": "2025"
+    },
+    "euEarlier": null,
+    "comparators": [
+      {
+        "label": "US (parity = 1, by definition)",
+        "value": 1,
+        "year": "2025"
+      }
+    ],
+    "target": null,
+    "reportId": "acer-key-developments-2026",
+    "source": {
+      "label": "ACER, Key developments in EU electricity and gas markets, 2026 Monitoring Report",
+      "url": "https://www.acer.europa.eu/sites/default/files/documents/Publications/2026-ACER-Gas-Electricity-Key-Developments.pdf",
+      "date": "2026-03-16",
+      "locator": "p. 4, 'The EU market is exposed to global dynamics' ('…gas is ~3 times more expensive than in the US.')"
+    },
+    "confidence": "verified",
+    "note": "An approximate (~3x) figure for 2025 day-ahead prices. Not spliced with the Affordable Energy Action Plan figure (p. 16: 'nearly five times those in the US', citing Bruegel, December 2024), which is a different source and period. Together the two sources indicate that the gap narrowed in 2025. ACER p. 13 also states that the US-EU spread narrowed, especially in Q4 2025. The same slide puts EU wholesale electricity at ~1.5 times the US level."
+  },
+  {
+    "id": "industrial-electricity-energy-component-share",
+    "pillar": "energy",
+    "name": "Energy and supply costs as a share of the end-user electricity price for large industrial consumers, EU-27",
+    "unit": "% share",
+    "higherIsBetter": false,
+    "eu": {
+      "value": 63,
+      "year": "2024"
+    },
+    "euEarlier": {
+      "value": 46,
+      "year": "2020"
+    },
+    "comparators": [],
+    "target": null,
+    "reportId": "acer-key-developments-2026",
+    "source": {
+      "label": "ACER, Key developments in EU electricity and gas markets, 2026 Monitoring Report",
+      "url": "https://www.acer.europa.eu/sites/default/files/documents/Publications/2026-ACER-Gas-Electricity-Key-Developments.pdf",
+      "date": "2026-03-16",
+      "locator": "p. 21, chart 'Average nominal end-user electricity (left) and gas (right) prices for industrial consumers and their price components in EU-27, 2020-2024'"
+    },
+    "confidence": "verified",
+    "note": "Band IF (70 000-149 999 MWh). The price rose from 94 €/MWh (2020) to 150 €/MWh (2024). In 2024 the components were energy and supply 63 %, taxes, fees, levies and charges 26 % and network costs 11 %; in 2020 they were 46 %, 42 % and 12 %. Read from chart labels. The Commission energy prices and costs report (COM(2025) 72, section 2.1) gives a similar split for band ID in 2023: energy 63 %, network 12 %, taxes and levies 25 %. Neither source separates out the ETS carbon cost, which sits inside the energy component."
+  },
+  {
+    "id": "industrial-gas-price-large-consumers",
+    "pillar": "energy",
+    "name": "Average nominal end-user gas price for large industrial consumers, EU-27",
+    "unit": "€/MWh",
+    "higherIsBetter": false,
+    "eu": {
+      "value": 53,
+      "year": "2024"
+    },
+    "euEarlier": {
+      "value": 22,
+      "year": "2020"
+    },
+    "comparators": [],
+    "target": null,
+    "reportId": "acer-key-developments-2026",
+    "source": {
+      "label": "ACER, Key developments in EU electricity and gas markets, 2026 Monitoring Report",
+      "url": "https://www.acer.europa.eu/sites/default/files/documents/Publications/2026-ACER-Gas-Electricity-Key-Developments.pdf",
+      "date": "2026-03-16",
+      "locator": "p. 21, chart (right panel) 'Gas prices – industrial consumers'"
+    },
+    "confidence": "verified",
+    "note": "Eurostat band 1 000 000-3 999 999 GJ (I5). In 2024, energy and supply costs were 71 % of the price and taxes, fees, levies and charges 24 %; in 2020 the energy share was 64 %. Read from chart labels. Round 1 holds band I3 from Eurostat directly; the two bands differ."
+  },
+  {
+    "id": "ets-cost-share-electricity-price",
+    "pillar": "energy",
+    "name": "Share of ETS allowance costs in the overall electricity price, highest value among the five largest euro-area countries",
+    "unit": "% share",
+    "higherIsBetter": false,
+    "eu": {
+      "value": 9,
+      "year": "2024"
+    },
+    "euEarlier": null,
+    "comparators": [],
+    "target": null,
+    "reportId": "ecb-eb-2026-1-electricity-box",
+    "source": {
+      "label": "ECB Economic Bulletin 1/2026, Box: Drivers of electricity prices across households and energy-intensive industries (Arlia and Hutchinson)",
+      "url": "https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202601_02~a552b71378.en.html",
+      "date": "2026-02",
+      "locator": "Chart D(b) and accompanying text"
+    },
+    "confidence": "verified",
+    "note": "An ECB estimate, not an EU-wide Commission figure: the 2024 ETS price (€65/t) multiplied by the GHG intensity of each country's generation. Quote: 'with its contribution to the price of electricity reaching up to 9%'. The ECB adds that the share 'tends to be higher for energy-intensive firms'. It is lowest in France because of nuclear power. This is an average-intensity approach and may understate the marginal pass-through in hours when gas or coal sets the price."
+  },
+  {
+    "id": "indirect-cost-compensation-paid",
+    "pillar": "energy",
+    "name": "State aid paid by Member States to compensate indirect ETS carbon costs in electricity (ICC compensation)",
+    "unit": "€ million",
+    "higherIsBetter": false,
+    "eu": {
+      "value": 6910,
+      "year": "2025 (for 2024 costs)"
+    },
+    "euEarlier": {
+      "value": 5518,
+      "year": "2024 (for 2023 costs)"
+    },
+    "comparators": [],
+    "target": null,
+    "reportId": "carbon-market-report-2025",
+    "source": {
+      "label": "COM(2026) 596 final, Report on the functioning of the European carbon market in 2025",
+      "url": "https://ec.europa.eu/transparency/documents-register/api/files/COM(2026)596_0/090166e53689632f",
+      "date": "2026-11-09",
+      "locator": "pp. 37-38, section 4.2, Table 6"
+    },
+    "confidence": "verified",
+    "note": "15 Member States and 1 962 installations (+5 %). Germany paid €2 783.7 million and France €1 048 million. The euEarlier value is derived as 6 910 minus the stated change of +1 392 (+20 %), not printed directly. Separately, the report says €5.1 billion (24 %) of the 2025 auction revenue reported on was used for ICC aid (p. 34). In December 2025 the Commission amended the guidelines to add sectors and raise aid intensity, so totals are likely to rise further."
+  },
+  {
+    "id": "icc-share-of-auction-revenue-median",
+    "pillar": "energy",
+    "name": "Median share of national ETS auction revenues spent on indirect-cost compensation",
+    "unit": "% share",
+    "higherIsBetter": false,
+    "eu": {
+      "value": 24,
+      "year": "2025 payments vs 2024 revenue"
+    },
+    "euEarlier": {
+      "value": 15,
+      "year": "previous year"
+    },
+    "comparators": [],
+    "target": {
+      "value": 25,
+      "year": "annual",
+      "label": "Art. 10a(6) ETS Directive: Member States are encouraged to stay at or below 25 % (a report is required above it)"
+    },
+    "reportId": "carbon-market-report-2025",
+    "source": {
+      "label": "COM(2026) 596 final, Report on the functioning of the European carbon market in 2025",
+      "url": "https://ec.europa.eu/transparency/documents-register/api/files/COM(2026)596_0/090166e53689632f",
+      "date": "2026-11-09",
+      "locator": "pp. 38-39, Table 7 and text"
+    },
+    "confidence": "verified",
+    "note": "The Commission says the 24 % is inflated by a price-timing effect and would be about 18 % at constant prices. Six Member States exceeded 25 %: Belgium, Finland, France, Germany, Greece and Luxembourg (France 71 %, Germany 51 %, Luxembourg 817 %)."
+  },
+  {
+    "id": "chemical-capacity-closures-announced",
+    "pillar": "energy",
+    "name": "Cumulative announced chemical production capacity closures in Europe, 2022-2025YTD",
+    "unit": "Mt capacity",
+    "higherIsBetter": false,
+    "eu": {
+      "value": 37,
+      "year": "2022-2025YTD"
+    },
+    "euEarlier": null,
+    "comparators": [],
+    "target": null,
+    "reportId": "cefic-closures-radar-2026",
+    "source": {
+      "label": "Cefic / Roland Berger, European Chemical Closures & Investments Radar 2022-2025",
+      "url": "https://cefic.org/app/uploads/2026/01/European-Chemical-Closures-and-Investments-Radar-2022-2025.pdf",
+      "date": "2026-01-28",
+      "locator": "p. 4, Executive summary (1/2); p. 7 footnote 1"
+    },
+    "confidence": "verified",
+    "note": "About 9 % of 417 Mt European capacity. The scope is Europe including the UK; EU27 is 32 Mt. Annual announcements rose from 2.9 Mt (2022) to 17.2 Mt (2025YTD). About 20 000 direct jobs are cited as affected, and nine steam crackers account for about half (a 16 % net reduction in cracking capacity). These are announcements compiled by an industry association, not realised closures or official statistics."
+  },
+  {
+    "id": "eu-employment-index-c20-chemicals",
+    "pillar": "energy",
+    "name": "Persons employed, chemicals (NACE C20), EU27",
+    "unit": "index 2021=100",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 100.8,
+      "year": "2025"
+    },
+    "euEarlier": {
+      "value": 98.8,
+      "year": "2019"
+    },
+    "comparators": [],
+    "target": null,
+    "reportId": "eurostat-api",
+    "source": {
+      "label": "Eurostat sts_inlb_a (labour input in industry, annual; dataset updated 2026-11-24)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inlb_a?geo=EU27_2020&format=JSON&lang=EN&sinceTimePeriod=2019&nace_r2=C&nace_r2=C20&nace_r2=C23&nace_r2=C24&nace_r2=C17&indic_bt=EMP&unit=I21&s_adj=NSA",
+      "date": "2026-11-24",
+      "locator": "EU27_2020, indic_bt=EMP, unit=I21, s_adj=NSA, nace_r2=C20"
+    },
+    "confidence": "verified",
+    "note": "Same query, other sectors in 2025 (2021=100): basic metals C24 99.9, non-metallic minerals C23 97.9, paper C17 98.6, total manufacturing C 101.0. Values for 2024-2025 carry Eurostat flag 'i' (see metadata). Employment has held near its 2021 level while round-1 output indices fell to 81-89, so labour productivity in these sectors has fallen. Job losses may lag closures."
+  },
+  {
+    "id": "aeap-projected-import-bill-savings",
+    "pillar": "energy",
+    "name": "Projected annual savings in the EU fossil-fuel import bill from implementing the Affordable Energy Action Plan (Commission estimate)",
+    "unit": "€ billion per year",
+    "higherIsBetter": true,
+    "eu": {
+      "value": 45,
+      "year": "2025"
+    },
+    "euEarlier": null,
+    "comparators": [],
+    "target": null,
+    "reportId": "aeap-2025",
+    "source": {
+      "label": "COM(2025) 79 final, Action Plan for Affordable Energy (Cellar PDF; communication, no consolidation applies)",
+      "url": "https://publications.europa.eu/resource/celex/52025DC0079",
+      "date": "2025-02-26",
+      "locator": "p. 5 and footnotes 19-20"
+    },
+    "confidence": "verified",
+    "note": "A Commission projection, not an outturn. The €45 bn is the extra 2025 import bill that would have arisen without the energy transition, compared with 2019 volumes at 2024 spot prices. With 2022 prices the figures would be €140 bn (2025), €340 bn (2030) and €600 bn (2040). The 2040 figure assumes a 90 % GHG reduction. No independent verification was found."
   }
 ];
 
@@ -3957,6 +4901,162 @@ export const PROBLEMS: Finding[] = [
     "url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/economic-forecasts/autumn-2026-economic-forecast-shows-continued-growth-amid-higher-inflation/chinas-export-and-import-performance-amidst-escalating-us-china-trade-tensions_en",
     "confidence": "verified",
     "climateLink": "Electric vehicles, batteries and solar panels are the 'new energy' products driving Chinese export growth, which squeezes EU clean-tech manufacturers in the very markets the transition creates."
+  },
+  {
+    "id": "draghi-productivity-driven-gdp-gap",
+    "pillar": "productivity",
+    "title": "A widening EU-US income gap, driven mainly by productivity",
+    "diagnosis": "The Draghi report finds the EU-US GDP gap at 2015 prices widened from slightly more than 15 % in 2002 to 30 % in 2023, and the per-capita PPP gap rose from 31 % to 34 %. Around 70 % of the per-capita gap is explained by lower EU productivity, and real disposable income per head grew almost twice as much in the US since 2000.",
+    "quote": "Around 70% of the gap in per capita GDP with US at PPP is explained by lower productivity in the EU",
+    "reportId": "draghi-2024",
+    "locator": "Part A, Chapter 1, PDF p. 14 (printed p. 12), Figures 3-4",
+    "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+    "confidence": "verified",
+    "climateLink": "Slower productivity growth narrows the fiscal and private room for the transition investment the Climate Law requires; Draghi also argues decarbonisation could support growth if policies are coordinated."
+  },
+  {
+    "id": "draghi-middle-technology-trap",
+    "pillar": "productivity",
+    "title": "The 'middle technology trap': a static industrial structure",
+    "diagnosis": "EU business R&D and investment stay concentrated in mature, medium-R&D-intensity sectors (the top three EU R&D spenders have been carmakers for two decades), while US leaders shifted to software and digital. EU firms spent about half as much on R&I as a share of GDP in 2021, a gap of around EUR 270 bn. Low dynamism, low innovation, low investment and low productivity reinforce each other.",
+    "quote": "The resulting cycle of low industrial dynamism, low innovation, low investment and low productivity growth in Europe has been termed “the middle technology trap”",
+    "reportId": "draghi-2024",
+    "locator": "Part A, Chapter 2, PDF p. 30 (printed p. 28); Part B, innovation chapter, PDF p. 233",
+    "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+    "confidence": "verified",
+    "climateLink": "Fills the round-1 notFound item: the term is sourced here. The automotive concentration means the EV transition hits the EU's largest R&D spenders directly; clean tech is one of the few areas where Draghi sees an EU innovation lead."
+  },
+  {
+    "id": "draghi-investment-need-750-800bn",
+    "pillar": "investment",
+    "title": "EUR 750-800 bn a year of additional investment needed, while productive investment lags",
+    "diagnosis": "Meeting the report's objectives (including decarbonisation, digitalisation and defence) requires a minimum of EUR 750-800 bn a year of additional investment, 4.4-4.7 % of 2023 GDP, raising the investment share from about 22 % to about 27 % of GDP. Since the financial crisis a persistent gap in private productive investment has opened with the US, although EU household savings are higher (EUR 1 390 bn against EUR 840 bn in 2022).",
+    "quote": "a minimum annual additional investment of EUR 750 to 800 billion is needed … corresponding to 4.4-4.7% of EU GDP in 2023",
+    "reportId": "draghi-2024",
+    "locator": "Part A, Chapter 5, PDF p. 65 (printed p. 63)",
+    "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+    "confidence": "verified",
+    "climateLink": "A large part of the need is energy-system and industrial decarbonisation investment; Letta separately cites a Commission estimate of over EUR 620 bn a year for the Green Deal and REPowerEU (Letta, PDF p. 29)."
+  },
+  {
+    "id": "draghi-regulatory-burden-obstacle",
+    "pillar": "regulation",
+    "title": "Regulation seen by most firms as an obstacle to investment",
+    "diagnosis": "More than 60 % of EU companies see regulation as an obstacle to investment, and 55 % of SMEs name regulatory obstacles and administrative burden as their greatest challenge. The report calls for stricter subsidiarity and a lower regulatory burden.",
+    "quote": "Regulation is seen by more than 60% of EU companies as an obstacle to investment, with 55% of SMEs flagging regulatory obstacles and the administrative burden as their greatest challenge",
+    "reportId": "draghi-2024",
+    "locator": "Part A, Chapter 1, PDF p. 20 (printed p. 18)",
+    "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+    "confidence": "verified",
+    "climateLink": "The 2025-26 omnibus response has concentrated on sustainability reporting, due diligence, Taxonomy and CBAM, so burden reduction and climate-policy integrity interact directly."
+  },
+  {
+    "id": "draghi-digital-regulatory-fragmentation",
+    "pillar": "digital",
+    "title": "Dense and fragmented digital rulebook hampers tech scale-ups",
+    "diagnosis": "The EU has around 100 tech-focused laws and over 270 regulators active in digital networks; heterogeneous national requirements and gold-plating deter cross-border activity. Of 147 unicorns founded in Europe in 2008-2021, 40 relocated their headquarters abroad, mostly to the US.",
+    "quote": "the EU now has around 100 tech-focused … and over 270 regulators active in digital networks across all Member States",
+    "reportId": "draghi-2024",
+    "locator": "Part A, Chapter 2, PDF pp. 31-32 (printed pp. 29-30)",
+    "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+    "confidence": "verified",
+    "climateLink": null
+  },
+  {
+    "id": "draghi-skills-gaps-stem",
+    "pillar": "skills",
+    "title": "Persistent skills gaps, including for the clean-tech workforce",
+    "diagnosis": "Around a quarter of EU companies have difficulty finding employees with the right skills and another half report some difficulty; 77 % say new recruits lack required skills. The EU produces about 850 STEM graduates per million inhabitants against more than 1 100 in the US, and about 42 % of Europeans lack basic digital skills. Job vacancy rates for clean-tech manufacturing doubled between 2019 and 2023.",
+    "quote": "The rates of job vacancies for clean tech manufacturing in the EU doubled between 2019 and 2023, with 25% of EU companies reporting labour shortages in the third quarter of 2023.",
+    "reportId": "draghi-2024",
+    "locator": "Part A, Chapter 2, Closing skills gaps, PDF p. 38 (printed p. 36), Figure 10; Part B skills chapter PDF p. 259 (63 % of firms recruiting ICT specialists report difficulties)",
+    "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+    "confidence": "verified",
+    "climateLink": "Skills shortages 'could potentially hinder decarbonisation as well' (same page): clean-tech manufacturing, installers and grid trades compete for the same scarce technical workers."
+  },
+  {
+    "id": "letta-services-barriers-persist",
+    "pillar": "single-market",
+    "title": "Most services barriers identified in 2002 still persist",
+    "diagnosis": "Services are among the most heavily regulated parts of the economy, which deters cross-border provision; tax complexity across 27 systems is a further barrier. Citing Commission research, Letta says around 60 % of services barriers identified in 2002 still persist more than 20 years later.",
+    "quote": "According to the European Commission’s own research, around 60% of the barriers to the Single Market for services identified in 2002 still persist today, more than 20 years later.",
+    "reportId": "letta-2024",
+    "locator": "Section on a European Business Code / Accelerating integration in the Single Market for services, PDF p. 110",
+    "url": "https://institutdelors.eu/content/uploads/2025/04/Much-more-than-a-market.pdf",
+    "confidence": "verified",
+    "climateLink": "Fragmented services markets raise costs for cross-border installation, engineering and energy services needed for building renovation and grid deployment."
+  },
+  {
+    "id": "letta-savings-diverted-capital-fragmentation",
+    "pillar": "single-market",
+    "title": "Financial-market fragmentation diverts about EUR 300 bn of savings abroad each year",
+    "diagnosis": "The EU holds about EUR 33 trillion of private savings, mostly in currency and deposits, but around EUR 300 bn of household savings a year flow out, mainly to the US, because financial markets are fragmented. Letta proposes a Savings and Investments Union built on the incomplete Capital Markets Union.",
+    "quote": "A concerning trend is the annual diversion of around €300 billion of European families’ savings from EU markets abroad, primarily to the American economy, due to the fragmentation of our financial markets.",
+    "reportId": "letta-2024",
+    "locator": "Foreword / Single Market to finance strategic goals, PDF p. 12 (also PDF p. 29)",
+    "url": "https://institutdelors.eu/content/uploads/2025/04/Much-more-than-a-market.pdf",
+    "confidence": "verified",
+    "climateLink": "Letta ties the Savings and Investments Union to financing the green transition, citing the Commission estimate of over EUR 620 bn a year of additional investment for the Green Deal and REPowerEU (PDF p. 29)."
+  },
+  {
+    "id": "eu-us-industrial-electricity-gap-widened",
+    "pillar": "energy",
+    "title": "EU-US industrial electricity price gap roughly doubled versus pre-crisis",
+    "diagnosis": "ACER finds that EU industrial end-user electricity prices fell after the crisis but stayed above pre-crisis levels while US prices stayed flat, so the EU premium rose from about +58 % (2015) to about +104 % (2025-H1). It names efficient wholesale pricing, network charges and taxes as vital for competitiveness.",
+    "quote": "After the energy crisis, EU industrial electricity prices declined but did not revert to pre-crisis levels. In contrast, US prices stayed stable due to abundant domestic resources.",
+    "reportId": "acer-key-developments-2026",
+    "locator": "p. 12",
+    "url": "https://www.acer.europa.eu/sites/default/files/documents/Publications/2026-ACER-Gas-Electricity-Key-Developments.pdf",
+    "confidence": "verified",
+    "climateLink": "ACER attributes the gap mainly to the generation mix and gas exposure, not to climate policy, and it credits the EU's cleaner, renewables-based mix as the long-term remedy. The ETS carbon cost is one component inside the energy price."
+  },
+  {
+    "id": "eu-us-gas-price-gap",
+    "pillar": "energy",
+    "title": "EU gas prices several times US levels, feeding through to power",
+    "diagnosis": "The Affordable Energy Action Plan states that EU wholesale gas was on average nearly five times the US price, against two to three times before the crisis. Because gas often sets the marginal power price, this lifts electricity prices. ACER puts the 2025 multiple at about three and says the spread narrowed in late 2025.",
+    "quote": "EU gas wholesale prices have not fully reverted to pre-crisis levels and are on average nearly five times those in the US, as compared to double to triple before the crisis.",
+    "reportId": "aeap-2025",
+    "locator": "p. 16, Action 3 (citing Bruegel, December 2024); ACER 2026 p. 4",
+    "url": "https://publications.europa.eu/resource/celex/52025DC0079",
+    "confidence": "verified",
+    "climateLink": "Reducing gas demand through renewables, efficiency and electrification lowers exposure to imported-gas price shocks. The AEAP credits about 50 % of its projected import savings to replacing fossil generation with clean power."
+  },
+  {
+    "id": "wholesale-component-dominates-industrial-bill",
+    "pillar": "energy",
+    "title": "Wholesale energy component dominates industrial power bills",
+    "diagnosis": "The Commission's energy prices and costs report says industrial electricity prices track the wholesale market more closely than household prices. In 2023 the energy component was 63 % of the band-ID bill, network charges 12 % (down from about 30 % in 2018) and taxes and levies 25 %. Cutting taxes alone therefore has limited reach for industry.",
+    "quote": "But unlike household prices, industrial electricity prices are driven more by the wholesale market, because of their bigger exposure to the energy price component.",
+    "reportId": "epc-2025",
+    "locator": "section 2.1 (PDF p. 6)",
+    "url": "https://publications.europa.eu/resource/celex/52025DC0072",
+    "confidence": "verified",
+    "climateLink": "The ETS allowance cost sits inside this energy component (ECB: up to 9 % of the price in carbon-intensive grids in 2024). Low-marginal-cost renewables and long-term contracts (PPAs, CfDs) act on the same component."
+  },
+  {
+    "id": "chemical-closures-energy-cost-driven",
+    "pillar": "energy",
+    "title": "Wave of chemical plant closures, mostly attributed to energy costs",
+    "diagnosis": "(industry source): A Cefic-commissioned Roland Berger radar counts 37 Mt of announced chemical capacity closures in Europe in 2022-2025YTD, about 9 % of capacity, with about 20 000 direct jobs affected. Announced investment fell from 2.7 Mt (2022) to 0.3 Mt (2025YTD). Energy cost competitiveness is the main stated rationale.",
+    "quote": "In 49% of the cases, companies indicate energy cost competitiveness as the primary rationale for closing, followed by demand-related considerations (19%), overcapacity (9%), and regulatory factors (8%)",
+    "reportId": "cefic-closures-radar-2026",
+    "locator": "p. 4, Executive summary (1/2)",
+    "url": "https://cefic.org/app/uploads/2026/01/European-Chemical-Closures-and-Investments-Radar-2022-2025.pdf",
+    "confidence": "verified",
+    "climateLink": "Regulatory factors, which include climate rules, are the stated rationale in only 8 % of announcements. The closures shrink the integrated clusters on which electrification, hydrogen feedstock and circular-plastics pathways depend; Cefic reports that investment in these pathways has collapsed to barely one pilot."
+  },
+  {
+    "id": "indirect-cost-compensation-escalating",
+    "pillar": "energy",
+    "title": "Indirect carbon-cost state aid rising fast and concentrated in a few Member States",
+    "diagnosis": "Member States paid €6.9 billion in 2025 to compensate electro-intensive industry for ETS costs passed through in electricity prices, up 20 % year on year. The Commission says the rise was driven mainly by wider aid provision, not by the carbon price. Germany and France account for over half, and six Member States exceeded the 25 % revenue guideline.",
+    "quote": "The total payments amounted to EUR 6.9 billion, which is an increase of 20% compared to the previous year",
+    "reportId": "carbon-market-report-2025",
+    "locator": "p. 37, section 4.2 and Table 6",
+    "url": "https://ec.europa.eu/transparency/documents-register/api/files/COM(2026)596_0/090166e53689632f",
+    "confidence": "verified",
+    "climateLink": "This revenue is exempt from the Article 10(3) climate-spending obligation, so it diverts ETS revenue from decarbonisation. Uneven national fiscal space also tilts the single-market playing field. On the other side, beneficiaries must reinvest part of the aid in decarbonisation projects."
   }
 ];
 
@@ -4356,6 +5456,102 @@ export const STRENGTHS: Finding[] = [
     "url": "https://op.europa.eu/en/publication-detail/-/publication/e08c5489-9dcf-11f1-b25c-01aa75ed71a1",
     "confidence": "verified",
     "climateLink": null
+  },
+  {
+    "id": "draghi-non-tech-productivity-parity",
+    "pillar": "productivity",
+    "title": "Outside the tech sector, EU productivity growth broadly matched the US",
+    "diagnosis": "The Draghi report attributes the productivity divergence mainly to digital technology. Excluding the tech sector, EU productivity growth over the past twenty years would be broadly at par with the US, so the gap is concentrated rather than economy-wide.",
+    "quote": "if we exclude the tech sector, EU productivity growth over the past twenty years would be broadly at par with the US",
+    "reportId": "draghi-2024",
+    "locator": "Part A, Chapter 2, PDF p. 26 (printed p. 24), Figure 2",
+    "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+    "confidence": "verified",
+    "climateLink": null
+  },
+  {
+    "id": "draghi-ai-robotics-niches",
+    "pillar": "digital",
+    "title": "Strong positions in autonomous robotics and AI services",
+    "diagnosis": "Despite the overall digital lag, the EU hosts around 22 % of worldwide activity in autonomous robotics and around 17 % in AI services (JRC data cited by Draghi), so it can still carve out leading positions in selected AI segments.",
+    "quote": "Europe holds a strong position in autonomous robotics, hosting around 22% of worldwide activity, and in AI services, hosting around 17% of activity",
+    "reportId": "draghi-2024",
+    "locator": "Part A, Chapter 2, PDF p. 26 (printed p. 24)",
+    "url": "https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf",
+    "confidence": "verified",
+    "climateLink": null
+  },
+  {
+    "id": "sdd-unicorn-creation-accelerating",
+    "pillar": "digital",
+    "title": "Unicorn creation and AI take-up accelerating",
+    "diagnosis": "The EU's unicorn count rose by a net 30 to 324 in 2025 (+10.2 %), almost twice the net increase of 2024, and AI take-up by enterprises rose 48 % between 2024 and 2025. The gap with the US remains large (1 886 unicorns; about a quarter of the US rate per unit of GDP).",
+    "quote": "The number of unicorns rose by 30 units (net increase), from 294 in 2024 to 324 in 2025, corresponding to 64.8% of the EU target.",
+    "reportId": "sdd-2026",
+    "locator": "Annex 1, Section 2.2.4, PDF p. 52; COM(2026) 288 Section 2.2, PDF p. 7 (AI +48 %)",
+    "url": "https://data.consilium.europa.eu/doc/document/ST-10476-2026-ADD-1-REV-1/en/pdf",
+    "confidence": "verified",
+    "climateLink": null
+  },
+  {
+    "id": "simplification-savings-proposed",
+    "pillar": "regulation",
+    "title": "Simplification programme has proposed over EUR 22 bn of annual savings",
+    "diagnosis": "Against targets of cutting administrative burden by at least 25 % (35 % for SMEs) and recurring costs by EUR 37.5 bn by 2029, the Commission reports that omnibus and other simplification proposals from January 2025 to July 2026 yield over EUR 22 bn in net annual savings plus EUR 5.6 bn in one-off costs. These are ex ante estimates for proposals, not measured outcomes.",
+    "quote": "From 1 January 2025 until 31 July 2026 the omnibus proposals and other simplification initiatives have resulted in over € 22 billion in net annual savings.",
+    "reportId": "commission-simplification",
+    "locator": "Simplification topic page, section 'What savings can be expected?'",
+    "url": "https://commission.europa.eu/topics/competitiveness/simplification_en",
+    "confidence": "verified",
+    "climateLink": "The first omnibus (IP/25/614) exempted about 182 000 small importers (90 %) from CBAM while, by the Commission's estimate, still covering over 99 % of embedded emissions in scope; other omnibus changes to CSRD, CSDDD and the Taxonomy are contested on climate-integrity grounds."
+  },
+  {
+    "id": "letta-single-energy-market-asset",
+    "pillar": "single-market",
+    "title": "The single energy market as a strategic asset",
+    "diagnosis": "Letta judges that energy-market integration, a late arrival in the Single Market, has advanced significantly and that completing it is Europe's best asset in a new geopolitical order, and urges faster action on the energy system as clean-tech competition intensifies.",
+    "quote": "And today, the Single Energy Market can well be Europe’s best asset to ensure its success in a novel global order.",
+    "reportId": "letta-2024",
+    "locator": "A Single Market to foster efficient energy-climate policies, PDF p. 62",
+    "url": "https://institutdelors.eu/content/uploads/2025/04/Much-more-than-a-market.pdf",
+    "confidence": "verified",
+    "climateLink": "Alignment: integrated grids and cross-border trading lower the cost of absorbing variable renewables, serving both energy-price competitiveness and decarbonisation."
+  },
+  {
+    "id": "eu-cleaner-power-mix-than-us-china",
+    "pillar": "cleantech",
+    "title": "EU power system far cleaner than those of the US and China",
+    "diagnosis": "ACER reports that renewables provided about 50 % of EU generation in 2025 and that the EU's mix is far greener than those of the US and China, which rely heavily on fossil generation. It presents renewables and flexibility as the route to limiting exposure to imported fossil fuels.",
+    "quote": "Europe stands out for its cleaner electricity mix. Wind and solar have expanded steadily, creating an electricity system, on average, far greener than those of the United States and China.",
+    "reportId": "acer-key-developments-2026",
+    "locator": "p. 11; p. 2 (key trends)",
+    "url": "https://www.acer.europa.eu/sites/default/files/documents/Publications/2026-ACER-Gas-Electricity-Key-Developments.pdf",
+    "confidence": "verified",
+    "climateLink": "A clean power mix lowers the indirect carbon cost borne by industry and positions EU producers for low-carbon product markets and CBAM-protected sectors."
+  },
+  {
+    "id": "eu-industry-energy-intensity-competitive",
+    "pillar": "energy",
+    "title": "EU industry is as energy-efficient as or more efficient than its trading partners",
+    "diagnosis": "The Commission's energy prices and costs report finds that EU industrial energy intensities are comparable to or lower than those of the main trading partners, except in pulp and paper and refineries. The competitiveness handicap is therefore one of prices, which weigh on profitability, rather than of efficiency.",
+    "quote": "Energy intensities of EU industries tend to be comparable or lower than in the EU’s main trading partners (with the exception of Pulp and paper and Refineries)",
+    "reportId": "epc-2025",
+    "locator": "section 3.3 (PDF p. 16)",
+    "url": "https://publications.europa.eu/resource/celex/52025DC0072",
+    "confidence": "verified",
+    "climateLink": "Efficiency gains (the AEAP notes industry cut energy use by about 20 % since 2000) are a no-regret shared lever for climate and cost."
+  },
+  {
+    "id": "integrated-electricity-market-benefits",
+    "pillar": "single-market",
+    "title": "Integrated EU electricity market already saves consumers about €34 billion a year",
+    "diagnosis": "The Affordable Energy Action Plan credits the internal energy market and electricity market integration with consumer benefits of about €34 billion a year. It says further integration could raise this to €40-43 billion a year by 2030.",
+    "quote": "The Internal Energy Market and the integration of European electricity markets already benefit consumers by around EUR 34 billion every year.",
+    "reportId": "aeap-2025",
+    "locator": "p. 4, section 3",
+    "url": "https://publications.europa.eu/resource/celex/52025DC0079",
+    "confidence": "verified",
+    "climateLink": "Interconnection and integration let variable renewables be shared across borders, which lowers both the cost and the curtailment of clean power."
   }
 ];
 
@@ -4394,5 +5590,22 @@ export const NOT_FOUND: string[] = [
   "[trade-position] Import surveillance task force monthly 'hits' lists and the new 2026 'import barometer' results (product counts, China-specific numbers): not retrieved; only the summary in COM(2026) 475 (sector shares 21 % textiles, 14 % chemicals, 12 % / 10 % machinery and metals) was read.",
   "[trade-position] 2010 'first trading partner' country counts (Guide p. 31): the map legend could not be mapped reliably to China, EU and US from the extracted text, so the figures were omitted.",
   "[trade-position] A time series of EU share of world exports of goods and services from the Guide for intermediate years (2016–2024): only end-point chart labels (2015, 2025) were legible in the extracted text.",
-  "[trade-position] EU trade in services with China and the US for 2025: the Guide notes that 2025 partner data are incomplete; only 2024 values (p. 48) are available."
+  "[trade-position] EU trade in services with China and the US for 2025: the Guide notes that 2025 partner data are incomplete; only 2024 values (p. 48) are available.",
+  "[r2-structural] [r2-structural] Letta report: the official Council-hosted PDF (consilium.europa.eu/media/ny3j24sm/...) returned a 403 browser check and the EESC copy a 429; text was read from the Institut Jacques Delors copy (uploaded 2025/04). It was not byte-compared with the Council copy.",
+  "[r2-structural] [r2-structural] Letta report: no tariff-equivalent estimate of internal Single Market barriers was found in the text (the often-quoted IMF figures of about 45 % for manufacturing and 110 % for services come from later IMF work, not from Letta). Not recorded.",
+  "[r2-structural] [r2-structural] Draghi report: no single EU-US labour-productivity-per-hour level in the text (only charts and decompositions); the OECD Productivity Database was used instead. The 'today' in the 34 % per-capita gap and the 22 % investment share is read as 2023 from context.",
+  "[r2-structural] [r2-structural] OECD SDMX: the archived dataflow DSD_PDB@DF_PDB_LV returned HTTP 500; the current DSD_PDB@DF_PDB v2.0 was used. The composition of the OECD 'EU' area in the NAAG dataflows (assumed EU27_2020) was not checked in metadata.",
+  "[r2-structural] [r2-structural] Simplification: the dedicated Commission news item of 24 June 2026 (reported in search snippets as EUR 18 bn of annual savings from 12 omnibus proposals) returned 429 rate limits and was not read; only the simplification topic page (EUR 22 bn to 31 July 2026; EUR 14 bn for the twelve omnibus proposals) and IP/25/614 were read. Per-omnibus savings figures on the topic page were not attributed to individual packages.",
+  "[r2-structural] [r2-structural] Simplification: no measured (ex post) figure for the 25 % / 35 % burden-reduction targets was found; only ex ante savings estimates of proposals.",
+  "[r2-structural] [r2-structural] Digital Decade: no separate 2030 target for cloud take-up alone (the 75 % target covers cloud, big data or AI combined), so none was attached; the annex itself compares cloud alone with 75 %.",
+  "[r2-structural] [r2-structural] Cedefop skills-shortage indicators (European Skills Index, shortage occupations) were not retrieved in this pass; Eurostat business-survey labour-constraint series were used instead. The Eurostat survey series cannot separate skills mismatch from general labour-market tightness.",
+  "[r2-structural] [r2-structural] A same-source US comparator for labour shortages (e.g. JOLTS vacancy rate) was not fetched; definitions differ from the EU survey and would not be comparable.",
+  "[r2-energy] Numeric China and Japan comparators for industrial gas and electricity prices in the Commission energy prices and costs report (COM(2025) 72). The report gives them only in charts (Figures 5, 8 and 10); its text says EU industrial prices are '2-4 times higher than in the EU’s main trading partners' (section 1) without a per-country breakdown. The underlying Trinomics (2024) study was not retrieved.",
+  "[r2-energy] A Commission figure for the ETS carbon-cost share of industrial electricity prices. Neither COM(2025) 72 nor ACER separates carbon cost from the energy component. The ECB 2024 estimate (up to 9 %, five largest euro-area countries) is used instead.",
+  "[r2-energy] IEA Electricity 2026 'Prices' page and World Energy Outlook 2025: iea.org returned a 403 Cloudflare challenge to curl and WebFetch, so only a search snippet was captured (indicator iea-eii-electricity-eu-vs-us-china, confidence 'snippet').",
+  "[r2-energy] ACER China industrial electricity values (Inner Mongolia proxy): plotted on p. 12 without readable data labels, so not extracted.",
+  "[r2-energy] No 2026 edition of the Commission energy prices and costs report was found. The latest is COM(2025) 72 of 26 February 2025, which calls itself the 2024 edition.",
+  "[r2-energy] EUROFER 2025 EU crude steel output and steel job-loss figures: not found in primary text. The EUROFER press release of 25 June 2026 only states that apparent steel consumption rose 4.4 % in 2025 and remains about 10 Mt below pre-pandemic levels.",
+  "[r2-energy] Cefic Facts & Figures chemical output and employment series were not retrieved. Eurostat sts_inlb_a employment indices are used instead.",
+  "[r2-energy] No independent verification was found of the Affordable Energy Action Plan savings claims (€45 bn in 2025, €130 bn/yr by 2030, €260 bn/yr by 2040)."
 ];
