@@ -22,6 +22,7 @@ BLAB = {'ecl': 'Net zero by 2050, 85–90% cut in 2040, within feasibility limit
         'red': 'As above with a 10% tolerance on the limits and net GHG ≤ 50 Mt in 2050 (14 pathways)',
         'esabcc': "Net zero by 2050, 90–95% cut in 2040, the Advisory Board's recommended range (9 pathways)"}
 YRS = (2020, 2030, 2040, 2050)
+TREND2 = False   # average-pace trend line: dropped on 2 Dec 2026 (reviewers agreed to show the regression only)
 BASEYR = {2000: 2018}   # Agora publishes 2018 as its base year; sector_dump stores it in the 2020 slot
 
 def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None):
@@ -77,9 +78,10 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None):
     ty = np.array([2024, 2050]); ax.plot(ty, TR['slope'] * ty + TR['intercept'], color=TRC, lw=1.4, zorder=2)                     # extrapolation
     # second trend: interpolation between the first and last inventory years (2005, 2024), i.e. the average annual pace, extended to 2050
     IPC = '#8c5a2b'; sl = (HIST[2024] - HIST[2005]) / (2024 - 2005); ip = lambda y: HIST[2024] + sl * (y - 2024)
-    ax.plot([2005, 2024], [HIST[2005], HIST[2024]], color=IPC, lw=1.0, ls=(0, (3, 2)), zorder=4)
-    ax.plot([2024, 2050], [HIST[2024], ip(2050)], color=IPC, lw=1.4, zorder=2)
-    lab = [(WW['WEM'][sk]['2050'], 'With existing\nmeasures', GREY), (WW['WAM'][sk]['2050'], 'With additional\nmeasures*', GREY), (TR['2050'], 'Trend: regression\n2005–2024', TRC), (HIST[2024] + (HIST[2024] - HIST[2005]) / 19 * 26, 'Trend: average\npace 2005–2024', '#8c5a2b')]
+    if TREND2:
+        ax.plot([2005, 2024], [HIST[2005], HIST[2024]], color=IPC, lw=1.0, ls=(0, (3, 2)), zorder=4)
+        ax.plot([2024, 2050], [HIST[2024], ip(2050)], color=IPC, lw=1.4, zorder=2)
+    lab = [(WW['WEM'][sk]['2050'], 'With existing\nmeasures', GREY), (WW['WAM'][sk]['2050'], 'With additional\nmeasures*', GREY), (TR['2050'], 'Trend 2005–2024\n(linear regression)', TRC), (HIST[2024] + (HIST[2024] - HIST[2005]) / 19 * 26, 'Trend: average\npace 2005–2024', '#8c5a2b')][:4 if TREND2 else 3]
     lab.sort()
     for q in range(1, len(lab)):
         gap = 0.068 * (YL[sk][1] - YL[sk][0]) * 3.9 / size[1]
