@@ -22,7 +22,7 @@ def draw(mode):
     f, ax = plt.subplots(figsize=(6.3, 3.9))
     hy = sorted(HIST); ax.plot(hy, [HIST[y] for y in hy], color=INK, lw=2.0, zorder=5, solid_capstyle='round')
     ax.text(2010.6, HIST[2011] + 40, 'EU inventory', fontsize=8, fontweight='bold', color=INK)
-    off = {'ecl': -0.55, 'red': 0.0, 'esabcc': 0.55}
+    off = {'ecl': -1.0, 'red': 0.0, 'esabcc': 1.0}; DOTS = {}
     for key, col, lab, sel in SETS:
         mem = [r for r in ROWS if sel(r)]
         # the first value is the pathway's base year, harmonised to the inventory: 2020 for all except Agora (2000), whose base year is 2018
@@ -32,8 +32,15 @@ def draw(mode):
             if mode == 'lines':
                 ax.plot([p[0] for p in pts], [p[1] for p in pts], color=col, lw=1.0, alpha=0.85, zorder=3)
             else:
-                pts = [p for p in pts if p[0] >= 2030]
-                ax.scatter([p[0] + off[key] for p in pts], [p[1] for p in pts], s=16, facecolor=col, edgecolor='white', lw=0.4, alpha=0.9, zorder=4)
+                DOTS.setdefault(key, []).extend(p for p in pts if p[0] >= 2030)
+        if mode == 'dots':   # dots closer than 12 Mt in the same set and year alternate left/right by 0.35 yr, so none is hidden
+            for y in (2030, 2040, 2050):
+                vals = sorted(v for (yy, v) in DOTS.get(key, []) if yy == y); prev = None; side = 1
+                for v in vals:
+                    if prev is not None and abs(v - prev[0]) < 12: side = -prev[1] if prev[1] else 1; dx = 0.35 * side
+                    else: dx = 0.0
+                    prev = (v, (dx > 0) - (dx < 0) if dx else (1 if prev is None or prev[1] <= 0 else -1) * 0)
+                    ax.scatter(y + off[key] + dx, v, s=13, facecolor=col, edgecolor='white', lw=0.4, alpha=0.95, zorder=4)
     # reference lines: Member States' projections (points at 2024, 2030, 2040, 2050 joined) and the inventory trend
     for sc, ls in (('WEM', (0, (5, 3))), ('WAM', (0, (1.5, 2)))):
         ys = [2024, 2030, 2040, 2050]; ax.plot(ys, [WW[sc]['industry'][str(y)] for y in ys], color=GREY, lw=1.2, ls=ls, zorder=2)
@@ -47,8 +54,8 @@ def draw(mode):
     lab.sort()
     for q in range(1, len(lab)):
         if lab[q][0] - lab[q - 1][0] < 55: lab[q] = (lab[q - 1][0] + 55, lab[q][1], lab[q][2])
-    for v, t, c in lab: ax.text(2051.6, v, t, fontsize=7, color=c, va='center', fontweight='bold', linespacing=1.0)
-    ax.axhline(0, color=INK, lw=0.7); ax.set_xlim(2004, 2051.3); ax.set_ylim(-80, 950)
+    for v, t, c in lab: ax.text(2052.0, v, t, fontsize=7, color=c, va='center', fontweight='bold', linespacing=1.0)
+    ax.axhline(0, color=INK, lw=0.7); ax.set_xlim(2004, 2051.8); ax.set_ylim(-80, 950)
     ax.set_xticks([2005, 2010, 2015, 2020, 2025, 2030, 2035, 2040, 2045, 2050]); ax.set_ylabel('Mt CO₂e', fontsize=8.5)
     ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True)
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
