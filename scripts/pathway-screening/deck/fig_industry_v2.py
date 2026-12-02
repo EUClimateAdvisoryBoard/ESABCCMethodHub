@@ -40,6 +40,7 @@ BLAB = {'ecl': 'Net zero by 2050, 85–90% cut in 2040, within feasibility limit
         'red': 'As above with a 10% tolerance on the limits and net GHG ≤ 50 Mt in 2050 (14 pathways)',
         'esabcc': "Net zero by 2050, 90–95% cut in 2040, the Advisory Board's recommended range (9 pathways)"}
 YRS = (2020, 2030, 2040, 2050)
+BOXES = False   # 'box' mode: True = box-and-whiskers with dots; False = narrow dot columns only (reviewer choice, 2 Dec 2026)
 # band variant colours (ESABCC hues, brighter so overlapping areas do not blend to grey); red/teal/green are distinguishable
 # for most colour-vision deficiencies by lightness as well as hue, and each area also has its own outline
 # full-set names for the range variant (each set shown on its own, so no 'as above'); the 10% set includes the first set
@@ -101,14 +102,20 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
                 v = [r[f'{sk}_{y}'] for r in mem if r.get(f'{sk}_{y}') is not None]
                 v += [IA[s_][(y - 2030) // 10] for s_, k in IAMAP.items() if s_ in IA and (k == key or (key == 'red' and k == 'ecl'))]
                 c = BCOL[key]
-                b = ax.boxplot([v], positions=[y + (lev - (len(rsets) - 1) / 2) * 1.5], widths=1.0, whis=(0, 100), patch_artist=True, showfliers=False, manage_ticks=False, zorder=3 + lev)
+                if not BOXES: b = {'boxes': [], 'whiskers': [], 'caps': [], 'medians': []}
+                else: b = ax.boxplot([v], positions=[y + (lev - (len(rsets) - 1) / 2) * 1.5], widths=1.0, whis=(0, 100), patch_artist=True, showfliers=False, manage_ticks=False, zorder=3 + lev)
                 for e in b['boxes']: e.set(facecolor=to_rgba(c, 0.35), edgecolor=c, lw=1.2)
                 for e in b['whiskers'] + b['caps']: e.set(color=c, lw=1.2)
                 for e in b['medians']: e.set(color=c, lw=2.2)
                 # individual pathways as small dots, spread narrowly within the box width
                 xb = y + (lev - (len(rsets) - 1) / 2) * 1.5; vs = sorted(v)
-                dx = np.linspace(-0.28, 0.28, len(vs)) if len(vs) > 1 else [0.0]
-                ax.scatter([xb + d for d in dx], vs, s=7, facecolor=c, edgecolor='white', lw=0.3, zorder=6 + lev)
+                # vertical column; a dot within 10 Mt of the previous one is nudged sideways (alternating), so none is hidden
+                dx = []; side = 1; prev = None
+                for v_ in vs:
+                    if prev is not None and abs(v_ - prev) < 10 * sc_ and (not dx or dx[-1] == 0): side = -side; dx.append(0.22 * side)
+                    else: dx.append(0.0)
+                    prev = v_
+                ax.scatter([xb + d for d in dx], vs, s=(7 if BOXES else 13), facecolor=c, edgecolor='white', lw=0.35, zorder=6 + lev)
     if mode == 'dsets':   # dots for chosen full sets (red = all 14 pathways), offsets centred on the year
         RSEL = {'ecl': lambda r: r['ecl'], 'red': lambda r: r['red'], 'esabcc': lambda r: r['esabcc']}
         DCOL = {k: c for k, c, _, _ in SETS}
@@ -170,8 +177,9 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
     if mode == 'box':
         from matplotlib.patches import Patch
         from matplotlib.colors import to_rgba
-        h = [Patch(facecolor=to_rgba(BCOL[k], 0.35), edgecolor=BCOL[k], label=RLAB[k]) for k in rsets]
-        f.text(0.06 + 0.012, 0.012, 'Dots: pathways · box: 25th–75th percentile · line: median · whiskers: lowest and highest pathway', fontsize=6.3, color='#6b6b6b')
+        h = ([Patch(facecolor=to_rgba(BCOL[k], 0.35), edgecolor=BCOL[k], label=RLAB[k]) for k in rsets] if BOXES else
+             [Line2D([], [], marker='o', ls='', ms=4.5, mfc=BCOL[k], mec='white', label=RLAB[k]) for k in rsets])
+        if BOXES: f.text(0.06 + 0.012, 0.012, 'Dots: pathways · box: 25th–75th percentile · line: median · whiskers: lowest and highest pathway', fontsize=6.3, color='#6b6b6b')
     elif mode == 'dsets':
         DCOL = {k: c for k, c, _, _ in SETS}
         h = [Line2D([], [], marker='o', ls='', ms=5, mfc=DCOL[k], mec='white', label=RLAB[k]) for k in rsets]
