@@ -33,11 +33,20 @@ h = open(DECK).read()
 h = re.sub(r'<section class="slide[^"]*" data-annex="1">.*?</section>', '', h, flags=re.S)
 secs = list(re.finditer(r'<section[^>]*>.*?</section>', h, flags=re.S)); end = secs[-1].end()
 add = ['<section class="slide div" data-annex="1"><h1>Annex</h1><p>Industry emissions per pathway set, as ranges and as dots, '
-       'and the time resolution of the scenario data.</p><div class="ctr">N</div></section>']
+       'five experimental views of the same data, and the time resolution of the scenario data.</p><div class="ctr">N</div></section>']
 for kind, k in FIGS:
     t = 'range' if kind == 'range' else 'pathways'
     add.append(slide(f'<p class="kicker">Annex · industry, {t}</p><h2 class="m" style="font-size:40px">{NAMES[k]}</h2>'
                      f'<div class="fig" style="margin-top:6px"><img src="{img(f"annex_{kind}_{k}.png")}"></div>', 'N'))
+# experimental views (fig_industry_experimental.py); headline numbers from its STATS printout of 2 Dec 2026
+EXP = [('pct', 'In 2040 the pathways are 71–91% below 2005; the projections reach 57–63% and the trend 68%'),
+       ('pace', '2030–2040 needs 19–37 Mt less each year (median 29), against 19 Mt a year in 2005–2024'),
+       ('ladder', 'Each pathway on one row: 2030, 2040 and 2050, sorted by 2040'),
+       ('budget', 'Cumulative 2025–2050: 5.2–8.1 Gt in the pathways, 8.4 Gt on trend, 9.7–10.9 Gt with projected measures'),
+       ('fan', 'All 23 pathways as a percentile fan, with the median of each set')]
+for k, t in EXP:
+    add.append(slide(f'<p class="kicker">Annex · experimental view</p><h2 class="m" style="font-size:34px">{t}</h2>'
+                     f'<div class="fig" style="margin-top:6px"><img src="{img(f"annex_exp_{k}.png")}"></div>', 'N'))
 RES = [tuple(x.replace('-year', '\u2011year').replace('REMIND-EU', 'REMIND\u2011EU').replace('JRC-EU-TIMES', 'JRC\u2011EU\u2011TIMES') for x in r) for r in RES]
 rows = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td style="color:#6b6b6b">{e}</td></tr>' for a, b, c, d, e in RES)
 add.append(slide('<p class="kicker">Annex · data</p><h2 class="m">Time resolution of the scenario data</h2>'
