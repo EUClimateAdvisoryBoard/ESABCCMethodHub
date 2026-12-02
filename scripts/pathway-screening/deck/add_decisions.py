@@ -79,7 +79,7 @@ d3 = (CSS + '<style>.lv{border-collapse:collapse;width:100%;font-size:17px;margi
 h = open(DECK).read()
 h = re.sub(r'<section class="slide[^"]*" data-decision="1">.*?</section>', '', h, flags=re.S)
 secs = list(re.finditer(r'<section[^>]*>.*?</section>', h, flags=re.S)); at = secs[7].end()   # after slide 8
-add = ''.join(f'<section class="slide " data-decision="1">{x}<div class="ctr">N</div></section>' for x in (d1, d2, d3))
+add = ''.join(f'<section class="slide " data-decision="1">{x}<div class="ctr">N</div></section>' for x in (d1, d2))   # d3 (are the 2023 limits still valid?) removed from the deck on request, 2 Dec 2026
 h = h[:at] + add + h[at:]
 tot = len(re.findall(r'<section class="slide', h)); k = [0]
 def num(m):
