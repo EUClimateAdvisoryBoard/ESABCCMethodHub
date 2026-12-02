@@ -10,6 +10,14 @@ H0 = os.path.dirname(os.path.abspath(__file__)); os.chdir(H0)
 exec(open('segoe.py').read()); plt.rcParams.update({'font.family': ['Selawik', 'DejaVu Sans'], 'font.size': 9})
 SD = json.load(open('sector_dump.json')); NEW = json.load(open('new_sector.json')); TRA = json.load(open('trend.json'))
 ROWS = SD['rows'] + NEW; WW = SD['WW']
+# REMIND-EU runs on a gross basis for industry: the removals the model books to industry (BECCS, CCS on synthetic fuels,
+# carbon stored in plastics) are added back, see remind_gross.py. Other models already report industry gross.
+GROSS = json.load(open('remind_gross.json'))['rows']
+for r in ROWS:
+    g = GROSS.get(str(r['id']))
+    if g:
+        for y, a_ in g['add_back'].items():
+            if r.get(f'industry_{y}') is not None: r[f'industry_{y}'] += a_
 HISTS = {'industry': {int(k): v['industry'] for k, v in SD['H'].items()}, 'total': {int(k): v for k, v in SD['HN'].items() if int(k) >= 2005}}
 YL = {'industry': (-80, 950), 'total': (-450, 4300)}; UNIT = 'Mt CO₂e'
 INK = '#2c2d2d'; TRC = '#f59e2d'; GREY = '#5a5a5a'; ETSC = '#1f4e79'   # ETS cap lines: dark blue, three dash styles

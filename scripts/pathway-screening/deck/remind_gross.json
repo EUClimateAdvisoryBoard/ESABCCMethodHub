@@ -1,0 +1,86 @@
+{
+ "_note": "REMIND-EU pathways on a gross basis for the industry figure (reviewer request, 2 Dec 2026).\n\nREMIND-EU reports industry energy CO2 (Emi|CO2|Energy|Demand|+|Industry) NET of three removal terms that the model books\nto industry: BECCS in industry, CCS on synthetic fuels used in industry, and carbon stored in plastics made from biomass or\nsynthetic feedstock. The gross variable (Emi|CO2|Gross|Energy|Demand|+|Industry) excludes them; fossil and process CCS stay\nnetted, as in the inventory. The EC impact assessment and Agora report industry gross with removals separately, and the\nESABCC 2023 REMIND 3.2 runs book BECCS to energy supply, so only the REMIND-EU runs need the switch.\n\nMethod: the removals are added back onto the stored, already harmonised values, scaled by each run's own harmonisation\nfactor (inventory 2020 / model energy+process CO2 in 2020). The 2020 (base-year) value is unchanged.\n  add_back(y) = (gross_energy(y) - net_energy(y)) * 607.5 / (net_energy(2020) + process(2020))\nRaw values (Mt CO2, EU27) from:\n  Schreyer et al. 2025, Zenodo 10.5281/zenodo.17132530, AllScenarioData.mif\n  Schreyer et al. 2024, Zenodo 10.5281/zenodo.10853459, ScenarioData.mif\n  Rodrigues et al. 2026, data/2025_12_16/data.rds (variables without the '+' notation)\nAI-compiled - pending Secretariat verification.",
+ "rows": {
+  "1257": {
+   "scenario": "07_NZ_CCS110_highImp",
+   "factor": 0.939,
+   "add_back": {
+    "2030": 15.08,
+    "2040": 36.09,
+    "2050": 53.34
+   }
+  },
+  "1260": {
+   "scenario": "07_NZ_CCS180",
+   "factor": 0.939,
+   "add_back": {
+    "2030": 14.73,
+    "2040": 47.61,
+    "2050": 55.82
+   }
+  },
+  "1266": {
+   "scenario": "07_NZ_CCS180_highImp",
+   "factor": 0.939,
+   "add_back": {
+    "2030": 14.92,
+    "2040": 38.92,
+    "2050": 58.65
+   }
+  },
+  "1268": {
+   "scenario": "07_NZ_CCS350",
+   "factor": 0.939,
+   "add_back": {
+    "2030": 14.69,
+    "2040": 44.12,
+    "2050": 58.25
+   }
+  },
+  "1275": {
+   "scenario": "07_NZ_CCS350_highImp",
+   "factor": 0.939,
+   "add_back": {
+    "2030": 14.44,
+    "2040": 37.84,
+    "2050": 64.4
+   }
+  },
+  "1321": {
+   "scenario": "Elec_imp_Ag280",
+   "factor": 0.8516,
+   "add_back": {
+    "2030": 0.0,
+    "2040": 47.11,
+    "2050": 97.47
+   }
+  },
+  "1322": {
+   "scenario": "H2_dom_Ag280",
+   "factor": 0.8516,
+   "add_back": {
+    "2030": 0.0,
+    "2040": 27.6,
+    "2050": 55.82
+   }
+  },
+  "1325": {
+   "scenario": "Synf_imp_Ag280",
+   "factor": 0.8516,
+   "add_back": {
+    "2030": 1.65,
+    "2040": 76.05,
+    "2050": 80.14
+   }
+  },
+  "3162": {
+   "scenario": "14_Nzero_57_bio7p5",
+   "factor": 0.9654,
+   "add_back": {
+    "2030": 5.12,
+    "2040": 18.25,
+    "2050": 50.01
+   }
+  }
+ }
+}
