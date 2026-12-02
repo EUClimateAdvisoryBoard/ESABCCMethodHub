@@ -92,7 +92,22 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
             ax.fill_between(grid, lo, hi, color=tint(col, 0.72), lw=0, zorder=2 + 0.1 * lev)
             for pts in series: ax.plot([p[0] for p in pts], [p[1] for p in pts], color=col, lw=0.3, alpha=0.9, zorder=2.05 + 0.1 * lev)
             for b_ in (lo, hi): ax.plot(grid, b_, color=col, lw=1.0, zorder=3.5)
-    for key, col, lab, sel in (SETS if mode not in ('band', 'range') else []):
+    if mode == 'dsets':   # dots for chosen full sets (red = all 14 pathways), offsets centred on the year
+        RSEL = {'ecl': lambda r: r['ecl'], 'red': lambda r: r['red'], 'esabcc': lambda r: r['esabcc']}
+        DCOL = {k: c for k, c, _, _ in SETS}
+        offs = {1: [0.0], 2: [-0.6, 0.6]}[len(rsets)]
+        for key, o in zip(rsets, offs):
+            mem = [r for r in ROWS if RSEL[key](r)]
+            pts = [(y, r[f'{sk}_{y}']) for r in mem for y in (2030, 2040, 2050) if r.get(f'{sk}_{y}') is not None]
+            pts += [(y, IA[s_][(y - 2030) // 10]) for s_, k in IAMAP.items() if s_ in IA and (k == key or (key == 'red' and k == 'ecl')) for y in (2030, 2040, 2050)]
+            for y in (2030, 2040, 2050):
+                vals = sorted(v for (yy, v) in pts if yy == y); prev = None; side = 1
+                for v in vals:
+                    if prev is not None and abs(v - prev) < 12 * sc_: side = -side; dx = 0.3 * side
+                    else: dx = 0.0
+                    prev = v
+                    ax.scatter(y + o + dx, v, s=14, facecolor=DCOL[key], edgecolor='white', lw=0.4, alpha=0.95, zorder=4)
+    for key, col, lab, sel in (SETS if mode not in ('band', 'range', 'dsets') else []):
         mem = [r for r in ROWS if sel(r)]
         # the first value is the pathway's base year, harmonised to the inventory: 2020 for all except Agora (2000), whose base year is 2018
         series = [[(BASEYR.get(r['id'], 2020) if y == 2020 else y, r.get(f'{sk}_{y}')) for y in YRS if r.get(f'{sk}_{y}') is not None] for r in mem]
@@ -135,7 +150,10 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
     ax.set_xticks([2005, 2010, 2015, 2020, 2025, 2030, 2035, 2040, 2045, 2050]); ax.set_ylabel('Mt CO₂e', fontsize=8.5)
     ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True)
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
-    if mode == 'range':
+    if mode == 'dsets':
+        DCOL = {k: c for k, c, _, _ in SETS}
+        h = [Line2D([], [], marker='o', ls='', ms=5, mfc=DCOL[k], mec='white', label=RLAB[k]) for k in rsets]
+    elif mode == 'range':
         from matplotlib.patches import Patch
         from matplotlib.colors import to_rgba
         h = [Patch(facecolor=to_rgba(BCOL[k], 0.30), edgecolor=BCOL[k], label=RLAB[k]) for k in rsets]
@@ -149,7 +167,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
     if ets:
         h2 = [Line2D([], [], color=ETSC, lw=1.3, ls=ls, label=f'ETS cap, industry part: {k}') for k, ls in zip(('Current Directive', 'EC proposal', 'EP compromise'), ('-', (0, (5, 2)), (0, (2, 1.5))))]
         f.legend(handles=h2, loc='lower left', bbox_to_anchor=(0.60, 0.0), ncol=1, frameon=False, fontsize=7.2, handlelength=2.4)
-    f.subplots_adjust(left=0.10 * 6.3 / size[0], right=1 - 0.14 * 6.3 / size[0], top=0.97, bottom=(0.26 if mode != 'range' else 0.14 + 0.04 * len(rsets)))
+    f.subplots_adjust(left=0.10 * 6.3 / size[0], right=1 - 0.14 * 6.3 / size[0], top=0.97, bottom=(0.26 if mode not in ('range', 'dsets') else 0.14 + 0.04 * len(rsets)))
     f.savefig(out or (f'f3_industry_v2_{mode}' + ('_ets' if ets else '') + '.png'), dpi=300, facecolor='white'); plt.close(f)
 for m in ('lines', 'dots'): draw(m)
 draw('dots', ets=True)
@@ -163,4 +181,7 @@ draw('band', sk='total', size=(7.9, 3.95), out='deck_v2/f3_total_v2_band.png')
 draw('band', sk='industry', size=(7.9, 3.95), out='deck_v2/f3_industry_v2_band.png')
 for rs in (('ecl',), ('red',), ('esabcc',), ('ecl', 'esabcc')):
     draw('range', rsets=rs, out='f3_industry_v2_range_' + '_'.join(rs) + '.png')
+    draw('dsets', rsets=rs, out='f3_industry_v2_dots_' + '_'.join(rs) + '.png')
+    draw('range', rsets=rs, size=(7.9, 3.95), out='deck_v2/annex_range_' + '_'.join(rs) + '.png')
+    draw('dsets', rsets=rs, size=(7.9, 3.95), out='deck_v2/annex_dots_' + '_'.join(rs) + '.png')
 print('ok')
