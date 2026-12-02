@@ -9,7 +9,7 @@ AI-compiled - pending Secretariat verification."""
 import base64, os, re
 H = os.path.dirname(os.path.abspath(__file__)); DECK = os.path.join(H, '..', '..', '..', 'settings3.html')
 img = lambda f: 'data:image/png;base64,' + base64.b64encode(open(os.path.join(H, 'deck_v2', f), 'rb').read()).decode()
-CSS = ('<style>.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}'
+CSS = ('<style>.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}'
        '.dgrid div{border-top:6px solid #608c95;background:#f6f8f9;padding:12px 14px 14px}.dgrid img{width:100%;display:block}'
        '.dgrid h3{font-size:20px;color:#3f6670;margin:0 0 8px}.dgrid p{font-size:15.5px;color:#474747;line-height:1.35;margin-top:8px}'
        '.d2{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;margin-top:14px;align-items:start}.d2 img{width:100%}'
@@ -17,14 +17,12 @@ CSS = ('<style>.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
        '.d2 th{background:#608c95;color:#fff;font-weight:600}.d2 th.r{background:#d0473c}.q{font-size:18px;color:#474747;margin-top:10px;line-height:1.4}</style>')
 
 d1 = (CSS + '<p class="kicker">For decision · 1</p><h2 class="m" style="font-size:36px">Show only the ECL-compatible set, or also the '
-      "Advisory Board's 2040 range? If both: side by side, in one column, or as one set?</h2><div class=\"dgrid\">"
+      "Advisory Board's 2040 range? If both: side by side, or as one set?</h2><div class=\"dgrid\">"
       f'<div><h3>A · ECL-compatible set only</h3><img src="{img("dec1_a_ecl_only.png")}"><p>6 pathways (85–90% cut in 2040). '
       "The Advisory Board's 90–95% range is not shown.</p></div>"
       f'<div style="border-top-color:#2e422f"><h3>B · Both, side by side</h3><img src="{img("dec1_b_side_by_side.png")}"><p>6 + 9 pathways, one '
       'column per set and year (as on slide 8). The two sets can be compared directly.</p></div>'
-      f'<div style="border-top-color:#2e422f"><h3>C · Both, in one column</h3><img src="{img("dec1_c_together.png")}"><p>The same 15 pathways '
-      'in one column per year; the overlap shows, the sets are told apart by colour only.</p></div>'
-      f'<div style="border-top-color:#3d6f8a"><h3>D · One set of scenarios</h3><img src="{img("dec1_d_one_set.png")}"><p>The 15 pathways as one '
+      f'<div style="border-top-color:#3d6f8a"><h3>C · One set of scenarios</h3><img src="{img("dec1_d_one_set.png")}"><p>The 15 pathways as one '
       'set (85–95% cut in 2040, net zero by 2050), one colour; no distinction between the two criteria.</p></div></div>')
 
 ROWS = [('Pathways', '6', '14 (6 + 8 added)'), ('Model families', '3', '5 (adds TIMES and PRIMES)'),
