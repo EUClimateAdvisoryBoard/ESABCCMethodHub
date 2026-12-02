@@ -11,7 +11,7 @@ img = lambda f: 'data:image/png;base64,' + base64.b64encode(open(os.path.join(H,
 NAMES = {'ecl': '85–90% cut in 2040, net zero 2050, within feasibility limits (6)',
          'red': '10% tolerance on the limits, net GHG ≤ 50 Mt in 2050 (14)',
          'esabcc': "Advisory Board's recommended 90–95% range (9)",
-         'ecl_esabcc': '85–90% set (6) and Advisory Board set (9) together'}
+         'ecl_esabcc': '85–95% cut in 2040: the 85–90% set (6) and the Advisory Board set (9)'}
 FIGS = [(kind, k) for kind in ('range', 'dots') for k in ('ecl', 'red', 'esabcc', 'ecl_esabcc')]
 
 # (source, pathways, sets, years published by the source, checked in)

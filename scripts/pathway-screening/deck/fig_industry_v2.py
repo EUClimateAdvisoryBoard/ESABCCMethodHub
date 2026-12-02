@@ -67,7 +67,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
             grid = np.arange(2018, 2051)
             A = np.array([np.interp(grid, [p[0] for p in pts], [p[1] for p in pts], left=np.nan, right=np.nan) for pts in series])
             lo = np.nanmin(A, axis=0); hi = np.nanmax(A, axis=0)
-            ax.fill_between(grid, lo, hi, color=to_rgba(BCOL[key], 0.30), lw=0, zorder=2 + 0.1 * lev)
+            ax.fill_between(grid, lo, hi, color=tuple(0.70 + 0.30 * x for x in to_rgba(BCOL[key])[:3]), lw=0, zorder=2 + 0.1 * lev)   # opaque tint; later set on top, no colour mixing
             for b_ in (lo, hi): ax.plot(grid, b_, color=BCOL[key], lw=1.1, zorder=3.5)
     if mode == 'band':   # IPCC-style: shaded range across each set (min to max at the reported years), with very fine pathway lines
         # widest set first; each band also gets a thin outline so the three ranges stay readable where they overlap
@@ -156,7 +156,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
     elif mode == 'range':
         from matplotlib.patches import Patch
         from matplotlib.colors import to_rgba
-        h = [Patch(facecolor=to_rgba(BCOL[k], 0.30), edgecolor=BCOL[k], label=RLAB[k]) for k in rsets]
+        h = [Patch(facecolor=tuple(0.70 + 0.30 * x for x in to_rgba(BCOL[k])[:3]), edgecolor=BCOL[k], label=RLAB[k]) for k in rsets]
     elif mode == 'band':
         from matplotlib.patches import Patch
         from matplotlib.colors import to_rgba
