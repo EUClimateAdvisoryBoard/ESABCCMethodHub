@@ -43,6 +43,7 @@ BLAB = {'ecl': 'Net zero by 2050, 85–90% cut in 2040, within feasibility limit
 YRS = (2020, 2030, 2040, 2050)
 BOFF = 0.8      # distance between the two sets' dot columns, years
 INV_LEGEND = True   # 'EU inventory' in the legend instead of a label on the line (2 Dec 2026)
+MEDIAN = False   # median line per dot column (tried and removed, 2 Dec 2026)
 BOXES = False   # 'box' mode: True = box-and-whiskers with dots; False = narrow dot columns only (reviewer choice, 2 Dec 2026)
 # band variant colours (ESABCC hues, brighter so overlapping areas do not blend to grey); red/teal/green are distinguishable
 # for most colour-vision deficiencies by lightness as well as hue, and each area also has its own outline
@@ -119,7 +120,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
                     else: dx.append(0.0)
                     prev = v_
                 ax.scatter([xb + d for d in dx], vs, s=(7 if BOXES else 13), facecolor=c, edgecolor='white', lw=0.35, zorder=6 + lev, clip_on=False)
-                if not BOXES: ax.plot([xb - 0.36, xb + 0.36], [np.median(v)] * 2, color=tuple(0.55 * q for q in to_rgba(c)[:3]), lw=1.8, solid_capstyle='butt', zorder=9, clip_on=False)   # median
+                if MEDIAN and not BOXES: ax.plot([xb - 0.36, xb + 0.36], [np.median(v)] * 2, color=tuple(0.55 * q for q in to_rgba(c)[:3]), lw=1.8, solid_capstyle='butt', zorder=9, clip_on=False)   # median
     if mode == 'dsets':   # dots for chosen full sets (red = all 14 pathways), offsets centred on the year
         RSEL = {'ecl': lambda r: r['ecl'], 'red': lambda r: r['red'], 'esabcc': lambda r: r['esabcc']}
         DCOL = {k: c for k, c, _, _ in SETS}
@@ -182,7 +183,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
         from matplotlib.patches import Patch
         from matplotlib.colors import to_rgba
         h = ([Patch(facecolor=to_rgba(BCOL[k], 0.35), edgecolor=BCOL[k], label=RLAB[k]) for k in rsets] if BOXES else
-             [Line2D([], [], marker='o', ls='', ms=4.5, mfc=BCOL[k], mec='white', label=RLAB[k]) for k in rsets] + [Line2D([], [], color='#444', lw=1.8, label='median of each set (darker line)')])
+             [Line2D([], [], marker='o', ls='', ms=4.5, mfc=BCOL[k], mec='white', label=RLAB[k]) for k in rsets] + ([Line2D([], [], color='#444', lw=1.8, label='median of each set (darker line)')] if MEDIAN else []))
         if BOXES: f.text(0.06 + 0.012, 0.012, 'Dots: pathways · box: 25th–75th percentile · line: median · whiskers: lowest and highest pathway', fontsize=6.3, color='#6b6b6b')
     elif mode == 'dsets':
         DCOL = {k: c for k, c, _, _ in SETS}
