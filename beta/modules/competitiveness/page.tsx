@@ -50,6 +50,14 @@ import {
   STATUS_META,
   Status,
   benchmarkOf,
+  CLASH_META,
+  Clash,
+  ClashKind,
+  Evidence,
+  LEVER_LABEL,
+  Solution,
+  clashMatrix,
+  integrityErrorsV2,
   fmt,
   fmtSigned,
   gapToComparatorPct,
@@ -60,6 +68,8 @@ import {
   trendOf,
 } from './model';
 import { COMPILED, INDICATORS, NOT_FOUND, PROBLEMS, REPORTS, STRENGTHS } from './data.generated';
+import { CLASHES, COMPILED_V2, SOLUTIONS } from './clashes.generated';
+import { ALL_ESABCC_RECOMMENDATIONS } from '@/data/esabcc-recommendations';
 
 /* ------------------------------------------------------------- palette */
 // Status palette, a validated four-set that has been checked for colour-vision
@@ -83,14 +93,30 @@ const STATUSES: Status[] = ['problem', 'watch', 'strength', 'context'];
 const DGS: Dg[] = ['GROW', 'TRADE', 'other'];
 const DG_LABEL: Record<Dg, string> = { GROW: 'DG GROW', TRADE: 'DG TRADE', other: 'Other / Eurostat' };
 
+const CLASH_KINDS: ClashKind[] = ['tension', 'mixed', 'alignment'];
+
 const URL_SCHEMA = {
   pillar: codecs.enum(['all', ...PILLARS] as const, 'all'),
   status: codecs.enum(['all', ...STATUSES] as const, 'all'),
   dg: codecs.enum(['all', ...DGS] as const, 'all'),
+  clash: codecs.enum(['all', ...CLASH_KINDS] as const, 'all'),
 };
 
 const REPORT_BY_ID = new Map(REPORTS.map((r) => [r.id, r] as const));
 const dgOf = (reportId: string): Dg => REPORT_BY_ID.get(reportId)?.dg ?? 'other';
+
+// Clash palette: tension shares the problem red, alignment the strength green,
+// and mixed is violet, chosen to stay distinct from both under deuteranopia
+// and protanopia. Every chip also prints its label.
+const CLASH_C: Record<ClashKind, string> = { tension: '#B83230', mixed: '#7A4FB5', alignment: '#1F8F63' };
+
+const REC_BY_ID = new Map(ALL_ESABCC_RECOMMENDATIONS.map((r) => [r.id, r] as const));
+const COMP_TITLE = new Map<string, string>([
+  ...PROBLEMS.map((p) => [p.id, p.title] as [string, string]),
+  ...STRENGTHS.map((p) => [p.id, p.title] as [string, string]),
+  ...INDICATORS.map((i) => [i.id, i.name] as [string, string]),
+]);
+const CLASH_BY_ID = new Map(CLASHES.map((c) => [c.id, c] as const));
 
 /* ------------------------------------------------------------ UI bits */
 
@@ -266,12 +292,140 @@ function FindingCard({ f, tone }: { f: Finding; tone: 'problem' | 'strength' }) 
   );
 }
 
+function ClashChip({ kind }: { kind: ClashKind }) {
+  return (
+    <span
+      className="inline-block rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white"
+      style={{ background: CLASH_C[kind] }}
+      title={CLASH_META[kind].title}
+    >
+      {CLASH_META[kind].label}
+    </span>
+  );
+}
+
+function EvidenceList({ items, label }: { items: Evidence[]; label: string }) {
+  if (items.length === 0) return null;
+  return (
+    <div className="mt-2">
+      <p className="text-[10.5px] font-bold uppercase tracking-wide text-tertiary-light">{label}</p>
+      <ul className="mt-1 space-y-1.5">
+        {items.map((e, i) => (
+          <li key={i} className="text-[12px] leading-snug text-tertiary">
+            <ConfBadge level={e.confidence} /> {e.claim}
+            {e.quote ? <span className="block border-l-2 border-grey-300 pl-2 italic text-tertiary-dark">“{e.quote}”</span> : null}
+            <a href={e.source.url} target="_blank" rel="noreferrer" className="mh-focus ml-1 text-[11px] font-medium text-primary underline decoration-grey-300 underline-offset-2">
+              {e.source.label} ↗
+            </a>
+            {e.source.locator ? <span className="text-[11px] text-tertiary-light"> — {e.source.locator}</span> : null}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function ClashCard({ c }: { c: Clash }) {
+  return (
+    <article id={`clash-${c.id}`} className="scroll-mt-20 rounded-lg border border-grey-200 bg-white p-4" style={{ borderLeft: `4px solid ${CLASH_C[c.kind]}` }}>
+      <div className="flex flex-wrap items-center gap-1.5">
+        <ClashChip kind={c.kind} />
+        {c.pillars.map((p) => (
+          <span key={p} className="rounded border border-grey-300 px-1.5 py-0.5 text-[10px] font-semibold text-tertiary">{PILLAR_META[p].short}</span>
+        ))}
+        <ConfBadge level={c.confidence} />
+      </div>
+      <h3 className="mt-2 text-[14px] font-semibold text-tertiary-dark">
+        <a href={c.policy.url} target="_blank" rel="noreferrer" className="mh-focus hover:underline">{c.policy.name} ↗</a>
+      </h3>
+      <p className="text-[11px] text-tertiary-light">{c.policy.ref}</p>
+      <p className="mt-2 text-[12.5px] leading-snug text-tertiary">{c.mechanism}</p>
+      {c.quantified ? (
+        <p className="mt-2 rounded bg-grey-50 px-2 py-1 text-[12px] text-tertiary-dark">
+          <span className="font-semibold">{c.quantified.metric}:</span> <span className="font-mono tabular-nums">{c.quantified.value}</span>{' '}
+          <a href={c.quantified.source.url} target="_blank" rel="noreferrer" className="mh-focus text-[11px] text-primary underline">{c.quantified.source.label} ↗</a>
+        </p>
+      ) : null}
+      <EvidenceList items={c.evidence} label="Evidence" />
+      <EvidenceList items={c.counterEvidence} label="Counter-evidence (steel-man)" />
+      {c.competitivenessRefs.length > 0 ? (
+        <p className="mt-2 text-[11px] leading-snug text-tertiary-light">
+          Touches: {c.competitivenessRefs.map((r) => COMP_TITLE.get(r) ?? r).join(' · ')}
+        </p>
+      ) : null}
+    </article>
+  );
+}
+
+function SolutionCard({ s }: { s: Solution }) {
+  return (
+    <article className="rounded-lg border border-grey-200 bg-white p-4">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="rounded bg-primary px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">{LEVER_LABEL[s.lever]}</span>
+        {s.pillars.map((p) => (
+          <span key={p} className="rounded border border-grey-300 px-1.5 py-0.5 text-[10px] font-semibold text-tertiary">{PILLAR_META[p].short}</span>
+        ))}
+        <ConfBadge level={s.confidence} />
+      </div>
+      <h3 className="mt-2 text-[15px] font-bold text-tertiary-dark">{s.title}</h3>
+      <p className="mt-1.5 text-[12.5px] leading-snug text-tertiary">
+        <span className="text-[10px] font-bold uppercase tracking-wide text-accent-orange">AI-drafted recommendation · </span>
+        {s.recommendation}
+      </p>
+      <p className="mt-2 text-[12px] leading-snug text-tertiary">
+        <span className="font-semibold text-tertiary-dark">Why it serves both: </span>
+        {s.rationale}
+      </p>
+      <p className="mt-2 text-[12px] leading-snug text-tertiary">
+        <span className="font-semibold" style={{ color: CLASH_C.tension }}>Trade-offs: </span>
+        {s.tradeoffs}
+      </p>
+      <div className="mt-2 flex flex-wrap gap-1">
+        <span className="text-[10.5px] font-bold uppercase tracking-wide text-tertiary-light">Resolves</span>
+        {s.addresses.map((a) => {
+          const c = CLASH_BY_ID.get(a);
+          return (
+            <a key={a} href={`#clash-${a}`} className="mh-focus rounded border px-1.5 py-0.5 text-[10.5px] text-tertiary-dark hover:underline" style={{ borderColor: c ? CLASH_C[c.kind] : undefined }}>
+              {c?.policy.name ?? a}
+            </a>
+          );
+        })}
+      </div>
+      {s.esabccRecIds.length > 0 ? (
+        <div className="mt-2 flex flex-wrap gap-1">
+          <span className="text-[10.5px] font-bold uppercase tracking-wide text-tertiary-light">Builds on ESABCC advice</span>
+          {s.esabccRecIds.map((r) => (
+            <a
+              key={r}
+              href={`/recommendations?id=${r}`}
+              className="mh-focus rounded bg-surface-teal px-1.5 py-0.5 text-[10.5px] font-semibold text-tertiary-dark hover:underline"
+              title={REC_BY_ID.get(r)?.title}
+            >
+              {r}
+            </a>
+          ))}
+        </div>
+      ) : null}
+      <EvidenceList items={s.proposedBy.map((p) => ({ ...p, claim: `${p.who}: ${p.claim}` }))} label="Who already proposes it" />
+    </article>
+  );
+}
+
 /* ---------------------------------------------------------------- page */
 
 function Dashboard() {
-  const [{ pillar, status, dg }, setUrl, reset] = useUrlState(URL_SCHEMA);
+  const [{ pillar, status, dg, clash }, setUrl, reset] = useUrlState(URL_SCHEMA);
 
-  const errors = useMemo(() => integrityErrors(REPORTS, INDICATORS, PROBLEMS, STRENGTHS), []);
+  const errors = useMemo(
+    () => [
+      ...integrityErrors(REPORTS, INDICATORS, PROBLEMS, STRENGTHS),
+      ...integrityErrorsV2(CLASHES, SOLUTIONS, new Set(COMP_TITLE.keys()), new Set(REC_BY_ID.keys())),
+    ],
+    [],
+  );
+  const matrix = useMemo(() => clashMatrix(CLASHES), []);
+  const visibleClashes = CLASHES.filter((c) => (clash === 'all' || c.kind === clash) && (pillar === 'all' || c.pillars.includes(pillar as Pillar)));
+  const visibleSolutions = SOLUTIONS.filter((s) => pillar === 'all' || s.pillars.includes(pillar as Pillar));
   const roll = useMemo(() => rollup(INDICATORS, PROBLEMS, STRENGTHS, REPORTS), []);
   const statusCount = useMemo(() => {
     const out: Record<Status, number> = { problem: 0, watch: 0, strength: 0, context: 0 };
@@ -306,7 +460,7 @@ function Dashboard() {
         they record.
       </p>
       <div className="mt-4 max-w-3xl rounded-md border-2 border-accent-orange/60 bg-surface-orange px-4 py-3 text-[12.5px] leading-relaxed text-tertiary-dark">
-        <strong>AI-compiled — pending Secretariat verification.</strong> The records were compiled on {COMPILED} by parallel research agents that
+        <strong>AI-compiled — pending Secretariat verification.</strong> The indicators were compiled on {COMPILED}, and the climate-policy clashes and common solutions on {COMPILED_V2}, by parallel research agents that
         were told to fetch primary sources and to report &ldquo;not found&rdquo; rather than fill gaps. Every record carries a compile-time confidence
         flag. The statuses are computed by a stated rule, so they are not ESABCC assessments. This is not a Board position and must not be cited.
       </div>
@@ -498,9 +652,87 @@ function Dashboard() {
         )}
       </section>
 
+      {/* ------------------------------------------- clashes with climate policy */}
+      <section className="mt-12">
+        <SectionHeading
+          kicker="4 · Where competitiveness meets climate policy"
+          title="Tensions, mixed effects and alignments"
+          lede="For each climate instrument, this records how it touches the competitiveness problems above, with evidence and counter-evidence in the same card. Following the steel-man rule, alignments, where climate policy helps competitiveness, are recorded as carefully as tensions. The kind is the reading the cited evidence supports, not an ESABCC judgement."
+        />
+        <div className="overflow-x-auto rounded-lg border border-grey-200">
+          <table className="w-full min-w-[560px] text-[12.5px]">
+            <thead className="bg-grey-50 text-left text-[11px] uppercase tracking-wide text-tertiary-light">
+              <tr>
+                <th className="px-3 py-2">Pillar</th>
+                {CLASH_KINDS.map((k) => (
+                  <th key={k} className="px-3 py-2 text-center" style={{ color: CLASH_C[k] }}>{CLASH_META[k].label}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {PILLARS.filter((p) => CLASH_KINDS.some((k) => matrix[p][k] > 0)).map((p) => (
+                <tr key={p} className="border-t border-grey-200">
+                  <td className="px-3 py-1.5 font-semibold text-tertiary-dark">{PILLAR_META[p].label}</td>
+                  {CLASH_KINDS.map((k) => {
+                    const n = matrix[p][k];
+                    return (
+                      <td key={k} className="px-3 py-1.5 text-center">
+                        {n ? (
+                          <span className="inline-block min-w-[28px] rounded px-1.5 py-0.5 font-mono text-[12px] font-bold tabular-nums text-white" style={{ background: CLASH_C[k], opacity: 0.45 + Math.min(n, 5) * 0.11 }}>
+                            {n}
+                          </span>
+                        ) : (
+                          <span className="text-tertiary-light">·</span>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-bold uppercase tracking-wide text-tertiary-light">Kind</span>
+          <FilterPill label="All" active={clash === 'all'} onClick={() => setUrl({ clash: 'all' })} />
+          {CLASH_KINDS.map((k) => (
+            <FilterPill key={k} label={CLASH_META[k].label} active={clash === k} count={CLASHES.filter((c) => c.kind === k).length} onClick={() => setUrl({ clash: clash === k ? 'all' : k })} />
+          ))}
+        </div>
+        {visibleClashes.length === 0 ? (
+          <div className="mt-4">
+            <EmptyState title="No clash matches these filters" body="Try another pillar or kind." />
+          </div>
+        ) : (
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            {visibleClashes.map((c) => (
+              <ClashCard key={c.id} c={c} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* ------------------------------------------------- common solutions */}
+      <section className="mt-12">
+        <SectionHeading
+          kicker="5 · Common solutions"
+          title="Policy options that address both"
+          lede="These are options that ease a competitiveness problem without weakening climate ambition, and in most cases strengthen it. Each recommendation is AI-drafted and links back to the clashes it resolves. Each records who in the literature already proposes it, which earlier ESABCC advice it builds on, and its trade-offs. These are not Board recommendations."
+        />
+        {visibleSolutions.length === 0 ? (
+          <EmptyState title="No solution in scope" body="No common solution is tagged to this pillar yet." />
+        ) : (
+          <div className="grid gap-4 lg:grid-cols-2">
+            {visibleSolutions.map((s) => (
+              <SolutionCard key={s.id} s={s} />
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* ------------------------------------------------------------ method */}
       <section className="mt-12">
-        <SectionHeading kicker="4 · Method" title="How a status is computed" lede="The rules are deterministic and live in model.ts. The same numbers always give the same verdict, and nothing is set by hand." />
+        <SectionHeading kicker="6 · Method" title="How a status is computed" lede="The rules are deterministic and live in model.ts. The same numbers always give the same verdict, and nothing is set by hand." />
         <div className="grid gap-4 md:grid-cols-2">
           <ul className="space-y-2 text-[12.5px] leading-snug text-tertiary">
             {STATUSES.map((s) => (
