@@ -48,11 +48,12 @@ BOXES = False   # 'box' mode: True = box-and-whiskers with dots; False = narrow 
 # band variant colours (ESABCC hues, brighter so overlapping areas do not blend to grey); red/teal/green are distinguishable
 # for most colour-vision deficiencies by lightness as well as hue, and each area also has its own outline
 # full-set names for the range variant (each set shown on its own, so no 'as above'); the 10% set includes the first set
-RLAB = {'redx': 'Added by a 10% tolerance on the bioenergy and CO₂ capture limits, net GHG ≤ 50 Mt in 2050 (8 pathways)',
+RLAB = {'comb': 'Net zero by 2050, 85–95% cut in 2040, within feasibility limits (15 pathways: 6 + 9)',
+        'redx': 'Added by a 10% tolerance on the bioenergy and CO₂ capture limits, net GHG ≤ 50 Mt in 2050 (8 pathways)',
         'ecl': 'Net zero by 2050, 85–90% cut in 2040, within feasibility limits (6 pathways)',
         'red': '85–90% cut in 2040, net GHG ≤ 50 Mt in 2050, feasibility limits with a 10% tolerance (14 pathways)',
         'esabcc': "Net zero by 2050, 90–95% cut in 2040, the Advisory Board's recommended range (9 pathways)"}
-BCOL = {'redx': '#d0473c', 'ecl': '#2f8ca3', 'red': '#d0473c', 'esabcc': '#5a9a3a'}
+BCOL = {'comb': '#3d6f8a', 'redx': '#d0473c', 'ecl': '#2f8ca3', 'red': '#d0473c', 'esabcc': '#5a9a3a'}
 TREND2 = False   # average-pace trend line: dropped on 2 Dec 2026 (reviewers agreed to show the regression only)
 BASEYR = {2000: 2018}   # Agora publishes 2018 as its base year; sector_dump stores it in the 2020 slot
 
@@ -101,12 +102,12 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
             for b_ in (lo, hi): ax.plot(grid, b_, color=col, lw=1.0, zorder=3.5)
     if mode == 'box':   # narrow transparent box-and-whiskers side by side per set at 2030/2040/2050 (box 25-75th, whiskers min-max, line median)
         from matplotlib.colors import to_rgba
-        RSEL = {'ecl': lambda r: r['ecl'], 'red': lambda r: r['red'], 'esabcc': lambda r: r['esabcc'], 'redx': lambda r: r['red'] and not r['ecl']}
+        RSEL = {'ecl': lambda r: r['ecl'], 'red': lambda r: r['red'], 'esabcc': lambda r: r['esabcc'], 'redx': lambda r: r['red'] and not r['ecl'], 'comb': lambda r: r['ecl'] or r['esabcc']}
         for lev, key in enumerate(rsets):
             mem = [r for r in ROWS if RSEL[key](r)]
             for y in (2030, 2040, 2050):
                 v = [r[f'{sk}_{y}'] for r in mem if r.get(f'{sk}_{y}') is not None]
-                v += [IA[s_][(y - 2030) // 10] for s_, k in IAMAP.items() if s_ in IA and (k == key or (key == 'red' and k == 'ecl') or (key == 'redx' and k == 'red'))]
+                v += [IA[s_][(y - 2030) // 10] for s_, k in IAMAP.items() if s_ in IA and (k == key or (key == 'red' and k == 'ecl') or (key == 'redx' and k == 'red') or (key == 'comb' and k in ('ecl', 'esabcc')))]
                 c = BCOL[key]
                 if not BOXES: b = {'boxes': [], 'whiskers': [], 'caps': [], 'medians': []}
                 else: b = ax.boxplot([v], positions=[y + (lev - (len(rsets) - 1) / 2) * BOFF_], widths=1.0, whis=(0, 100), patch_artist=True, showfliers=False, manage_ticks=False, zorder=3 + lev)
@@ -224,10 +225,13 @@ for rs in (('ecl',), ('red',), ('esabcc',), ('ecl', 'esabcc')):
     draw('dsets', rsets=rs, size=(7.9, 3.95), out='deck_v2/annex_dots_' + '_'.join(rs) + '.png')
 draw('box', rsets=('ecl', 'esabcc'), out='f3_industry_v2_box.png')
 draw('box', rsets=('ecl', 'esabcc'), size=(7.9, 3.95), out='deck_v2/f3_industry_v2_box.png')
+draw('box', sk='total', rsets=('ecl', 'esabcc'), size=(7.9, 3.95), out='deck_v2/f3_total_v2_box.png')
+draw('box', sk='total', rsets=('ecl', 'esabcc'), out='f3_total_v2_box.png')
 # decision slides: option A ECL only, B side by side, C together (same column); decision 2: ECL and the 8 added by the tolerance
 DS = (7.9, 3.95)
 draw('box', rsets=('ecl',), size=(5.4, 5.0), out='deck_v2/dec1_a_ecl_only.png')
 draw('box', rsets=('ecl', 'esabcc'), size=(5.4, 5.0), out='deck_v2/dec1_b_side_by_side.png')
 draw('box', rsets=('ecl', 'esabcc'), size=(5.4, 5.0), boff=0.0, out='deck_v2/dec1_c_together.png')
+draw('box', rsets=('comb',), size=(5.4, 5.0), out='deck_v2/dec1_d_one_set.png')
 draw('box', rsets=('ecl', 'redx'), size=DS, out='deck_v2/dec2_tolerance.png')
 print('ok')
