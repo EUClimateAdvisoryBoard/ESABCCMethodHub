@@ -16,6 +16,7 @@ SETS = [('ecl', '#608c95', 'Compatible with the European Climate Law (ECL)', lam
         ('esabcc', '#2e422f', "Compatible with the Advisory Board's 2040 recommendation (90–95%)", lambda r: r['esabcc'])]
 IAMAP = {'S2': 'red', 'LIFE': 'esabcc'}
 YRS = (2020, 2030, 2040, 2050)
+BASEYR = {2000: 2018}   # Agora publishes 2018 as its base year; sector_dump stores it in the 2020 slot
 
 def draw(mode):
     f, ax = plt.subplots(figsize=(6.3, 3.9))
@@ -24,7 +25,8 @@ def draw(mode):
     off = {'ecl': -0.55, 'red': 0.0, 'esabcc': 0.55}
     for key, col, lab, sel in SETS:
         mem = [r for r in ROWS if sel(r)]
-        series = [[(y, r.get(f'industry_{y}')) for y in YRS if r.get(f'industry_{y}') is not None] for r in mem]
+        # the first value is the pathway's base year, harmonised to the inventory: 2020 for all except Agora (2000), whose base year is 2018
+        series = [[(BASEYR.get(r['id'], 2020) if y == 2020 else y, r.get(f'industry_{y}')) for y in YRS if r.get(f'industry_{y}') is not None] for r in mem]
         series += [list(zip((2030, 2040, 2050), IA[s])) for s, k in IAMAP.items() if k == key and s in IA]
         for pts in series:
             if mode == 'lines':

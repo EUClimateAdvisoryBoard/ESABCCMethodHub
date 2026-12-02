@@ -13,7 +13,7 @@ wb = Workbook(); first = True
 for sk, title, unit in (('industry', 'Industry', 'Mt CO2e'), ('total', 'EU net GHG', 'Mt CO2e')):
     ws = wb.active if first else wb.create_sheet(); first = False; ws.title = title
     ws.cell(1, 1, f'{title}: values as plotted in the deck sector figure ({unit}, harmonised: model value x inventory(base year) / model(base year))').font = B
-    ws.cell(2, 1, 'Source: sector_dump.json + new_sector.json (built from the screening workbook EU_pathway_screening_three_sets.xlsx, sheet Sector values). Blank = pathway does not report the sector. AI-compiled - pending Secretariat verification.').font = Font(name=F, italic=True, color='6A6A6A')
+    ws.cell(2, 1, 'Source: sector_dump.json + new_sector.json (built from the screening workbook EU_pathway_screening_three_sets.xlsx, sheet Sector values). Blank = pathway does not report the sector. Agora (ID 2000) has no 2020 value: its base year is 2018 (665.7 Mt, equal to the 2018 inventory). AI-compiled - pending Secretariat verification.').font = Font(name=F, italic=True, color='6A6A6A')
     hdr = ['Set', 'ID', 'Model', 'Scenario', '2020', '2030', '2040', '2050']
     for j, h in enumerate(hdr, 1): c = ws.cell(4, j, h); c.font = H; c.fill = HF
     r = 5; spans = {}
@@ -22,6 +22,7 @@ for sk, title, unit in (('industry', 'Industry', 'Mt CO2e'), ('total', 'EU net G
         mem = [x for x in ROWS if x[key]]
         for x in mem:
             vals = [x.get(f'{sk}_{y}') for y in (2020, 2030, 2040, 2050)]
+            if x['id'] == 2000: vals[0] = None   # Agora: the stored value is its 2018 base year, not 2020 (see note)
             for j, v in enumerate([lab, x['id'], x['model'], x['scenario']] + vals, 1):
                 c = ws.cell(r, j, round(v, 1) if isinstance(v, float) else v); c.font = BL if j >= 5 and v is not None else N
             r += 1
