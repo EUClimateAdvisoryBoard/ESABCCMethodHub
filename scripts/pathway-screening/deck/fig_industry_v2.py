@@ -42,16 +42,33 @@ BLAB = {'ecl': 'Net zero by 2050, 85–90% cut in 2040, within feasibility limit
 YRS = (2020, 2030, 2040, 2050)
 # band variant colours (ESABCC hues, brighter so overlapping areas do not blend to grey); red/teal/green are distinguishable
 # for most colour-vision deficiencies by lightness as well as hue, and each area also has its own outline
+# full-set names for the range variant (each set shown on its own, so no 'as above'); the 10% set includes the first set
+RLAB = {'ecl': 'Net zero by 2050, 85–90% cut in 2040, within feasibility limits (6 pathways)',
+        'red': '85–90% cut in 2040, net GHG ≤ 50 Mt in 2050, feasibility limits with a 10% tolerance (14 pathways)',
+        'esabcc': "Net zero by 2050, 90–95% cut in 2040, the Advisory Board's recommended range (9 pathways)"}
 BCOL = {'ecl': '#2f8ca3', 'red': '#d0473c', 'esabcc': '#5a9a3a'}
 TREND2 = False   # average-pace trend line: dropped on 2 Dec 2026 (reviewers agreed to show the regression only)
 BASEYR = {2000: 2018}   # Agora publishes 2018 as its base year; sector_dump stores it in the 2020 slot
 
-def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None):
+def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl',)):
     TR = TRA[sk]; IA = SD['IA'][sk]; HIST = HISTS[sk]; sc_ = (YL[sk][1] - YL[sk][0]) / 1030   # scale of the y range relative to the industry chart
     f, ax = plt.subplots(figsize=size)
     hy = sorted(HIST); ax.plot(hy, [HIST[y] for y in hy], color=INK, lw=2.0, zorder=5, solid_capstyle='round')
     ax.text(2010.6, HIST[2011] + 40 * sc_, 'EU inventory', fontsize=8, fontweight='bold', color=INK)
     off = {'ecl': -1.0, 'red': 0.0, 'esabcc': 1.0}; DOTS = {}
+    if mode == 'range':   # one or two full sets as a shaded range with its outline only, no individual pathways
+        from matplotlib.colors import to_rgba
+        RSEL = {'ecl': lambda r: r['ecl'], 'red': lambda r: r['red'], 'esabcc': lambda r: r['esabcc']}   # red = all 14 pathways here
+        for lev, key in enumerate(rsets):
+            mem = [r for r in ROWS if RSEL[key](r)]
+            series = [[(BASEYR.get(r['id'], 2020) if y == 2020 else y, r.get(f'{sk}_{y}')) for y in YRS if r.get(f'{sk}_{y}') is not None] for r in mem]
+            series += [[(2020, HIST[2020])] + list(zip((2030, 2040, 2050), IA[s_])) for s_, k in IAMAP.items() if s_ in IA and (k == key or (key == 'red' and k == 'ecl'))]
+            series = [p for p in series if len(p) >= 2]
+            grid = np.arange(2018, 2051)
+            A = np.array([np.interp(grid, [p[0] for p in pts], [p[1] for p in pts], left=np.nan, right=np.nan) for pts in series])
+            lo = np.nanmin(A, axis=0); hi = np.nanmax(A, axis=0)
+            ax.fill_between(grid, lo, hi, color=to_rgba(BCOL[key], 0.30), lw=0, zorder=2 + 0.1 * lev)
+            for b_ in (lo, hi): ax.plot(grid, b_, color=BCOL[key], lw=1.1, zorder=3.5)
     if mode == 'band':   # IPCC-style: shaded range across each set (min to max at the reported years), with very fine pathway lines
         # widest set first; each band also gets a thin outline so the three ranges stay readable where they overlap
         # one area per set, each set its own pathways (red = the additional pathways only, as in the dots variant); brighter
@@ -75,7 +92,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None):
             ax.fill_between(grid, lo, hi, color=tint(col, 0.72), lw=0, zorder=2 + 0.1 * lev)
             for pts in series: ax.plot([p[0] for p in pts], [p[1] for p in pts], color=col, lw=0.3, alpha=0.9, zorder=2.05 + 0.1 * lev)
             for b_ in (lo, hi): ax.plot(grid, b_, color=col, lw=1.0, zorder=3.5)
-    for key, col, lab, sel in (SETS if mode != 'band' else []):
+    for key, col, lab, sel in (SETS if mode not in ('band', 'range') else []):
         mem = [r for r in ROWS if sel(r)]
         # the first value is the pathway's base year, harmonised to the inventory: 2020 for all except Agora (2000), whose base year is 2018
         series = [[(BASEYR.get(r['id'], 2020) if y == 2020 else y, r.get(f'{sk}_{y}')) for y in YRS if r.get(f'{sk}_{y}') is not None] for r in mem]
@@ -118,7 +135,11 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None):
     ax.set_xticks([2005, 2010, 2015, 2020, 2025, 2030, 2035, 2040, 2045, 2050]); ax.set_ylabel('Mt CO₂e', fontsize=8.5)
     ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True)
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
-    if mode == 'band':
+    if mode == 'range':
+        from matplotlib.patches import Patch
+        from matplotlib.colors import to_rgba
+        h = [Patch(facecolor=to_rgba(BCOL[k], 0.30), edgecolor=BCOL[k], label=RLAB[k]) for k in rsets]
+    elif mode == 'band':
         from matplotlib.patches import Patch
         from matplotlib.colors import to_rgba
         h = [Patch(facecolor=tuple(0.72 + 0.28 * x for x in to_rgba(BCOL[k])[:3]), edgecolor=BCOL[k], label=l) for k, (_, _, l, _) in zip(('ecl', 'red', 'esabcc'), SETS)]
@@ -128,7 +149,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None):
     if ets:
         h2 = [Line2D([], [], color=ETSC, lw=1.3, ls=ls, label=f'ETS cap, industry part: {k}') for k, ls in zip(('Current Directive', 'EC proposal', 'EP compromise'), ('-', (0, (5, 2)), (0, (2, 1.5))))]
         f.legend(handles=h2, loc='lower left', bbox_to_anchor=(0.60, 0.0), ncol=1, frameon=False, fontsize=7.2, handlelength=2.4)
-    f.subplots_adjust(left=0.10 * 6.3 / size[0], right=1 - 0.14 * 6.3 / size[0], top=0.97, bottom=0.26)
+    f.subplots_adjust(left=0.10 * 6.3 / size[0], right=1 - 0.14 * 6.3 / size[0], top=0.97, bottom=(0.26 if mode != 'range' else 0.14 + 0.04 * len(rsets)))
     f.savefig(out or (f'f3_industry_v2_{mode}' + ('_ets' if ets else '') + '.png'), dpi=300, facecolor='white'); plt.close(f)
 for m in ('lines', 'dots'): draw(m)
 draw('dots', ets=True)
@@ -140,4 +161,6 @@ draw('dots', sk='industry', size=(7.9, 3.95), out='deck_v2/f3_industry_v2.png')
 draw('dots', ets=True, sk='industry', size=(7.9, 3.95), out='deck_v2/f3_industry_v2_ets.png')
 draw('band', sk='total', size=(7.9, 3.95), out='deck_v2/f3_total_v2_band.png')
 draw('band', sk='industry', size=(7.9, 3.95), out='deck_v2/f3_industry_v2_band.png')
+for rs in (('ecl',), ('red',), ('esabcc',), ('ecl', 'esabcc')):
+    draw('range', rsets=rs, out='f3_industry_v2_range_' + '_'.join(rs) + '.png')
 print('ok')
