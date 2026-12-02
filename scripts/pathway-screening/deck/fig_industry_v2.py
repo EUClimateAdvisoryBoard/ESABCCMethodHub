@@ -105,6 +105,10 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
                 for e in b['boxes']: e.set(facecolor=to_rgba(c, 0.35), edgecolor=c, lw=1.2)
                 for e in b['whiskers'] + b['caps']: e.set(color=c, lw=1.2)
                 for e in b['medians']: e.set(color=c, lw=2.2)
+                # individual pathways as small dots, spread narrowly within the box width
+                xb = y + (lev - (len(rsets) - 1) / 2) * 1.5; vs = sorted(v)
+                dx = np.linspace(-0.28, 0.28, len(vs)) if len(vs) > 1 else [0.0]
+                ax.scatter([xb + d for d in dx], vs, s=7, facecolor=c, edgecolor='white', lw=0.3, zorder=6 + lev)
     if mode == 'dsets':   # dots for chosen full sets (red = all 14 pathways), offsets centred on the year
         RSEL = {'ecl': lambda r: r['ecl'], 'red': lambda r: r['red'], 'esabcc': lambda r: r['esabcc']}
         DCOL = {k: c for k, c, _, _ in SETS}
@@ -167,7 +171,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
         from matplotlib.patches import Patch
         from matplotlib.colors import to_rgba
         h = [Patch(facecolor=to_rgba(BCOL[k], 0.35), edgecolor=BCOL[k], label=RLAB[k]) for k in rsets]
-        f.text(0.06 + 0.012, 0.012, 'Box: 25th–75th percentile · line: median · whiskers: lowest and highest pathway', fontsize=6.3, color='#6b6b6b')
+        f.text(0.06 + 0.012, 0.012, 'Dots: pathways · box: 25th–75th percentile · line: median · whiskers: lowest and highest pathway', fontsize=6.3, color='#6b6b6b')
     elif mode == 'dsets':
         DCOL = {k: c for k, c, _, _ in SETS}
         h = [Line2D([], [], marker='o', ls='', ms=5, mfc=DCOL[k], mec='white', label=RLAB[k]) for k in rsets]
