@@ -46,6 +46,8 @@ instead of filling the gap.
 2. **Indicator board.** Each card shows the EU value, its same-source
    comparators and target, the EU's earlier point, and a computed status.
    Partner breakdowns and other vintages appear in light grey and are never scored.
+   The board opens with the first 12 cards, problems first; "Show all" reveals the rest.
+   Section 3 likewise opens with two problems and two strengths per pillar.
 3. **What the reports say.** For each pillar, the reports' own diagnosed problems sit
    beside the strengths they record, following the steel-man rule. Each finding has a verbatim quote where one
    was extracted and a one-line climate-transition link.

@@ -28,7 +28,7 @@
  * The records live in data.generated.ts, and model.ts holds the rules only.
  */
 
-import { Suspense, useMemo } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { FilterPill } from '@/components/ui/FilterPill';
@@ -102,7 +102,7 @@ const SERIES_BREAKDOWN = '#CBD5E1';
 
 const STATUSES: Status[] = ['problem', 'watch', 'strength', 'context'];
 const DGS: Dg[] = ['GROW', 'TRADE', 'other'];
-const DG_LABEL: Record<Dg, string> = { GROW: 'DG GROW', TRADE: 'DG TRADE', other: 'Other / Eurostat' };
+const DG_LABEL: Record<Dg, string> = { GROW: 'DG GROW', TRADE: 'DG TRADE', other: 'Other source' };
 
 const CLASH_KINDS: ClashKind[] = ['tension', 'mixed', 'alignment'];
 
@@ -225,6 +225,26 @@ function ValueBars({ ind }: { ind: Indicator }) {
         );
       })}
     </div>
+  );
+}
+
+// The board and the report findings are long (118 indicators, 110 findings).
+// They open with a preview so that the page can be read top to bottom; the
+// filters above still apply to the full set, and nothing is hidden from the
+// counts.
+const BOARD_PREVIEW = 12;
+const FINDINGS_PREVIEW = 2;
+
+function ShowMore(props: { expanded: boolean; onToggle: () => void; more: string; less: string }) {
+  return (
+    <button
+      type="button"
+      onClick={props.onToggle}
+      aria-expanded={props.expanded}
+      className="mh-focus mt-3 rounded border border-grey-300 bg-white px-3 py-1.5 text-[12px] font-semibold text-primary hover:bg-grey-50"
+    >
+      {props.expanded ? props.less : props.more}
+    </button>
   );
 }
 
@@ -660,6 +680,8 @@ function Dashboard() {
   const verifiedShare = allRecords.length ? (allRecords.filter((c) => c === 'verified').length / allRecords.length) * 100 : 0;
   const bothDgs = roll.filter((r) => r.dgs.includes('GROW') && r.dgs.includes('TRADE'));
 
+  const [showAllBoard, setShowAllBoard] = useState(false);
+  const [openPillars, setOpenPillars] = useState<Set<Pillar>>(() => new Set());
   const visibleIndicators = INDICATORS.filter(
     (i) =>
       (pillar === 'all' || i.pillar === pillar) &&
@@ -838,11 +860,21 @@ function Dashboard() {
         {visibleIndicators.length === 0 ? (
           <EmptyState title="No indicator matches these filters" body="Coverage gaps are recorded honestly rather than filled. Try another pillar or reset the filters." />
         ) : (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {visibleIndicators.map((ind) => (
-              <IndicatorCard key={ind.id} ind={ind} />
-            ))}
-          </div>
+          <>
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {(showAllBoard ? visibleIndicators : visibleIndicators.slice(0, BOARD_PREVIEW)).map((ind) => (
+                <IndicatorCard key={ind.id} ind={ind} />
+              ))}
+            </div>
+            {visibleIndicators.length > BOARD_PREVIEW ? (
+              <ShowMore
+                expanded={showAllBoard}
+                onToggle={() => setShowAllBoard((v) => !v)}
+                more={`Show all ${visibleIndicators.length} indicators`}
+                less={`Show the first ${BOARD_PREVIEW} only`}
+              />
+            ) : null}
+          </>
         )}
       </section>
 
@@ -858,15 +890,19 @@ function Dashboard() {
         ) : (
           <div className="space-y-8">
             {findingPillars.map((p) => {
-              const probs = PROBLEMS.filter((f) => f.pillar === p && inScope(f));
-              const strs = STRENGTHS.filter((f) => f.pillar === p && inScope(f));
+              const probsAll = PROBLEMS.filter((f) => f.pillar === p && inScope(f));
+              const strsAll = STRENGTHS.filter((f) => f.pillar === p && inScope(f));
+              const open = openPillars.has(p);
+              const probs = open ? probsAll : probsAll.slice(0, FINDINGS_PREVIEW);
+              const strs = open ? strsAll : strsAll.slice(0, FINDINGS_PREVIEW);
+              const hidden = probsAll.length + strsAll.length - probs.length - strs.length;
               return (
                 <div key={p}>
                   <h3 className="text-[15px] font-bold text-tertiary-dark">{PILLAR_META[p].label}</h3>
                   <div className="mt-2 grid gap-4 md:grid-cols-2">
                     <div>
                       <p className="mb-2 text-[11px] font-bold uppercase tracking-wide" style={{ color: STATUS_C.problem }}>
-                        Problems ({probs.length})
+                        Problems ({probsAll.length})
                       </p>
                       {probs.length ? (
                         <ul className="space-y-2">{probs.map((f) => <FindingCard key={f.id} f={f} tone="problem" />)}</ul>
@@ -876,7 +912,7 @@ function Dashboard() {
                     </div>
                     <div>
                       <p className="mb-2 text-[11px] font-bold uppercase tracking-wide" style={{ color: STATUS_C.strength }}>
-                        Strengths ({strs.length})
+                        Strengths ({strsAll.length})
                       </p>
                       {strs.length ? (
                         <ul className="space-y-2">{strs.map((f) => <FindingCard key={f.id} f={f} tone="strength" />)}</ul>
@@ -885,6 +921,21 @@ function Dashboard() {
                       )}
                     </div>
                   </div>
+                  {hidden > 0 || open ? (
+                    <ShowMore
+                      expanded={open}
+                      onToggle={() =>
+                        setOpenPillars((prev) => {
+                          const next = new Set(prev);
+                          if (next.has(p)) next.delete(p);
+                          else next.add(p);
+                          return next;
+                        })
+                      }
+                      more={`Show ${hidden} more for ${PILLAR_META[p].short}`}
+                      less="Show fewer"
+                    />
+                  ) : null}
                 </div>
               );
             })}
@@ -1078,9 +1129,9 @@ function Dashboard() {
           the publication year. Indicators flagged &ldquo;via secondary&rdquo; or &ldquo;pending verification&rdquo; must be checked against the primary source before any use
           outside the hub. A separate fact-check pass (docs-internal) is required before this module is relied on.
         </p>
-        <ul className="mt-3 grid gap-1.5 md:grid-cols-2">
+        <ul className="mt-3 grid grid-cols-1 gap-1.5 md:grid-cols-2">
           {REPORTS.map((r) => (
-            <li key={r.id} className="text-[12px] leading-snug text-tertiary">
+            <li key={r.id} className="min-w-0 text-[12px] leading-snug text-tertiary">
               <DgBadge dg={r.dg} />{' '}
               <a href={r.url} target="_blank" rel="noreferrer" className="mh-focus font-medium text-primary underline decoration-grey-300 underline-offset-2 hover:decoration-primary">
                 {r.title} ({r.year}) ↗
@@ -1098,7 +1149,7 @@ export default function CompetitivenessPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 sm:py-8 [&_a]:[overflow-wrap:anywhere]">
         <Suspense fallback={<Skeleton.Stack />}>
           <Dashboard />
         </Suspense>
