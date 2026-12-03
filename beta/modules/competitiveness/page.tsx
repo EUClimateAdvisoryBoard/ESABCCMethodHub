@@ -495,7 +495,13 @@ function FrameBar({ dg }: { dg: DgKey }) {
 }
 
 function DgColumn({ dg }: { dg: DgKey }) {
-  const pr = DG_PRIORITIES.filter((p) => p.dg === dg).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
+  const pr = DG_PRIORITIES.filter((p) => p.dg === dg);
+  // Ranks are only meaningful inside one document, so priorities are grouped
+  // by their source document (in the order the documents are listed) and
+  // ordered by the rank that document gives them.
+  const prByDoc = Array.from(new Set(pr.map((p) => p.docId)))
+    .sort((a, b) => DG_DOCUMENTS.findIndex((d) => d.id === a) - DG_DOCUMENTS.findIndex((d) => d.id === b))
+    .map((docId) => ({ docId, items: pr.filter((p) => p.docId === docId).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)) }));
   const kp = DG_KPIS.filter((k) => k.dg === dg);
   const st = CLIMATE_STATEMENTS.filter((s) => s.dg === dg);
   const docs = DG_DOCUMENTS.filter((d) => d.dg === dg);
@@ -512,8 +518,11 @@ function DgColumn({ dg }: { dg: DgKey }) {
       {pr.length === 0 ? (
         <p className="mt-1 text-[12px] text-tertiary-light">No priorities sourced.</p>
       ) : (
-        <ol className="mt-1 space-y-1.5">
-          {pr.map((p) => (
+        prByDoc.map(({ docId, items }) => (
+          <div key={docId} className="mt-2">
+            <p className="text-[11px] font-semibold text-tertiary-light">In: {DOC_BY_ID.get(docId)?.title ?? docId}</p>
+            <ol className="mt-1 space-y-1.5">
+              {items.map((p) => (
             <li key={p.id} className="text-[12.5px] leading-snug text-tertiary">
               <span className="mr-1 font-mono text-[11px] tabular-nums text-tertiary-light">{p.rank ?? '–'}.</span>
               <span className="font-semibold text-tertiary-dark">{p.title}</span>
@@ -528,8 +537,10 @@ function DgColumn({ dg }: { dg: DgKey }) {
                 </p>
               </details>
             </li>
-          ))}
-        </ol>
+              ))}
+            </ol>
+          </div>
+        ))
       )}
 
       <p className="mt-5 text-[10.5px] font-bold uppercase tracking-wide text-tertiary-light">How it puts climate change</p>
@@ -594,7 +605,11 @@ function SalienceTable() {
           {rows.map((d) => (
             <tr key={d.id} className="border-t border-grey-200">
               <td className="px-3 py-1.5">
-                <DgBadge dg={d.dg === 'COLLEGE' ? 'other' : d.dg} />{' '}
+                {d.dg === 'COLLEGE' ? (
+                  <span className="inline-block rounded border border-grey-300 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-tertiary">Commission</span>
+                ) : (
+                  <DgBadge dg={d.dg} />
+                )}{' '}
                 <a href={d.url} target="_blank" rel="noreferrer" className="mh-focus text-tertiary-dark hover:underline">{d.title} ({d.year}) ↗</a>
               </td>
               <td className="px-2 py-1.5 text-right font-mono tabular-nums text-tertiary-light">{d.words?.toLocaleString('en-GB')}</td>
@@ -960,7 +975,7 @@ function Dashboard() {
         <SectionHeading
           kicker="6 · How DG GROW and DG TRADE think"
           title="Their own priorities, and the way they put climate change"
-          lede="This section is read from the DGs' own planning documents: strategic plans 2025–2029, management plans, annual activity reports, the Commissioners' mission letters and the Commission Work Programme. Priorities are listed in the order the documents state them. How climate is put is tagged by a fixed vocabulary, not by interpretation (framing-vocab.json). Hover over a frame chip to see the words that matched."
+          lede="This section is read from the DGs' own planning documents: the 2025 and 2026 management plans (there is no standalone strategic plan for 2025–2029; the 2025 management plan carries that outlook), annual activity reports, the Commissioners' mission letters and the Commission Work Programmes 2025 and 2026. Priorities are listed in the order the documents state them. How climate is put is tagged by a fixed vocabulary, not by interpretation (framing-vocab.json). Hover over a frame chip to see the words that matched."
         />
         <div className="grid gap-4 lg:grid-cols-2">
           {DG_KEYS.map((d) => (

@@ -16,7 +16,8 @@ used as-is. Otherwise the URL is downloaded into CACHE_DIR and converted with
 data: they are written only into CACHE_DIR and never executed.
 
 Matching is case-insensitive at word boundaries, with the same regular
-expressions as model.ts (frameHits) uses. A document whose text comes back
+expressions as model.ts (frameHits) uses, including the per-group veto
+phrases (for example 'investment climate', which is not about climate). A document whose text comes back
 empty or under 500 words is reported with "error" rather than silently
 counted as zero, so that a failed fetch cannot masquerade as "this DG never
 mentions climate".
@@ -70,7 +71,10 @@ def main():
             continue
         per10k = {}
         for key, g in vocab.items():
-            n = sum(len(re.findall(r'\b(?:%s)\b' % p, text, flags=re.I)) for p in g['patterns'])
+            t = text
+            for v in g.get('vetoes', []):
+                t = re.sub(r'\b(?:%s)\b' % v, ' ', t, flags=re.I)
+            n = sum(len(re.findall(r'\b(?:%s)\b' % p, t, flags=re.I)) for p in g['patterns'])
             per10k[key] = round(n / words * 10000, 1)
         out[d['id']] = {'words': words, 'per10k': per10k}
     json.dump(out, sys.stdout, indent=2)

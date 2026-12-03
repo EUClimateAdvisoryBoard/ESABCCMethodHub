@@ -4,8 +4,8 @@
     Beta · route [`/beta/competitiveness`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/tree/main/beta/modules/competitiveness)
 
 !!! warning "AI-compiled — pending Secretariat verification"
-    Compiled 2026-12-01 (v1) and 2026-12-02 (v2) by twelve parallel research
-    agents. No separate fact-check pass has been run yet. The common
+    Compiled 2026-12-01 (v1), 2026-12-02 (v2) and 2026-12-03 (v3) by fifteen
+    parallel research agents. No separate fact-check pass has been run yet. The common
     solutions are AI-drafted options, not Board recommendations. This is not an ESABCC position and must not be cited.
 
 The module answers one question: **according to the Commission's own DG GROW and DG TRADE
@@ -29,6 +29,9 @@ Six research agents ran in parallel, each with a disjoint scope:
 | `r2-clash-pricing` (v2) | ETS1 free allocation and power-price pass-through, CBAM, ETS2, ETD recast, indirect-cost compensation, CISAF, Innovation Fund, Industrial Decarbonisation Bank, 2026 ETS review |
 | `r2-clash-industry` (v2) | Car CO2 standards, Chinese BEVs, NZIA resilience criteria, solar on Chinese modules, CRMA, Omnibus I, EPBD and heat pumps, wind, permitting |
 | `r2-solutions-pricing` / `r2-solutions-industry` (v2) | Common solutions for each half of the clash map, with sourced proposers and ESABCC-advice links |
+| `r3-grow` (v3) | DG GROW management plans 2025 and 2026, annual activity report 2025 with annexes, the mission letter to EVP Séjourné |
+| `r3-trade` (v3) | DG TRADE management plan 2025, the mission letter to Commissioner Šefčovič, the Trade Policy Review COM(2021) 66 with annex, the TSD review COM(2022) 409 |
+| `r3-college` (v3) | Commission Work Programmes 2025 and 2026 with annexes, the Political Guidelines 2024–2029; lead DG per item from the Have-your-say record |
 
 Every record carries a URL, a locator and a compile-time confidence flag. The
 agents were told to list anything they could not source under "not found"
@@ -63,7 +66,21 @@ instead of filling the gap.
    the clashes it resolves, the sources that already propose it, and the
    earlier ESABCC advice it builds on. Those advice links are deep links into the
    Recommendations module and must resolve in `src/data/esabcc-recommendations.ts`.
-6. **Method.** This section sets out the status rules, the integrity check (every `reportId` must resolve
+6. **How DG GROW and DG TRADE think** (v3). For each DG: the priorities its own
+   documents state, grouped by document and in the document's own order; its
+   KPIs; and how it puts climate change. The last is shown as a frame bar over
+   43 sampled climate statements (26 GROW, 17 TRADE). Each statement is tagged
+   *opportunity*, *cost or burden*, *security or resilience* or *commitment*
+   by `frameHits()` in `model.ts`, which applies the word lists in
+   [`framing-vocab.json`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/beta/modules/competitiveness/framing-vocab.json)
+   with veto phrases for known traps ("cost-effective", "targeted",
+   "investment climate"). No agent chose the frames. Below sit a term-salience table
+   (hits per 10,000 words for five term groups, per full document, reproducible with
+   [`scripts/build-competitiveness-dg-framing.py`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/scripts/build-competitiveness-dg-framing.py))
+   and the Commission Work Programme 2026 items in their remit, with the lead DG
+   taken from the Have-your-say record. Salience is not stance: a document can
+   say "carbon leakage" often precisely because it treats climate policy as a cost.
+7. **Method.** This section sets out the status rules, the integrity check (every `reportId` must resolve
    and every record must carry a URL and locator) and the list of items that could not be sourced.
 
 ## The status rule
@@ -88,6 +105,23 @@ trend (with a ±2 % flat band) then moves the status up or down one step:
 
 All 379 quotes in v1 and v2 were re-checked as verbatim substrings of the saved source texts.
 
+In v3, `integrityErrorsV3` checks that every priority, climate statement, KPI and
+work-programme item has a unique id and a `docId` that resolves to a listed document.
+The 71 v3 quotes were checked as verbatim substrings of the saved document texts in the same way.
+
+## Round-3 findings recorded, not resolved
+
+- There is no standalone DG strategic plan 2025–2029; DG GROW management plan 2026
+  (p. 3) says the 2025 management plan carries that outlook.
+- DG GROW management plan 2026 says "four General Objectives" but names three, and the
+  DG's 2019 CO2 baseline is 650 t in the management plans against 1,427 t in the AAR.
+- None of the five DG GROW documents mentions the Paris Agreement.
+- No CWP 2026 Annex I item is led by DG TRADE; trade files appear only in Annex III
+  (pending) and Annex II (evaluations).
+- The DG TRADE annual activity report 2025 could not be retrieved (HTTP 429), so DG
+  TRADE is read from five documents: its management plan 2025, the mission letter, and
+  the 2021–2022 strategy texts (Trade Policy Review with annex, TSD review).
+
 ## What it does not show
 
 - A gap to the US is not evidence of an EU policy failure, because structural differences explain part of it.
@@ -97,6 +131,9 @@ All 379 quotes in v1 and v2 were re-checked as verbatim substrings of the saved 
 - The solutions are not costed or modelled. Their trade-offs are stated in prose, and several
   overlap pending proposals (for example the Industrial Accelerator Act COM(2026) 100),
   so they are framed as "adopt, calibrate or condition".
+- Section 6 samples climate statements; it does not code every sentence. Its frame
+  counts describe the sample, and the vocabulary decides the frames, so a sentence
+  that uses none of the words is shown as unframed.
 - No stored value has been fact-checked. Under the QA rhythm, a separate dated
   `docs-internal/competitiveness-factcheck-YYYY-MM.md` pass is required before
   the module is relied on.

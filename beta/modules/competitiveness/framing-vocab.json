@@ -1,5 +1,5 @@
 {
-  "_comment": "Deterministic vocabularies for M · 56 v3 (how DG GROW and DG TRADE put climate change). Patterns are case-insensitive regular expressions matched at word boundaries. Vetoes are phrases removed from the text BEFORE matching, for known traps such as 'cost-effective' for the cost frame or 'targeted' for the commitment frame. They are shared by model.ts (which classifies each quoted climate statement) and by scripts/build-competitiveness-dg-framing.py (which counts term salience over the full saved document texts), so the page and the script cannot drift apart. Edit here only, and record why in the commit body.",
+  "_comment": "Deterministic vocabularies for M · 56 v3 (how DG GROW and DG TRADE put climate change). Patterns are case-insensitive regular expressions matched at word boundaries. Vetoes are phrases removed from the text BEFORE matching, for known traps such as 'cost-effective' for the cost frame, 'targeted' for the commitment frame, and 'investment climate' for the climate salience group. They are shared by model.ts (which classifies each quoted climate statement) and by scripts/build-competitiveness-dg-framing.py (which counts term salience over the full saved document texts), so the page and the script cannot drift apart. Edit here only, and record why in the commit body.",
   "frames": {
     "opportunity": {
       "label": "Opportunity",
@@ -27,7 +27,7 @@
     }
   },
   "salience": {
-    "climate": { "label": "Climate & emissions", "patterns": ["climate", "decarboni[sz]\\w*", "net[- ]zero", "emissions?", "greenhouse", "paris agreement", "carbon", "cbam"] },
+    "climate": { "label": "Climate & emissions", "patterns": ["climate", "decarboni[sz]\\w*", "net[- ]zero", "emissions?", "greenhouse", "paris agreement", "carbon", "cbam"], "vetoes": ["investment climate", "business climate", "political climate", "geopolitical climate", "economic climate", "security climate"] },
     "green-transition": { "label": "Green / clean transition", "patterns": ["green transition", "twin transition", "clean transition", "green deal", "clean industrial deal", "clean tech\\w*", "net-zero industry", "circular\\w*", "sustainab\\w*"] },
     "competitiveness": { "label": "Competitiveness", "patterns": ["competitive\\w*", "productivity"] },
     "security": { "label": "Economic security & resilience", "patterns": ["economic security", "resilien\\w*", "dependenc\\w*", "de-?risk\\w*", "supply chains?", "coercion"] },
