@@ -56,9 +56,9 @@ s2 = (CSS + '<p class="kicker">For the Board · show both sets?</p><h2 class="m"
       '85–90% set: pros and cons</h2><div class="pc">'
       '<div style="border-top:6px solid #5a9a3a"><h3 style="color:#3f6b2a">Pros</h3><ul>' + ''.join(f'<li>{p}</li>' for p in PROS) + '</ul></div>'
       '<div style="border-top:6px solid #d0473c"><h3 style="color:#a23a32">Cons</h3><ul>' + ''.join(f'<li>{c}</li>' for c in CONS) + '</ul></div></div>'
-      '<div class="opt"><div><b>A · Only the 85–90% set</b><br>Simplest and aligned with the law; fewer pathways, and one run sets the top of the 2040 range.</div>'
-      '<div><b>B · Both sets, side by side</b><br>Most information; clearly label the 85–90% set as the legislated reference.</div>'
-      '<div><b>C · 85–90% in the chapter, 90–95% in an annex</b><br>Keeps the message on the law and the evidence available for robustness.</div></div>')
+      f'<div class="opt"><div><img src="{img('mini_A_ecl_only.png')}" style="width:100%;display:block;margin-bottom:8px"><b>A · Only the 85–90% set</b><br>Simplest and aligned with the law; fewer pathways, and one run sets the top of the 2040 range.</div>'
+      f'<div><img src="{img('mini_B_side_by_side.png')}" style="width:100%;display:block;margin-bottom:8px"><b>B · Both sets, side by side</b><br>Most information; clearly label the 85–90% set as the legislated reference.</div>'
+      f'<div><img src="{img('mini_C_chapter_annex.png')}" style="width:100%;display:block;margin-bottom:8px"><b>C · 85–90% in the chapter, 90–95% in an annex</b><br>Keeps the message on the law and the evidence available for robustness.</div></div>')
 
 out = head + ''.join(f'<section class="slide ">{x}<div class="ctr">{k} / 2</div></section>' for k, x in ((1, s1), (2, s2))) + tail
 open(os.path.join(ROOT, 'Board_two_sets.html'), 'w').write(out); print('ok')
