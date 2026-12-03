@@ -545,6 +545,8 @@ export type WorkProgrammeItem = {
   docId: string;
   locator: string;
   basisForLeadDg: string;
+  /** Marked as a simplification initiative in the work programme (blue shading in CWP 2026 Annex I). */
+  simplification?: boolean;
   confidence: Confidence;
 };
 

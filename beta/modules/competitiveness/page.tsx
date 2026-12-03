@@ -988,6 +988,7 @@ function Dashboard() {
                   <th className="px-2 py-2">Lead</th>
                   <th className="px-2 py-2">When</th>
                   <th className="px-2 py-2">Names climate</th>
+                  <th className="px-2 py-2">Simplification</th>
                   <th className="px-3 py-2">Basis for lead DG</th>
                 </tr>
               </thead>
@@ -1001,6 +1002,7 @@ function Dashboard() {
                     <td className="px-2 py-1.5">{w.leadDg === 'other' ? <span className="text-tertiary-light">other</span> : <DgBadge dg={w.leadDg} />}</td>
                     <td className="px-2 py-1.5 text-tertiary">{w.quarter ?? '—'}</td>
                     <td className="px-2 py-1.5">{w.climateRelated ? <span className="rounded bg-surface-teal px-1 text-[10px] font-bold uppercase text-tertiary-dark">yes</span> : <span className="text-tertiary-light">no</span>}</td>
+                    <td className="px-2 py-1.5">{w.simplification ? <span className="rounded bg-surface-blue px-1 text-[10px] font-bold uppercase text-tertiary-dark">yes</span> : <span className="text-tertiary-light">no</span>}</td>
                     <td className="px-3 py-1.5 text-[11px] text-tertiary">{w.basisForLeadDg}</td>
                   </tr>
                 ))}
