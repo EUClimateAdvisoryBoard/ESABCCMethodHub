@@ -58,6 +58,16 @@ import {
   Solution,
   clashMatrix,
   integrityErrorsV2,
+  integrityErrorsV3,
+  DgKey,
+  FRAMES,
+  FRAME_META,
+  Frame,
+  SALIENCE_GROUPS,
+  SALIENCE_LABEL,
+  frameHits,
+  framesOf,
+  frameTally,
   fmt,
   fmtSigned,
   gapToComparatorPct,
@@ -70,6 +80,7 @@ import {
 import { COMPILED, INDICATORS, NOT_FOUND, PROBLEMS, REPORTS, STRENGTHS } from './data.generated';
 import { CLASHES, COMPILED_V2, SOLUTIONS } from './clashes.generated';
 import { ALL_ESABCC_RECOMMENDATIONS } from '@/data/esabcc-recommendations';
+import { CLIMATE_STATEMENTS, COMPILED_V3, DG_DOCUMENTS, DG_KPIS, DG_PRIORITIES, WP_ITEMS } from './dg-framing.generated';
 
 /* ------------------------------------------------------------- palette */
 // Status palette, a validated four-set that has been checked for colour-vision
@@ -413,6 +424,196 @@ function SolutionCard({ s }: { s: Solution }) {
   );
 }
 
+
+/* ------------------------------------------------- v3: how the DGs think */
+
+// Frame palette for the "how climate is put" bars: four categorical hues plus
+// grey for unframed mentions, checked for colour-vision deficiency on white.
+// Labels are always printed beside the colour.
+const FRAME_C: Record<Frame | 'none', string> = {
+  opportunity: '#1F8F63',
+  cost: '#B83230',
+  security: '#0065A4',
+  commitment: '#E0701A',
+  none: '#A3AEB9',
+};
+const DG_KEYS: DgKey[] = ['GROW', 'TRADE'];
+const DG_FULL: Record<DgKey, string> = {
+  GROW: 'DG GROW — Internal Market, Industry, Entrepreneurship and SMEs',
+  TRADE: 'DG TRADE — Trade and Economic Security',
+};
+const DOC_BY_ID = new Map(DG_DOCUMENTS.map((d) => [d.id, d] as const));
+
+function FrameChips({ text }: { text: string }) {
+  const hits = frameHits(text);
+  const fs = framesOf(text);
+  if (fs.length === 0)
+    return (
+      <span className="rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white" style={{ background: FRAME_C.none }} title="Climate is named, but no frame vocabulary matched.">
+        unframed
+      </span>
+    );
+  return (
+    <>
+      {fs.map((f) => (
+        <span
+          key={f}
+          className="rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white"
+          style={{ background: FRAME_C[f] }}
+          title={`Matched: ${Array.from(new Set(hits[f])).join(', ')}`}
+        >
+          {FRAME_META[f].label}
+        </span>
+      ))}
+    </>
+  );
+}
+
+function FrameBar({ dg }: { dg: DgKey }) {
+  const st = CLIMATE_STATEMENTS.filter((s) => s.dg === dg);
+  const t = frameTally(st);
+  const keys: (Frame | 'none')[] = [...FRAMES, 'none'];
+  const total = keys.reduce((a, k) => a + t[k], 0) || 1;
+  return (
+    <div>
+      <div className="flex h-4 w-full overflow-hidden rounded-sm" role="img" aria-label={`Frames in ${st.length} climate statements`}>
+        {keys.map((k) => (t[k] ? <span key={k} style={{ width: `${(t[k] / total) * 100}%`, background: FRAME_C[k] }} /> : null))}
+      </div>
+      <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-tertiary">
+        {keys.map((k) => (
+          <li key={k} className="flex items-center gap-1">
+            <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: FRAME_C[k] }} />
+            {k === 'none' ? 'Unframed' : FRAME_META[k].label} <span className="font-mono tabular-nums text-tertiary-dark">{t[k]}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1 text-[11px] text-tertiary-light">
+        {st.length} sampled climate statements. A statement can carry several frames.
+      </p>
+    </div>
+  );
+}
+
+function DgColumn({ dg }: { dg: DgKey }) {
+  const pr = DG_PRIORITIES.filter((p) => p.dg === dg).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
+  const kp = DG_KPIS.filter((k) => k.dg === dg);
+  const st = CLIMATE_STATEMENTS.filter((s) => s.dg === dg);
+  const docs = DG_DOCUMENTS.filter((d) => d.dg === dg);
+  return (
+    <div className="rounded-lg border border-grey-200 bg-white p-4">
+      <h3 className="text-[15px] font-bold text-tertiary-dark">{DG_FULL[dg]}</h3>
+      <p className="mt-0.5 text-[11.5px] text-tertiary-light">
+        Read from {docs.length} of its own documents ·{' '}
+        <span className="font-mono tabular-nums">{pr.filter((p) => p.climateRelated).length}/{pr.length}</span> priorities and{' '}
+        <span className="font-mono tabular-nums">{kp.filter((k) => k.climateRelated).length}/{kp.length}</span> KPIs name climate in their own text
+      </p>
+
+      <p className="mt-4 text-[10.5px] font-bold uppercase tracking-wide text-tertiary-light">What its documents say matters most</p>
+      {pr.length === 0 ? (
+        <p className="mt-1 text-[12px] text-tertiary-light">No priorities sourced.</p>
+      ) : (
+        <ol className="mt-1 space-y-1.5">
+          {pr.map((p) => (
+            <li key={p.id} className="text-[12.5px] leading-snug text-tertiary">
+              <span className="mr-1 font-mono text-[11px] tabular-nums text-tertiary-light">{p.rank ?? '–'}.</span>
+              <span className="font-semibold text-tertiary-dark">{p.title}</span>
+              {p.climateRelated ? <span className="ml-1.5 rounded bg-surface-teal px-1 py-0.5 text-[9.5px] font-bold uppercase text-tertiary-dark">names climate</span> : null}
+              <details className="ml-5">
+                <summary className="mh-focus cursor-pointer select-none text-[11px] text-primary">source</summary>
+                <p className="text-[11.5px]">{p.description}</p>
+                {p.quote ? <p className="border-l-2 border-grey-300 pl-2 text-[11.5px] italic text-tertiary-dark">“{p.quote}”</p> : null}
+                <p className="text-[11px] text-tertiary-light">
+                  <ConfBadge level={p.confidence} />{' '}
+                  <a href={DOC_BY_ID.get(p.docId)?.url} target="_blank" rel="noreferrer" className="mh-focus text-primary underline">{DOC_BY_ID.get(p.docId)?.title ?? p.docId} ↗</a> — {p.locator}
+                </p>
+              </details>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      <p className="mt-5 text-[10.5px] font-bold uppercase tracking-wide text-tertiary-light">How it puts climate change</p>
+      <div className="mt-1.5">
+        <FrameBar dg={dg} />
+      </div>
+      <details className="mt-2">
+        <summary className="mh-focus cursor-pointer select-none text-[11.5px] font-semibold text-primary">Read the {st.length} climate statements</summary>
+        <ul className="mt-2 space-y-2">
+          {st.map((s) => (
+            <li key={s.id} className="text-[12px] leading-snug text-tertiary">
+              <div className="flex flex-wrap gap-1">
+                <FrameChips text={s.quote} />
+                <ConfBadge level={s.confidence} />
+              </div>
+              <p className="mt-1 border-l-2 border-grey-300 pl-2 italic text-tertiary-dark">“{s.quote}”</p>
+              <p className="text-[11px] text-tertiary-light">
+                {s.context}{' '}
+                <a href={DOC_BY_ID.get(s.docId)?.url} target="_blank" rel="noreferrer" className="mh-focus text-primary underline">{DOC_BY_ID.get(s.docId)?.title ?? s.docId} ↗</a> — {s.locator}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </details>
+
+      {kp.length > 0 ? (
+        <details className="mt-3">
+          <summary className="mh-focus cursor-pointer select-none text-[11.5px] font-semibold text-primary">Its KPIs ({kp.length})</summary>
+          <ul className="mt-2 space-y-1">
+            {kp.map((k) => (
+              <li key={k.id} className="text-[11.5px] leading-snug text-tertiary">
+                {k.climateRelated ? <span className="mr-1 rounded bg-surface-teal px-1 text-[9.5px] font-bold uppercase text-tertiary-dark">climate</span> : null}
+                <span className="text-tertiary-dark">{k.name}</span>
+                {k.target ? <span className="text-tertiary-light"> — target: {k.target}</span> : null}
+                <span className="text-tertiary-light"> ({DOC_BY_ID.get(k.docId)?.title ?? k.docId}, {k.locator})</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
+    </div>
+  );
+}
+
+function SalienceTable() {
+  const rows = DG_DOCUMENTS.filter((d) => d.per10k);
+  if (rows.length === 0) return <EmptyState title="No salience counts" body="The document texts have not been counted yet." />;
+  const max: Record<string, number> = Object.fromEntries(SALIENCE_GROUPS.map((g) => [g, Math.max(...rows.map((r) => r.per10k![g]), 1e-9)]));
+  return (
+    <div className="overflow-x-auto rounded-lg border border-grey-200">
+      <table className="w-full min-w-[760px] text-[12px]">
+        <thead className="bg-grey-50 text-left text-[10.5px] uppercase tracking-wide text-tertiary-light">
+          <tr>
+            <th className="px-3 py-2">Document</th>
+            <th className="px-2 py-2 text-right">Words</th>
+            {SALIENCE_GROUPS.map((g) => (
+              <th key={g} className="px-2 py-2 text-right">{SALIENCE_LABEL[g]}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((d) => (
+            <tr key={d.id} className="border-t border-grey-200">
+              <td className="px-3 py-1.5">
+                <DgBadge dg={d.dg === 'COLLEGE' ? 'other' : d.dg} />{' '}
+                <a href={d.url} target="_blank" rel="noreferrer" className="mh-focus text-tertiary-dark hover:underline">{d.title} ({d.year}) ↗</a>
+              </td>
+              <td className="px-2 py-1.5 text-right font-mono tabular-nums text-tertiary-light">{d.words?.toLocaleString('en-GB')}</td>
+              {SALIENCE_GROUPS.map((g) => {
+                const v = d.per10k![g];
+                return (
+                  <td key={g} className="px-2 py-1.5 text-right font-mono tabular-nums text-tertiary-dark" style={{ background: `rgba(0,75,127,${(v / max[g]) * 0.28})` }}>
+                    {fmt(v)}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /* ---------------------------------------------------------------- page */
 
 function Dashboard() {
@@ -422,6 +623,12 @@ function Dashboard() {
     () => [
       ...integrityErrors(REPORTS, INDICATORS, PROBLEMS, STRENGTHS),
       ...integrityErrorsV2(CLASHES, SOLUTIONS, new Set(COMP_TITLE.keys()), new Set(REC_BY_ID.keys())),
+      ...integrityErrorsV3(DG_DOCUMENTS, [
+        { kind: 'priority', items: DG_PRIORITIES },
+        { kind: 'climate statement', items: CLIMATE_STATEMENTS },
+        { kind: 'KPI', items: DG_KPIS },
+        { kind: 'work-programme item', items: WP_ITEMS },
+      ]),
     ],
     [],
   );
@@ -462,7 +669,7 @@ function Dashboard() {
         they record.
       </p>
       <div className="mt-4 max-w-3xl rounded-md border-2 border-accent-orange/60 bg-surface-orange px-4 py-3 text-[12.5px] leading-relaxed text-tertiary-dark">
-        <strong>AI-compiled — pending Secretariat verification.</strong> The indicators were compiled on {COMPILED}, and the climate-policy clashes and common solutions on {COMPILED_V2}, by parallel research agents that
+        <strong>AI-compiled — pending Secretariat verification.</strong> The indicators were compiled on {COMPILED}, the climate-policy clashes and common solutions on {COMPILED_V2}, and the DG priorities and framing on {COMPILED_V3}, by parallel research agents that
         were told to fetch primary sources and to report &ldquo;not found&rdquo; rather than fill gaps. Every record carries a compile-time confidence
         flag. The statuses are computed by a stated rule, so they are not ESABCC assessments. This is not a Board position and must not be cited.
       </div>
@@ -487,7 +694,8 @@ function Dashboard() {
           ['#reports', '3 · What the reports say'],
           ['#clashes', `4 · Clashes with climate policy (${CLASHES.length})`],
           ['#solutions', `5 · Common solutions (${SOLUTIONS.length})`],
-          ['#method', '6 · Method'],
+          ['#dgs', '6 · How DG GROW and DG TRADE think'],
+          ['#method', '7 · Method'],
         ].map(([href, label]) => (
           <a key={href} href={href} className="mh-focus font-semibold text-primary underline decoration-grey-300 underline-offset-2 hover:decoration-primary">
             {label}
@@ -747,9 +955,64 @@ function Dashboard() {
         )}
       </section>
 
+      {/* ------------------------------------------- how the DGs think (v3) */}
+      <section id="dgs" className="scroll-mt-20 mt-12">
+        <SectionHeading
+          kicker="6 · How DG GROW and DG TRADE think"
+          title="Their own priorities, and the way they put climate change"
+          lede="This section is read from the DGs' own planning documents: strategic plans 2025–2029, management plans, annual activity reports, the Commissioners' mission letters and the Commission Work Programme. Priorities are listed in the order the documents state them. How climate is put is tagged by a fixed vocabulary, not by interpretation (framing-vocab.json). Hover over a frame chip to see the words that matched."
+        />
+        <div className="grid gap-4 lg:grid-cols-2">
+          {DG_KEYS.map((d) => (
+            <DgColumn key={d} dg={d} />
+          ))}
+        </div>
+
+        <h3 className="mt-8 text-[15px] font-bold text-tertiary-dark">How often each theme appears</h3>
+        <p className="mb-3 mt-1 max-w-3xl text-[12.5px] leading-relaxed text-tertiary">
+          Term-group hits per 10,000 words of each full document. The counts are reproducible with{' '}
+          <code className="text-[11.5px]">scripts/build-competitiveness-dg-framing.py</code> from the public PDFs. Salience is not stance:
+          a document can mention carbon leakage often precisely because it treats climate policy as a cost.
+        </p>
+        <SalienceTable />
+
+        <h3 className="mt-8 text-[15px] font-bold text-tertiary-dark">Commission Work Programme 2026: items in their remit</h3>
+        {WP_ITEMS.length === 0 ? (
+          <EmptyState title="No work-programme items sourced" body="No 2026 work-programme item could be mapped to DG GROW or DG TRADE with stated evidence." />
+        ) : (
+          <div className="mt-3 overflow-x-auto rounded-lg border border-grey-200">
+            <table className="w-full min-w-[680px] text-[12px]">
+              <thead className="bg-grey-50 text-left text-[10.5px] uppercase tracking-wide text-tertiary-light">
+                <tr>
+                  <th className="px-3 py-2">Initiative</th>
+                  <th className="px-2 py-2">Lead</th>
+                  <th className="px-2 py-2">When</th>
+                  <th className="px-2 py-2">Names climate</th>
+                  <th className="px-3 py-2">Basis for lead DG</th>
+                </tr>
+              </thead>
+              <tbody>
+                {WP_ITEMS.map((w) => (
+                  <tr key={w.id} className="border-t border-grey-200 align-top">
+                    <td className="px-3 py-1.5 text-tertiary-dark">
+                      {w.title}
+                      <span className="block text-[10.5px] text-tertiary-light">{w.locator}</span>
+                    </td>
+                    <td className="px-2 py-1.5">{w.leadDg === 'other' ? <span className="text-tertiary-light">other</span> : <DgBadge dg={w.leadDg} />}</td>
+                    <td className="px-2 py-1.5 text-tertiary">{w.quarter ?? '—'}</td>
+                    <td className="px-2 py-1.5">{w.climateRelated ? <span className="rounded bg-surface-teal px-1 text-[10px] font-bold uppercase text-tertiary-dark">yes</span> : <span className="text-tertiary-light">no</span>}</td>
+                    <td className="px-3 py-1.5 text-[11px] text-tertiary">{w.basisForLeadDg}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
       {/* ------------------------------------------------------------ method */}
       <section id="method" className="scroll-mt-20 mt-12">
-        <SectionHeading kicker="6 · Method" title="How a status is computed" lede="The rules are deterministic and live in model.ts. The same numbers always give the same verdict, and nothing is set by hand." />
+        <SectionHeading kicker="7 · Method" title="How a status is computed" lede="The rules are deterministic and live in model.ts. The same numbers always give the same verdict, and nothing is set by hand." />
         <div className="grid gap-4 md:grid-cols-2">
           <ul className="space-y-2 text-[12.5px] leading-snug text-tertiary">
             {STATUSES.map((s) => (

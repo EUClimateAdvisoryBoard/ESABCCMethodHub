@@ -11,6 +11,8 @@
  * the same numbers always give the same verdict.
  */
 
+import VOCAB from './framing-vocab.json';
+
 /* ------------------------------------------------------------------ types */
 
 export type Pillar =
@@ -436,6 +438,141 @@ export function integrityErrorsV2(
     for (const a of s.addresses) if (!clashIds.has(a)) errs.push(`solution ${s.id}: unknown clash ${a}`);
     for (const r of s.esabccRecIds) if (!knownRecIds.has(r)) errs.push(`solution ${s.id}: unknown ESABCC rec ${r}`);
     if (s.proposedBy.length === 0) errs.push(`solution ${s.id}: no source proposes it`);
+  }
+  return errs;
+}
+
+/* ======================================================= round 3 (v3) */
+
+
+/**
+ * How DG GROW and DG TRADE set priorities and put climate change, read from
+ * their own planning documents: strategic plans, management plans, annual
+ * activity reports, Commissioners' mission letters, and the Commission Work
+ * Programme. Classification is deterministic (workspace rule 8). Each quoted
+ * climate statement is tagged with every frame whose vocabulary it matches,
+ * after veto phrases are removed (framing-vocab.json). The salience counts
+ * over the full document texts come from scripts/build-competitiveness-dg-framing.py
+ * with the same vocabulary.
+ */
+export type DgKey = 'GROW' | 'TRADE';
+export type Frame = 'opportunity' | 'cost' | 'security' | 'commitment';
+export const FRAMES: Frame[] = ['opportunity', 'cost', 'security', 'commitment'];
+export type SalienceGroup = 'climate' | 'green-transition' | 'competitiveness' | 'security' | 'simplification';
+export const SALIENCE_GROUPS: SalienceGroup[] = ['climate', 'green-transition', 'competitiveness', 'security', 'simplification'];
+
+type VocabEntry = { label: string; description?: string; patterns: string[]; vetoes?: string[] };
+const V = VOCAB as unknown as { frames: Record<Frame, VocabEntry>; salience: Record<SalienceGroup, VocabEntry> };
+export const FRAME_META: Record<Frame, { label: string; description: string }> = Object.fromEntries(
+  FRAMES.map((f) => [f, { label: V.frames[f].label, description: V.frames[f].description ?? '' }]),
+) as Record<Frame, { label: string; description: string }>;
+export const SALIENCE_LABEL: Record<SalienceGroup, string> = Object.fromEntries(
+  SALIENCE_GROUPS.map((g) => [g, V.salience[g].label]),
+) as Record<SalienceGroup, string>;
+
+const rx = (p: string) => new RegExp(`\\b(?:${p})\\b`, 'gi');
+
+/** Count matches of each frame's vocabulary in a text, after its veto phrases are removed. */
+export function frameHits(text: string): Record<Frame, string[]> {
+  const out = { opportunity: [], cost: [], security: [], commitment: [] } as Record<Frame, string[]>;
+  for (const f of FRAMES) {
+    let t = text;
+    for (const v of V.frames[f].vetoes ?? []) t = t.replace(rx(v), ' ');
+    for (const p of V.frames[f].patterns) for (const m of t.match(rx(p)) ?? []) out[f].push(m.toLowerCase());
+  }
+  return out;
+}
+
+/** Every frame with at least one hit; an empty list means "climate named without a frame". */
+export function framesOf(text: string): Frame[] {
+  const h = frameHits(text);
+  return FRAMES.filter((f) => h[f].length > 0);
+}
+
+export type DgDocument = {
+  id: string;
+  dg: DgKey | 'COLLEGE';
+  title: string;
+  type: 'strategic-plan' | 'management-plan' | 'annual-activity-report' | 'work-programme' | 'mission-letter' | 'political-guidelines' | 'other';
+  year: number;
+  url: string;
+  docRef?: string;
+  /** Words in the saved full text, and term-group hits per 10,000 words (build script). */
+  words: number | null;
+  per10k: Record<SalienceGroup, number> | null;
+};
+
+export type DgPriority = {
+  id: string;
+  dg: DgKey;
+  rank: number | null;
+  title: string;
+  description: string;
+  quote: string | null;
+  docId: string;
+  locator: string;
+  confidence: Confidence;
+  climateRelated: boolean;
+};
+
+export type ClimateStatement = {
+  id: string;
+  dg: DgKey;
+  quote: string;
+  context: string;
+  docId: string;
+  locator: string;
+  confidence: Confidence;
+};
+
+export type DgKpi = {
+  id: string;
+  dg: DgKey;
+  name: string;
+  target: string | null;
+  docId: string;
+  locator: string;
+  climateRelated: boolean;
+  confidence: Confidence;
+};
+
+export type WorkProgrammeItem = {
+  id: string;
+  title: string;
+  leadDg: DgKey | 'other';
+  quarter: string | null;
+  climateRelated: boolean;
+  docId: string;
+  locator: string;
+  basisForLeadDg: string;
+  confidence: Confidence;
+};
+
+/** Frame tally over a set of climate statements (multi-label, plus an "unframed" count). */
+export function frameTally(statements: ClimateStatement[]): Record<Frame | 'none', number> {
+  const out: Record<Frame | 'none', number> = { opportunity: 0, cost: 0, security: 0, commitment: 0, none: 0 };
+  for (const s of statements) {
+    const fs = framesOf(s.quote);
+    if (fs.length === 0) out.none += 1;
+    for (const f of fs) out[f] += 1;
+  }
+  return out;
+}
+
+/** Integrity for v3: every docId resolves, and ids are unique. */
+export function integrityErrorsV3(
+  docs: DgDocument[],
+  groups: { kind: string; items: { id: string; docId: string }[] }[],
+): string[] {
+  const errs: string[] = [];
+  const ids = new Set(docs.map((d) => d.id));
+  for (const g of groups) {
+    const seen = new Set<string>();
+    for (const it of g.items) {
+      if (seen.has(it.id)) errs.push(`${g.kind} ${it.id}: duplicate id`);
+      seen.add(it.id);
+      if (!ids.has(it.docId)) errs.push(`${g.kind} ${it.id}: unknown docId ${it.docId}`);
+    }
   }
   return errs;
 }

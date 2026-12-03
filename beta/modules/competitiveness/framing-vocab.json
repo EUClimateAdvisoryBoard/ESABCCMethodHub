@@ -1,0 +1,36 @@
+{
+  "_comment": "Deterministic vocabularies for M · 56 v3 (how DG GROW and DG TRADE put climate change). Patterns are case-insensitive regular expressions matched at word boundaries. Vetoes are phrases removed from the text BEFORE matching, for known traps such as 'cost-effective' for the cost frame or 'targeted' for the commitment frame. They are shared by model.ts (which classifies each quoted climate statement) and by scripts/build-competitiveness-dg-framing.py (which counts term salience over the full saved document texts), so the page and the script cannot drift apart. Edit here only, and record why in the commit body.",
+  "frames": {
+    "opportunity": {
+      "label": "Opportunity",
+      "description": "Climate action framed as growth, jobs, lead markets, innovation or export advantage.",
+      "patterns": ["opportunit\\w*", "growth", "lead markets?", "first[- ]mover\\w*", "global lead\\w*", "leadership", "jobs?", "innovat\\w*", "business case", "new markets?", "export\\w*", "investment opportunit\\w*", "competitive advantage", "prosperity"],
+      "vetoes": []
+    },
+    "cost": {
+      "label": "Cost or burden",
+      "description": "Climate policy framed as a cost, a price disadvantage, carbon leakage or a regulatory burden to be reduced.",
+      "patterns": ["costs?", "costly", "burdens?", "carbon leakage", "leakage", "energy prices?", "high prices?", "red tape", "simplif\\w*", "administrative", "compliance", "affordab\\w*", "pressures?"],
+      "vetoes": ["cost-effective\\w*", "cost effective\\w*", "cost-efficien\\w*", "cost-competitive\\w*"]
+    },
+    "security": {
+      "label": "Security or resilience",
+      "description": "Climate and clean energy framed as economic security, independence, resilience or reduced dependencies.",
+      "patterns": ["security", "secure", "dependenc\\w*", "dependent", "resilien\\w*", "independence", "autonomy", "supply chains?", "critical raw materials?", "de-?risk\\w*", "diversif\\w*", "coercion"],
+      "vetoes": ["social security"]
+    },
+    "commitment": {
+      "label": "Commitment or obligation",
+      "description": "Climate framed as a target, a legal or international commitment, or an obligation to meet.",
+      "patterns": ["targets?", "paris agreement", "climate neutral\\w*", "net[- ]zero", "commitments?", "committed", "obligations?", "binding", "climate law", "2030", "2040", "2050", "essential element", "ambition\\w*", "unfccc"],
+      "vetoes": ["targeted", "targeting"]
+    }
+  },
+  "salience": {
+    "climate": { "label": "Climate & emissions", "patterns": ["climate", "decarboni[sz]\\w*", "net[- ]zero", "emissions?", "greenhouse", "paris agreement", "carbon", "cbam"] },
+    "green-transition": { "label": "Green / clean transition", "patterns": ["green transition", "twin transition", "clean transition", "green deal", "clean industrial deal", "clean tech\\w*", "net-zero industry", "circular\\w*", "sustainab\\w*"] },
+    "competitiveness": { "label": "Competitiveness", "patterns": ["competitive\\w*", "productivity"] },
+    "security": { "label": "Economic security & resilience", "patterns": ["economic security", "resilien\\w*", "dependenc\\w*", "de-?risk\\w*", "supply chains?", "coercion"] },
+    "simplification": { "label": "Simplification & burden", "patterns": ["simplif\\w*", "burdens?", "red tape", "omnibus"] }
+  }
+}
