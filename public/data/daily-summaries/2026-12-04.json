@@ -1,12 +1,12 @@
 {
   "date": "2026-12-04",
-  "generatedAt": "2026-12-04T09:11:31.017Z",
+  "generatedAt": "2026-12-04T19:41:33.472Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Friday, 4 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Five reported dead in serious incident at Russian nuclear centre",
-      "summary": "A key research facility in the closed town of Sarov has reported an accident, but local officials say there is no cause for concern.",
+      "headline": "Republicans attack climate program teaching judges about ties to fossil fuels",
+      "summary": "&lt;p&gt;Critics say congressional hearing designed to negate accountability for oil and gas companies&lt;/p&gt;&lt;p&gt;Republicans this week stepped up attacks on the use in US courts of climate attribution science, a powerful, well-established field that is being used to connect fossil fuel emission sources to climate disasters.&lt;/p&gt;&lt;p&gt;On Tuesday, Republicans on the House judiciary committee held a hearing to examine a program created by the Environmental Law Institute (ELI), a DC-",
       "tag": "ENERGY",
       "color": "#E87722"
     },
@@ -17,8 +17,8 @@
       "color": "#2E8B57"
     },
     {
-      "headline": "BHP, Lundin greenlight costlier $8.7 billion investment in Argentina copper project - Reuters",
-      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiyAFBVV95cUxPX3lqSklHQWlRS3JfVnhyUXltSHBjYU9DVmRwR2hieUx5Ym5leE9TVm1pc1lhV3dKZENxNXNCZnVab3BtUXA0TFNrNmlZcjZ4ZEhXUzRTYkFINkN5Rkx1UXJBUkJMQTRWejc0cFBGV0FtbjFjeG44TWF4alhwdWNlTnF2ekRQSklyYkdfUTJlN25zVzlwakM5cGVOSWdfOHI4UjkxeXROYURlcG1CYmRiaXhtQnp1NVVYa2d0MFNiWFFLVTkybllvbQ?oc=5\" target=\"_blank\"&gt;BHP, Lundin greenlight costlier $8.7 billion investment in Argentina copper project&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt",
+      "headline": "Commission makes €5.2 billion of EU Emissions Trading revenues available for clean transition investments",
+      "summary": "European Commission Press release Brussels, 04 Dec 2026 Today, the European Commission has opened five new calls for proposals under the Innovation Fund, with a total budget of €5.2 billion in EU Emissions Trading System (EU ETS) revenues.",
       "tag": "FINANCE",
       "color": "#7C3AED"
     }
@@ -34,36 +34,44 @@
       "title": "Energy Transition",
       "items": [
         {
-          "title": "Five reported dead in serious incident at Russian nuclear centre",
+          "title": "Republicans attack climate program teaching judges about ties to fossil fuels",
+          "link": "https://www.theguardian.com/us-news/2026/dec/04/republicans-attack-climate-science-us-courts-fossil-fuels",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Critics say congressional hearing designed to negate accountability for oil and gas companies&lt;/p&gt;&lt;p&gt;Republicans this week stepped up attacks on the use in US courts of climate attribution science, a powerful, well-established field that is being used to connect fossil fuel emission sources to climate disasters.&lt;/p&gt;&lt;p&gt;On Tuesday, Republicans on the House judiciary committee held a hearing to examine a program created by the Environmental Law Institute (ELI), a DC-",
+          "published": "2026-12-04T12:30:52.000Z",
+          "score": 11
+        },
+        {
+          "title": "Five killed in explosion at Russian nuclear centre, officials say",
           "link": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC World News",
-          "description": "A key research facility in the closed town of Sarov has reported an accident, but local officials say there is no cause for concern.",
-          "published": "2026-12-04T09:00:43.000Z",
+          "description": "Emergency officials say there is \"no threat\" after the incident at the nuclear weapons development and research facility.",
+          "published": "2026-12-04T18:19:52.000Z",
           "score": 7
         },
         {
-          "title": "Incident at Russian nuclear site leaves several dead, authorities say",
-          "link": "https://www.dw.com/en/incident-at-russian-nuclear-site-leaves-several-dead-authorities-say/a-80138476?maca=en-rss-en-all-1573-xml-mrss",
+          "title": "What we know about deadly accident at Russian nuclear centre",
+          "link": "https://www.bbc.co.uk/news/videos/cqkgmkv87g0vo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "Five people have been killed in an accident at a nuclear research facility in the central Russian town of Sarov, local emergency officials have said.",
+          "published": "2026-12-04T14:19:25.000Z",
+          "score": 7
+        },
+        {
+          "title": "Germany&#039;s energy transition boosted by first electricity highway",
+          "link": "https://www.dw.com/en/germany-s-energy-transition-boosted-by-first-electricity-highway/a-80138835?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
-          "description": "Details are scarce, but the incident reportedly occurred during routine work. The Russian nuclear research center in Sarov said there was no danger to the environment or public.",
-          "published": "2026-12-04T08:55:00.000Z",
+          "description": "To reach its renewable energy goals, Germany needs to transfer green electricity from the windy north to the industrial south. The country&#039;s first electricity highway aims to energize that energy transition.",
+          "published": "2026-12-04T12:43:00.000Z",
           "score": 7
         },
         {
-          "title": "With or without Rosebank, the UK needs to let the dream of being an oil nation go | Andy Beckett",
-          "link": "https://www.theguardian.com/commentisfree/2026/dec/04/rosebank-oil-nation-uk-economy-north-sea",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;The North Sea enterprise is still thought vital to the UK economy and energy security. In fact it is an industry nearing its end&lt;/p&gt;&lt;p&gt;For small, anxious countries with limited natural resources, it can be hard to accept that the time has come to stop exploiting one of them. Without a huge population or economy, such assets can play an outsized role in national life, as a source of not just jobs, profits, energy and technological advances, but collective pride and status abr",
-          "published": "2026-12-04T06:00:37.000Z",
-          "score": 4
-        },
-        {
-          "title": "Plans for 140 datacentres in UK could see sector consume half country’s 2025 electricity use",
-          "link": "https://www.theguardian.com/uk-news/2026/dec/04/rush-build-140-uk-datacentres-derail-net-zero-goals",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;The UK’s datacentre pipeline is the biggest in Europe and could consume 153TWh of electricity each year, analysis finds&lt;/p&gt;&lt;p&gt;Plans to build 140 datacentres in the UK could leave the sector using more than half the electricity used by the whole country in 2025, an investigation has found.&lt;/p&gt;&lt;p&gt;The UK’s datacentre pipeline is the biggest in Europe, the Guardian and &lt;a href=\"https://www.source-material.org/uk-data-centres-electricity-usage-emissions\"&gt;SourceM",
-          "published": "2026-12-04T07:00:38.000Z",
-          "score": 4
+          "title": "Explosion at Russian nuclear research center kills 5 employees",
+          "link": "https://www.dw.com/en/explosion-at-russian-nuclear-research-center-kills-5-employees/a-80138476?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "The five people killed worked at an &quot;experimental assembly site&quot; in the secretive Russian city of Sarov.",
+          "published": "2026-12-04T12:17:00.000Z",
+          "score": 7
         }
       ]
     },
@@ -80,6 +88,22 @@
           "score": 15
         },
         {
+          "title": "IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification",
+          "link": "https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification",
+          "source": "Carbon Brief",
+          "description": "The ongoing Hormuz crisis has triggered the “largest energy shock in history”, according to the International Energy Agency (IEA). Dr&#8230; The post IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification appeared first on Carbon Brief.",
+          "published": "2026-12-04T15:13:18.000Z",
+          "score": 13
+        },
+        {
+          "title": "IPCC agrees 2027 budget but leaves key meetings hostage to report timeline row",
+          "link": "https://www.climatechangenews.com/2026/12/04/ipcc-agrees-2027-budget-but-leaves-key-meetings-hostage-to-report-timeline-row/",
+          "source": "Climate Home News",
+          "description": "After tense online talks, governments keep the UN climate science panel running but put off funding key meetings until they agree whether reports land before 2028's stocktake The post IPCC agrees 2027 budget but leaves key meetings hostage to report timeline row appeared first on Climate Home News.",
+          "published": "2026-12-04T14:03:15.000Z",
+          "score": 13
+        },
+        {
           "title": "Trump signs Baaja energy permitting bill into law despite environmental concerns",
           "link": "https://www.theguardian.com/us-news/2026/dec/03/trump-signs-baaja-law",
           "source": "The Guardian - Energy",
@@ -94,22 +118,6 @@
           "description": "Carney says previous climate goals don't meet current challenges facing Canada, while Bill C-39, which speeds major projects approvals, clears a key House of Commons vote.",
           "published": "2026-12-04T01:41:18.000Z",
           "score": 11
-        },
-        {
-          "title": "Extreme weather this summer cost EU €112bn, double last year’s total, experts say",
-          "link": "https://www.theguardian.com/world/2026/dec/03/extreme-weather-costs-eu-europe-2026-heat-drought-floods",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Annual loss from heat, drought and floods – made worse by climate breakdown – is expected to rise as damage accumulates&lt;/p&gt;&lt;p&gt;Extreme weather this summer cost the EU more than €112bn (£93bn), research co-authored with the European Central Bank has found, more than double the amount in 2025.&lt;/p&gt;&lt;p&gt;&lt;a href=\"https://www.theguardian.com/environment/2026/oct/23/heat-killed-staggering-50000-people-european-cities-this-summer-experts\"&gt;Heat&lt;/a&gt;, &lt;a href=\"h",
-          "published": "2026-12-03T16:00:19.000Z",
-          "score": 10
-        },
-        {
-          "title": "Thousands missing since Nepal flood disaster declared dead",
-          "link": "https://www.theguardian.com/world/2026/dec/03/thousands-missing-since-nepal-flood-disaster-declared-dead",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Announcement by Nepali authorities brings death toll from August catastrophe to more than 5,000&lt;/p&gt;&lt;p&gt;Nepal has declared dead thousands of people who went missing during the catastrophic floods in August, taking the death toll from one of the worst natural disasters to hit the Himalayan country to more than 5,000.&lt;/p&gt;&lt;p&gt;For months officials in Nepal have worked to identify the bodies of people who were killed when a towering wave of water, ice and debris swept do",
-          "published": "2026-12-03T10:29:57.000Z",
-          "score": 7
         }
       ]
     },
@@ -118,11 +126,27 @@
       "title": "Green Finance & Investment",
       "items": [
         {
-          "title": "BHP, Lundin greenlight costlier $8.7 billion investment in Argentina copper project - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPX3lqSklHQWlRS3JfVnhyUXltSHBjYU9DVmRwR2hieUx5Ym5leE9TVm1pc1lhV3dKZENxNXNCZnVab3BtUXA0TFNrNmlZcjZ4ZEhXUzRTYkFINkN5Rkx1UXJBUkJMQTRWejc0cFBGV0FtbjFjeG44TWF4alhwdWNlTnF2ekRQSklyYkdfUTJlN25zVzlwakM5cGVOSWdfOHI4UjkxeXROYURlcG1CYmRiaXhtQnp1NVVYa2d0MFNiWFFLVTkybllvbQ?oc=5",
+          "title": "Commission makes €5.2 billion of EU Emissions Trading revenues available for clean transition investments",
+          "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2668",
+          "source": "European Commission",
+          "description": "European Commission Press release Brussels, 04 Dec 2026 Today, the European Commission has opened five new calls for proposals under the Innovation Fund, with a total budget of €5.2 billion in EU Emissions Trading System (EU ETS) revenues.",
+          "published": "2026-12-03T23:00:00.000Z",
+          "score": 20
+        },
+        {
+          "title": "Commission proposes €800,000 from the European Globalisation Adjustment Fund to support 200 dismissed wood industry workers in Finland",
+          "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2695",
+          "source": "European Commission",
+          "description": "European Commission Press release Brussels, 04 Dec 2026 The European Commission has proposed €800,000 from the European Globalisation Adjustment Fund for Displaced Workers (EGF) to support 200 workers dismissed by six wood products manufacturers in Finland: Metsä Wood, Kurikka Timber, Kaskipuu, Honkarakenne, Fin-Terpuu, and Kumpuniemen Voima.",
+          "published": "2026-12-04T07:31:37.000Z",
+          "score": 18
+        },
+        {
+          "title": "Norway's sovereign wealth fund buys 97% of three UK malls for $1.2 billion - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcnVOUy1BSkYyLUNYVnhMbG53eklRUUlLOTNZVUpCYTNzN0gtMXlfMVNfcDBwU1RrOFFVa1RPdUhXUEpRUllEM0V5MXBvYVZRLTV6aWFpU2dzMTdBT1Z5VWZrcENDZHJzRzMyU0NUR3hDQTZYWktpNk90YnR2LS1HdVMxeHZIelRvdXRuSHVxZXZOVWFFUWF2aHBDTl96OUhpcjNmdVNDMmFpVGR5QnpodnNieVk0ZG8?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiyAFBVV95cUxPX3lqSklHQWlRS3JfVnhyUXltSHBjYU9DVmRwR2hieUx5Ym5leE9TVm1pc1lhV3dKZENxNXNCZnVab3BtUXA0TFNrNmlZcjZ4ZEhXUzRTYkFINkN5Rkx1UXJBUkJMQTRWejc0cFBGV0FtbjFjeG44TWF4alhwdWNlTnF2ekRQSklyYkdfUTJlN25zVzlwakM5cGVOSWdfOHI4UjkxeXROYURlcG1CYmRiaXhtQnp1NVVYa2d0MFNiWFFLVTkybllvbQ?oc=5\" target=\"_blank\"&gt;BHP, Lundin greenlight costlier $8.7 billion investment in Argentina copper project&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt",
-          "published": "2026-12-03T17:21:37.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxPcnVOUy1BSkYyLUNYVnhMbG53eklRUUlLOTNZVUpCYTNzN0gtMXlfMVNfcDBwU1RrOFFVa1RPdUhXUEpRUllEM0V5MXBvYVZRLTV6aWFpU2dzMTdBT1Z5VWZrcENDZHJzRzMyU0NUR3hDQTZYWktpNk90YnR2LS1HdVMxeHZIelRvdXRuSHVxZXZOVWFFUWF2aHBDTl96OUhpcjNmdVNDMmFpVGR5QnpodnNieVk0ZG8?oc=5\" target=\"_blank\"&gt;Norway's sovereign wealth fund buys 97% of three UK malls for $1.2 billion&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-04T10:22:28.000Z",
           "score": 2
         }
       ]
@@ -132,28 +156,20 @@
       "title": "Beyond Climate — Other Major EU News",
       "items": [
         {
-          "title": "Draft agenda - Thursday, 10 December 2026 - PE798.715v01-00 - Committee on the Environment, Public Health and Food Safety",
-          "link": "https://www.europarl.europa.eu/doceo/document/ENVI-OJ-2026-12-10-1_EN.html",
+          "title": "REPORT on the proposal for a regulation of the European Parliament and of the Council amending Regulation (EU) 2023/1542 and Regulation (EU) 2024/1244 as regards simplification of some requirements and reduction of administrative burden - A10-0327/2026",
+          "link": "https://www.europarl.europa.eu/doceo/document/A-10-2026-0327_EN.html",
           "source": "EU Parliament ENVI Committee",
-          "description": "Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
-          "published": "2026-12-03T10:43:03.000Z",
-          "score": 18
+          "description": "REPORT on the proposal for a regulation of the European Parliament and of the Council amending Regulation (EU) 2023/1542 and Regulation (EU) 2024/1244 as regards simplification of some requirements and reduction of administrative burden&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Susana Solís Pérez&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
+          "published": "2026-12-04T14:11:01.000Z",
+          "score": 22
         },
         {
-          "title": "Argentina's golden passport plan should be limited to Schengen-eligible applicants, advisers say - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOYkFQc0Y1akVjVkxEemdVclU3MGpUelJXeldNUy1MWmM0MmdfMV85WGFkQUxrZ1JVXy1jTFRvb1RlM0NSdU5MN2UxcDJhWDNtTnNQR19aOEZwZTVXTXhvWlVBVjctLXhhS2pJYmFKOEJfb21tZW9GelBXbmdOMEN2MFVROWdmVkpRZUFUUURSekZiVnJzNGo4RUxlS3VRUGVwcVNnSWxYQWZGNzQ3Mzh2dUppSmNTbnRqWkJoUWUyWk9IMWVPZXR1dw?oc=5",
+          "title": "Weekly inflows return to global equity funds, led by purchases in Europe - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxON1pza3pxSTRZQzRUaF9JZUV1aVI4VFZaWi15UkxpY3RyalVOUFQ5ZFI5c3R6N0dXMXllc3ZjT3VoUU1MUGc4d3NHelo5N2pxQ2hEem9HZmc0UHRVM3BNRjQxSDZ6SGU1RUM5S2szR1RNVjEzZmNKbWVQRlh3c3BHaUh3?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiyAFBVV95cUxOYkFQc0Y1akVjVkxEemdVclU3MGpUelJXeldNUy1MWmM0MmdfMV85WGFkQUxrZ1JVXy1jTFRvb1RlM0NSdU5MN2UxcDJhWDNtTnNQR19aOEZwZTVXTXhvWlVBVjctLXhhS2pJYmFKOEJfb21tZW9GelBXbmdOMEN2MFVROWdmVkpRZUFUUURSekZiVnJzNGo4RUxlS3VRUGVwcVNnSWxYQWZGNzQ3Mzh2dUppSmNTbnRqWkJoUWUyWk9IMWVPZXR1dw?oc=5\" target=\"_blank\"&gt;Argentina's golden passport plan should be limited to Schengen-eligible applicants, advisers say&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&",
-          "published": "2026-12-03T16:09:59.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxON1pza3pxSTRZQzRUaF9JZUV1aVI4VFZaWi15UkxpY3RyalVOUFQ5ZFI5c3R6N0dXMXllc3ZjT3VoUU1MUGc4d3NHelo5N2pxQ2hEem9HZmc0UHRVM3BNRjQxSDZ6SGU1RUM5S2szR1RNVjEzZmNKbWVQRlh3c3BHaUh3?oc=5\" target=\"_blank\"&gt;Weekly inflows return to global equity funds, led by purchases in Europe&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-04T12:14:01.000Z",
           "score": 8
-        },
-        {
-          "title": "Farage tells Zia Yusuf ‘I’m the boss’ after claim ex-Tories in Reform UK are banned from devising migration policy – as it happened",
-          "link": "https://www.theguardian.com/politics/live/2026/dec/03/uk-politics-latest-news-updates-labour-andy-burnham-bbc-licence-fee",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Reform leader rebukes his home affairs spokesman for having previous claim that former Tories were banned from policy decisions&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Nigel Farage&lt;/strong&gt;, the Reform UK leader, and &lt;strong&gt;Zia Yusuf&lt;/strong&gt;, the party’s home affairs spokesperson, are holding a press conference now.&lt;/p&gt;&lt;p&gt;In their opening speeches, Farage and Yusuf set out claims that rejoining the EU could lead to two million people they described as “small boat",
-          "published": "2026-12-03T18:01:01.000Z",
-          "score": 4
         }
       ]
     },
@@ -162,52 +178,52 @@
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
-          "title": "Hungarian prosecutors reopen EU funds case linked to Orban's son-in-law - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVFY3X1d5Y2Nxc181cmJET2tFMnBudkxYMkNZcy1fUGMwczZ0T3QzZGJ1RjBXQzA2emxkejVQd0VXbXAzWTRvQWFuLWdCSjBKSHpidFN0eTlINkxkZVppbnBaMDJZWVpWUmdHM3VEVGZLUmFrRWVIc1NKemlsNER0SUs4Y3RCUjRiRWxIMXRTajlUNXA0ekd5SHRYY09KYVdWUW5qVGVHeXhTS2pQVmFJa1pn?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxNVFY3X1d5Y2Nxc181cmJET2tFMnBudkxYMkNZcy1fUGMwczZ0T3QzZGJ1RjBXQzA2emxkejVQd0VXbXAzWTRvQWFuLWdCSjBKSHpidFN0eTlINkxkZVppbnBaMDJZWVpWUmdHM3VEVGZLUmFrRWVIc1NKemlsNER0SUs4Y3RCUjRiRWxIMXRTajlUNXA0ekd5SHRYY09KYVdWUW5qVGVHeXhTS2pQVmFJa1pn?oc=5\" target=\"_blank\"&gt;Hungarian prosecutors reopen EU funds case linked to Orban's son-in-law&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-03T13:44:24.000Z",
-          "score": 12
-        },
-        {
-          "title": "'Seven of my relatives secretly left on a boat from Senegal for Europe, they all died'",
-          "link": "https://www.bbc.co.uk/news/articles/c63egdj4p3wqo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "A record 15,754 migrants reached Spain's Canary Islands by boat from West Africa in November, according to Spain's interior ministry.",
-          "published": "2026-12-03T16:46:35.000Z",
-          "score": 8
-        },
-        {
-          "title": "Modi's bills to dramatically expand parliament cleared by lawmakers",
-          "link": "https://www.bbc.co.uk/news/articles/c6d91e88kv40o?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "The delimitation bill is considered to be one of India's most significant electoral reforms in decades.",
-          "published": "2026-12-03T10:41:17.000Z",
-          "score": 8
-        },
-        {
-          "title": "Face with overcrowded prisons, Europe is releasing inmates early",
-          "link": "https://www.dw.com/en/face-with-overcrowded-prisons-europe-is-releasing-inmates-early/a-80108393?maca=en-rss-en-all-1573-xml-mrss",
+          "title": "Faced with overcrowded prisons, Europe is releasing inmates early",
+          "link": "https://www.dw.com/en/faced-with-overcrowded-prisons-europe-is-releasing-inmates-early/a-80108393?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
           "description": "Overcrowded prisons are forcing countries across Europe to release inmates before the end of their sentences. But the decision has raised concerns about public safety, victims&#039; rights and the risk of re-offending.",
           "published": "2026-12-04T09:09:00.000Z",
           "score": 8
         },
         {
-          "title": "EU says Meta failed to spot scam AI ads on Facebook and Instagram",
-          "link": "https://www.dw.com/en/eu-says-meta-failed-to-spot-scam-ai-ads-on-facebook-and-instagram/a-80129793?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "The European Commission said Meta didn&#039;t do enough to spot scam advertisements, including AI-generated content, on its platforms. The Commission threatened to fine the company over the &quot;deceptive advertisements.&quot;",
-          "published": "2026-12-03T14:29:00.000Z",
+          "title": "Current and former internationals call for Players' Council inside FIFA - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNENyS1ZXbFF5aENXMmtXNngxbVJIQTRHTkp0QmF0M0RVU01wRTJobmQ5V0NEeXRJdlA3a294VEFoWDhTcXgxeDc1cjFzaUU4bjNNS2pIRUdpX0tFbnFEYmFiUndUZF9JM0tjeHZJc1MyT290d3dtbWtEMVBCSDV1R1NVZUp2ODVtVjlBM1RuTUdhb1FRTGF3MmNqM2Nyc1p1Y1BnYjRrWW1xaHpzODU1YUln?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxPNENyS1ZXbFF5aENXMmtXNngxbVJIQTRHTkp0QmF0M0RVU01wRTJobmQ5V0NEeXRJdlA3a294VEFoWDhTcXgxeDc1cjFzaUU4bjNNS2pIRUdpX0tFbnFEYmFiUndUZF9JM0tjeHZJc1MyT290d3dtbWtEMVBCSDV1R1NVZUp2ODVtVjlBM1RuTUdhb1FRTGF3MmNqM2Nyc1p1Y1BnYjRrWW1xaHpzODU1YUln?oc=5\" target=\"_blank\"&gt;Current and former internationals call for Players' Council inside FIFA&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-04T08:01:46.000Z",
           "score": 8
+        },
+        {
+          "title": "EU imposes anti-subsidy duties on some China tyre and paper products - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOLWN0MUNSX29BY2JUV005aU1UOTc2V3Nhdl9zMTlZX0lXdEl6SzRDR05jOXpTZlE3OUtRdC1EZ3ZrSkw2dUZGOEZHZ0sxN3ZRQTJxV1Vmd1FxYWNHQS1FTnFIWWRmeEFfelp6SmZmQlgwTUxoRXp5ZzIxak5GaVllYldDYUQ3OHFCUkQ0UHFNelQ2c1JGMWgwMG9rVzU5WnQxSTFLdXQ0ZnFFa2lJblE?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxOLWN0MUNSX29BY2JUV005aU1UOTc2V3Nhdl9zMTlZX0lXdEl6SzRDR05jOXpTZlE3OUtRdC1EZ3ZrSkw2dUZGOEZHZ0sxN3ZRQTJxV1Vmd1FxYWNHQS1FTnFIWWRmeEFfelp6SmZmQlgwTUxoRXp5ZzIxak5GaVllYldDYUQ3OHFCUkQ0UHFNelQ2c1JGMWgwMG9rVzU5WnQxSTFLdXQ0ZnFFa2lJblE?oc=5\" target=\"_blank\"&gt;EU imposes anti-subsidy duties on some China tyre and paper products&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-04T13:22:22.000Z",
+          "score": 8
+        },
+        {
+          "title": "OECD lifts global growth forecasts as economy weathers energy shock - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdkJ6WHByLUdJM0dHYlVOWndCQjdwMFZCelNzVnZjLUx5dmRkNmtrbmZsd210UHNsNFFNd1ctSEYwY3lGbjJfeHl4X0dkeERBTDh6TTBQQ2dsTlBYZDFxODBLRGJBTHhnWUZidVNCdVJ1czFHS2VtemVJQ0tBNjdaYzVMLW1fQk9kOXFhSHBZVWFKZE40Q3JZY3pCVkt6bm1RV2RJZUoweVYzY1BfUTRkX0Rn?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxPdkJ6WHByLUdJM0dHYlVOWndCQjdwMFZCelNzVnZjLUx5dmRkNmtrbmZsd210UHNsNFFNd1ctSEYwY3lGbjJfeHl4X0dkeERBTDh6TTBQQ2dsTlBYZDFxODBLRGJBTHhnWUZidVNCdVJ1czFHS2VtemVJQ0tBNjdaYzVMLW1fQk9kOXFhSHBZVWFKZE40Q3JZY3pCVkt6bm1RV2RJZUoweVYzY1BfUTRkX0Rn?oc=5\" target=\"_blank\"&gt;OECD lifts global growth forecasts as economy weathers energy shock&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-04T11:08:21.000Z",
+          "score": 7
+        },
+        {
+          "title": "Mercedes-Benz, UAW back revised legislation to ban Chinese vehicles in US - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOX1I1NHBabzZ0QWJEc0tNX0c5SUhDTjRwTW1ndEZNeGRVTnpIMTBzTGs5dnVwcWNwVzB0TDFCUkU5Qmp0NU54elF5S2FRZjkteVlUZHZOd1dwTFV3NVZGb1FsS3pGWDVBUldwVHhxdTR5a1V1amc1TWRiel9uX1VXSmJzdllVRm9TMUNPdXRaaEFHZDh5cFVoOWRGNlNOOFg3SGhVcHVSWFdLQjJC?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirAFBVV95cUxOX1I1NHBabzZ0QWJEc0tNX0c5SUhDTjRwTW1ndEZNeGRVTnpIMTBzTGs5dnVwcWNwVzB0TDFCUkU5Qmp0NU54elF5S2FRZjkteVlUZHZOd1dwTFV3NVZGb1FsS3pGWDVBUldwVHhxdTR5a1V1amc1TWRiel9uX1VXSmJzdllVRm9TMUNPdXRaaEFHZDh5cFVoOWRGNlNOOFg3SGhVcHVSWFdLQjJC?oc=5\" target=\"_blank\"&gt;Mercedes-Benz, UAW back revised legislation to ban Chinese vehicles in US&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-03T22:25:06.000Z",
+          "score": 6
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 409,
-    "articlesLast24h": 199,
-    "afterDedup": 182,
+    "totalArticlesScanned": 450,
+    "articlesLast24h": 181,
+    "afterDedup": 172,
     "feedsQueried": 19
   }
 }
