@@ -1,24 +1,24 @@
 {
   "date": "2026-12-05",
-  "generatedAt": "2026-12-05T14:02:26.858Z",
+  "generatedAt": "2026-12-05T22:57:00.884Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Saturday, 5 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Five killed in explosion at Russian nuclear centre, officials say",
-      "summary": "Emergency officials say there is \"no threat\" after the incident at the nuclear weapons development and research facility.",
+      "headline": "Russia: What really happened at the nuclear research center blast?",
+      "summary": "Russian authorities have given the all-clear after 5 were killed in a fire and explosion at a Russian nuclear research facility. Experts say it is not comparable to the Chernobyl nuclear disaster, but questions remain.",
       "tag": "ENERGY",
       "color": "#E87722"
     },
     {
-      "headline": "IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification",
-      "summary": "The ongoing Hormuz crisis has triggered the “largest energy shock in history”, according to the International Energy Agency (IEA). Dr&#8230; The post IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification appeared first on Carbon Brief.",
+      "headline": "‘A flood without rain?’: A Nepal survivor on the ’tsunami’ that swept her home and livelihood away",
+      "summary": "&lt;p&gt;Care International’s three-year plan to help those who lost everything aims to allow people to become self-sufficient again&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://guardian.ctdonate.org/\"&gt;Donate to the 2026 Guardian Charity Appeal here&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Devaki Dahal breaks down and cries as she contemplates her family’s prospects three months after a &lt;a href=\"https://www.theguardian.com/world/nepal-tibet-flood-disaster\"&gt;glacial ",
       "tag": "CLIMATE",
       "color": "#2E8B57"
     },
     {
-      "headline": "TSMC says it has not increased investment in Arizona factory - Reuters",
-      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxPaWZaWndQbDNHem5HaGxkUzMwd2FVcnNwcldiY0ZkM2hLVjBTVy1mS09wcEdfczFRVFdTMGtWMV9ocE1UQWlpUkNuQzVLdGNDV2p3UkE3V3U3UTRXVTU1OGxUbEM4dWRWUlFaM1hIVVRQVjkzNWRnQkhMY2JoVU9YU2xNTzBzQ3lTLXkwYWFPTkRja3V1b2d3QUdJWjhrM1FWNWdneVFjWnBNTVhaZE5Lay13?oc=5\" target=\"_blank\"&gt;TSMC says it has not increased investment in Arizona factory&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "headline": "TSMC says it will boost US investment by $100 billion as Trump breaks ground on Arizona expansion - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYm5lTTVLMzRxbmZQQXNUSkJQZER0bkRYZktnUFhYcVA4LUpoZXZ5UG1uLUdiaWdQb1RuNTF4bXU4amt5QnBHaHNwakMtZi1xS3pjdnV5MEpZOHNjY1Ztb2lwa0g5d3dvTDI5VkNoX1pvVzN3S1RwSEJTalNaY3VCUDNTNGl3M2cyeS1nQlRwYTliaXNqM3JtcXlOX1N0aWF1blMzNnMyUHdHUDNfc3p3aFdzYUdScnpnaVBJ?oc=5\" target=\"_blank\"&gt;TSMC says it will boost US investment by $100 billion as Trump breaks ground on Arizona expansion&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/fo",
       "tag": "FINANCE",
       "color": "#7C3AED"
     }
@@ -34,22 +34,6 @@
       "title": "Energy Transition",
       "items": [
         {
-          "title": "Five killed in explosion at Russian nuclear centre, officials say",
-          "link": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "Emergency officials say there is \"no threat\" after the incident at the nuclear weapons development and research facility.",
-          "published": "2026-12-04T18:19:52.000Z",
-          "score": 7
-        },
-        {
-          "title": "What we know about deadly accident at Russian nuclear centre",
-          "link": "https://www.bbc.co.uk/news/videos/cqkgmkv87g0vo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "Five people have been killed in an accident at a nuclear research facility in the central Russian town of Sarov, local emergency officials have said.",
-          "published": "2026-12-04T14:19:25.000Z",
-          "score": 7
-        },
-        {
           "title": "Russia: What really happened at the nuclear research center blast?",
           "link": "https://www.dw.com/en/russia-what-really-happened-at-the-nuclear-research-center-blast/a-80146970?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
@@ -58,20 +42,12 @@
           "score": 7
         },
         {
-          "title": "Five dead at Russian nuclear arms research facility after ammunition explosion - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQWjRRZU9oOWdBVjluaUtFUjRKYWctR25lQ1R0SFp2bXVnbWhiRUNxd1Y5dlFSa05XbmxpSFZOVjNuWFp2TUludzJmQkVyY3IwSExxaWgxM2QwRUJZaGN5OUtNTDhBZmtWT0hlUWZsWmU1ZmQyR3ZkVGUwVm5ZNWhMblhnMmNlenBBRFRudW1jdUhYU05ZSEh5cEhhRWlRd09BMldxc2hjaFI3S3BveXJQZFh4NGQ0V2dDTkwtaw?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxQWjRRZU9oOWdBVjluaUtFUjRKYWctR25lQ1R0SFp2bXVnbWhiRUNxd1Y5dlFSa05XbmxpSFZOVjNuWFp2TUludzJmQkVyY3IwSExxaWgxM2QwRUJZaGN5OUtNTDhBZmtWT0hlUWZsWmU1ZmQyR3ZkVGUwVm5ZNWhMblhnMmNlenBBRFRudW1jdUhYU05ZSEh5cEhhRWlRd09BMldxc2hjaFI3S3BveXJQZFh4NGQ0V2dDTkwtaw?oc=5\" target=\"_blank\"&gt;Five dead at Russian nuclear arms research facility after ammunition explosion&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-04T14:59:19.000Z",
-          "score": 7
-        },
-        {
-          "title": "Lula warns South America's Mercosur at ‘red line’ as trade rift deepens - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNLVFkV3NFbVRlNzh3VjE3bG9xNTFaakRZRG5RU3MteEdlNkhUcXJHVjNJU0xFcEZQUXlBMVItT3J4WTg3YnBKaWNQZFptbWxZUV9xTDcxUTZza2t1dFZUVmMxWlpVT3RfRVA3dkx2V2UtS3kyeXNCM3BWZEE2TWk3dlNjRGxDNzFkZWdVQTNmaEh0Q0txdDhzWDBxZnhqWUl1ZnBkWVZaamRpUVVGNFZWSzJhYTB3MktsU2lOaXF3aXVEN0FWSnBjOQ?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiyAFBVV95cUxNLVFkV3NFbVRlNzh3VjE3bG9xNTFaakRZRG5RU3MteEdlNkhUcXJHVjNJU0xFcEZQUXlBMVItT3J4WTg3YnBKaWNQZFptbWxZUV9xTDcxUTZza2t1dFZUVmMxWlpVT3RfRVA3dkx2V2UtS3kyeXNCM3BWZEE2TWk3dlNjRGxDNzFkZWdVQTNmaEh0Q0txdDhzWDBxZnhqWUl1ZnBkWVZaamRpUVVGNFZWSzJhYTB3MktsU2lOaXF3aXVEN0FWSnBjOQ?oc=5\" target=\"_blank\"&gt;Lula warns South America's Mercosur at ‘red line’ as trade rift deepens&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-04T17:17:43.000Z",
-          "score": 7
+          "title": "Barrow seeking third term in Gambia&#039;s presidential election",
+          "link": "https://www.dw.com/en/barrow-seeking-third-term-in-gambia-s-presidential-election/a-80147951?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Polls show incumbent Adama Barrow is on course for a third election victory, despite rising voter concern about inflation and the country&#039;s unstable electricity supply.",
+          "published": "2026-12-05T10:56:00.000Z",
+          "score": 2
         }
       ]
     },
@@ -80,44 +56,44 @@
       "title": "Climate & Environment",
       "items": [
         {
-          "title": "IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification",
-          "link": "https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification",
-          "source": "Carbon Brief",
-          "description": "The ongoing Hormuz crisis has triggered the “largest energy shock in history”, according to the International Energy Agency (IEA). Dr&#8230; The post IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification appeared first on Carbon Brief.",
-          "published": "2026-12-04T15:13:18.000Z",
-          "score": 13
-        },
-        {
-          "title": "IPCC agrees 2027 budget but leaves key meetings hostage to report timeline row",
-          "link": "https://www.climatechangenews.com/2026/12/04/ipcc-agrees-2027-budget-but-leaves-key-meetings-hostage-to-report-timeline-row/",
-          "source": "Climate Home News",
-          "description": "After tense online talks, governments keep the UN climate science panel running but put off funding key meetings until they agree whether reports land before 2028's stocktake The post IPCC agrees 2027 budget but leaves key meetings hostage to report timeline row appeared first on Climate Home News.",
-          "published": "2026-12-04T14:03:15.000Z",
-          "score": 13
-        },
-        {
-          "title": "Governments delay and prepare to weaken global green shipping measures",
-          "link": "https://www.climatechangenews.com/2026/12/04/governments-delay-and-prepare-to-weaken-global-green-shipping-measures/",
-          "source": "Climate Home News",
-          "description": "Governments are likely to weaken a major UN green shipping plan, as they push back its adoption until at least October 2027 The post Governments delay and prepare to weaken global green shipping measures appeared first on Climate Home News.",
-          "published": "2026-12-04T16:40:27.000Z",
-          "score": 10
-        },
-        {
-          "title": "Swedish climate academic Andreas Malm expelled from France after arrest",
-          "link": "https://www.theguardian.com/world/2026/dec/04/french-police-arrest-climate-academic-andreas-malm",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Pro-Palestine activist and award-winning author was recently barred from entering the UK&lt;/p&gt;&lt;p&gt;Andreas Malm, the Swedish climate academic and pro-Palestine activist who was recently &lt;a href=\"https://www.theguardian.com/uk-news/2026/oct/30/climate-academic-andreas-malm-barred-from-entering-uk\"&gt;barred from entering the UK&lt;/a&gt;, has been expelled from France after being detained overnight by authorities in Paris.&lt;/p&gt;&lt;p&gt;The French interior minister, Lauren",
-          "published": "2026-12-04T17:33:32.000Z",
-          "score": 7
-        },
-        {
           "title": "‘A flood without rain?’: A Nepal survivor on the ’tsunami’ that swept her home and livelihood away",
           "link": "https://www.theguardian.com/society/2026/dec/05/nepal-survivor-tsunami-lost-home-livelihood",
           "source": "The Guardian - Climate",
           "description": "&lt;p&gt;Care International’s three-year plan to help those who lost everything aims to allow people to become self-sufficient again&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://guardian.ctdonate.org/\"&gt;Donate to the 2026 Guardian Charity Appeal here&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Devaki Dahal breaks down and cries as she contemplates her family’s prospects three months after a &lt;a href=\"https://www.theguardian.com/world/nepal-tibet-flood-disaster\"&gt;glacial ",
           "published": "2026-12-05T09:39:53.000Z",
           "score": 7
+        },
+        {
+          "title": "California has already been rocked by El Niño this winter. But the danger is far from over",
+          "link": "https://www.theguardian.com/environment/2026/dec/05/california-el-nino-winter",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Experts warn that recent heavy flooding and severe storms could be just a prelude of what’s to come over the next few months&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://www.theguardian.com/us-news/video/2026/dec/03/el-nino-california-climate-stateside-podcast\"&gt;‘The California coastline won’t be the same after this winter’ – Stateside with Kai and Carter&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The effects of a historic &lt;a href=\"https://www.theguardian.com/en",
+          "published": "2026-12-05T16:00:30.000Z",
+          "score": 4
+        },
+        {
+          "title": "Meet the goats soft-launching Scottish-grown cashmere",
+          "link": "https://www.bbc.co.uk/news/articles/cr4g1gx9d477o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "A herd of goats on an Angus farm is helping bring Scottish-grown cashmere back to life.",
+          "published": "2026-12-05T22:37:56.000Z",
+          "score": 2
+        },
+        {
+          "title": "From floods to wildfires, how El Niño is driving severe weather around the world",
+          "link": "https://www.bbc.co.uk/weather/articles/cvlyj1px1kggo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "The strongest El Niño on record is helping to drive extremes of weather around the world as Ben Rich explains.",
+          "published": "2026-12-05T10:09:33.000Z",
+          "score": 2
+        },
+        {
+          "title": "Wildlife charity launches winter bird appeal",
+          "link": "https://www.bbc.co.uk/news/articles/cqx2xyek507ko?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "Cornwall Wildlife Trust is aiming to raise £20,000 to help restore habitats.",
+          "published": "2026-12-05T11:13:59.000Z",
+          "score": 2
         }
       ]
     },
@@ -126,19 +102,11 @@
       "title": "Green Finance & Investment",
       "items": [
         {
-          "title": "TSMC says it has not increased investment in Arizona factory - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPaWZaWndQbDNHem5HaGxkUzMwd2FVcnNwcldiY0ZkM2hLVjBTVy1mS09wcEdfczFRVFdTMGtWMV9ocE1UQWlpUkNuQzVLdGNDV2p3UkE3V3U3UTRXVTU1OGxUbEM4dWRWUlFaM1hIVVRQVjkzNWRnQkhMY2JoVU9YU2xNTzBzQ3lTLXkwYWFPTkRja3V1b2d3QUdJWjhrM1FWNWdneVFjWnBNTVhaZE5Lay13?oc=5",
+          "title": "TSMC says it will boost US investment by $100 billion as Trump breaks ground on Arizona expansion - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYm5lTTVLMzRxbmZQQXNUSkJQZER0bkRYZktnUFhYcVA4LUpoZXZ5UG1uLUdiaWdQb1RuNTF4bXU4amt5QnBHaHNwakMtZi1xS3pjdnV5MEpZOHNjY1Ztb2lwa0g5d3dvTDI5VkNoX1pvVzN3S1RwSEJTalNaY3VCUDNTNGl3M2cyeS1nQlRwYTliaXNqM3JtcXlOX1N0aWF1blMzNnMyUHdHUDNfc3p3aFdzYUdScnpnaVBJ?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxPaWZaWndQbDNHem5HaGxkUzMwd2FVcnNwcldiY0ZkM2hLVjBTVy1mS09wcEdfczFRVFdTMGtWMV9ocE1UQWlpUkNuQzVLdGNDV2p3UkE3V3U3UTRXVTU1OGxUbEM4dWRWUlFaM1hIVVRQVjkzNWRnQkhMY2JoVU9YU2xNTzBzQ3lTLXkwYWFPTkRja3V1b2d3QUdJWjhrM1FWNWdneVFjWnBNTVhaZE5Lay13?oc=5\" target=\"_blank\"&gt;TSMC says it has not increased investment in Arizona factory&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-05T06:35:13.000Z",
-          "score": 2
-        },
-        {
-          "title": "Blackstone's $75 billion private credit fund sees redemption requests dip; new sales lag - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTnlwb0FqUUEtSW9GSUxCcll3VnJ2eXFwUHZKNDlCVHNwNW1wY1h3S0dscDBTQlBOR0g5ZVRiQ3Zlbl8xeWZUSXN2UW9QZlZfOG4tWGpmcDZwUElyM0gtZ0hrQVRudmczY0JMTVQxTFJDaDA4YVNVQVpLWGlmU1NSck4wbU5odHhxbGlWUENYSmU5QTR3Q3ZaQ2RWY0VhWG9wZWFCakJuMDlSXzNiYndQck1zTWNEZGxoQ0NEMV92T0NEaDg?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTnlwb0FqUUEtSW9GSUxCcll3VnJ2eXFwUHZKNDlCVHNwNW1wY1h3S0dscDBTQlBOR0g5ZVRiQ3Zlbl8xeWZUSXN2UW9QZlZfOG4tWGpmcDZwUElyM0gtZ0hrQVRudmczY0JMTVQxTFJDaDA4YVNVQVpLWGlmU1NSck4wbU5odHhxbGlWUENYSmU5QTR3Q3ZaQ2RWY0VhWG9wZWFCakJuMDlSXzNiYndQck1zTWNEZGxoQ0NEMV92T0NEaDg?oc=5\" target=\"_blank\"&gt;Blackstone's $75 billion private credit fund sees redemption requests dip; new sales lag&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/",
-          "published": "2026-12-04T18:24:17.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYm5lTTVLMzRxbmZQQXNUSkJQZER0bkRYZktnUFhYcVA4LUpoZXZ5UG1uLUdiaWdQb1RuNTF4bXU4amt5QnBHaHNwakMtZi1xS3pjdnV5MEpZOHNjY1Ztb2lwa0g5d3dvTDI5VkNoX1pvVzN3S1RwSEJTalNaY3VCUDNTNGl3M2cyeS1nQlRwYTliaXNqM3JtcXlOX1N0aWF1blMzNnMyUHdHUDNfc3p3aFdzYUdScnpnaVBJ?oc=5\" target=\"_blank\"&gt;TSMC says it will boost US investment by $100 billion as Trump breaks ground on Arizona expansion&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/fo",
+          "published": "2026-12-05T11:42:15.000Z",
           "score": 2
         }
       ]
@@ -148,12 +116,12 @@
       "title": "Beyond Climate — Other Major EU News",
       "items": [
         {
-          "title": "REPORT on the proposal for a regulation of the European Parliament and of the Council amending Regulation (EU) 2023/1542 and Regulation (EU) 2024/1244 as regards simplification of some requirements and reduction of administrative burden - A10-0327/2026",
-          "link": "https://www.europarl.europa.eu/doceo/document/A-10-2026-0327_EN.html",
-          "source": "EU Parliament ENVI Committee",
-          "description": "REPORT on the proposal for a regulation of the European Parliament and of the Council amending Regulation (EU) 2023/1542 and Regulation (EU) 2024/1244 as regards simplification of some requirements and reduction of administrative burden&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Susana Solís Pérez&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
-          "published": "2026-12-04T14:11:01.000Z",
-          "score": 22
+          "title": "Armenia&#039;s draft equality law leaves queer citizens skeptical",
+          "link": "https://www.dw.com/en/armenia-s-draft-equality-law-leaves-queer-citizens-skeptical/a-80135231?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Armenia’s draft equality law includes sexual orientation for the first time. While PM Pashinyan says it aims to curb EU asylum claims, queer Armenians warn that without enforcement, little will change.",
+          "published": "2026-12-05T14:44:00.000Z",
+          "score": 8
         },
         {
           "title": "Ukraine: Recent attacks by Russia could amount to war crimes, EU says",
@@ -170,20 +138,20 @@
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
-          "title": "France to support authorisation of Tesla's assisted driving technology at EU level - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxON21vUzNGNFdtWFlfN2RYN3VTNDVkblZiUTJWUlYwN04xVi1JbWU0V2F0aTItZjFJbWczQlljM2JvalBOV2NhNW9KRmFxWkUzTnhxb25tSzcxLVFHS3JTeGdmbUdTSXJvSzJwcDY1QVhnWHY4WFFCWVItYUdsNkdnMVF2ZWlzeVVUVU1SeFlERHZSelVPQzVNUzM3RUQ1X3BsMUU3RVBxLTV2RGNQc29CYjE2MGs?oc=5",
+          "title": "Texas Supreme Court says state law allows AI-generated deposition transcripts - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOS1FyV1JDUDRzaTEzaGx0SzJqcEJka2ltLW5DRFpTczM1QWgzTTdHVG1lbU1WMXV1b2lkNTJfSjFVc3Yxcjdxd1VNbVBJUDNFUEUzVVZlLWJlc3JOMUlDcmxvQ2p1ekMyaEJ6VnpwbzVDVC0tZWVRQ1c5enV1U09KVVpURDdGNGVOeEEwVkpKeE9UNEhhRzFrUjd6bkNEWkR2c0tiazJwNVNzcjlINDJncjF6RkZELUF1SERpa0YzQWx3Nm52clU1d0tB?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxON21vUzNGNFdtWFlfN2RYN3VTNDVkblZiUTJWUlYwN04xVi1JbWU0V2F0aTItZjFJbWczQlljM2JvalBOV2NhNW9KRmFxWkUzTnhxb25tSzcxLVFHS3JTeGdmbUdTSXJvSzJwcDY1QVhnWHY4WFFCWVItYUdsNkdnMVF2ZWlzeVVUVU1SeFlERHZSelVPQzVNUzM3RUQ1X3BsMUU3RVBxLTV2RGNQc29CYjE2MGs?oc=5\" target=\"_blank\"&gt;France to support authorisation of Tesla's assisted driving technology at EU level&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-04T15:09:44.000Z",
-          "score": 8
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiygFBVV95cUxOS1FyV1JDUDRzaTEzaGx0SzJqcEJka2ltLW5DRFpTczM1QWgzTTdHVG1lbU1WMXV1b2lkNTJfSjFVc3Yxcjdxd1VNbVBJUDNFUEUzVVZlLWJlc3JOMUlDcmxvQ2p1ekMyaEJ6VnpwbzVDVC0tZWVRQ1c5enV1U09KVVpURDdGNGVOeEEwVkpKeE9UNEhhRzFrUjd6bkNEWkR2c0tiazJwNVNzcjlINDJncjF6RkZELUF1SERpa0YzQWx3Nm52clU1d0tB?oc=5\" target=\"_blank\"&gt;Texas Supreme Court says state law allows AI-generated deposition transcripts&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/fo",
+          "published": "2026-12-04T23:06:08.000Z",
+          "score": 6
         },
         {
-          "title": "AI adoption could boost euro zone productivity sharply, ECB's Vujcic says - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOa0ZVRUQwMHl4Y0xKZjZoS2txTmdIaXhITnRaX1ZvWk9uTXhYQ3phOU0xN2FxMEE1Yk9nSjJoMGFNN0VPUFRROEpTeGNwMnp3MTFJLUJ3SC1PS21lZksxRVZkNXJYRk9yekpSZklNQ3pEc0xZcy04bVRxX3NlQmZsN04xR3h4MEgxeTlrRjVFaUsxMmIxdmZCRDFvenhHV0s1UlJDdXRMZGFrWkZVTUdGY29IWVROYUNfdWc?oc=5",
+          "title": "How does the vote for Saxony-Anhalt state premier work? - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNbWdyeWoxdGZTb2dQbEJ3TEtWU1dhTEVwOFluS3lMNURzVjFsTDl4cEkyZGJ3OHNxVE5EbkNDeGZtd3paOFBtdjZabFEzWWllajd1NXJBZ2RqVFd2aklNZlVKc1JYejEyYnIzZUwwYllaQ2N0TG1FRS1YaG9kSTRmUmpkRjB3blcweC1hd0MtLWhpZw?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiugFBVV95cUxOa0ZVRUQwMHl4Y0xKZjZoS2txTmdIaXhITnRaX1ZvWk9uTXhYQ3phOU0xN2FxMEE1Yk9nSjJoMGFNN0VPUFRROEpTeGNwMnp3MTFJLUJ3SC1PS21lZksxRVZkNXJYRk9yekpSZklNQ3pEc0xZcy04bVRxX3NlQmZsN04xR3h4MEgxeTlrRjVFaUsxMmIxdmZCRDFvenhHV0s1UlJDdXRMZGFrWkZVTUdGY29IWVROYUNfdWc?oc=5\" target=\"_blank\"&gt;AI adoption could boost euro zone productivity sharply, ECB's Vujcic says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-04T22:08:51.000Z",
-          "score": 8
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMikgFBVV95cUxNbWdyeWoxdGZTb2dQbEJ3TEtWU1dhTEVwOFluS3lMNURzVjFsTDl4cEkyZGJ3OHNxVE5EbkNDeGZtd3paOFBtdjZabFEzWWllajd1NXJBZ2RqVFd2aklNZlVKc1JYejEyYnIzZUwwYllaQ2N0TG1FRS1YaG9kSTRmUmpkRjB3blcweC1hd0MtLWhpZw?oc=5\" target=\"_blank\"&gt;How does the vote for Saxony-Anhalt state premier work?&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-05T08:15:43.000Z",
+          "score": 6
         },
         {
           "title": "Bland times for India&#039;s SpiceJet: Airline halts flights over cash woes",
@@ -202,20 +170,20 @@
           "score": 4
         },
         {
-          "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
-          "link": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&amp;at_campaign=rss",
+          "title": "US military executes Fort Hood attacker by firing squad",
+          "link": "https://www.bbc.co.uk/news/articles/cv8e0507432jo?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC World News",
-          "description": "Donald Trump says the pilot \"is in great shape\" and \"nobody knows exactly what happened to the plane\".",
-          "published": "2026-12-05T12:28:39.000Z",
+          "description": "The execution, the first carried out by the US military since 1961, had been the subject of a years-long legal battle.",
+          "published": "2026-12-05T21:48:29.000Z",
           "score": 2
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 441,
-    "articlesLast24h": 159,
-    "afterDedup": 154,
+    "totalArticlesScanned": 436,
+    "articlesLast24h": 141,
+    "afterDedup": 127,
     "feedsQueried": 19
   }
 }
