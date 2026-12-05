@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-04",
-  "generatedAt": "2026-12-04T19:41:33.472Z",
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T04:06:43.643Z",
   "title": "EU Climate & Energy Daily Briefing",
-  "subtitle": "Friday, 4 December 2026 — Key developments from the last 24 hours",
+  "subtitle": "Saturday, 5 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
       "headline": "Republicans attack climate program teaching judges about ties to fossil fuels",
@@ -11,14 +11,14 @@
       "color": "#E87722"
     },
     {
-      "headline": "IPCC’s 65th Plenary Session agrees on 2027 activities and budget",
-      "summary": "GENEVA, Dec 4 – The Intergovernmental Panel on Climate Change (IPCC) concluded early this morning its resumed Sixty-Fifth Session (IPCC-65) in virtual mode with an agreement on the 2027 budget. The Panel also decided to defer its consideration of the timelines for the Working Group contributions to the Seventh Assessment Report to the next in-person [&#8230;]",
+      "headline": "IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification",
+      "summary": "The ongoing Hormuz crisis has triggered the “largest energy shock in history”, according to the International Energy Agency (IEA). Dr&#8230; The post IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification appeared first on Carbon Brief.",
       "tag": "CLIMATE",
       "color": "#2E8B57"
     },
     {
-      "headline": "Commission makes €5.2 billion of EU Emissions Trading revenues available for clean transition investments",
-      "summary": "European Commission Press release Brussels, 04 Dec 2026 Today, the European Commission has opened five new calls for proposals under the Innovation Fund, with a total budget of €5.2 billion in EU Emissions Trading System (EU ETS) revenues.",
+      "headline": "TSMC says it will boost US investment by $100 billion as Trump breaks ground on Arizona expansion - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYm5lTTVLMzRxbmZQQXNUSkJQZER0bkRYZktnUFhYcVA4LUpoZXZ5UG1uLUdiaWdQb1RuNTF4bXU4amt5QnBHaHNwakMtZi1xS3pjdnV5MEpZOHNjY1Ztb2lwa0g5d3dvTDI5VkNoX1pvVzN3S1RwSEJTalNaY3VCUDNTNGl3M2cyeS1nQlRwYTliaXNqM3JtcXlOX1N0aWF1blMzNnMyUHdHUDNfc3p3aFdzYUdScnpnaVBJ?oc=5\" target=\"_blank\"&gt;TSMC says it will boost US investment by $100 billion as Trump breaks ground on Arizona expansion&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/fo",
       "tag": "FINANCE",
       "color": "#7C3AED"
     }
@@ -58,19 +58,19 @@
           "score": 7
         },
         {
+          "title": "Russia: What really happened at the nuclear research center blast?",
+          "link": "https://www.dw.com/en/russia-what-really-happened-at-the-nuclear-research-center-blast/a-80146970?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Russian authorities have given the all-clear after 5 were killed in a fire and explosion at a Russian nuclear research facility. Experts say it is not comparable to the Chernobyl nuclear disaster, but questions remain.",
+          "published": "2026-12-04T23:59:00.000Z",
+          "score": 7
+        },
+        {
           "title": "Germany&#039;s energy transition boosted by first electricity highway",
           "link": "https://www.dw.com/en/germany-s-energy-transition-boosted-by-first-electricity-highway/a-80138835?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
           "description": "To reach its renewable energy goals, Germany needs to transfer green electricity from the windy north to the industrial south. The country&#039;s first electricity highway aims to energize that energy transition.",
           "published": "2026-12-04T12:43:00.000Z",
-          "score": 7
-        },
-        {
-          "title": "Explosion at Russian nuclear research center kills 5 employees",
-          "link": "https://www.dw.com/en/explosion-at-russian-nuclear-research-center-kills-5-employees/a-80138476?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "The five people killed worked at an &quot;experimental assembly site&quot; in the secretive Russian city of Sarov.",
-          "published": "2026-12-04T12:17:00.000Z",
           "score": 7
         }
       ]
@@ -79,14 +79,6 @@
       "id": "climate",
       "title": "Climate & Environment",
       "items": [
-        {
-          "title": "IPCC’s 65th Plenary Session agrees on 2027 activities and budget",
-          "link": "https://www.ipcc.ch/2026/12/04/ipcc-65-agrees-on-2027-activities-and-budget/",
-          "source": "IPCC",
-          "description": "GENEVA, Dec 4 – The Intergovernmental Panel on Climate Change (IPCC) concluded early this morning its resumed Sixty-Fifth Session (IPCC-65) in virtual mode with an agreement on the 2027 budget. The Panel also decided to defer its consideration of the timelines for the Working Group contributions to the Seventh Assessment Report to the next in-person [&#8230;]",
-          "published": "2026-12-04T00:27:34.000Z",
-          "score": 15
-        },
         {
           "title": "IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification",
           "link": "https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification",
@@ -104,20 +96,28 @@
           "score": 13
         },
         {
-          "title": "Trump signs Baaja energy permitting bill into law despite environmental concerns",
-          "link": "https://www.theguardian.com/us-news/2026/dec/03/trump-signs-baaja-law",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;The law will fast-track US datacenter and fracking projects, undermining tribal sovereignty, critics say&lt;/p&gt;&lt;p&gt;&lt;a href=\"https://www.theguardian.com/us-news/donaldtrump\"&gt;Donald Trump&lt;/a&gt; has signed into law a &lt;a href=\"https://www.theguardian.com/environment/2026/dec/03/baaja-environment-permitting-bill-congress\"&gt;sweeping bill&lt;/a&gt; that rewrites federal permitting rules, aimed at speeding up the process for building federal infrastructure and energy proj",
-          "published": "2026-12-03T20:33:32.000Z",
-          "score": 11
+          "title": "Governments delay and prepare to weaken global green shipping measures",
+          "link": "https://www.climatechangenews.com/2026/12/04/governments-delay-and-prepare-to-weaken-global-green-shipping-measures/",
+          "source": "Climate Home News",
+          "description": "Governments are likely to weaken a major UN green shipping plan, as they push back its adoption until at least October 2027 The post Governments delay and prepare to weaken global green shipping measures appeared first on Climate Home News.",
+          "published": "2026-12-04T16:40:27.000Z",
+          "score": 10
         },
         {
-          "title": "Carney abandons 2030 climate target as his major projects bill advances",
-          "link": "https://www.bbc.co.uk/news/articles/cmdx1jkl51wlo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "Carney says previous climate goals don't meet current challenges facing Canada, while Bill C-39, which speeds major projects approvals, clears a key House of Commons vote.",
-          "published": "2026-12-04T01:41:18.000Z",
-          "score": 11
+          "title": "Swedish climate academic Andreas Malm expelled from France after arrest",
+          "link": "https://www.theguardian.com/world/2026/dec/04/french-police-arrest-climate-academic-andreas-malm",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Pro-Palestine activist and award-winning author was recently barred from entering the UK&lt;/p&gt;&lt;p&gt;Andreas Malm, the Swedish climate academic and pro-Palestine activist who was recently &lt;a href=\"https://www.theguardian.com/uk-news/2026/oct/30/climate-academic-andreas-malm-barred-from-entering-uk\"&gt;barred from entering the UK&lt;/a&gt;, has been expelled from France after being detained overnight by authorities in Paris.&lt;/p&gt;&lt;p&gt;The French interior minister, Lauren",
+          "published": "2026-12-04T17:33:32.000Z",
+          "score": 7
+        },
+        {
+          "title": "The climate crisis is devastating lives across the world. Help us make a difference",
+          "link": "https://www.theguardian.com/society/2026/dec/04/climate-crisis-charity-appeal-2026",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;The Guardian’s 2026 charity appeal is supporting people in some of the countries worst affected by extreme weather&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://guardian.ctdonate.org/\"&gt;Donate to the 2026 Guardian charity appeal here&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Terrifying glacial collapse in Nepal. Famine stalking villages across the central band of Africa. Fire ravaging the Amazon rainforests. Floods destroying coastlines and mountain valleys, from B",
+          "published": "2026-12-04T12:00:52.000Z",
+          "score": 7
         }
       ]
     },
@@ -126,20 +126,20 @@
       "title": "Green Finance & Investment",
       "items": [
         {
-          "title": "Commission makes €5.2 billion of EU Emissions Trading revenues available for clean transition investments",
-          "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2668",
-          "source": "European Commission",
-          "description": "European Commission Press release Brussels, 04 Dec 2026 Today, the European Commission has opened five new calls for proposals under the Innovation Fund, with a total budget of €5.2 billion in EU Emissions Trading System (EU ETS) revenues.",
-          "published": "2026-12-03T23:00:00.000Z",
-          "score": 20
+          "title": "TSMC says it will boost US investment by $100 billion as Trump breaks ground on Arizona expansion - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYm5lTTVLMzRxbmZQQXNUSkJQZER0bkRYZktnUFhYcVA4LUpoZXZ5UG1uLUdiaWdQb1RuNTF4bXU4amt5QnBHaHNwakMtZi1xS3pjdnV5MEpZOHNjY1Ztb2lwa0g5d3dvTDI5VkNoX1pvVzN3S1RwSEJTalNaY3VCUDNTNGl3M2cyeS1nQlRwYTliaXNqM3JtcXlOX1N0aWF1blMzNnMyUHdHUDNfc3p3aFdzYUdScnpnaVBJ?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYm5lTTVLMzRxbmZQQXNUSkJQZER0bkRYZktnUFhYcVA4LUpoZXZ5UG1uLUdiaWdQb1RuNTF4bXU4amt5QnBHaHNwakMtZi1xS3pjdnV5MEpZOHNjY1Ztb2lwa0g5d3dvTDI5VkNoX1pvVzN3S1RwSEJTalNaY3VCUDNTNGl3M2cyeS1nQlRwYTliaXNqM3JtcXlOX1N0aWF1blMzNnMyUHdHUDNfc3p3aFdzYUdScnpnaVBJ?oc=5\" target=\"_blank\"&gt;TSMC says it will boost US investment by $100 billion as Trump breaks ground on Arizona expansion&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/fo",
+          "published": "2026-12-04T22:52:16.000Z",
+          "score": 2
         },
         {
-          "title": "Commission proposes €800,000 from the European Globalisation Adjustment Fund to support 200 dismissed wood industry workers in Finland",
-          "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2695",
-          "source": "European Commission",
-          "description": "European Commission Press release Brussels, 04 Dec 2026 The European Commission has proposed €800,000 from the European Globalisation Adjustment Fund for Displaced Workers (EGF) to support 200 workers dismissed by six wood products manufacturers in Finland: Metsä Wood, Kurikka Timber, Kaskipuu, Honkarakenne, Fin-Terpuu, and Kumpuniemen Voima.",
-          "published": "2026-12-04T07:31:37.000Z",
-          "score": 18
+          "title": "India's IDFC First Bank approves $806.5 million fund raise - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNbnhFY0hfYUF5OUVFN09GSko5ekhkcDNWRWdHS1EyWm1VSDFocUkwNmtNdUFOcWl1Vmg5Y21HR255bVJYd3JzQjI0YWhFRWRnZnc2ckhhYjF0MDZkZlZCZTRxU3pFX0s3OVNsYmNSSWJ0ZE9XbDJZdEdyTDBnbWVSRWM5QzdWM3ZiNjJkYTQ1Y1BJNEJRZEhQTFNxYmJrblU1dlZJOU9R?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMipgFBVV95cUxNbnhFY0hfYUF5OUVFN09GSko5ekhkcDNWRWdHS1EyWm1VSDFocUkwNmtNdUFOcWl1Vmg5Y21HR255bVJYd3JzQjI0YWhFRWRnZnc2ckhhYjF0MDZkZlZCZTRxU3pFX0s3OVNsYmNSSWJ0ZE9XbDJZdEdyTDBnbWVSRWM5QzdWM3ZiNjJkYTQ1Y1BJNEJRZEhQTFNxYmJrblU1dlZJOU9R?oc=5\" target=\"_blank\"&gt;India's IDFC First Bank approves $806.5 million fund raise&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-04T04:24:24.000Z",
+          "score": 2
         },
         {
           "title": "Norway's sovereign wealth fund buys 97% of three UK malls for $1.2 billion - Reuters",
@@ -162,14 +162,6 @@
           "description": "REPORT on the proposal for a regulation of the European Parliament and of the Council amending Regulation (EU) 2023/1542 and Regulation (EU) 2024/1244 as regards simplification of some requirements and reduction of administrative burden&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Susana Solís Pérez&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
           "published": "2026-12-04T14:11:01.000Z",
           "score": 22
-        },
-        {
-          "title": "Weekly inflows return to global equity funds, led by purchases in Europe - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxON1pza3pxSTRZQzRUaF9JZUV1aVI4VFZaWi15UkxpY3RyalVOUFQ5ZFI5c3R6N0dXMXllc3ZjT3VoUU1MUGc4d3NHelo5N2pxQ2hEem9HZmc0UHRVM3BNRjQxSDZ6SGU1RUM5S2szR1RNVjEzZmNKbWVQRlh3c3BHaUh3?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxON1pza3pxSTRZQzRUaF9JZUV1aVI4VFZaWi15UkxpY3RyalVOUFQ5ZFI5c3R6N0dXMXllc3ZjT3VoUU1MUGc4d3NHelo5N2pxQ2hEem9HZmc0UHRVM3BNRjQxSDZ6SGU1RUM5S2szR1RNVjEzZmNKbWVQRlh3c3BHaUh3?oc=5\" target=\"_blank\"&gt;Weekly inflows return to global equity funds, led by purchases in Europe&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-04T12:14:01.000Z",
-          "score": 8
         }
       ]
     },
@@ -202,28 +194,28 @@
           "score": 8
         },
         {
-          "title": "OECD lifts global growth forecasts as economy weathers energy shock - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdkJ6WHByLUdJM0dHYlVOWndCQjdwMFZCelNzVnZjLUx5dmRkNmtrbmZsd210UHNsNFFNd1ctSEYwY3lGbjJfeHl4X0dkeERBTDh6TTBQQ2dsTlBYZDFxODBLRGJBTHhnWUZidVNCdVJ1czFHS2VtemVJQ0tBNjdaYzVMLW1fQk9kOXFhSHBZVWFKZE40Q3JZY3pCVkt6bm1RV2RJZUoweVYzY1BfUTRkX0Rn?oc=5",
+          "title": "Europe needs to refocus resources to fend off China tech competition, ECB blog says - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPUFZVY1FpR2MzSXJsX25NeTFlLW1TRjNPUkkzVWk2U1dOYUx2cmM3dmJWRFJHWW04Z1pRaTJjZzBoeG9YS2pwUzE4eXJyaUllcFdxQS1UZDE3X0F4empodWhaQ21HX0RSeTh2UTFCQWJpM1Q3d2dja2VqS3NaMklNNFRRZFFvNi1XYVU0TGJDM1VlQWNVMUs1Y1p3ei1rbGNwMngzTGpsak9nQktQdkpPSEdfUDNvN0g1LW5YSXF0bXZsdw?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxPdkJ6WHByLUdJM0dHYlVOWndCQjdwMFZCelNzVnZjLUx5dmRkNmtrbmZsd210UHNsNFFNd1ctSEYwY3lGbjJfeHl4X0dkeERBTDh6TTBQQ2dsTlBYZDFxODBLRGJBTHhnWUZidVNCdVJ1czFHS2VtemVJQ0tBNjdaYzVMLW1fQk9kOXFhSHBZVWFKZE40Q3JZY3pCVkt6bm1RV2RJZUoweVYzY1BfUTRkX0Rn?oc=5\" target=\"_blank\"&gt;OECD lifts global growth forecasts as economy weathers energy shock&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-04T11:08:21.000Z",
-          "score": 7
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwgFBVV95cUxPUFZVY1FpR2MzSXJsX25NeTFlLW1TRjNPUkkzVWk2U1dOYUx2cmM3dmJWRFJHWW04Z1pRaTJjZzBoeG9YS2pwUzE4eXJyaUllcFdxQS1UZDE3X0F4empodWhaQ21HX0RSeTh2UTFCQWJpM1Q3d2dja2VqS3NaMklNNFRRZFFvNi1XYVU0TGJDM1VlQWNVMUs1Y1p3ei1rbGNwMngzTGpsak9nQktQdkpPSEdfUDNvN0g1LW5YSXF0bXZsdw?oc=5\" target=\"_blank\"&gt;Europe needs to refocus resources to fend off China tech competition, ECB blog says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&g",
+          "published": "2026-12-04T10:05:53.000Z",
+          "score": 8
         },
         {
-          "title": "Mercedes-Benz, UAW back revised legislation to ban Chinese vehicles in US - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOX1I1NHBabzZ0QWJEc0tNX0c5SUhDTjRwTW1ndEZNeGRVTnpIMTBzTGs5dnVwcWNwVzB0TDFCUkU5Qmp0NU54elF5S2FRZjkteVlUZHZOd1dwTFV3NVZGb1FsS3pGWDVBUldwVHhxdTR5a1V1amc1TWRiel9uX1VXSmJzdllVRm9TMUNPdXRaaEFHZDh5cFVoOWRGNlNOOFg3SGhVcHVSWFdLQjJC?oc=5",
+          "title": "France to support authorisation of Tesla's assisted driving technology at EU level - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxON21vUzNGNFdtWFlfN2RYN3VTNDVkblZiUTJWUlYwN04xVi1JbWU0V2F0aTItZjFJbWczQlljM2JvalBOV2NhNW9KRmFxWkUzTnhxb25tSzcxLVFHS3JTeGdmbUdTSXJvSzJwcDY1QVhnWHY4WFFCWVItYUdsNkdnMVF2ZWlzeVVUVU1SeFlERHZSelVPQzVNUzM3RUQ1X3BsMUU3RVBxLTV2RGNQc29CYjE2MGs?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirAFBVV95cUxOX1I1NHBabzZ0QWJEc0tNX0c5SUhDTjRwTW1ndEZNeGRVTnpIMTBzTGs5dnVwcWNwVzB0TDFCUkU5Qmp0NU54elF5S2FRZjkteVlUZHZOd1dwTFV3NVZGb1FsS3pGWDVBUldwVHhxdTR5a1V1amc1TWRiel9uX1VXSmJzdllVRm9TMUNPdXRaaEFHZDh5cFVoOWRGNlNOOFg3SGhVcHVSWFdLQjJC?oc=5\" target=\"_blank\"&gt;Mercedes-Benz, UAW back revised legislation to ban Chinese vehicles in US&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-03T22:25:06.000Z",
-          "score": 6
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxON21vUzNGNFdtWFlfN2RYN3VTNDVkblZiUTJWUlYwN04xVi1JbWU0V2F0aTItZjFJbWczQlljM2JvalBOV2NhNW9KRmFxWkUzTnhxb25tSzcxLVFHS3JTeGdmbUdTSXJvSzJwcDY1QVhnWHY4WFFCWVItYUdsNkdnMVF2ZWlzeVVUVU1SeFlERHZSelVPQzVNUzM3RUQ1X3BsMUU3RVBxLTV2RGNQc29CYjE2MGs?oc=5\" target=\"_blank\"&gt;France to support authorisation of Tesla's assisted driving technology at EU level&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-04T15:09:44.000Z",
+          "score": 8
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 450,
-    "articlesLast24h": 181,
-    "afterDedup": 172,
+    "totalArticlesScanned": 449,
+    "articlesLast24h": 169,
+    "afterDedup": 156,
     "feedsQueried": 19
   }
 }
