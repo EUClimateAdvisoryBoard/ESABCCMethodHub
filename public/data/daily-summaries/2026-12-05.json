@@ -1,12 +1,12 @@
 {
   "date": "2026-12-05",
-  "generatedAt": "2026-12-05T04:06:43.643Z",
+  "generatedAt": "2026-12-05T14:02:26.858Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Saturday, 5 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Republicans attack climate program teaching judges about ties to fossil fuels",
-      "summary": "&lt;p&gt;Critics say congressional hearing designed to negate accountability for oil and gas companies&lt;/p&gt;&lt;p&gt;Republicans this week stepped up attacks on the use in US courts of climate attribution science, a powerful, well-established field that is being used to connect fossil fuel emission sources to climate disasters.&lt;/p&gt;&lt;p&gt;On Tuesday, Republicans on the House judiciary committee held a hearing to examine a program created by the Environmental Law Institute (ELI), a DC-",
+      "headline": "Five killed in explosion at Russian nuclear centre, officials say",
+      "summary": "Emergency officials say there is \"no threat\" after the incident at the nuclear weapons development and research facility.",
       "tag": "ENERGY",
       "color": "#E87722"
     },
@@ -17,8 +17,8 @@
       "color": "#2E8B57"
     },
     {
-      "headline": "TSMC says it will boost US investment by $100 billion as Trump breaks ground on Arizona expansion - Reuters",
-      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYm5lTTVLMzRxbmZQQXNUSkJQZER0bkRYZktnUFhYcVA4LUpoZXZ5UG1uLUdiaWdQb1RuNTF4bXU4amt5QnBHaHNwakMtZi1xS3pjdnV5MEpZOHNjY1Ztb2lwa0g5d3dvTDI5VkNoX1pvVzN3S1RwSEJTalNaY3VCUDNTNGl3M2cyeS1nQlRwYTliaXNqM3JtcXlOX1N0aWF1blMzNnMyUHdHUDNfc3p3aFdzYUdScnpnaVBJ?oc=5\" target=\"_blank\"&gt;TSMC says it will boost US investment by $100 billion as Trump breaks ground on Arizona expansion&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/fo",
+      "headline": "TSMC says it has not increased investment in Arizona factory - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxPaWZaWndQbDNHem5HaGxkUzMwd2FVcnNwcldiY0ZkM2hLVjBTVy1mS09wcEdfczFRVFdTMGtWMV9ocE1UQWlpUkNuQzVLdGNDV2p3UkE3V3U3UTRXVTU1OGxUbEM4dWRWUlFaM1hIVVRQVjkzNWRnQkhMY2JoVU9YU2xNTzBzQ3lTLXkwYWFPTkRja3V1b2d3QUdJWjhrM1FWNWdneVFjWnBNTVhaZE5Lay13?oc=5\" target=\"_blank\"&gt;TSMC says it has not increased investment in Arizona factory&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
       "tag": "FINANCE",
       "color": "#7C3AED"
     }
@@ -33,14 +33,6 @@
       "id": "energy",
       "title": "Energy Transition",
       "items": [
-        {
-          "title": "Republicans attack climate program teaching judges about ties to fossil fuels",
-          "link": "https://www.theguardian.com/us-news/2026/dec/04/republicans-attack-climate-science-us-courts-fossil-fuels",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Critics say congressional hearing designed to negate accountability for oil and gas companies&lt;/p&gt;&lt;p&gt;Republicans this week stepped up attacks on the use in US courts of climate attribution science, a powerful, well-established field that is being used to connect fossil fuel emission sources to climate disasters.&lt;/p&gt;&lt;p&gt;On Tuesday, Republicans on the House judiciary committee held a hearing to examine a program created by the Environmental Law Institute (ELI), a DC-",
-          "published": "2026-12-04T12:30:52.000Z",
-          "score": 11
-        },
         {
           "title": "Five killed in explosion at Russian nuclear centre, officials say",
           "link": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&amp;at_campaign=rss",
@@ -66,11 +58,19 @@
           "score": 7
         },
         {
-          "title": "Germany&#039;s energy transition boosted by first electricity highway",
-          "link": "https://www.dw.com/en/germany-s-energy-transition-boosted-by-first-electricity-highway/a-80138835?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "To reach its renewable energy goals, Germany needs to transfer green electricity from the windy north to the industrial south. The country&#039;s first electricity highway aims to energize that energy transition.",
-          "published": "2026-12-04T12:43:00.000Z",
+          "title": "Five dead at Russian nuclear arms research facility after ammunition explosion - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQWjRRZU9oOWdBVjluaUtFUjRKYWctR25lQ1R0SFp2bXVnbWhiRUNxd1Y5dlFSa05XbmxpSFZOVjNuWFp2TUludzJmQkVyY3IwSExxaWgxM2QwRUJZaGN5OUtNTDhBZmtWT0hlUWZsWmU1ZmQyR3ZkVGUwVm5ZNWhMblhnMmNlenBBRFRudW1jdUhYU05ZSEh5cEhhRWlRd09BMldxc2hjaFI3S3BveXJQZFh4NGQ0V2dDTkwtaw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxQWjRRZU9oOWdBVjluaUtFUjRKYWctR25lQ1R0SFp2bXVnbWhiRUNxd1Y5dlFSa05XbmxpSFZOVjNuWFp2TUludzJmQkVyY3IwSExxaWgxM2QwRUJZaGN5OUtNTDhBZmtWT0hlUWZsWmU1ZmQyR3ZkVGUwVm5ZNWhMblhnMmNlenBBRFRudW1jdUhYU05ZSEh5cEhhRWlRd09BMldxc2hjaFI3S3BveXJQZFh4NGQ0V2dDTkwtaw?oc=5\" target=\"_blank\"&gt;Five dead at Russian nuclear arms research facility after ammunition explosion&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-04T14:59:19.000Z",
+          "score": 7
+        },
+        {
+          "title": "Lula warns South America's Mercosur at ‘red line’ as trade rift deepens - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNLVFkV3NFbVRlNzh3VjE3bG9xNTFaakRZRG5RU3MteEdlNkhUcXJHVjNJU0xFcEZQUXlBMVItT3J4WTg3YnBKaWNQZFptbWxZUV9xTDcxUTZza2t1dFZUVmMxWlpVT3RfRVA3dkx2V2UtS3kyeXNCM3BWZEE2TWk3dlNjRGxDNzFkZWdVQTNmaEh0Q0txdDhzWDBxZnhqWUl1ZnBkWVZaamRpUVVGNFZWSzJhYTB3MktsU2lOaXF3aXVEN0FWSnBjOQ?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiyAFBVV95cUxNLVFkV3NFbVRlNzh3VjE3bG9xNTFaakRZRG5RU3MteEdlNkhUcXJHVjNJU0xFcEZQUXlBMVItT3J4WTg3YnBKaWNQZFptbWxZUV9xTDcxUTZza2t1dFZUVmMxWlpVT3RfRVA3dkx2V2UtS3kyeXNCM3BWZEE2TWk3dlNjRGxDNzFkZWdVQTNmaEh0Q0txdDhzWDBxZnhqWUl1ZnBkWVZaamRpUVVGNFZWSzJhYTB3MktsU2lOaXF3aXVEN0FWSnBjOQ?oc=5\" target=\"_blank\"&gt;Lula warns South America's Mercosur at ‘red line’ as trade rift deepens&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-04T17:17:43.000Z",
           "score": 7
         }
       ]
@@ -112,11 +112,11 @@
           "score": 7
         },
         {
-          "title": "The climate crisis is devastating lives across the world. Help us make a difference",
-          "link": "https://www.theguardian.com/society/2026/dec/04/climate-crisis-charity-appeal-2026",
+          "title": "‘A flood without rain?’: A Nepal survivor on the ’tsunami’ that swept her home and livelihood away",
+          "link": "https://www.theguardian.com/society/2026/dec/05/nepal-survivor-tsunami-lost-home-livelihood",
           "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;The Guardian’s 2026 charity appeal is supporting people in some of the countries worst affected by extreme weather&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://guardian.ctdonate.org/\"&gt;Donate to the 2026 Guardian charity appeal here&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Terrifying glacial collapse in Nepal. Famine stalking villages across the central band of Africa. Fire ravaging the Amazon rainforests. Floods destroying coastlines and mountain valleys, from B",
-          "published": "2026-12-04T12:00:52.000Z",
+          "description": "&lt;p&gt;Care International’s three-year plan to help those who lost everything aims to allow people to become self-sufficient again&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://guardian.ctdonate.org/\"&gt;Donate to the 2026 Guardian Charity Appeal here&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Devaki Dahal breaks down and cries as she contemplates her family’s prospects three months after a &lt;a href=\"https://www.theguardian.com/world/nepal-tibet-flood-disaster\"&gt;glacial ",
+          "published": "2026-12-05T09:39:53.000Z",
           "score": 7
         }
       ]
@@ -126,27 +126,19 @@
       "title": "Green Finance & Investment",
       "items": [
         {
-          "title": "TSMC says it will boost US investment by $100 billion as Trump breaks ground on Arizona expansion - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYm5lTTVLMzRxbmZQQXNUSkJQZER0bkRYZktnUFhYcVA4LUpoZXZ5UG1uLUdiaWdQb1RuNTF4bXU4amt5QnBHaHNwakMtZi1xS3pjdnV5MEpZOHNjY1Ztb2lwa0g5d3dvTDI5VkNoX1pvVzN3S1RwSEJTalNaY3VCUDNTNGl3M2cyeS1nQlRwYTliaXNqM3JtcXlOX1N0aWF1blMzNnMyUHdHUDNfc3p3aFdzYUdScnpnaVBJ?oc=5",
+          "title": "TSMC says it has not increased investment in Arizona factory - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPaWZaWndQbDNHem5HaGxkUzMwd2FVcnNwcldiY0ZkM2hLVjBTVy1mS09wcEdfczFRVFdTMGtWMV9ocE1UQWlpUkNuQzVLdGNDV2p3UkE3V3U3UTRXVTU1OGxUbEM4dWRWUlFaM1hIVVRQVjkzNWRnQkhMY2JoVU9YU2xNTzBzQ3lTLXkwYWFPTkRja3V1b2d3QUdJWjhrM1FWNWdneVFjWnBNTVhaZE5Lay13?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYm5lTTVLMzRxbmZQQXNUSkJQZER0bkRYZktnUFhYcVA4LUpoZXZ5UG1uLUdiaWdQb1RuNTF4bXU4amt5QnBHaHNwakMtZi1xS3pjdnV5MEpZOHNjY1Ztb2lwa0g5d3dvTDI5VkNoX1pvVzN3S1RwSEJTalNaY3VCUDNTNGl3M2cyeS1nQlRwYTliaXNqM3JtcXlOX1N0aWF1blMzNnMyUHdHUDNfc3p3aFdzYUdScnpnaVBJ?oc=5\" target=\"_blank\"&gt;TSMC says it will boost US investment by $100 billion as Trump breaks ground on Arizona expansion&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/fo",
-          "published": "2026-12-04T22:52:16.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxPaWZaWndQbDNHem5HaGxkUzMwd2FVcnNwcldiY0ZkM2hLVjBTVy1mS09wcEdfczFRVFdTMGtWMV9ocE1UQWlpUkNuQzVLdGNDV2p3UkE3V3U3UTRXVTU1OGxUbEM4dWRWUlFaM1hIVVRQVjkzNWRnQkhMY2JoVU9YU2xNTzBzQ3lTLXkwYWFPTkRja3V1b2d3QUdJWjhrM1FWNWdneVFjWnBNTVhaZE5Lay13?oc=5\" target=\"_blank\"&gt;TSMC says it has not increased investment in Arizona factory&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-05T06:35:13.000Z",
           "score": 2
         },
         {
-          "title": "India's IDFC First Bank approves $806.5 million fund raise - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNbnhFY0hfYUF5OUVFN09GSko5ekhkcDNWRWdHS1EyWm1VSDFocUkwNmtNdUFOcWl1Vmg5Y21HR255bVJYd3JzQjI0YWhFRWRnZnc2ckhhYjF0MDZkZlZCZTRxU3pFX0s3OVNsYmNSSWJ0ZE9XbDJZdEdyTDBnbWVSRWM5QzdWM3ZiNjJkYTQ1Y1BJNEJRZEhQTFNxYmJrblU1dlZJOU9R?oc=5",
+          "title": "Blackstone's $75 billion private credit fund sees redemption requests dip; new sales lag - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTnlwb0FqUUEtSW9GSUxCcll3VnJ2eXFwUHZKNDlCVHNwNW1wY1h3S0dscDBTQlBOR0g5ZVRiQ3Zlbl8xeWZUSXN2UW9QZlZfOG4tWGpmcDZwUElyM0gtZ0hrQVRudmczY0JMTVQxTFJDaDA4YVNVQVpLWGlmU1NSck4wbU5odHhxbGlWUENYSmU5QTR3Q3ZaQ2RWY0VhWG9wZWFCakJuMDlSXzNiYndQck1zTWNEZGxoQ0NEMV92T0NEaDg?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMipgFBVV95cUxNbnhFY0hfYUF5OUVFN09GSko5ekhkcDNWRWdHS1EyWm1VSDFocUkwNmtNdUFOcWl1Vmg5Y21HR255bVJYd3JzQjI0YWhFRWRnZnc2ckhhYjF0MDZkZlZCZTRxU3pFX0s3OVNsYmNSSWJ0ZE9XbDJZdEdyTDBnbWVSRWM5QzdWM3ZiNjJkYTQ1Y1BJNEJRZEhQTFNxYmJrblU1dlZJOU9R?oc=5\" target=\"_blank\"&gt;India's IDFC First Bank approves $806.5 million fund raise&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-04T04:24:24.000Z",
-          "score": 2
-        },
-        {
-          "title": "Norway's sovereign wealth fund buys 97% of three UK malls for $1.2 billion - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcnVOUy1BSkYyLUNYVnhMbG53eklRUUlLOTNZVUpCYTNzN0gtMXlfMVNfcDBwU1RrOFFVa1RPdUhXUEpRUllEM0V5MXBvYVZRLTV6aWFpU2dzMTdBT1Z5VWZrcENDZHJzRzMyU0NUR3hDQTZYWktpNk90YnR2LS1HdVMxeHZIelRvdXRuSHVxZXZOVWFFUWF2aHBDTl96OUhpcjNmdVNDMmFpVGR5QnpodnNieVk0ZG8?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxPcnVOUy1BSkYyLUNYVnhMbG53eklRUUlLOTNZVUpCYTNzN0gtMXlfMVNfcDBwU1RrOFFVa1RPdUhXUEpRUllEM0V5MXBvYVZRLTV6aWFpU2dzMTdBT1Z5VWZrcENDZHJzRzMyU0NUR3hDQTZYWktpNk90YnR2LS1HdVMxeHZIelRvdXRuSHVxZXZOVWFFUWF2aHBDTl96OUhpcjNmdVNDMmFpVGR5QnpodnNieVk0ZG8?oc=5\" target=\"_blank\"&gt;Norway's sovereign wealth fund buys 97% of three UK malls for $1.2 billion&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-04T10:22:28.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTnlwb0FqUUEtSW9GSUxCcll3VnJ2eXFwUHZKNDlCVHNwNW1wY1h3S0dscDBTQlBOR0g5ZVRiQ3Zlbl8xeWZUSXN2UW9QZlZfOG4tWGpmcDZwUElyM0gtZ0hrQVRudmczY0JMTVQxTFJDaDA4YVNVQVpLWGlmU1NSck4wbU5odHhxbGlWUENYSmU5QTR3Q3ZaQ2RWY0VhWG9wZWFCakJuMDlSXzNiYndQck1zTWNEZGxoQ0NEMV92T0NEaDg?oc=5\" target=\"_blank\"&gt;Blackstone's $75 billion private credit fund sees redemption requests dip; new sales lag&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/",
+          "published": "2026-12-04T18:24:17.000Z",
           "score": 2
         }
       ]
@@ -162,6 +154,14 @@
           "description": "REPORT on the proposal for a regulation of the European Parliament and of the Council amending Regulation (EU) 2023/1542 and Regulation (EU) 2024/1244 as regards simplification of some requirements and reduction of administrative burden&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Susana Solís Pérez&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
           "published": "2026-12-04T14:11:01.000Z",
           "score": 22
+        },
+        {
+          "title": "Ukraine: Recent attacks by Russia could amount to war crimes, EU says",
+          "link": "https://www.dw.com/en/ukraine-recent-attacks-by-russia-could-amount-to-war-crimes-eu-says/live-80149246?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Russia&#039;s attacks on Ukrainian civilian targets could amount to war crimes, the EU&#039;s top diplomat said. Meanwhile, Russia has seen 1.6 million troops killed or injured since invading Ukraine, according to UK intelligence.",
+          "published": "2026-12-05T12:46:00.000Z",
+          "score": 8
         }
       ]
     },
@@ -170,52 +170,52 @@
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
-          "title": "Faced with overcrowded prisons, Europe is releasing inmates early",
-          "link": "https://www.dw.com/en/faced-with-overcrowded-prisons-europe-is-releasing-inmates-early/a-80108393?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "Overcrowded prisons are forcing countries across Europe to release inmates before the end of their sentences. But the decision has raised concerns about public safety, victims&#039; rights and the risk of re-offending.",
-          "published": "2026-12-04T09:09:00.000Z",
-          "score": 8
-        },
-        {
-          "title": "Current and former internationals call for Players' Council inside FIFA - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNENyS1ZXbFF5aENXMmtXNngxbVJIQTRHTkp0QmF0M0RVU01wRTJobmQ5V0NEeXRJdlA3a294VEFoWDhTcXgxeDc1cjFzaUU4bjNNS2pIRUdpX0tFbnFEYmFiUndUZF9JM0tjeHZJc1MyT290d3dtbWtEMVBCSDV1R1NVZUp2ODVtVjlBM1RuTUdhb1FRTGF3MmNqM2Nyc1p1Y1BnYjRrWW1xaHpzODU1YUln?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxPNENyS1ZXbFF5aENXMmtXNngxbVJIQTRHTkp0QmF0M0RVU01wRTJobmQ5V0NEeXRJdlA3a294VEFoWDhTcXgxeDc1cjFzaUU4bjNNS2pIRUdpX0tFbnFEYmFiUndUZF9JM0tjeHZJc1MyT290d3dtbWtEMVBCSDV1R1NVZUp2ODVtVjlBM1RuTUdhb1FRTGF3MmNqM2Nyc1p1Y1BnYjRrWW1xaHpzODU1YUln?oc=5\" target=\"_blank\"&gt;Current and former internationals call for Players' Council inside FIFA&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-04T08:01:46.000Z",
-          "score": 8
-        },
-        {
-          "title": "EU imposes anti-subsidy duties on some China tyre and paper products - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOLWN0MUNSX29BY2JUV005aU1UOTc2V3Nhdl9zMTlZX0lXdEl6SzRDR05jOXpTZlE3OUtRdC1EZ3ZrSkw2dUZGOEZHZ0sxN3ZRQTJxV1Vmd1FxYWNHQS1FTnFIWWRmeEFfelp6SmZmQlgwTUxoRXp5ZzIxak5GaVllYldDYUQ3OHFCUkQ0UHFNelQ2c1JGMWgwMG9rVzU5WnQxSTFLdXQ0ZnFFa2lJblE?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxOLWN0MUNSX29BY2JUV005aU1UOTc2V3Nhdl9zMTlZX0lXdEl6SzRDR05jOXpTZlE3OUtRdC1EZ3ZrSkw2dUZGOEZHZ0sxN3ZRQTJxV1Vmd1FxYWNHQS1FTnFIWWRmeEFfelp6SmZmQlgwTUxoRXp5ZzIxak5GaVllYldDYUQ3OHFCUkQ0UHFNelQ2c1JGMWgwMG9rVzU5WnQxSTFLdXQ0ZnFFa2lJblE?oc=5\" target=\"_blank\"&gt;EU imposes anti-subsidy duties on some China tyre and paper products&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-04T13:22:22.000Z",
-          "score": 8
-        },
-        {
-          "title": "Europe needs to refocus resources to fend off China tech competition, ECB blog says - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPUFZVY1FpR2MzSXJsX25NeTFlLW1TRjNPUkkzVWk2U1dOYUx2cmM3dmJWRFJHWW04Z1pRaTJjZzBoeG9YS2pwUzE4eXJyaUllcFdxQS1UZDE3X0F4empodWhaQ21HX0RSeTh2UTFCQWJpM1Q3d2dja2VqS3NaMklNNFRRZFFvNi1XYVU0TGJDM1VlQWNVMUs1Y1p3ei1rbGNwMngzTGpsak9nQktQdkpPSEdfUDNvN0g1LW5YSXF0bXZsdw?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwgFBVV95cUxPUFZVY1FpR2MzSXJsX25NeTFlLW1TRjNPUkkzVWk2U1dOYUx2cmM3dmJWRFJHWW04Z1pRaTJjZzBoeG9YS2pwUzE4eXJyaUllcFdxQS1UZDE3X0F4empodWhaQ21HX0RSeTh2UTFCQWJpM1Q3d2dja2VqS3NaMklNNFRRZFFvNi1XYVU0TGJDM1VlQWNVMUs1Y1p3ei1rbGNwMngzTGpsak9nQktQdkpPSEdfUDNvN0g1LW5YSXF0bXZsdw?oc=5\" target=\"_blank\"&gt;Europe needs to refocus resources to fend off China tech competition, ECB blog says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&g",
-          "published": "2026-12-04T10:05:53.000Z",
-          "score": 8
-        },
-        {
           "title": "France to support authorisation of Tesla's assisted driving technology at EU level - Reuters",
           "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxON21vUzNGNFdtWFlfN2RYN3VTNDVkblZiUTJWUlYwN04xVi1JbWU0V2F0aTItZjFJbWczQlljM2JvalBOV2NhNW9KRmFxWkUzTnhxb25tSzcxLVFHS3JTeGdmbUdTSXJvSzJwcDY1QVhnWHY4WFFCWVItYUdsNkdnMVF2ZWlzeVVUVU1SeFlERHZSelVPQzVNUzM3RUQ1X3BsMUU3RVBxLTV2RGNQc29CYjE2MGs?oc=5",
           "source": "Reuters World (via Google News)",
           "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxON21vUzNGNFdtWFlfN2RYN3VTNDVkblZiUTJWUlYwN04xVi1JbWU0V2F0aTItZjFJbWczQlljM2JvalBOV2NhNW9KRmFxWkUzTnhxb25tSzcxLVFHS3JTeGdmbUdTSXJvSzJwcDY1QVhnWHY4WFFCWVItYUdsNkdnMVF2ZWlzeVVUVU1SeFlERHZSelVPQzVNUzM3RUQ1X3BsMUU3RVBxLTV2RGNQc29CYjE2MGs?oc=5\" target=\"_blank\"&gt;France to support authorisation of Tesla's assisted driving technology at EU level&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
           "published": "2026-12-04T15:09:44.000Z",
           "score": 8
+        },
+        {
+          "title": "AI adoption could boost euro zone productivity sharply, ECB's Vujcic says - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOa0ZVRUQwMHl4Y0xKZjZoS2txTmdIaXhITnRaX1ZvWk9uTXhYQ3phOU0xN2FxMEE1Yk9nSjJoMGFNN0VPUFRROEpTeGNwMnp3MTFJLUJ3SC1PS21lZksxRVZkNXJYRk9yekpSZklNQ3pEc0xZcy04bVRxX3NlQmZsN04xR3h4MEgxeTlrRjVFaUsxMmIxdmZCRDFvenhHV0s1UlJDdXRMZGFrWkZVTUdGY29IWVROYUNfdWc?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiugFBVV95cUxOa0ZVRUQwMHl4Y0xKZjZoS2txTmdIaXhITnRaX1ZvWk9uTXhYQ3phOU0xN2FxMEE1Yk9nSjJoMGFNN0VPUFRROEpTeGNwMnp3MTFJLUJ3SC1PS21lZksxRVZkNXJYRk9yekpSZklNQ3pEc0xZcy04bVRxX3NlQmZsN04xR3h4MEgxeTlrRjVFaUsxMmIxdmZCRDFvenhHV0s1UlJDdXRMZGFrWkZVTUdGY29IWVROYUNfdWc?oc=5\" target=\"_blank\"&gt;AI adoption could boost euro zone productivity sharply, ECB's Vujcic says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-04T22:08:51.000Z",
+          "score": 8
+        },
+        {
+          "title": "Bland times for India&#039;s SpiceJet: Airline halts flights over cash woes",
+          "link": "https://www.dw.com/en/bland-times-for-india-s-spicejet-airline-halts-flights-over-cash-woes/live-80147575?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "India&#039;s SpiceJet airline is experiencing financial turbulence. Parliament will begin its winter session December 21. Political heat is likely to soar following the approval of a bill to expand the legislature. Follow DW.",
+          "published": "2026-12-05T06:30:00.000Z",
+          "score": 4
+        },
+        {
+          "title": "Meta bans 1.8M accounts tied to West Africa sextortion",
+          "link": "https://www.dw.com/en/meta-bans-1-8m-accounts-tied-to-west-africa-sextortion/a-80147087?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Sextortion networks based in Nigeria and Ivory Coast targeted thousands of victims, including teenagers, across the US, Canada and countries in Europe.",
+          "published": "2026-12-04T23:22:00.000Z",
+          "score": 4
+        },
+        {
+          "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+          "link": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "Donald Trump says the pilot \"is in great shape\" and \"nobody knows exactly what happened to the plane\".",
+          "published": "2026-12-05T12:28:39.000Z",
+          "score": 2
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 449,
-    "articlesLast24h": 169,
-    "afterDedup": 156,
+    "totalArticlesScanned": 441,
+    "articlesLast24h": 159,
+    "afterDedup": 154,
     "feedsQueried": 19
   }
 }
