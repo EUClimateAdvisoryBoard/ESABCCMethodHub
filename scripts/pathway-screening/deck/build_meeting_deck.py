@@ -98,7 +98,7 @@ OUT.append(('', slide('Question 1 · pathway sets', 'Showing both sets: pros and
     '<div class="box" style="border-top-color:#d0473c"><h3 style="color:#a23a32">Cons</h3><ul>' + ''.join(f'<li>{c}</li>' for c in CONS) + '</ul></div></div>')))
 OUT.append(('', slide('Question 1 · pathway sets', 'Options', '<div class="o3">'
     f'<div><img src="{img("mini_A_ecl_only.png")}"><p>A · 85–90% only</p></div><div><img src="{img("mini_B_side_by_side.png")}"><p>B · Both, side by side</p></div>'
-    f'<div><img src="{img("mini_C_chapter_annex.png")}"><p>C · 90–95% in an annex</p></div></div>'
+    f'<div><img src="{img("mini_C_merged.png")}"><p>C · One merged 85–95% set</p></div></div>'
     + DECBAR('A · B · C'))))
 X = SCR[T('in_ecl_plus10') & ~T('in_ecl')].sort_values('cut2040')
 def nm_(r):

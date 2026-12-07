@@ -7,10 +7,10 @@ H0 = os.path.dirname(os.path.abspath(__file__)); os.chdir(H0)
 exec(compile(open('fig_industry_v2.py').read().split('def draw')[0], os.path.join(H0, 'fig_industry_v2.py'), 'exec'))
 plt.rcParams.update({'font.size': 10})
 HI = HISTS['industry']; IAI = SD['IA']['industry']; TRI = TRA['industry']
-SEL = {'ecl': lambda r: r['ecl'], 'esabcc': lambda r: r['esabcc']}
+SEL = {'ecl': lambda r: r['ecl'], 'esabcc': lambda r: r['esabcc'], 'comb': lambda r: r['ecl'] or r['esabcc']}
 def vals(key, y):
     v = [r[f'industry_{y}'] for r in ROWS if SEL[key](r) and r.get(f'industry_{y}') is not None]
-    return v + [IAI[s][(y - 2030) // 10] for s, k in IAMAP.items() if k == key and s in IAI]
+    return v + [IAI[s][(y - 2030) // 10] for s, k in IAMAP.items() if (k == key or (key == 'comb' and k in ('ecl', 'esabcc'))) and s in IAI]
 def panel(ax, keys, title=None):
     hy = [y for y in sorted(HI) if y >= 2015]; ax.plot(hy, [HI[y] for y in hy], color=INK, lw=1.6)
     ax.plot([2024, 2050], [TRI['slope'] * 2024 + TRI['intercept'], TRI['2050']], color=TRC, lw=1.0)
@@ -27,7 +27,6 @@ def panel(ax, keys, title=None):
 for name, keys in (('mini_A_ecl_only', ['ecl']), ('mini_B_side_by_side', ['ecl', 'esabcc'])):
     f, ax = plt.subplots(figsize=(3.6, 4.0)); panel(ax, keys)
     f.subplots_adjust(left=0.11, right=0.98, top=0.95, bottom=0.08); f.savefig(f'deck_v2/{name}.png', dpi=300, facecolor='white'); plt.close(f)
-f, (a1, a2) = plt.subplots(1, 2, figsize=(3.6, 4.0), gridspec_kw={'width_ratios': [1.6, 1]})
-panel(a1, ['ecl'], 'Chapter'); panel(a2, ['esabcc'], 'Annex'); a2.set_xlim(2025, 2052); a2.set_xticks([2030, 2050]); a2.set_yticklabels([])
-f.subplots_adjust(left=0.11, right=0.98, top=0.94, bottom=0.08, wspace=0.12); f.savefig('deck_v2/mini_C_chapter_annex.png', dpi=300, facecolor='white'); plt.close(f)
+f, ax = plt.subplots(figsize=(3.6, 4.0)); panel(ax, ['comb'])
+f.subplots_adjust(left=0.11, right=0.98, top=0.95, bottom=0.08); f.savefig('deck_v2/mini_C_merged.png', dpi=300, facecolor='white'); plt.close(f)
 print('ok')
