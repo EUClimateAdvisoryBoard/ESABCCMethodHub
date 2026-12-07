@@ -130,6 +130,8 @@ OUT.append(('', slide('Backup', 'Assumptions behind the industry chart', '<ul cl
     '<li><b>Projections</b>: Member States (EEA), scaled to the 2024 inventory</li>'
     '<li><b>Trend</b>: linear regression 2005–2024</li><li><b>Time steps</b>: 2030, 2040, 2050</li></ul>')))
 
+import sys; sys.path.insert(0, H); from build_meeting_backup import backup
+for x in backup(): OUT.append(('', x))
 body = ''.join(f'<section class="slide {cls}">{x}<div class="ctr">{k + 1} / {len(OUT)}</div></section>' for k, (cls, x) in enumerate(OUT))
 html = re.sub(r'<title>[^<]*</title>', '<title>Scenario basis for Chapter I</title>', head + body + tail)
 open(os.path.join(ROOT, 'Meeting_scenario_basis.html'), 'w').write(html); print('slides', len(OUT))
