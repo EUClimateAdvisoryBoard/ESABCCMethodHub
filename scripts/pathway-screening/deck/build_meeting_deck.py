@@ -43,10 +43,36 @@ GRP = [('Scenario databases', lambda s: s in ('SC', 'AR6db', 'ESABCC', 'ESABCC20
 SCR['grp'] = None
 for nm, f in GRP: SCR.loc[SCR.grp.isna() & SCR.src.astype(str).map(f), 'grp'] = nm
 r30 = T('industry_reported') & T('rule_2030'); inset = T('in_ecl') | T('in_ecl_plus10') | T('in_esabcc2040')
-rows = ''.join(f'<tr><td class="n">{nm}</td><td>{int((SCR.grp == nm).sum()):,}</td><td>{int(((SCR.grp == nm) & r30).sum()):,}</td>'
+# readable names of the sources in each group (source codes as recorded in the screening file)
+SRCN = {'SC': 'IIASA Scenario Compass', 'AR6db': 'IPCC AR6 database', 'ESABCC': "Advisory Board 2023 explorer", 'ESABCC2023db': "Advisory Board 2023 database",
+        'ESABCC2023db_downscaled': '(downscaled)', 'ENGAGE_T34': 'ENGAGE', 'CDLINKSdb': 'CD-LINKS', 'COMMITdb': 'COMMIT', 'IAMPARIS': 'IAMPARIS',
+        'deeds': 'DEEDS', 'CircEUlar': 'CircEUlar', 'navigate': 'NAVIGATE', 'IAMC_GCAM': 'IAM COMPACT (GCAM)', 'IAMCOMPACT_S15': 'IAM COMPACT S15',
+        'Schreyer': 'Schreyer 2025', 'ElecH2': 'Schreyer 2024', 'Rodrigues2026': 'Rodrigues 2026', 'Bantje2026_feedstock': 'Bantje 2026', 'Frilingou2026': 'Frilingou 2026',
+        'Luderer2022_DeepEl': 'Luderer 2022', 'EC_IA2040': 'EC 2040 impact assessment', 'EC_SWD2026_616': 'EC ETS-review IA 2026',
+        'JRC_CETO2024': 'JRC CETO 2024', 'JRC': 'JRC CETO/POLES 2025', 'Agora2023': 'Agora 2023', 'UBA2026': 'UBA 2026', 'POLIZERO': 'POLIZERO 2025',
+        'CLEVER2023': 'CLEVER 2023', 'PAC2024': 'PAC 2.0 2024', 'CompassLexecon2024': 'Compass Lexecon 2024', 'StrategicPerspectives2023': 'Strategic Perspectives 2023',
+        'ClimateSolutions_GEME3': 'Climate Solutions (GEM-E3)'}
+def _srcs(nm):
+    out = []
+    for c in sorted(SCR.src[SCR.grp == nm].astype(str).unique(), key=lambda c: -int((SCR.src == c).sum())):
+        t = SRCN.get(c)
+        if t is None:
+            if c.startswith(('NGFS', 'ngfs')): t = 'NGFS phases 3–5'
+            elif c.startswith('Merfort'): t = 'Merfort 2023–2026'
+            elif c.startswith('Strefler'): t = 'Strefler 2021–2024'
+            elif c.startswith('JRC_GECO'): t = 'JRC GECO 2018–2024'
+            elif c.startswith('EC_REF'): t = 'EC Reference 2016, 2020'
+            elif c.startswith('TYNDP'): t = 'TYNDP 2022, 2024'
+            elif c.lower().startswith('ecemf'): t = 'ECEMF'
+            elif c.startswith('navigate'): t = 'NAVIGATE'
+            else: t = c
+        if t not in out and t != '(downscaled)': out.append(t)
+    return ', '.join(out)
+rows = ''.join(f'<tr><td class="n">{nm}<div style="font-size:15px;font-weight:400;color:#5b5b5b;line-height:1.3;margin-top:3px">{_srcs(nm)}</div></td>'
+               f'<td>{int((SCR.grp == nm).sum()):,}</td><td>{int(((SCR.grp == nm) & r30).sum()):,}</td>'
                f'<td>{int(((SCR.grp == nm) & inset).sum())}</td></tr>' for nm, _ in GRP)
 rows += f'<tr style="background:#eef3f4"><td class="n">Total ({SCR.src.nunique()} sources)</td><td class="n">{len(SCR):,}</td><td class="n">{int(r30.sum()):,}</td><td class="n">{int(inset.sum())}</td></tr>'
-OUT.append(('', slide('Pathway sets', 'Sources of the scenarios', '<table class="bt"><tr><th>Source group</th><th>Pathways</th>'
+OUT.append(('', slide('Pathway sets', 'Sources of the scenarios', '<table class="bt" style="font-size:24px;margin-top:14px"><tr><th style="width:58%">Source group and sources screened</th><th>Pathways</th>'
     '<th>With industry data and 2030 cut ≥ 55%</th><th>In a set</th></tr>' + rows + '</table>', 'screen-result-2026-11-24.csv. AI-compiled — pending Secretariat verification.')))
 
 # screening steps
