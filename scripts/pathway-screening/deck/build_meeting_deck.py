@@ -112,11 +112,11 @@ OUT.append(('', slide('Question 2 · tolerance', 'Widening the 85–90% set with
 OUT.append(('', slide('Question 3 · model diversity', 'Model families in each set', f'<img class="big" style="width:92%" src="{img("meet_families.png")}">',
     'REMIND includes versions 3.2, 2.1 and REMIND-EU from different teams; the runs share one model structure. Agora: power, gas and hydrogen optimised with Artelys Crystal Super Grid, demand from TEP Energy (buildings) and Wuppertal Institute (industry).')))
 OUT.append(('', slide('Question 3 · model diversity', 'Options', f'<img class="big" style="max-height:600px" src="{img("meet_div_options.png")}">'
-    '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:10px;font-size:21px;line-height:1.3;color:#2c2d2d">'
+    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px;font-size:22px;line-height:1.3;color:#2c2d2d">'
     '<div>Colour or mark each pathway by its model</div><div>Add the 8 pathways of the 10% tolerance set</div>'
-    '<div>Report one value per model instead of all runs</div><div>Show results with and without the 2023 advice runs</div>'
-    '<div>Compare with industry studies outside the set</div></div>' + DECBAR('1 · 2 · 3 · 4 · 5 (can be combined)'),
-    'Industry 2040, harmonised; REMIND-EU gross. Options 1–4 use the pathway values; option 5 is schematic.')))
+    '<div>Report one value per model instead of all runs</div>'
+    '<div>Compare with industry studies outside the set</div></div>' + DECBAR('1 · 2 · 3 · 4 (can be combined)'),
+    'Industry 2040, harmonised; REMIND-EU gross. Options 1–3 use the pathway values; option 4 is schematic.')))
 
 # Q3
 OUT.append(('', slide('Question 4 · outputs', 'Pathways reporting each output', f'<img class="big" style="width:92%" src="{img("meet_outputs.png")}">',

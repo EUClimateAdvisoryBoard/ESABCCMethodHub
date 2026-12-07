@@ -23,7 +23,7 @@ def frame(ax, title):
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
     ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True)
 def jit(n, w=0.18): return np.linspace(-w, w, n) if n > 1 else np.zeros(1)
-f, axs = plt.subplots(1, 5, figsize=(17, 5.2), sharey=True)
+f, axs = plt.subplots(1, 4, figsize=(17, 5.2), sharey=True)
 # 1 label by family
 ax = axs[0]; fams = [k for k in FC if any(m[1] == k for m in MAIN)]
 for x, k in enumerate(fams):
@@ -41,17 +41,12 @@ for x, k in enumerate(fams):
     ax.scatter([x] * len(vv), vv, s=26, color=FC[k], alpha=0.25, zorder=2); ax.scatter(x, np.median(vv), s=170, marker='D', color=FC[k], edgecolor='white', zorder=3)
 ax.set_xticks(range(len(fams))); ax.set_xticklabels(fams, rotation=35, ha='right'); frame(ax, '3 · Balance')
 ax.text(0.02, 0.98, '◆ one value per model', transform=ax.transAxes, va='top', fontsize=11, color='#3b3b3b')
-# 4 test without the REMIND 3.2 runs of the 2023 advice
-ax = axs[3]; allv = [m[3] for m in MAIN]; wo = [m[3] for m in MAIN if m[2] != 'ESABCC']
-for x, (vv, lab) in enumerate(((allv, f'all\n({len(allv)})'), (wo, f'without 2023\nadvice runs ({len(wo)})'))):
-    ax.plot([x, x], [min(vv), max(vv)], color='#608c95', lw=10, solid_capstyle='butt', alpha=0.45); ax.scatter(x, np.median(vv), s=120, color='#2c2d2d', zorder=3)
-ax.set_xticks([0, 1]); ax.set_xticklabels([f'all ({len(allv)})', f'without 2023\nadvice runs ({len(wo)})']); ax.set_xlim(-0.6, 1.6); frame(ax, '4 · Test')
-ax.text(0.02, 0.98, 'bar: range · dot: median', transform=ax.transAxes, va='top', fontsize=11, color='#3b3b3b')
+allv = [m[3] for m in MAIN]
 # 5 cross-check (schematic)
-ax = axs[4]; ax.plot([0, 0], [min(allv), max(allv)], color='#608c95', lw=10, solid_capstyle='butt', alpha=0.45)
+ax = axs[3]; ax.plot([0, 0], [min(allv), max(allv)], color='#608c95', lw=10, solid_capstyle='butt', alpha=0.45)
 ax.scatter([0.8], [np.median(allv) * 1.25], s=160, marker='D', facecolor='white', edgecolor='#f26119', lw=2, zorder=3)
 ax.text(0.95, np.median(allv) * 1.25, 'industry study\noutside the set\n(schematic)', va='center', fontsize=11, color='#f26119')
-ax.set_xticks([0]); ax.set_xticklabels(['main sets']); ax.set_xlim(-0.6, 2.2); frame(ax, '5 · Cross-check')
+ax.set_xticks([0]); ax.set_xticklabels(['main sets']); ax.set_xlim(-0.6, 2.2); frame(ax, '4 · Cross-check')
 f.subplots_adjust(left=0.05, right=0.99, top=0.9, bottom=0.2, wspace=0.18)
 f.savefig('deck_v2/meet_div_options.png', dpi=300, facecolor='white'); plt.close(f)
-print('ok', len(MAIN), len(ADD), len(wo))
+print('ok', len(MAIN), len(ADD))
