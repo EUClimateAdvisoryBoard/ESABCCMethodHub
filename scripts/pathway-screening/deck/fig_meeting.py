@@ -11,15 +11,15 @@ fam = lambda m: ('REMIND' if str(m).startswith('REMIND') else 'POTEnCIA' if str(
                  else 'TIMES' if 'TIMES' in str(m) else 'Agora' if str(m).startswith('Agora') else str(m))
 S['fam'] = S.model.map(fam)
 FAMS = [('REMIND', '#2f8ca3'), ('POTEnCIA', '#e7b33a'), ('PRIMES', '#d0473c'), ('TIMES', '#8a5fa0'), ('Agora', '#5a9a3a')]
-SETS = [('85–90% set', T('in_ecl')), ('10% tolerance set', T('in_ecl_plus10')), ('90–95% set', T('in_esabcc2040'))]
+SETS = [('85–90% set', T('in_ecl')), ('90–95% set', T('in_esabcc2040')), ('Variant:\n10% tolerance', T('in_ecl_plus10'))]
 f, ax = plt.subplots(figsize=(10, 3.6))
 for k, (nm, m) in enumerate(SETS):
     c = S[m[S.index]].fam.value_counts(); left = 0
     for fn, col in FAMS:
         v = int(c.get(fn, 0))
-        if v: ax.barh(k, v, left=left, color=col, height=0.62); ax.text(left + v / 2, k, str(v), ha='center', va='center', color='white', fontweight='bold'); left += v
+        if v: ax.barh(k, v, left=left, color=col, height=0.62, alpha=0.45 if k == 2 else 1); ax.text(left + v / 2, k, str(v), ha='center', va='center', color='white', fontweight='bold'); left += v
     ax.text(left + 0.2, k, f'{round(100 * c.get("REMIND", 0) / left)}% REMIND', va='center', fontsize=12, color='#3b3b3b')
-ax.set_yticks(range(3)); ax.set_yticklabels([s[0] for s in SETS]); ax.invert_yaxis(); ax.set_xlabel('Pathways'); ax.set_xlim(0, 17.5)
+ax.set_yticks(range(3)); ax.set_yticklabels([s[0] for s in SETS]); ax.get_yticklabels()[2].set_color('#8a8a8a'); ax.axhline(1.55, color='#cccccc', lw=1, ls=(0, (3, 3))); ax.invert_yaxis(); ax.set_xlabel('Pathways'); ax.set_xlim(0, 17.5)
 for s in ('top', 'right'): ax.spines[s].set_visible(False)
 ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for _, c in FAMS], labels=[n for n, _ in FAMS], ncol=5, frameon=False, loc='lower center',
           bbox_to_anchor=(0.45, -0.48), fontsize=12)

@@ -52,12 +52,12 @@ def funnel(w, n, f, r):
     for c in (w, n, f, r): m = m & T(c); a.append(int(m.sum()))
     return a
 fe, fr, fa = funnel('window_85_90', 'net_ecl', 'filters_ok', 'risk_ok'), funnel('window_85_90', 'net_ecl_plus10', 'filters_plus10_ok', 'risk_plus10_ok'), funnel('window_90_95', 'net_esabcc2040', 'filters_ok', 'risk_ok')
-STEPS = [('Industry data, 2030 cut ≥ 55%', *[x[0] for x in (fe, fr, fa)]), ('2040 cut: 85–90% · 85–90% · 90–95%', *[x[1] for x in (fe, fr, fa)]),
-         ('Net GHG 2050: ≤ 0 · ≤ 50 Mt · ≤ 0', *[x[2] for x in (fe, fr, fa)]), ('Feasibility filters (tolerance set +10%)', *[x[3] for x in (fe, fr, fa)]),
-         ('Risk levels (tolerance set +10%)', *[x[4] for x in (fe, fr, fa)]), ('One core run per study (90–95% set only)', '', '', int(T('in_esabcc2040').sum()))]
-rows = ''.join(f'<tr><td>{a}</td><td class="n">{b}</td><td class="n">{c}</td><td class="n">{d}</td></tr>' for a, b, c, d in STEPS)
+STEPS = [('Industry data, 2030 cut ≥ 55%', *[x[0] for x in (fe, fa, fr)]), ('2040 cut: 85–90% · 90–95% · (85–90%)', *[x[1] for x in (fe, fa, fr)]),
+         ('Net GHG 2050: ≤ 0 · ≤ 0 · (≤ 50 Mt)', *[x[2] for x in (fe, fa, fr)]), ('Feasibility filters (variant: +10%)', *[x[3] for x in (fe, fa, fr)]),
+         ('Risk levels (variant: +10%)', *[x[4] for x in (fe, fa, fr)]), ('One core run per study (90–95% set only)', '', int(T('in_esabcc2040').sum()), '')]
+rows = ''.join(f'<tr><td>{a}</td><td class="n">{b}</td><td class="n">{c}</td><td style="color:#8a8a8a">{d}</td></tr>' for a, b, c, d in STEPS)
 OUT.append(('', slide('Pathway sets', 'Screening steps and pathways remaining', '<table class="bt"><tr><th style="width:52%">Step</th>'
-    '<th style="background:#2f8ca3">85–90%</th><th style="background:#d0473c">10% tolerance</th><th style="background:#5a9a3a">90–95%</th></tr>' + rows + '</table>',
+    '<th style="background:#2f8ca3">85–90%</th><th style="background:#5a9a3a">90–95%</th><th style="background:#e9b7b2;color:#5b2a26">Variant: 10% tolerance</th></tr>' + rows + '</table>',
     "Filters and risk levels from the Advisory Board's 2023 advice (Tables 5–6).")))
 
 # Q1
