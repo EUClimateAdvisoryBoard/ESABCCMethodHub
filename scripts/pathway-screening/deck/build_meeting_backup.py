@@ -53,6 +53,43 @@ def ind(i, y):
     if i in IAID: return IA[IAID[i]][(y - 2030) // 10]
     return ROWS.get(i, {}).get(f'industry_{y}')
 
+import base64, io
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, numpy as np
+exec(open(os.path.join(H, 'segoe.py')).read()); plt.rcParams.update({'font.family': ['Selawik', 'DejaVu Sans'], 'font.size': 11})
+def png(f):
+    b = io.BytesIO(); f.savefig(b, format='png', dpi=200, facecolor='white'); plt.close(f)
+    return f'<img style="width:100%;max-height:470px;object-fit:contain;display:block;margin-top:10px" src="data:image/png;base64,{base64.b64encode(b.getvalue()).decode()}">'
+def short(r): return f"{r.mod.replace('REMIND-EU', 'R-EU').replace('PRIMES-GAINS-GLOBIOM', 'PRIMES')} · {str(r.scen).replace('_withICEPhOP', '').replace('07_NZ_', '').replace(' (Central Scenario)', '')[:22]}"
+def ch_screen(X, col):
+    f, axs = plt.subplots(1, 3, figsize=(16, 4.3))
+    for ax, (c, lab, lim) in zip(axs, (('net2050', 'Net GHG 2050, Mt', 0), ('capture', 'CO₂ capture 2050, Mt', 425), ('bioenergy', 'Bioenergy 2050, EJ', 9))):
+        ax.scatter(X.cut2040, X[c], s=60, color=col, edgecolor='white', zorder=3)
+        ax.axhline(lim, color='#f26119', lw=1.2, ls=(0, (4, 2))); ax.set_xlabel('2040 cut, %'); ax.set_title(lab + ('  (orange: rule)' if c == 'net2050' else '  (orange: risk level)'), fontsize=12, loc='left')
+        for sp in ('top', 'right'): ax.spines[sp].set_visible(False)
+        ax.grid(color='#ececec'); ax.set_axisbelow(True)
+    f.tight_layout(); return png(f)
+SECC = [('supply', 'Energy supply', '#8a959c'), ('industry', 'Industry', '#2f8ca3'), ('mobility', 'Transport', '#e7b33a'), ('buildings', 'Buildings', '#b98cc0'),
+        ('agri', 'Agriculture', '#a0785a'), ('eco', 'LULUCF', '#5a9a3a')]
+def ch_sector(X, y):
+    rows = [(short(r), ROWS.get(int(r.ID), {})) for r in X.itertuples()]
+    rows = [(n, d) for n, d in rows if d and d.get(f'agri_{y}') is not None]
+    if not rows: return ''
+    f, ax = plt.subplots(figsize=(16, 4.3)); x = np.arange(len(rows)); pos = np.zeros(len(rows)); neg = np.zeros(len(rows))
+    for k, lab, c in SECC:
+        v = np.array([d.get(f'{k}_{y}') or 0 for _, d in rows]); b = np.where(v >= 0, pos, neg)
+        ax.bar(x, v, bottom=b, color=c, width=0.6, label=lab); pos += np.where(v >= 0, v, 0); neg += np.where(v < 0, v, 0)
+    ax.scatter(x, [d.get(f'total_{y}') for _, d in rows], color='#2c2d2d', s=50, zorder=4, label='EU net GHG')
+    ax.axhline(0, color='#2c2d2d', lw=0.7); ax.set_xticks(x); ax.set_xticklabels([n for n, _ in rows], fontsize=10); ax.set_ylabel('Mt CO₂e')
+    for sp in ('top', 'right'): ax.spines[sp].set_visible(False)
+    ax.legend(ncol=7, frameon=False, fontsize=10, loc='upper center', bbox_to_anchor=(0.5, 1.12)); f.tight_layout(); return png(f)
+def ch_ind(X, col):
+    f, ax = plt.subplots(figsize=(16, 4.3)); x = np.arange(len(X))
+    for k, (y, a_) in enumerate(((2030, 0.35), (2040, 0.65), (2050, 1.0))):
+        ax.bar(x + (k - 1) * 0.26, [ind(int(r.ID), y) or 0 for r in X.itertuples()], width=0.26, color=col, alpha=a_, label=str(y))
+    ax.set_xticks(x); ax.set_xticklabels([short(r) for r in X.itertuples()], fontsize=10); ax.set_ylabel('Industry, Mt CO₂e')
+    for sp in ('top', 'right'): ax.spines[sp].set_visible(False)
+    ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True); ax.legend(frameon=False, ncol=3); f.tight_layout(); return png(f)
+
 def backup():
     OUT = []
     for nm, m, col in SETS:
@@ -66,7 +103,7 @@ def backup():
                  fmt(r.h2_2030, 2), fmt(r.fe_decline) + ('%' if r.fe_decline == r.fe_decline else '')) for r in X.itertuples()]
         OUT.append(slide(f'Backup · {nm}', f'{nm}: screening values', ['Pathway', 'Cut 2030', 'Cut 2040', 'Net GHG 2050, Mt', 'CO₂ capture 2050, Mt',
                          'Bioenergy 2050, EJ', 'Land sink 2050, Mt', 'H₂ 2030, EJ', 'Final-energy decline 2020–30'], rows, col, fs=15, widths=['27%'] + [''] * 8,
-                         note='Cuts against 1990 (net GHG incl. LULUCF, harmonised to the 2015 inventory). Values as used in the screening (screen-result-2026-11-24.csv).'))
+                         note='Cuts against 1990 (net GHG incl. LULUCF, harmonised to the 2015 inventory). Values as used in the screening (screen-result-2026-11-24.csv).') + ch_screen(X, col))
         # 3 sector emissions 2040 and 2050
         for y in (2040, 2050):
             rows = []
@@ -78,7 +115,7 @@ def backup():
             OUT.append(slide(f'Backup · {nm}', f'{nm}: emissions by sector in {y}', ['Pathway', 'Energy supply', 'Industry', 'Transport', 'Buildings', 'Agriculture',
                              'LULUCF', 'EU net GHG'], rows, col, fs=17, widths=['30%'] + [''] * 7,
                              note='Mt CO₂e, harmonised to the inventory per sector (base year 2020; Agora 2018); industry with REMIND-EU on a gross basis. '
-                                  'Energy supply, transport and buildings CO₂; agriculture CH₄ and N₂O; LULUCF CO₂. EC impact assessment: industry only. –: sector not extracted for this pathway.'))
+                                  'Energy supply, transport and buildings CO₂; agriculture CH₄ and N₂O; LULUCF CO₂. EC impact assessment: industry only. –: sector not extracted for this pathway.') + ch_sector(X, y))
         # 4 industry detail
         rows = []
         for r in X.itertuples():
@@ -90,7 +127,7 @@ def backup():
         OUT.append(slide(f'Backup · {nm}', f'{nm}: industry', ['Pathway', 'Industry 2030, Mt', '2040', '2050', 'Energy CO₂ 2050 (as reported)', 'Process CO₂ 2050 (as reported)',
                          'Final energy 2050, EJ', 'Electricity share 2050', 'H₂ 2050, EJ'], rows, col, fs=15, widths=['27%'] + [''] * 8,
                          note='Industry 2030–2050: as in the chart (harmonised; REMIND-EU gross). Other columns as reported (ind_detail.json); '
-                              'REMIND final energy includes feedstocks, POTEnCIA excludes non-energy use.'))
+                              'REMIND final energy includes feedstocks, POTEnCIA excludes non-energy use.') + ch_ind(X, col))
     # studies in the sets
     srcs = sorted(set(S.src), key=lambda s: STUDY.get(s, ('', '', '9999'))[2])
     rows = []
