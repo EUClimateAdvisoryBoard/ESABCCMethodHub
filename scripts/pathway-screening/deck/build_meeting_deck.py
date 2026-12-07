@@ -60,8 +60,21 @@ _RSK = [('EU CO₂ capture 2050', f"≤ {_g('Risk level: EU CO2 capture 2050'):.
         ('EU land sink 2050', f"≤ {_g('Risk level: EU land sink 2050'):.0f} Mt")]
 _box = lambda t, items, c: (f'<div style="background:#f6f8f9;border-top:6px solid {c};padding:12px 20px"><div style="font-size:24px;font-weight:800;color:#2c2d2d;margin-bottom:6px">{t}</div>'
     + ''.join(f'<div style="display:flex;justify-content:space-between;font-size:21px;line-height:1.5;color:#2c2d2d"><span>{a}</span><b>{b}</b></div>' for a, b in items) + '</div>')
-LIMBOX = ('<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px">' + _box('Feasibility filters', _FIL, '#608c95')
-          + _box('Risk levels', _RSK, '#f26119') + '</div>')
+_SRC = {'ESABCC': 'Advisory Board 2023', 'Schreyer': 'Schreyer et al. 2025', 'ElecH2': 'Schreyer et al. 2024', 'Rodrigues2026': 'Rodrigues et al. 2026',
+        'Agora2023': 'Agora Energiewende 2023', 'JRC_CETO2024': 'JRC CETO 2024', 'JRC': 'JRC CETO 2025', 'ecemf': 'ECEMF 2023', 'POLIZERO': 'Panos et al. 2025',
+        'EC_IA2040': 'EC impact assessment 2024'}
+def _runs(m):
+    X = SCR[m].sort_values('cut2040')
+    return ''.join(f'<div style="line-height:1.32"><b>{str(r.model).split(" (")[0].replace("PRIMES-GAINS-GLOBIOM", "PRIMES")}</b> · '
+                   f'{str(r.scenario).replace(" [Pre-Release 2023-11-14]", "").replace("Clean Energy Technology Observatory 2025 Scenario", "CETO 2025").replace(" (Central Scenario)", "")}'
+                   f' <span style="color:#6b6b6b">({_SRC.get(r.src, r.src)})</span></div>' for r in X.itertuples())
+_rbox = lambda t, m, c: (f'<div style="border-top:5px solid {c};background:#f6f8f9;padding:8px 12px;font-size:13px;color:#2c2d2d">'
+                         f'<div style="font-size:15px;font-weight:800;margin-bottom:4px">{t}</div>{_runs(m)}</div>')
+_lim = lambda t, items: f'<b>{t}:</b> ' + ' · '.join(f'{a} {b}' for a, b in items)
+LIMBOX = ('<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:12px">'
+          + _rbox('85–90% set (6)', T('in_ecl'), '#2f8ca3') + _rbox('90–95% set (9)', T('in_esabcc2040'), '#5a9a3a')
+          + _rbox('Added by the 10% tolerance (8)', T('in_ecl_plus10') & ~T('in_ecl'), '#e9b7b2') + '</div>'
+          + f'<div style="font-size:14px;color:#3b3b3b;margin-top:10px;line-height:1.4">{_lim("Feasibility filters", _FIL)}<br>{_lim("Risk levels", _RSK)}</div>')
 def funnel(w, n, f, r):
     m = r30.copy(); a = [int(m.sum())]
     for c in (w, n, f, r): m = m & T(c); a.append(int(m.sum()))
@@ -69,9 +82,9 @@ def funnel(w, n, f, r):
 fe, fr, fa = funnel('window_85_90', 'net_ecl', 'filters_ok', 'risk_ok'), funnel('window_85_90', 'net_ecl_plus10', 'filters_plus10_ok', 'risk_plus10_ok'), funnel('window_90_95', 'net_esabcc2040', 'filters_ok', 'risk_ok')
 STEPS = [('Industry data, 2030 cut ≥ 55%', *[x[0] for x in (fe, fa, fr)]), ('2040 cut: 85–90% · 90–95% · (85–90%)', *[x[1] for x in (fe, fa, fr)]),
          ('Net GHG 2050: ≤ 0 · ≤ 0 · (≤ 50 Mt)', *[x[2] for x in (fe, fa, fr)]), ('Feasibility filters (variant: +10%)', *[x[3] for x in (fe, fa, fr)]),
-         ('Risk levels (variant: +10%)', *[x[4] for x in (fe, fa, fr)]), ('One core run per study (90–95% set only)', '', int(T('in_esabcc2040').sum()), '')]
+         ('Risk levels (variant: +10%)', *[x[4] for x in (fe, fa, fr)]), ('Drop sensitivity variants of the same study (90–95% set only)', '', int(T('in_esabcc2040').sum()), '')]
 rows = ''.join(f'<tr><td>{a}</td><td class="n">{b}</td><td class="n">{c}</td><td style="color:#8a8a8a">{d}</td></tr>' for a, b, c, d in STEPS)
-OUT.append(('', slide('Pathway sets', 'Screening steps and pathways remaining', '<table class="bt"><tr><th style="width:52%">Step</th>'
+OUT.append(('', slide('Pathway sets', 'Screening steps and pathways remaining', '<table class="bt" style="font-size:21px;margin-top:10px"><tr><th style="width:52%">Step</th>'
     '<th style="background:#2f8ca3">85–90%</th><th style="background:#5a9a3a">90–95%</th><th style="background:#e9b7b2;color:#5b2a26">Variant: 10% tolerance</th></tr>' + rows + '</table>' + LIMBOX,
     "Filters and risk levels from the Advisory Board's 2023 advice (Tables 5–6).")))
 
