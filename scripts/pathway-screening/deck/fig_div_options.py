@@ -23,19 +23,22 @@ def frame(ax, title):
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
     ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True)
 def jit(n, w=0.18): return np.linspace(-w, w, n) if n > 1 else np.zeros(1)
-f, axs = plt.subplots(1, 4, figsize=(17, 5.2), sharey=True)
+f, axs = plt.subplots(1, 5, figsize=(17, 5.2), sharey=True)
+# 0 accept as is: all pathways, one colour, no model labels
+ax = axs[0]; v0 = [m[3] for m in MAIN]; ax.scatter(jit(len(v0), 0.25), v0, s=40, color='#608c95', edgecolor='white', lw=0.5, zorder=3)
+ax.set_xticks([0]); ax.set_xticklabels(['main sets']); ax.set_xlim(-0.8, 0.8); frame(ax, '0 · Accept as is'); ax.set_ylabel('Industry 2040, Mt CO₂e')
 # 1 label by family
-ax = axs[0]; fams = [k for k in FC if any(m[1] == k for m in MAIN)]
+ax = axs[1]; fams = [k for k in FC if any(m[1] == k for m in MAIN)]
 for x, k in enumerate(fams):
     v = [m[3] for m in MAIN if m[1] == k]; ax.scatter(x + jit(len(v)), v, s=46, color=FC[k], edgecolor='white', lw=0.5, zorder=3)
-ax.set_xticks(range(len(fams))); ax.set_xticklabels(fams, rotation=35, ha='right'); frame(ax, '1 · Label by model'); ax.set_ylabel('Industry 2040, Mt CO₂e')
+ax.set_xticks(range(len(fams))); ax.set_xticklabels(fams, rotation=35, ha='right'); frame(ax, '1 · Label by model')
 # 2 widen with the tolerance set
-ax = axs[1]; v = [m[3] for m in MAIN]; a = [m[2] for m in ADD]
+ax = axs[2]; v = [m[3] for m in MAIN]; a = [m[2] for m in ADD]
 ax.scatter(np.zeros(len(v)) + jit(len(v)), v, s=40, color='#608c95', edgecolor='white', lw=0.5, zorder=3)
 ax.scatter(np.ones(len(a)) + jit(len(a)), a, s=40, color=[FC[m[1]] for m in ADD], edgecolor='white', lw=0.5, zorder=3)
 ax.set_xticks([0, 1]); ax.set_xticklabels(['main sets', '+ added by\n10% tolerance']); ax.set_xlim(-0.6, 1.6); frame(ax, '2 · Widen')
 # 3 balance: one value (median) per family
-ax = axs[2]
+ax = axs[3]
 for x, k in enumerate(fams):
     vv = [m[3] for m in MAIN if m[1] == k]
     ax.scatter([x] * len(vv), vv, s=26, color=FC[k], alpha=0.25, zorder=2); ax.scatter(x, np.median(vv), s=170, marker='D', color=FC[k], edgecolor='white', zorder=3)
@@ -43,7 +46,7 @@ ax.set_xticks(range(len(fams))); ax.set_xticklabels(fams, rotation=35, ha='right
 ax.text(0.02, 0.98, '◆ one value per model', transform=ax.transAxes, va='top', fontsize=11, color='#3b3b3b')
 allv = [m[3] for m in MAIN]
 # 5 cross-check (schematic)
-ax = axs[3]; ax.plot([0, 0], [min(allv), max(allv)], color='#608c95', lw=10, solid_capstyle='butt', alpha=0.45)
+ax = axs[4]; ax.plot([0, 0], [min(allv), max(allv)], color='#608c95', lw=10, solid_capstyle='butt', alpha=0.45)
 ax.scatter([0.8], [np.median(allv) * 1.25], s=160, marker='D', facecolor='white', edgecolor='#f26119', lw=2, zorder=3)
 ax.text(0.95, np.median(allv) * 1.25, 'industry study\noutside the set\n(schematic)', va='center', fontsize=11, color='#f26119')
 ax.set_xticks([0]); ax.set_xticklabels(['main sets']); ax.set_xlim(-0.6, 2.2); frame(ax, '4 · Cross-check')
