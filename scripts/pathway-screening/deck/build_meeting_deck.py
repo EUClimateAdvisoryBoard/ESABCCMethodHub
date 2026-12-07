@@ -121,13 +121,13 @@ OUT.append(('', slide('Question 3 · model diversity', 'Options', f'<img class="
 # Q3
 OUT.append(('', slide('Question 4 · outputs', 'Pathways reporting each output', f'<img class="big" style="width:92%" src="{img("meet_outputs.png")}">',
     'Of the 23 pathways in the three sets. Definitions differ between models (e.g. REMIND final energy includes feedstocks).')))
-OUT.append(('', slide('Question 4 · outputs · example', 'Chemicals emissions in REMIND-EU (Schreyer et al. 2025)',
-    f'<img class="big" style="max-height:830px" src="{img("chem_emissions.png")}">', 'Scenario 07_NZ_CCS180_highImp, as reported (Zenodo 10.5281/zenodo.17132530). '
-    'Inventory: Eurostat env_air_gge, CRF 1.A.2.c + 2.B.')))
-OUT.append(('', slide('Question 4 · outputs · example', 'Chemicals in REMIND-EU: technology pathway and investment', '<div class="g2e">'
-    f'<img class="big" src="{img("chem_energy.png")}"><img class="big" src="{img("chem_invest.png")}"></div>',
-    'Left: final energy in chemicals incl. feedstocks, by carrier. Right: investment in the supply technologies the pathway relies on, economy-wide '
-    '(REMIND reports no investment by the chemicals sector). Schreyer et al. 2025, 07_NZ_CCS180_highImp, as reported.')))
+OUT.append(('', slide('Question 4 · outputs · example', 'Chemicals in REMIND-EU (Schreyer et al. 2025)',
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px">'
+    + ''.join(f'<div><p style="font-size:24px;font-weight:800;color:#2c2d2d;margin-bottom:6px">{t}</p><img style="width:100%" src="{img(f_)}"></div>'
+              for t, f_ in (('Emissions by carbon origin', 'chem_emissions.png'), ('Final energy incl. feedstocks', 'chem_energy.png'),
+                            ('Investment in supply technologies', 'chem_invest.png'))) + '</div>',
+    'Scenario 07_NZ_CCS180_highImp, as reported (Zenodo 10.5281/zenodo.17132530). Inventory 2020: Eurostat env_air_gge, CRF 1.A.2.c + 2.B. '
+    'Investment is economy-wide; REMIND reports no investment by the chemicals sector.')))
 
 OUT.append(('div', '<h1>AOB</h1>'))
 OUT.append(('div', '<h1>Backup</h1>'))
