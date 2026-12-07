@@ -52,18 +52,60 @@ OUT.append(('', slide('Aim of the meeting', 'Agree on a defensible scenario basi
     'and whether to widen the first with a 10% tolerance on the limits.</p></div>'
     '<div><h3>2 · Model diversity</h3><p>Most pathways come from one model family (REMIND). How do we show this and limit its effect on the findings?</p></div>'
     '<div><h3>3 · Which outputs?</h3><p>Which industry results the chapter presents, given that the models report very different levels of detail.</p></div></div>'
-    '<p class="ln">For each question: the evidence, the options and their trade-offs. A decision summary closes the deck; background slides follow.</p>')))
-# 3 where we stand
-fun = lambda w, n, f, r: [int((T('industry_reported') & T('rule_2030')).sum())] + [int((T('industry_reported') & T('rule_2030') & T(w) & T(n) & T(f) & T(r)).sum())]
-rows = ''.join(f'<tr><td class="n">{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>' for a, b, c, d, e in [
-    ('85–90% set (ECL-compatible)', '85–90%', '≤ 0 Mt', 'all, as set', f'{int(T("in_ecl").sum())}'),
-    ('10% tolerance set', '85–90%', '≤ 50 Mt', 'bioenergy and CO₂ capture +10%', f'{int(T("in_ecl_plus10").sum())} (incl. the 6)'),
-    ('90–95% set (Advisory Board 2040)', '90–95%', '≤ 0 Mt', 'all, as set', f'{int(T("in_esabcc2040").sum())} (main runs)')])
-OUT.append(('', slide('Where we stand', f'From {len(SCR):,} pathways to three sets',
-    f'<p class="ln">{len(SCR):,} pathways in the database · {int(T("industry_reported").sum()):,} report EU industry emissions · '
-    f'{int((T("industry_reported") & T("rule_2030")).sum())} cut at least 55% by 2030. All sets: Advisory Board feasibility filters and risk levels (2023).</p>'
-    '<table class="mt"><tr><th>Set</th><th>2040 cut</th><th>EU net GHG 2050</th><th>Limits</th><th>Pathways</th></tr>' + rows + '</table>',
-    'screen-result-2026-11-24.csv (screen_three_sets.py). AI-compiled — pending Secretariat verification.')))
+    '<p class="ln">First, how we got the pathway sets. Then, for each question: the evidence, the options and their trade-offs. A decision summary closes the deck; background slides follow.</p>')))
+# 3 where the scenarios come from (source groups computed from the screening file)
+GRP = [('Scenario databases', 'IIASA Scenario Compass, IPCC AR6, the Board\'s 2023 database, NGFS, ENGAGE, CD-LINKS, COMMIT, IAMPARIS',
+        lambda s: s in ('SC', 'AR6db', 'ESABCC', 'ESABCC2023db', 'ESABCC2023db_downscaled', 'ENGAGE_T34', 'CDLINKSdb', 'COMMITdb', 'IAMPARIS') or s.lower().startswith('ngfs')),
+       ('EU research projects', 'ECEMF, DEEDS, CircEUlar, NAVIGATE, IAM COMPACT',
+        lambda s: s.lower().startswith(('ecemf', 'deeds', 'circeular', 'navigate', 'iamc', 'iamcompact'))),
+       ('Peer-reviewed studies (data deposits)', 'Schreyer 2024 and 2025, Merfort, Strefler, Luderer, Rodrigues, Bantje, Frilingou',
+        lambda s: s.startswith(('Schreyer', 'ElecH2', 'Merfort', 'Strefler', 'Luderer', 'Rodrigues', 'Bantje', 'Frilingou'))),
+       ('EU institutions', 'EC 2040 impact assessment and reference scenarios, JRC (GECO, CETO, POTEnCIA), TYNDP',
+        lambda s: s.startswith(('EC_', 'JRC', 'TYNDP'))),
+       ('Other studies and NGOs', 'Agora, UBA (Öko-Institut, Fraunhofer ISI), POLIZERO, CLEVER, PAC, and others', lambda s: True)]
+SCR['grp'] = None
+for nm, _, f in GRP:
+    m = SCR.grp.isna() & SCR.src.astype(str).map(f); SCR.loc[m, 'grp'] = nm
+r30 = T('industry_reported') & T('rule_2030'); inset = T('in_ecl') | T('in_ecl_plus10') | T('in_esabcc2040')
+rows = ''
+for nm, ex, _ in GRP:
+    m = SCR.grp == nm
+    rows += (f'<tr><td class="n">{nm}</td><td>{ex}</td><td>{SCR.src[m].nunique()}</td><td>{int(m.sum()):,}</td><td>{int((m & T("industry_reported")).sum()):,}</td>'
+             f'<td>{int((m & r30).sum()):,}</td><td>{int((m & inset).sum())}</td></tr>')
+rows += (f'<tr><td class="n">Total</td><td></td><td>{SCR.src.nunique()}</td><td>{len(SCR):,}</td><td>{int(T("industry_reported").sum()):,}</td>'
+         f'<td>{int(r30.sum()):,}</td><td>{int(inset.sum())}</td></tr>')
+OUT.append(('', slide('How we got the sets · 1', 'Where the scenarios come from',
+    '<p class="ln">We collected EU pathways from scenario databases, research projects, peer-reviewed data deposits, EU institutions and other studies. '
+    'Only pathways that report EU industry emissions can be screened.</p>'
+    '<table class="mt"><tr><th style="width:20%">Group</th><th>Main sources</th><th>Sources</th><th>Pathways</th><th>with EU industry data</th>'
+    '<th>and a 2030 cut ≥ 55%</th><th>in a set</th></tr>' + rows + '</table>',
+    'Counts from screen-result-2026-11-24.csv (one row per pathway, after duplicates were removed). Source names as recorded in the screening. '
+    'AI-compiled — pending Secretariat verification.')))
+
+# 4 the filter requirements and the funnel
+def funnel(w, n, f, r, fin):
+    m = T('industry_reported') & T('rule_2030'); a = [int(m.sum())]
+    for c in (w, n, f, r): m = m & T(c); a.append(int(m.sum()))
+    return a
+fe = funnel('window_85_90', 'net_ecl', 'filters_ok', 'risk_ok', 'in_ecl'); fr = funnel('window_85_90', 'net_ecl_plus10', 'filters_plus10_ok', 'risk_plus10_ok', 'in_ecl_plus10')
+fa = funnel('window_90_95', 'net_esabcc2040', 'filters_ok', 'risk_ok', 'esabcc2040_passes')
+STEPS = [('Report EU industry emissions', 'all sets', int(T('industry_reported').sum()), int(T('industry_reported').sum()), int(T('industry_reported').sum())),
+         ('2030 cut of at least 55% (European Climate Law)', 'all sets', fe[0], fr[0], fa[0]),
+         ('2040 cut against 1990', '85–90% · 85–90% · 90–95%', fe[1], fr[1], fa[1]),
+         ('EU net GHG in 2050', '≤ 0 · ≤ 50 Mt · ≤ 0', fe[2], fr[2], fa[2]),
+         ('Feasibility filters (2050): CO₂ capture ≤ 500 Mt, bioenergy ≤ 20 EJ, world storage ≤ 8,600 Mt, world bioenergy ≤ 240 EJ; '
+          'hydrogen 2030 ≤ 1.89 EJ; final-energy decline 2020–2030 ≤ 20%', 'tolerance set: +10% on capture, bioenergy, storage', fe[3], fr[3], fa[3]),
+         ('Risk levels (2050): CO₂ capture ≤ 425 Mt, bioenergy ≤ 9 EJ, land sink ≤ 400 Mt', 'tolerance set: +10% on capture, bioenergy', fe[4], fr[4], fa[4]),
+         ('One main run per model variant', 'Advisory Board set only', '', '', int(T('in_esabcc2040').sum()))]
+rows = ''.join(f'<tr><td>{a}</td><td>{b}</td><td class="n">{f"{c:,}" if c != "" else ""}</td><td class="n">{f"{d:,}" if d != "" else ""}</td><td class="n">{e:,}</td></tr>' for a, b, c, d, e in STEPS)
+rows += (f'<tr style="background:#eef3f4"><td class="n">In the set</td><td></td><td class="n">{int(T("in_ecl").sum())}</td><td class="n">{int(T("in_ecl_plus10").sum())}</td>'
+         f'<td class="n">{int(T("in_esabcc2040").sum())}</td></tr>')
+OUT.append(('', slide('How we got the sets · 2', 'The screening requirements, step by step',
+    '<table class="mt"><tr><th style="width:46%">Requirement (applied in this order)</th><th>Difference between the sets</th>'
+    '<th style="background:#2f8ca3">85–90% set</th><th style="background:#d0473c">10% tolerance set</th><th style="background:#5a9a3a">90–95% set</th></tr>'
+    + rows + '</table>',
+    "Pathways left after each step. Filters and risk levels from the Advisory Board's 2023 advice (Tables 5 and 6); "
+    'limits as in EU_pathway_screening_three_sets.xlsx, sheet Limits.')))
 # 4-5 question 1 (Board slides), 6 tolerance
 for s_ in board: OUT.append(('', strip(s_).replace('For the Board · the underlying issue', 'Question 1 · which set or sets').replace('For the Board · show both sets?', 'Question 1 · which set or sets')))
 OUT.append(('', strip(tol).replace('For decision · 2', 'Question 1 · widen the 85–90% set?')))
