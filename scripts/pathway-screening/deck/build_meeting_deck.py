@@ -30,9 +30,7 @@ OUT = []
 
 # title, agenda
 OUT.append(('div', '<h1>Scenario basis for Chapter I</h1><p>Industry report · December 2026</p>'))
-OUT.append(('', slide('Agenda', 'Meeting agenda', '<ol class="pts" style="font-size:34px;margin-top:40px">'
-    '<li>How we obtained the pathway sets</li><li>Question 1 · which pathway set or sets</li><li>Question 2 · limited model diversity</li>'
-    '<li>Question 3 · which scenario outputs</li><li>Decisions</li></ol>')))
+OUT.append(('', slide('Agenda', 'Meeting agenda', '<table class="bt" style="font-size:34px;margin-top:40px"><tr><td class="n" style="width:6%">1</td><td>Pathway sets: how we obtained them, and which set or sets to use</td><td class="n" style="width:16%;text-align:right">30 min</td></tr><tr><td class="n" style="width:6%">2</td><td>Model diversity</td><td class="n" style="width:16%;text-align:right">5 min</td></tr><tr><td class="n" style="width:6%">3</td><td>Granular data from the scenarios: which outputs to present</td><td class="n" style="width:16%;text-align:right">10 min</td></tr><tr><td class="n" style="width:6%">4</td><td>AOB</td><td class="n" style="width:16%;text-align:right">5 min</td></tr><tr style="background:#eef3f4"><td></td><td class="n">Total</td><td class="n" style="text-align:right">50 min</td></tr></table>')))
 
 # sources
 GRP = [('Scenario databases', lambda s: s in ('SC', 'AR6db', 'ESABCC', 'ESABCC2023db', 'ESABCC2023db_downscaled', 'ENGAGE_T34', 'CDLINKSdb', 'COMMITdb', 'IAMPARIS') or s.lower().startswith('ngfs')),
@@ -113,6 +111,7 @@ OUT.append(('', slide('Decisions', 'Summary of the decisions', '<table class="bt
     + ''.join(f'<tr><td class="n">{a}</td><td>{b}</td><td class="d"></td></tr>' for a, b in DEC) + '</table>')))
 
 # backup
+OUT.append(('div', '<h1>AOB</h1>'))
 OUT.append(('div', '<h1>Backup</h1>'))
 OUT.append(('', re.sub(r'<div class="ctr">[^<]*</div>', '', re.sub(r'^<section[^>]*>|</section>$', '', tol)).replace('For decision · 2', 'Backup')
             .replace('Widen the ECL-compatible set with a 10% tolerance on the bioenergy and CO₂-capture limits?', 'The 8 pathways added by the 10% tolerance')))
