@@ -27,10 +27,13 @@ CSS = ('<style>.bt{border-collapse:collapse;width:100%;font-size:29px;margin-top
 def slide(kicker, title, body, cap=''):
     return f'{CSS}<p class="kicker">{kicker}</p><h2 class="m" style="font-size:44px">{title}</h2>{body}' + (f'<p class="cap">{cap}</p>' if cap else '')
 OUT = []
+DECBAR = lambda opts: ('<div style="display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-top:22px;background:#fff4ec;'
+    'border-left:8px solid #f26119;padding:18px 26px"><span style="font-size:30px;font-weight:800;color:#2c2d2d">Discussion and decision</span>'
+    f'<span style="font-size:28px;color:#474747">{opts}&nbsp;&nbsp;&nbsp;Decision: ____________________________</span></div>')
 
 # title, agenda
 OUT.append(('div', '<h1>Scenario basis for Chapter I</h1><p>Industry report · December 2026</p>'))
-OUT.append(('', slide('Agenda', 'Meeting agenda', '<table class="bt" style="font-size:34px;margin-top:40px"><tr><td class="n" style="width:6%">1</td><td>Pathway sets: how we obtained them, and which set or sets to use</td><td class="n" style="width:16%;text-align:right">30 min</td></tr><tr><td class="n" style="width:6%">2</td><td>Model diversity</td><td class="n" style="width:16%;text-align:right">5 min</td></tr><tr><td class="n" style="width:6%">3</td><td>Granular data from the scenarios: which outputs to present</td><td class="n" style="width:16%;text-align:right">10 min</td></tr><tr><td class="n" style="width:6%">4</td><td>AOB</td><td class="n" style="width:16%;text-align:right">5 min</td></tr><tr style="background:#eef3f4"><td></td><td class="n">Total</td><td class="n" style="text-align:right">50 min</td></tr></table>')))
+OUT.append(('', slide('Agenda', 'Meeting agenda', '<table class="bt" style="font-size:34px;margin-top:40px"><tr><td class="n" style="width:6%">1</td><td>Pathway sets: how we obtained them; Q1 which set or sets; Q2 the 10% tolerance</td><td class="n" style="width:16%;text-align:right">30 min</td></tr><tr><td class="n" style="width:6%">2</td><td>Q3 · Model diversity</td><td class="n" style="width:16%;text-align:right">5 min</td></tr><tr><td class="n" style="width:6%">3</td><td>Q4 · Granular data from the scenarios: which outputs to present</td><td class="n" style="width:16%;text-align:right">10 min</td></tr><tr><td class="n" style="width:6%">4</td><td>AOB</td><td class="n" style="width:16%;text-align:right">5 min</td></tr><tr style="background:#eef3f4"><td></td><td class="n">Total</td><td class="n" style="text-align:right">50 min</td></tr></table>')))
 
 # sources
 GRP = [('Scenario databases', lambda s: s in ('SC', 'AR6db', 'ESABCC', 'ESABCC2023db', 'ESABCC2023db_downscaled', 'ENGAGE_T34', 'CDLINKSdb', 'COMMITdb', 'IAMPARIS') or s.lower().startswith('ngfs')),
@@ -70,26 +73,28 @@ OUT.append(('', slide('Question 1 · pathway sets', 'Showing both sets: pros and
     '<div class="box" style="border-top-color:#d0473c"><h3 style="color:#a23a32">Cons</h3><ul>' + ''.join(f'<li>{c}</li>' for c in CONS) + '</ul></div></div>')))
 OUT.append(('', slide('Question 1 · pathway sets', 'Options', '<div class="o3">'
     f'<div><img src="{img("mini_A_ecl_only.png")}"><p>A · 85–90% only</p></div><div><img src="{img("mini_B_side_by_side.png")}"><p>B · Both, side by side</p></div>'
-    f'<div><img src="{img("mini_C_chapter_annex.png")}"><p>C · 90–95% in an annex</p></div></div>')))
-OUT.append(('', slide('Question 1 · pathway sets', '85–90% set with a 10% tolerance on the limits', '<div class="g2">'
-    f'<img class="big" src="{img("dec2_tolerance.png")}"><div class="kpi">Pathways<b>6 → 14</b>Model families<b>3 → 5</b>Net GHG 2050, Mt<b>≤ 1 → ≤ 38</b></div></div>',
+    f'<div><img src="{img("mini_C_chapter_annex.png")}"><p>C · 90–95% in an annex</p></div></div>'
+    + DECBAR('A · B · C'))))
+OUT.append(('', slide('Question 2 · tolerance', 'Widening the 85–90% set with a 10% tolerance on the limits', '<div class="g2">'
+    f'<img class="big" style="max-height:640px" src="{img("dec2_tolerance.png")}"><div class="kpi">Pathways<b>6 → 14</b>Model families<b>3 → 5</b>Net GHG 2050, Mt<b>≤ 1 → ≤ 38</b></div></div>'
+    + DECBAR('Yes · No'),
     'Tolerance: +10% on the bioenergy and CO₂-capture limits; net GHG 2050 ≤ 50 Mt. Where each added pathway deviates: backup.')))
 
 # Q2
-OUT.append(('', slide('Question 2 · model diversity', 'Model families in each set', f'<img class="big" style="width:92%" src="{img("meet_families.png")}">',
+OUT.append(('', slide('Question 3 · model diversity', 'Model families in each set', f'<img class="big" style="width:92%" src="{img("meet_families.png")}">',
     'REMIND includes versions 3.2, 2.1 and REMIND-EU from different teams; the runs share one model structure.')))
-OUT.append(('', slide('Question 2 · model diversity', 'Options', '<ul class="pts" style="font-size:32px">'
+OUT.append(('', slide('Question 3 · model diversity', 'Options', '<ul class="pts" style="font-size:32px">'
     '<li><b>Label</b> the model family in every chart</li><li><b>Widen</b> with the tolerance set (adds TIMES, PRIMES)</li>'
     '<li><b>Balance</b>: one range or core run per model family</li><li><b>Test</b> results without the REMIND runs used for the 2023 advice</li>'
     '<li><b>Cross-check</b> with industry studies outside the set</li></ul>')))
 
 # Q3
-OUT.append(('', slide('Question 3 · outputs', 'Pathways reporting each output', f'<img class="big" style="width:92%" src="{img("meet_outputs.png")}">',
+OUT.append(('', slide('Question 4 · outputs', 'Pathways reporting each output', f'<img class="big" style="width:92%" src="{img("meet_outputs.png")}">',
     'Of the 23 pathways in the three sets. Definitions differ between models (e.g. REMIND final energy includes feedstocks).')))
-OUT.append(('', slide('Question 3 · outputs · example', 'Chemicals emissions in REMIND-EU (Schreyer et al. 2025)',
+OUT.append(('', slide('Question 4 · outputs · example', 'Chemicals emissions in REMIND-EU (Schreyer et al. 2025)',
     f'<img class="big" style="max-height:830px" src="{img("chem_emissions.png")}">', 'Scenario 07_NZ_CCS180_highImp, as reported (Zenodo 10.5281/zenodo.17132530). '
     'Inventory: Eurostat env_air_gge, CRF 1.A.2.c + 2.B.')))
-OUT.append(('', slide('Question 3 · outputs · example', 'Chemicals emissions in 2020 and 2050 across models',
+OUT.append(('', slide('Question 4 · outputs · example', 'Chemicals emissions in 2020 and 2050 across models',
     f'<img class="big" style="max-height:830px" src="{img("chem_models.png")}">', 'Pathways that report a sub-sector split; values as reported (not harmonised).')))
 f0 = lambda v: f'{v:.0f}'.replace('-', '−')
 TR = [('Detail', 'High: fuel, carbon origin, CCS, feedstocks, plastics'),
@@ -98,14 +103,14 @@ TR = [('Detail', 'High: fuel, carbon origin, CCS, feedstocks, plastics'),
       ('2045–2050', f'Net negative ({f0(CH["total"][3])} Mt): credits for biomass and synthetic carbon'),
       ('Feedstocks', f'Fossil liquids {CH["fossil_liquids"][0]:.1f} EJ → 0 by 2045; replaced by hydrogen-based'),
       ('Other models 2050', 'POTEnCIA +16 to +18 Mt · PRIMES −2 Mt · REMIND-EU −15 to −83 Mt')]
-OUT.append(('', slide('Question 3 · outputs · example', 'Chemicals in REMIND-EU: data checks', '<table class="bt"><tr><th style="width:26%">Check</th><th>Finding</th></tr>'
+OUT.append(('', slide('Question 4 · outputs · example', 'Chemicals in REMIND-EU: data checks', '<table class="bt"><tr><th style="width:26%">Check</th><th>Finding</th></tr>'
     + ''.join(f'<tr><td class="n">{a}</td><td>{b}</td></tr>' for a, b in TR) + '</table>',
     'Values from chem_values.json (fig_chem_schreyer.py). The 2020 difference is not reconciled; category boundaries differ between REMIND and the inventory.')))
 
 # decisions
-DEC = [('1 · Pathway sets', 'A · 85–90% only   B · both   C · 90–95% in annex   ·   tolerance: yes / no'),
-       ('2 · Model diversity', 'label · widen · balance · test · cross-check'),
-       ('3 · Outputs', 'which outputs, and a minimum number of pathways for a range')]
+DEC = [('1 · Pathway sets', 'A · 85–90% only   B · both   C · 90–95% in annex'), ('2 · 10% tolerance', 'yes · no'),
+       ('3 · Model diversity', 'label · widen · balance · test · cross-check'),
+       ('4 · Outputs', 'which outputs, and a minimum number of pathways for a range')]
 OUT.append(('', slide('Decisions', 'Summary of the decisions', '<table class="bt dec"><tr><th style="width:24%">Question</th><th>Options</th><th>Decision</th></tr>'
     + ''.join(f'<tr><td class="n">{a}</td><td>{b}</td><td class="d"></td></tr>' for a, b in DEC) + '</table>')))
 

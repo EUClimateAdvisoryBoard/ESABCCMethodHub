@@ -25,9 +25,9 @@ def panel(ax, keys, title=None):
     ax.tick_params(length=2, pad=1); ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True)
     if title: ax.set_title(title, fontsize=10, loc='left', pad=2, color='#3b3b3b')
 for name, keys in (('mini_A_ecl_only', ['ecl']), ('mini_B_side_by_side', ['ecl', 'esabcc'])):
-    f, ax = plt.subplots(figsize=(3.6, 4.7)); panel(ax, keys)
+    f, ax = plt.subplots(figsize=(3.6, 4.0)); panel(ax, keys)
     f.subplots_adjust(left=0.11, right=0.98, top=0.95, bottom=0.08); f.savefig(f'deck_v2/{name}.png', dpi=300, facecolor='white'); plt.close(f)
-f, (a1, a2) = plt.subplots(1, 2, figsize=(3.6, 4.7), gridspec_kw={'width_ratios': [1.6, 1]})
+f, (a1, a2) = plt.subplots(1, 2, figsize=(3.6, 4.0), gridspec_kw={'width_ratios': [1.6, 1]})
 panel(a1, ['ecl'], 'Chapter'); panel(a2, ['esabcc'], 'Annex'); a2.set_xlim(2025, 2052); a2.set_xticks([2030, 2050]); a2.set_yticklabels([])
 f.subplots_adjust(left=0.11, right=0.98, top=0.94, bottom=0.08, wspace=0.12); f.savefig('deck_v2/mini_C_chapter_annex.png', dpi=300, facecolor='white'); plt.close(f)
 print('ok')
