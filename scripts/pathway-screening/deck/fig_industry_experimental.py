@@ -42,7 +42,7 @@ def annual(pts):
     ys = sorted(pts); return np.interp(GRID, ys, [pts[y] for y in ys], left=np.nan)
 for p in P: p['ann'] = annual(p['pts'])
 REF = {'With existing measures': {int(y): v for y, v in WW['WEM']['industry'].items()},
-       'With additional measures*': {int(y): v for y, v in WW['WAM']['industry'].items()}}
+       'With additional measures': {int(y): v for y, v in WW['WAM']['industry'].items()}}
 trend = lambda y: TR['slope'] * y + TR['intercept']
 def style(ax):
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
@@ -83,7 +83,7 @@ ax.text(10.9, 100 * (1 - INV24 / INV05) + 1.5, f'2024: {100 * (1 - INV24 / INV05
 ax.set_xticks([1, 5, 9]); ax.set_xticklabels(['2030', '2040', '2050']); ax.set_xlim(-0.8, 10.8); ax.set_ylim(30, 102)
 ax.set_ylabel('% below 2005 industry emissions'); style(ax)
 legend_box(f, [Line2D([], [], marker='s', ls='', mfc='white', mec=GREY, label='existing measures'),
-                Line2D([], [], marker='D', ls='', mfc='white', mec=GREY, label='additional measures*'), Line2D([], [], color=TRC, lw=2, label='trend')])
+                Line2D([], [], marker='D', ls='', mfc='white', mec=GREY, label='additional measures'), Line2D([], [], color=TRC, lw=2, label='trend')])
 f.subplots_adjust(left=0.08, right=0.98, top=0.96, bottom=0.25); f.savefig(OUT.format('pct'), dpi=300, facecolor='white'); plt.close(f)
 
 # ---- E2: required annual pace
@@ -131,7 +131,7 @@ ax.set_yticks(range(len(cum))); ax.set_yticklabels([p['name'] for _, p in cum], 
 for t, (_, p) in zip(ax.get_yticklabels(), cum): t.set_color(COL[p['cat']])
 def cum_ref(d):
     ys = sorted(d); return float(np.interp(yrs, ys, [d[y] for y in ys]).sum()) / 1000
-refs = [('existing measures', cum_ref(REF['With existing measures']), GREY, (0, (5, 3))), ('additional measures*', cum_ref(REF['With additional measures*']), GREY, (0, (1.5, 2))),
+refs = [('existing measures', cum_ref(REF['With existing measures']), GREY, (0, (5, 3))), ('additional measures', cum_ref(REF['With additional measures']), GREY, (0, (1.5, 2))),
         ('trend', float(sum(trend(y) for y in yrs)) / 1000, TRC, '-')]
 for k, (nm, v, c, ls) in enumerate(refs):
     ax.axvline(v, color=c, lw=1.1, ls=ls, ymax=0.93); ax.text(v + 0.08, 3.5 + 3.2 * k, f'{nm}: {v:.1f} Gt', color=c, fontsize=6.5, va='center', ha='left',

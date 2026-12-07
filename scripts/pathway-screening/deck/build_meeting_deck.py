@@ -50,6 +50,18 @@ OUT.append(('', slide('Pathway sets', 'Sources of the scenarios', '<table class=
     '<th>With industry data and 2030 cut ≥ 55%</th><th>In a set</th></tr>' + rows + '</table>', 'screen-result-2026-11-24.csv. AI-compiled — pending Secretariat verification.')))
 
 # screening steps
+# limits read from the screening workbook (sheet Limits), not typed by hand
+_L = pd.read_excel(os.path.join(ROOT, 'EU_pathway_screening_three_sets.xlsx'), sheet_name='Limits', header=2).set_index('Item')['Value']
+_g = lambda k: _L[k]
+_FIL = [('EU CO₂ capture 2050', f"≤ {_g('Filter: EU CO2 capture 2050'):.0f} Mt"), ('EU primary bioenergy 2050', f"≤ {_g('Filter: EU primary bioenergy 2050'):.0f} EJ"),
+        ('World CO₂ storage 2050', f"≤ {_g('Filter: world CO2 storage 2050'):,.0f} Mt"), ('World primary bioenergy 2050', f"≤ {_g('Filter: world primary bioenergy 2050'):.0f} EJ"),
+        ('EU hydrogen production 2030', f"≤ {_g('Filter: EU hydrogen production 2030'):.2f} EJ"), ('EU final-energy decline 2020–2030', f"≤ {_g('Filter: EU final energy decline 2020–2030'):.0f}%")]
+_RSK = [('EU CO₂ capture 2050', f"≤ {_g('Risk level: EU CO2 capture 2050'):.0f} Mt"), ('EU primary bioenergy 2050', f"≤ {_g('Risk level: EU primary bioenergy 2050'):.0f} EJ"),
+        ('EU land sink 2050', f"≤ {_g('Risk level: EU land sink 2050'):.0f} Mt")]
+_box = lambda t, items, c: (f'<div style="background:#f6f8f9;border-top:6px solid {c};padding:12px 20px"><div style="font-size:24px;font-weight:800;color:#2c2d2d;margin-bottom:6px">{t}</div>'
+    + ''.join(f'<div style="display:flex;justify-content:space-between;font-size:21px;line-height:1.5;color:#2c2d2d"><span>{a}</span><b>{b}</b></div>' for a, b in items) + '</div>')
+LIMBOX = ('<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px">' + _box('Feasibility filters', _FIL, '#608c95')
+          + _box('Risk levels', _RSK, '#f26119') + '</div>')
 def funnel(w, n, f, r):
     m = r30.copy(); a = [int(m.sum())]
     for c in (w, n, f, r): m = m & T(c); a.append(int(m.sum()))
@@ -60,7 +72,7 @@ STEPS = [('Industry data, 2030 cut ≥ 55%', *[x[0] for x in (fe, fa, fr)]), ('2
          ('Risk levels (variant: +10%)', *[x[4] for x in (fe, fa, fr)]), ('One core run per study (90–95% set only)', '', int(T('in_esabcc2040').sum()), '')]
 rows = ''.join(f'<tr><td>{a}</td><td class="n">{b}</td><td class="n">{c}</td><td style="color:#8a8a8a">{d}</td></tr>' for a, b, c, d in STEPS)
 OUT.append(('', slide('Pathway sets', 'Screening steps and pathways remaining', '<table class="bt"><tr><th style="width:52%">Step</th>'
-    '<th style="background:#2f8ca3">85–90%</th><th style="background:#5a9a3a">90–95%</th><th style="background:#e9b7b2;color:#5b2a26">Variant: 10% tolerance</th></tr>' + rows + '</table>',
+    '<th style="background:#2f8ca3">85–90%</th><th style="background:#5a9a3a">90–95%</th><th style="background:#e9b7b2;color:#5b2a26">Variant: 10% tolerance</th></tr>' + rows + '</table>' + LIMBOX,
     "Filters and risk levels from the Advisory Board's 2023 advice (Tables 5–6).")))
 
 # Q1

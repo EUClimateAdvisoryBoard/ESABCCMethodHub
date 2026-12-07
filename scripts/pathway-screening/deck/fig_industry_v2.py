@@ -1,5 +1,5 @@
 """Industry figure, version 2 (reviewer comments of 1 Dec 2026): evenly spaced time axis 2005-2050; 'EU inventory';
-'With existing measures' / 'With additional measures*' instead of WEM/WAM; sets spelled out, 'Advisory Board' instead of
+'With existing measures' / 'With additional measures' instead of WEM/WAM; sets spelled out, 'Advisory Board' instead of
 ESABCC; ECL +10 % shows only the pathways NOT already in the ECL set; no '2024: 528' label.
 Two variants: lines (one line per pathway through its reported years) and dots (values at 2030, 2040, 2050).
 Data and harmonisation exactly as in fig_sector.py (sector_dump.json + new_sector.json). AI-compiled - pending Secretariat verification."""
@@ -172,7 +172,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
     if TREND2:
         ax.plot([2005, 2024], [HIST[2005], HIST[2024]], color=IPC, lw=1.0, ls=(0, (3, 2)), zorder=4)
         ax.plot([2024, 2050], [HIST[2024], ip(2050)], color=IPC, lw=1.4, zorder=2)
-    lab = [(WW['WEM'][sk]['2050'], 'With existing\nmeasures', GREY), (WW['WAM'][sk]['2050'], 'With additional\nmeasures*', GREY), (TR['2050'], 'Trend 2005–2024\n(linear regression)', TRC), (HIST[2024] + (HIST[2024] - HIST[2005]) / 19 * 26, 'Trend: average\npace 2005–2024', '#8c5a2b')][:4 if TREND2 else 3]
+    lab = [(WW['WEM'][sk]['2050'], 'With existing\nmeasures', GREY), (WW['WAM'][sk]['2050'], 'With additional\nmeasures', GREY), (TR['2050'], 'Trend 2005–2024\n(linear regression)', TRC), (HIST[2024] + (HIST[2024] - HIST[2005]) / 19 * 26, 'Trend: average\npace 2005–2024', '#8c5a2b')][:4 if TREND2 else 3]
     lab.sort()
     for q in range(1, len(lab)):
         gap = 0.068 * (YL[sk][1] - YL[sk][0]) * 3.9 / size[1]

@@ -137,7 +137,7 @@ for nm, m in SETS.items():
     ids = S[m[S.index]].ID.tolist()
     rows.append((nm, *[rng([pct(i, y, INV05) for i in ids]) for y in (2030, 2040, 2050)], rng([pct(i, 2040, INV24) for i in ids])))
 WW = SD['WW']; tr = J('trend.json')['industry']
-for sc, nm in (('WEM', 'With existing measures*'), ('WAM', 'With additional measures*')):
+for sc, nm in (('WEM', 'With existing measures'), ('WAM', 'With additional measures')):
     f_ = INV24 / WW[sc]['industry']['2024']
     rows.append((nm, *[fmt(100 * (1 - WW[sc]['industry'][str(y)] * f_ / INV05)) for y in (2030, 2040, 2050)], fmt(100 * (1 - WW[sc]['industry']['2040'] * f_ / INV24))))
 rows.append(('Trend 2005–2024 (regression)', *[fmt(100 * (1 - tr[str(y)] / INV05)) for y in (2030, 2040, 2050)], fmt(100 * (1 - tr['2040'] / INV24))))
