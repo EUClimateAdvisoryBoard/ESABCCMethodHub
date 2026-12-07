@@ -15,7 +15,7 @@ for line in open(MIF):
 P = [('Electrolysers', 'Energy Investments|Hydrogen|+|Electrolysis', '#2f8ca3'), ('Hydrogen transport and distribution', 'Energy Investments|Hydrogen|+|Transmission and Distribution', '#8fc3d1'),
      ('Synthetic (hydrogen-based) liquids', 'Energy Investments|Liquids|+|Hydrogen', '#3f6670'), ('Bio-based liquids', 'Energy Investments|Liquids|+|Bio', '#5a9a3a'),
      ('CO₂ transport and storage', 'Energy Investments|CO2 Trans&Stor', '#8a5fa0'), ('Direct air capture', 'Energy Investments|DAC', '#d0473c')]
-f, ax = plt.subplots(figsize=(5.6, 6.6)); x = np.arange(len(YRS)); b = np.zeros(len(YRS))
+f, ax = plt.subplots(figsize=(5.6, 5.4)); x = np.arange(len(YRS)); b = np.zeros(len(YRS))
 for nm, k, c in P: ax.bar(x, V[k], bottom=b, color=c, width=0.6, label=nm); b += V[k]
 for i, v in enumerate(b): ax.text(i, v + 0.6, f'{v:.0f}', ha='center', fontsize=12, fontweight='bold')
 ax.set_xticks(x); ax.set_xticklabels(YRS); ax.set_ylabel('billion US$2005 per year')

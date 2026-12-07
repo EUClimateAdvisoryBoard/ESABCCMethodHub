@@ -138,7 +138,15 @@ OUT.append(('', slide('Question 4 · outputs · example', 'Chemicals in REMIND-E
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px">'
     + ''.join(f'<div><p style="font-size:24px;font-weight:800;color:#2c2d2d;margin-bottom:6px">{t}</p><img style="width:100%" src="{img(f_)}"></div>'
               for t, f_ in (('Emissions by carbon origin', 'chem_emissions.png'), ('Final energy incl. feedstocks', 'chem_energy.png'),
-                            ('Investment in supply technologies', 'chem_invest.png'))) + '</div>',
+                            ('Investment in supply technologies', 'chem_invest.png'))) + '</div>'
+    + '<div style="margin-top:14px;background:#fff4ec;border-left:8px solid #f26119;padding:14px 26px">'
+    '<div style="display:flex;gap:26px;align-items:baseline"><span style="font-size:30px;font-weight:800;color:#2c2d2d;white-space:nowrap">Discussion and decision</span>'
+    '<span style="font-size:26px;color:#2c2d2d">How deep can we go in using the scenario results?</span></div>'
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px;font-size:21px;color:#3b3b3b;line-height:1.3">'
+    '<div><b>A · Emissions only</b><br>industry totals and derived indicators (23 of 23 pathways)</div>'
+    '<div><b>B · + Energy and process</b><br>energy vs process CO₂, electricity, hydrogen (18 of 23)</div>'
+    '<div><b>C · + Sub-sectors and technologies</b><br>steel, cement, chemicals, investment (2–10 of 23; examples only)</div></div>'
+    '<div style="font-size:22px;color:#474747;margin-top:8px">Decision: ____________________________</div></div>',
     'Scenario 07_NZ_CCS180_highImp, as reported (Zenodo 10.5281/zenodo.17132530). Inventory 2020: Eurostat env_air_gge, CRF 1.A.2.c + 2.B. '
     'Investment is economy-wide; REMIND reports no investment by the chemicals sector.')))
 

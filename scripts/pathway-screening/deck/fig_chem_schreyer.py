@@ -25,7 +25,7 @@ INV = json.load(open('decomp_data/emis_eurostat.json')); inv20 = INV['CRF1A2C'][
 x = np.arange(len(YRS)); C = {'fossil': '#5b6770', 'proc': '#a8b3ba', 'bio': '#5a9a3a', 'syn': '#2f8ca3', 'plast': '#b98cc0'}
 
 # chart 1: emissions by origin
-f, ax = plt.subplots(figsize=(5.6, 6.6))
+f, ax = plt.subplots(figsize=(5.6, 5.4))
 ax.bar(x, fossil, color=C['fossil'], width=0.6, label='Fossil fuels and feedstocks (energy CO₂)')
 ax.bar(x, proc, bottom=fossil, color=C['proc'], width=0.6, label='Process CO₂')
 ax.bar(x, bio, color=C['bio'], width=0.6, label='Credit: biomass with CCS')
@@ -43,13 +43,13 @@ F = 'FE|Industry|Chemicals|'
 parts = [('Electricity', g(F + '+|Electricity'), '#e7b33a'), ('Fossil gas', g(F + 'Gases|+|Fossil'), '#8a959c'), ('Fossil liquids', g(F + 'Liquids|+|Fossil'), '#5b6770'),
          ('Fossil solids', g(F + 'Solids|+|Fossil'), '#3b444a'), ('Biomass (gas, liquid, solid)', sum(g(F + f'{c}|+|Biomass') for c in ('Gases', 'Liquids', 'Solids')), '#5a9a3a'),
          ('Hydrogen-based (incl. synthetic liquids)', g(F + '+|Hydrogen') + g(F + 'Liquids|+|Hydrogen') + g(F + 'Gases|+|Hydrogen'), '#2f8ca3')]
-f, ax = plt.subplots(figsize=(5.6, 6.6)); b = np.zeros(len(YRS))
+f, ax = plt.subplots(figsize=(5.6, 5.4)); b = np.zeros(len(YRS))
 for nm, v, c in parts: ax.bar(x, v, bottom=b, color=c, width=0.6, label=nm); b += v
 ax.plot(x, g('FE|w/o Non-energy Use|Industry|Chemicals'), 's--', color='#2c2d2d', lw=1.1, ms=4, label='of which energy use (rest = feedstocks)')
 ax.set_xticks(x); ax.set_xticklabels(YRS); ax.set_ylabel('EJ per year')
 for s in ('top', 'right'): ax.spines[s].set_visible(False)
 ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True)
-f.legend(loc='lower center', ncol=1, frameon=False, fontsize=11.5, bbox_to_anchor=(0.5, 0)); f.subplots_adjust(left=0.16, right=0.98, top=0.97, bottom=0.35)
+f.legend(loc='lower center', ncol=1, frameon=False, fontsize=11.5, bbox_to_anchor=(0.5, 0)); f.subplots_adjust(left=0.16, right=0.98, top=0.97, bottom=0.42)
 f.savefig('deck_v2/chem_energy.png', dpi=300, facecolor='white'); plt.close(f)
 
 # chart 3: chemicals in 2020 and 2050 across the pathways that report the sector (as reported)
@@ -61,7 +61,7 @@ rows = []
 for i, gg in SEC.groupby('ID'):
     d = {str(r.year): float(r.value) for r in gg.itertuples()}; rows.append((NM.get(int(i), str(i)), d.get('2020'), d.get('2050')))
 rows.sort(key=lambda r: r[2])
-f, ax = plt.subplots(figsize=(5.6, 6.6)); yy = np.arange(len(rows))
+f, ax = plt.subplots(figsize=(5.6, 5.4)); yy = np.arange(len(rows))
 for k, (n, a, b2) in enumerate(rows):
     c = '#2f8ca3' if n.startswith('REMIND') else '#d0473c' if 'PRIMES' in n else '#e7b33a'
     if a is not None: ax.plot([a, b2], [k, k], color=c, lw=1, alpha=0.5); ax.scatter(a, k, s=22, facecolor='white', edgecolor=c, lw=1.2, zorder=3)
