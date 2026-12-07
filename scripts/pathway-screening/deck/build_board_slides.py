@@ -48,7 +48,7 @@ PROS = ['<b>Heterogeneity</b>: 15 pathways and 4 model families instead of 6 and
 CONS = ['<b>Beyond current law</b>: the 90–95% set is more ambitious than the European Climate Law\'s 2040 target; readers may take it as '
         'the benchmark.',
         '<b>Credibility</b>: it can look as if the Board is sticking to its 2023 recommendation instead of working with the adopted target.',
-        '<b>Less diversity than it seems</b>: 8 of the 9 pathways are REMIND, 6 are the Board\'s own 2023 runs; narrow ranges may look like certainty.',
+        '<b>Less diversity than it seems</b>: 8 of the 9 pathways are REMIND, 6 come from one REMIND study used for the 2023 advice; narrow ranges may look like certainty.',
         '<b>Older data</b>: most of the 90–95% runs date from 2023; the 85–90% set includes 2024–2026 studies.',
         '<b>Heavier on removals</b>: net GHG −224 to −21 Mt in 2050 and CO₂ capture of 300–366 Mt, close to the risk level of 425 Mt.',
         '<b>Harder message</b>: two colours, two criteria; readers may average across sets or miss which one is the reference.']

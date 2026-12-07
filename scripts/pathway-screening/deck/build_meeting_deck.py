@@ -64,7 +64,7 @@ OUT.append(('', slide('Pathway sets', 'Screening steps and pathways remaining', 
 OUT.append(('', slide('Question 1 · pathway sets', 'Industry emissions in the two sets', f'<img class="big" style="max-height:840px" src="{img("f3_industry_v2_box.png")}">',
     'Industry harmonised to the EU inventory; REMIND-EU on a gross basis.')))
 PROS = ['More pathways and models (15 vs 6)', 'Robustness: findings shared by both sets', 'Shows how the 2040 level shapes the route', "Continuity with the Board's 2040 advice"]
-CONS = ['Goes beyond the legislated target', 'Risk of looking tied to the 2023 advice', "6 of the 9 are the Board's own REMIND runs", 'Harder message: two sets, two colours']
+CONS = ['Goes beyond the legislated target', 'Risk of looking tied to the 2023 advice', '6 of the 9 from one REMIND study (2023 advice)', 'Harder message: two sets, two colours']
 OUT.append(('', slide('Question 1 · pathway sets', 'Showing both sets: pros and cons', '<div class="g2e">'
     '<div class="box" style="border-top-color:#5a9a3a"><h3 style="color:#3f6b2a">Pros</h3><ul>' + ''.join(f'<li>{p}</li>' for p in PROS) + '</ul></div>'
     '<div class="box" style="border-top-color:#d0473c"><h3 style="color:#a23a32">Cons</h3><ul>' + ''.join(f'<li>{c}</li>' for c in CONS) + '</ul></div></div>')))
@@ -80,7 +80,7 @@ OUT.append(('', slide('Question 2 · model diversity', 'Model families in each s
     'REMIND includes versions 3.2, 2.1 and REMIND-EU from different teams; the runs share one model structure.')))
 OUT.append(('', slide('Question 2 · model diversity', 'Options', '<ul class="pts" style="font-size:32px">'
     '<li><b>Label</b> the model family in every chart</li><li><b>Widen</b> with the tolerance set (adds TIMES, PRIMES)</li>'
-    '<li><b>Balance</b>: one range or core run per model family</li><li><b>Test</b> results without the Board\'s own runs</li>'
+    '<li><b>Balance</b>: one range or core run per model family</li><li><b>Test</b> results without the REMIND runs used for the 2023 advice</li>'
     '<li><b>Cross-check</b> with industry studies outside the set</li></ul>')))
 
 # Q3
