@@ -173,4 +173,24 @@ OUT.append(('', slide('Background', 'Assumptions behind the industry chart',
 body = ''.join(f'<section class="slide {cls}">{x}<div class="ctr">{k + 1} / {len(OUT)}</div></section>' for k, (cls, x) in enumerate(OUT))
 html = head + body + tail
 html = re.sub(r'<title>[^<]*</title>', '<title>Scenario basis for Chapter I</title>', html)
+# neutral, descriptive slide titles (request of 7 Dec 2026): (old kicker, old title) -> (new kicker, new title)
+TITLES = [('', 'A defensible scenario basis for Chapter I', '', 'Scenario basis for Chapter I of the industry report'),
+          ('Aim of the meeting', 'Agree on a defensible scenario basis for Chapter I', 'Agenda', 'Meeting agenda'),
+          ('How we got the sets · 1', 'Where the scenarios come from', 'Pathway sets', 'Sources of the scenarios'),
+          ('How we got the sets · 2', 'The screening requirements, step by step', 'Pathway sets', 'Screening requirements and pathways remaining after each step'),
+          ('Question 1 · which set or sets', "Two sets of 2040 pathways: the legislated 85–90% and the Advisory Board's 90–95%. Show both, or one?",
+           'Question 1 · pathway sets', 'Industry emissions in the 85–90% set and the 90–95% set'),
+          ('Question 1 · which set or sets', 'Showing the 90–95% set next to the 85–90% set: pros and cons', 'Question 1 · pathway sets', 'Showing both sets: pros and cons'),
+          ('Question 1 · widen the 85–90% set?', 'Widen the ECL-compatible set with a 10% tolerance on the bioenergy and CO₂-capture limits?',
+           'Question 1 · pathway sets', '85–90% set with a 10% tolerance on the bioenergy and CO₂-capture limits'),
+          ('Question 2 · model diversity', 'Most pathways come from one model family', 'Question 2 · model diversity', 'Model families in each set'),
+          ('Question 2 · model diversity', 'Options to address the limited model diversity', 'Question 2 · model diversity', 'Options for the limited model diversity'),
+          ('Question 3 · outputs', 'Which outputs can the scenario basis support?', 'Question 3 · outputs', 'Scenario outputs and the number of pathways reporting them'),
+          ('Decision summary', 'What we need to agree today', 'Decisions', 'Summary of the decisions'),
+          ('Background', 'Assumptions behind the industry chart', 'Background', 'Assumptions behind the industry chart')]
+for ok, ot, nk, nt in TITLES:
+    assert ot in html, ot
+    html = html.replace(f'>{ot}</h', f'>{nt}</h', 1)
+    if ok: html = html.replace(f'class="kicker">{ok}</p><h2 class="m" style="font-size:38px">{nt}', f'class="kicker">{nk}</p><h2 class="m" style="font-size:38px">{nt}', 1)
+html = html.replace('class="kicker">Question 1 · widen the 85–90% set?</p>', 'class="kicker">Question 1 · pathway sets</p>')
 open(os.path.join(ROOT, 'Meeting_scenario_basis.html'), 'w').write(html); print('slides', len(OUT), cov)
