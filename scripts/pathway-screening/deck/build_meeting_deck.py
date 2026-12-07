@@ -112,35 +112,17 @@ OUT.append(('', slide('Question 4 · outputs', 'Pathways reporting each output',
 OUT.append(('', slide('Question 4 · outputs · example', 'Chemicals emissions in REMIND-EU (Schreyer et al. 2025)',
     f'<img class="big" style="max-height:830px" src="{img("chem_emissions.png")}">', 'Scenario 07_NZ_CCS180_highImp, as reported (Zenodo 10.5281/zenodo.17132530). '
     'Inventory: Eurostat env_air_gge, CRF 1.A.2.c + 2.B.')))
-OUT.append(('', slide('Question 4 · outputs · example', 'Chemicals emissions in 2020 and 2050 across models',
-    f'<img class="big" style="max-height:830px" src="{img("chem_models.png")}">', 'Pathways that report a sub-sector split; values as reported (not harmonised).')))
-f0 = lambda v: f'{v:.0f}'.replace('-', '−')
-TR = [('Detail', 'High: fuel, carbon origin, CCS, feedstocks, plastics'),
-      ('Physical output', 'None for chemicals (modelled in money terms)'),
-      ('2020 level', f'{f0(CH["total"][0])} Mt vs {f0(CH["inventory_2020"])} Mt in the inventory'),
-      ('2045–2050', f'Net negative ({f0(CH["total"][3])} Mt): credits for biomass and synthetic carbon'),
-      ('Feedstocks', f'Fossil liquids {CH["fossil_liquids"][0]:.1f} EJ → 0 by 2045; replaced by hydrogen-based'),
-      ('Other models 2050', 'POTEnCIA +16 to +18 Mt · PRIMES −2 Mt · REMIND-EU −15 to −83 Mt')]
-OUT.append(('', slide('Question 4 · outputs · example', 'Chemicals in REMIND-EU: data checks', '<table class="bt"><tr><th style="width:26%">Check</th><th>Finding</th></tr>'
-    + ''.join(f'<tr><td class="n">{a}</td><td>{b}</td></tr>' for a, b in TR) + '</table>',
-    'Values from chem_values.json (fig_chem_schreyer.py). The 2020 difference is not reconciled; category boundaries differ between REMIND and the inventory.')))
+OUT.append(('', slide('Question 4 · outputs · example', 'Chemicals in REMIND-EU: technology pathway and investment', '<div class="g2e">'
+    f'<img class="big" src="{img("chem_energy.png")}"><img class="big" src="{img("chem_invest.png")}"></div>',
+    'Left: final energy in chemicals incl. feedstocks, by carrier. Right: investment in the supply technologies the pathway relies on, economy-wide '
+    '(REMIND reports no investment by the chemicals sector). Schreyer et al. 2025, 07_NZ_CCS180_highImp, as reported.')))
 
-# decisions
-DEC = [('1 · Pathway sets', 'A · 85–90% only   B · both   C · 90–95% in annex'), ('2 · 10% tolerance', 'yes · no'),
-       ('3 · Model diversity', 'label · widen · balance · test · cross-check'),
-       ('4 · Outputs', 'which outputs, and a minimum number of pathways for a range')]
-OUT.append(('', slide('Decisions', 'Summary of the decisions', '<table class="bt dec"><tr><th style="width:24%">Question</th><th>Options</th><th>Decision</th></tr>'
-    + ''.join(f'<tr><td class="n">{a}</td><td>{b}</td><td class="d"></td></tr>' for a, b in DEC) + '</table>')))
-
-# backup
 OUT.append(('div', '<h1>AOB</h1>'))
 OUT.append(('div', '<h1>Backup</h1>'))
 OUT.append(('', re.sub(r'<div class="ctr">[^<]*</div>', '', re.sub(r'^<section[^>]*>|</section>$', '', tol)).replace('For decision · 2', 'Backup')
             .replace('Widen the ECL-compatible set with a 10% tolerance on the bioenergy and CO₂-capture limits?', 'The 8 pathways added by the 10% tolerance')))
 OUT.append(('', slide('Backup', '85–90% set and the 8 pathways added by the 10% tolerance', f'<img class="big" style="max-height:820px" src="{img("dec2_tolerance.png")}">',
     'Industry harmonised to the EU inventory; REMIND-EU on a gross basis.')))
-OUT.append(('', slide('Backup', 'Chemicals in REMIND-EU: energy and feedstocks', f'<img class="big" style="width:70%" src="{img("chem_energy.png")}">',
-    'Schreyer et al. 2025, 07_NZ_CCS180_highImp, final energy in chemicals incl. feedstocks, as reported.')))
 OUT.append(('', slide('Backup', 'Assumptions behind the industry chart', '<ul class="pts" style="font-size:25px">'
     '<li><b>Scope</b>: CRF 1.A.2 without mining, construction, off-road; 2.A–2.C, 2.E, 2.H (2024: 527.5 Mt)</li>'
     '<li><b>Harmonisation</b>: base year scaled to the inventory (2020; Agora 2018)</li>'
