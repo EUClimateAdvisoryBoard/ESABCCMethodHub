@@ -61,8 +61,7 @@ OUT.append(('', slide('Pathway sets', 'Screening steps and pathways remaining', 
     "Filters and risk levels from the Advisory Board's 2023 advice (Tables 5–6).")))
 
 # Q1
-OUT.append(('', slide('Question 1 · pathway sets', 'Industry emissions in the two sets', '<div class="g2">'
-    f'<img class="big" src="{img("f3_industry_v2_box.png")}"><div class="kpi">2040 cut<b>85–90% · 90–95%</b>Pathways<b>6 · 9</b>Industry 2050, Mt<b>30–91 · 8–41</b></div></div>',
+OUT.append(('', slide('Question 1 · pathway sets', 'Industry emissions in the two sets', f'<img class="big" style="max-height:840px" src="{img("f3_industry_v2_box.png")}">',
     'Industry harmonised to the EU inventory; REMIND-EU on a gross basis.')))
 PROS = ['More pathways and models (15 vs 6)', 'Robustness: findings shared by both sets', 'Shows how the 2040 level shapes the route', "Continuity with the Board's 2040 advice"]
 CONS = ['Goes beyond the legislated target', 'Risk of looking tied to the 2023 advice', "6 of the 9 are the Board's own REMIND runs", 'Harder message: two sets, two colours']
