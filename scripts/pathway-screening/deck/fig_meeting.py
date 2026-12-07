@@ -8,9 +8,9 @@ exec(open('segoe.py').read()); plt.rcParams.update({'font.family': ['Selawik', '
 SCR = pd.read_csv(os.path.join(PS, 'screen-result-2026-11-24.csv')); T = lambda c: SCR[c].astype(str) == 'True'
 S = SCR[T('in_ecl') | T('in_ecl_plus10') | T('in_esabcc2040')].copy(); IDS = set(S.ID.astype(int)); N = len(IDS)
 fam = lambda m: ('REMIND' if str(m).startswith('REMIND') else 'POTEnCIA' if str(m).startswith('POTEnCIA') else 'PRIMES' if str(m).startswith('PRIMES')
-                 else 'TIMES' if 'TIMES' in str(m) else 'Agora' if str(m).startswith('Agora') else str(m))
+                 else 'TIMES' if 'TIMES' in str(m) else 'Artelys Crystal Super Grid (Agora)' if str(m).startswith('Agora') else str(m))
 S['fam'] = S.model.map(fam)
-FAMS = [('REMIND', '#2f8ca3'), ('POTEnCIA', '#e7b33a'), ('PRIMES', '#d0473c'), ('TIMES', '#8a5fa0'), ('Agora', '#5a9a3a')]
+FAMS = [('REMIND', '#2f8ca3'), ('POTEnCIA', '#e7b33a'), ('PRIMES', '#d0473c'), ('TIMES', '#8a5fa0'), ('Artelys Crystal Super Grid (Agora)', '#5a9a3a')]
 SETS = [('85–90% set', T('in_ecl')), ('90–95% set', T('in_esabcc2040')), ('Variant:\n10% tolerance', T('in_ecl_plus10'))]
 f, ax = plt.subplots(figsize=(10, 3.6))
 for k, (nm, m) in enumerate(SETS):
@@ -21,9 +21,9 @@ for k, (nm, m) in enumerate(SETS):
     ax.text(left + 0.2, k, f'{round(100 * c.get("REMIND", 0) / left)}% REMIND', va='center', fontsize=12, color='#3b3b3b')
 ax.set_yticks(range(3)); ax.set_yticklabels([s[0] for s in SETS]); ax.get_yticklabels()[2].set_color('#8a8a8a'); ax.axhline(1.55, color='#cccccc', lw=1, ls=(0, (3, 3))); ax.invert_yaxis(); ax.set_xlabel('Pathways'); ax.set_xlim(0, 17.5)
 for s in ('top', 'right'): ax.spines[s].set_visible(False)
-ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for _, c in FAMS], labels=[n for n, _ in FAMS], ncol=5, frameon=False, loc='lower center',
-          bbox_to_anchor=(0.45, -0.48), fontsize=12)
-f.subplots_adjust(left=0.17, right=0.98, top=0.97, bottom=0.3); f.savefig('deck_v2/meet_families.png', dpi=300, facecolor='white'); plt.close(f)
+ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for _, c in FAMS], labels=['REMIND (PIK)', 'POTEnCIA (JRC)', 'PRIMES (E3M; EC IA)', 'JRC-EU-TIMES', 'Artelys Crystal Super Grid (Agora)'], ncol=3, frameon=False, loc='lower center',
+          bbox_to_anchor=(0.45, -0.62), fontsize=12)
+f.subplots_adjust(left=0.17, right=0.98, top=0.97, bottom=0.36); f.savefig('deck_v2/meet_families.png', dpi=300, facecolor='white'); plt.close(f)
 
 IND = {r['id']: r for r in json.load(open('ind_detail.json'))}
 SEC = pd.concat([pd.read_csv(os.path.join(PS, 'chapter1-industry', f'{n}_sectors.csv')) for n in ('remind', 'jrc', 'ecagora')]); SEC = SEC[SEC.value.notna()]

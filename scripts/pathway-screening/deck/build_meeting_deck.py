@@ -75,18 +75,36 @@ OUT.append(('', slide('Question 1 · pathway sets', 'Options', '<div class="o3">
     f'<div><img src="{img("mini_A_ecl_only.png")}"><p>A · 85–90% only</p></div><div><img src="{img("mini_B_side_by_side.png")}"><p>B · Both, side by side</p></div>'
     f'<div><img src="{img("mini_C_chapter_annex.png")}"><p>C · 90–95% in an annex</p></div></div>'
     + DECBAR('A · B · C'))))
-OUT.append(('', slide('Question 2 · tolerance', 'Widening the 85–90% set with a 10% tolerance on the limits', '<div class="g2">'
-    f'<img class="big" style="max-height:640px" src="{img("dec2_tolerance.png")}"><div class="kpi">Pathways<b>6 → 14</b>Model families<b>3 → 5</b>Net GHG 2050, Mt<b>≤ 1 → ≤ 38</b></div></div>'
-    + DECBAR('Yes · No'),
-    'Tolerance: +10% on the bioenergy and CO₂-capture limits; net GHG 2050 ≤ 50 Mt. Where each added pathway deviates: backup.')))
+X = SCR[T('in_ecl_plus10') & ~T('in_ecl')].sort_values('cut2040')
+def nm_(r):
+    sc = str(r.scenario).replace('07_NZ_', '').replace(' [Pre-Release 2023-11-14]', '').replace('Clean Energy Technology Observatory 2025 Scenario', 'CETO 2025')
+    m = str(r.model).split(' (')[0].replace('PRIMES-GAINS-GLOBIOM', 'PRIMES (EC IA)')
+    return f'{m} · {sc}'
+def cl(v, lim, fmt, risk=None):
+    if v != v: return '<td style="color:#9a9a9a">–</td>'
+    t = fmt.format(v).replace('-', '−')
+    if v > lim: return f'<td style="background:#f6d3cf;font-weight:700">{t} <span style="font-size:15px">(+{100 * (v / lim - 1):.0f}%)</span></td>' if lim > 1 else f'<td style="background:#f6d3cf;font-weight:700">{t}</td>'
+    if risk is not None and v > risk: return f'<td style="background:#f6d3cf;font-weight:700">{t} <span style="font-size:15px">(+{100 * (v / risk - 1):.0f}%)</span></td>'
+    return f'<td>{t}</td>'
+trs = ''.join(f'<tr><td class="n">{nm_(r)}</td>{cl(r.net2050, 1, "{:+.0f}")}{cl(r.capture, 500, "{:.0f}", 425)}{cl(r.bioenergy, 20, "{:.1f}", 9)}'
+              f'{cl(r.land_sink, 400, "{:.0f}")}{cl(r.h2_2030, 1.89, "{:.2f}")}{cl(r.fe_decline, 20, "{:.0f}%")}</tr>' for r in X.itertuples())
+TT = ('<table class="bt" style="font-size:19px;margin-top:10px"><tr><th style="width:27%">Added pathway</th><th>Net GHG 2050, Mt<br><span style="font-weight:400">rule ≤ 0</span></th>'
+      '<th>CO₂ capture 2050, Mt<br><span style="font-weight:400">risk 425 · filter 500</span></th><th>Bioenergy 2050, EJ<br><span style="font-weight:400">risk 9 · filter 20</span></th>'
+      '<th>Land sink 2050, Mt<br><span style="font-weight:400">risk 400</span></th><th>Hydrogen 2030, EJ<br><span style="font-weight:400">filter 1.89</span></th>'
+      '<th>Final-energy decline 2020–30<br><span style="font-weight:400">filter 20%</span></th></tr>' + trs + '</table>')
+OUT.append(('', slide('Question 2 · tolerance', 'Widening the 85–90% set with a 10% tolerance on the limits', TT + DECBAR('Yes · No'),
+    'Shaded: beyond the rule or limit of the 85–90% set (in brackets: how far above). Values as reported in the screening (screen-result-2026-11-24.csv). '
+    'Chart of the 14 pathways: backup.')))
 
 # Q2
 OUT.append(('', slide('Question 3 · model diversity', 'Model families in each set', f'<img class="big" style="width:92%" src="{img("meet_families.png")}">',
-    'REMIND includes versions 3.2, 2.1 and REMIND-EU from different teams; the runs share one model structure.')))
-OUT.append(('', slide('Question 3 · model diversity', 'Options', '<ul class="pts" style="font-size:32px">'
-    '<li><b>Label</b> the model family in every chart</li><li><b>Widen</b> with the tolerance set (adds TIMES, PRIMES)</li>'
-    '<li><b>Balance</b>: one range or core run per model family</li><li><b>Test</b> results without the REMIND runs used for the 2023 advice</li>'
-    '<li><b>Cross-check</b> with industry studies outside the set</li></ul>')))
+    'REMIND includes versions 3.2, 2.1 and REMIND-EU from different teams; the runs share one model structure. Agora: power, gas and hydrogen optimised with Artelys Crystal Super Grid, demand from TEP Energy (buildings) and Wuppertal Institute (industry).')))
+OUT.append(('', slide('Question 3 · model diversity', 'Options', f'<img class="big" style="max-height:600px" src="{img("meet_div_options.png")}">'
+    '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:10px;font-size:21px;line-height:1.3;color:#2c2d2d">'
+    '<div>Colour or mark each pathway by its model</div><div>Add the 8 pathways of the 10% tolerance set</div>'
+    '<div>Report one value per model instead of all runs</div><div>Show results with and without the 2023 advice runs</div>'
+    '<div>Compare with industry studies outside the set</div></div>' + DECBAR('1 · 2 · 3 · 4 · 5 (can be combined)'),
+    'Industry 2040, harmonised; REMIND-EU gross. Options 1–4 use the pathway values; option 5 is schematic.')))
 
 # Q3
 OUT.append(('', slide('Question 4 · outputs', 'Pathways reporting each output', f'<img class="big" style="width:92%" src="{img("meet_outputs.png")}">',
@@ -119,6 +137,8 @@ OUT.append(('div', '<h1>AOB</h1>'))
 OUT.append(('div', '<h1>Backup</h1>'))
 OUT.append(('', re.sub(r'<div class="ctr">[^<]*</div>', '', re.sub(r'^<section[^>]*>|</section>$', '', tol)).replace('For decision · 2', 'Backup')
             .replace('Widen the ECL-compatible set with a 10% tolerance on the bioenergy and CO₂-capture limits?', 'The 8 pathways added by the 10% tolerance')))
+OUT.append(('', slide('Backup', '85–90% set and the 8 pathways added by the 10% tolerance', f'<img class="big" style="max-height:820px" src="{img("dec2_tolerance.png")}">',
+    'Industry harmonised to the EU inventory; REMIND-EU on a gross basis.')))
 OUT.append(('', slide('Backup', 'Chemicals in REMIND-EU: energy and feedstocks', f'<img class="big" style="width:70%" src="{img("chem_energy.png")}">',
     'Schreyer et al. 2025, 07_NZ_CCS180_highImp, final energy in chemicals incl. feedstocks, as reported.')))
 OUT.append(('', slide('Backup', 'Assumptions behind the industry chart', '<ul class="pts" style="font-size:25px">'
