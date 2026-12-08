@@ -12,8 +12,8 @@
    "supply_gross": {
     "2015": 1147.8928536532605,
     "2030": 422.405864398607,
-    "2040": 79.51096445850929,
-    "2050": 42.32056675447636
+    "2040": 79.38531229368985,
+    "2050": 42.52956674679755
    },
    "industry": {
     "2015": 585.6834677169705,
@@ -57,6 +57,24 @@
     "2040": -316.0008878173558,
     "2050": -331.87006695630186
    },
+   "soils": {
+    "2015": 32.0331331002619,
+    "2030": -2.0904995220797655,
+    "2040": -52.41886155841929,
+    "2050": -30.16617512644313
+   },
+   "eco_fig5": {
+    "2015": -306.8520441200358,
+    "2030": -310.0,
+    "2040": -300.6851093991724,
+    "2050": -317.8814950614474
+   },
+   "industry_stored": {
+    "2015": 0.0,
+    "2030": 0.0,
+    "2040": 0.0,
+    "2050": 1.455882815842032
+   },
    "eco_anchor": {
     "2020": -255.41665289321426
    }
@@ -79,7 +97,7 @@
    }
   },
   "cover": "all seven",
-  "caveat": "Base year 2015; ecosystems anchored in 2020 (Fig 5). Industry: energy and process CO₂ only, scaled to the GHG inventory. 2030 values mix two projections of the source (Fig 6 and Fig 36)."
+  "caveat": "Cropland and grassland as reported (Fig 95). Ecosystems: path from Fig 95, anchored in 2020 with Fig 5; the two series differ by 14–37 Mt. Industry: CO₂ only, scaled to the GHG inventory (about 3 Mt low in 2050). Supply: no fugitive CO₂; 19–20 Mt of other non-energy CO₂ in 2050 are in no sector."
  },
  "2422": {
   "name": "PRIMES · EC impact assessment S3",
@@ -94,8 +112,8 @@
    "supply_gross": {
     "2015": 1147.8928536532605,
     "2030": 422.405864398607,
-    "2040": 53.70451678563017,
-    "2050": 38.99683292497113
+    "2040": 53.69187419998385,
+    "2050": 39.33557100156732
    },
    "industry": {
     "2015": 585.6834677169705,
@@ -139,6 +157,24 @@
     "2040": -316.6637467390042,
     "2050": -333.3574813394339
    },
+   "soils": {
+    "2015": 32.0331331002619,
+    "2030": -2.0904995220797655,
+    "2040": -52.03175959520359,
+    "2050": -28.552256158742104
+   },
+   "eco_fig5": {
+    "2015": -306.86936693664506,
+    "2030": -310.0,
+    "2040": -301.7715177874534,
+    "2050": -319.4170269386731
+   },
+   "industry_stored": {
+    "2015": 0.0,
+    "2030": 0.0,
+    "2040": 0.0,
+    "2050": 1.4289174903380857
+   },
    "eco_anchor": {
     "2020": -255.33291981189032
    }
@@ -161,7 +197,7 @@
    }
   },
   "cover": "all seven",
-  "caveat": "Base year 2015; ecosystems anchored in 2020 (Fig 5). Industry: energy and process CO₂ only, scaled to the GHG inventory. 2030 values mix two projections of the source (Fig 6 and Fig 36)."
+  "caveat": "Cropland and grassland as reported (Fig 95). Ecosystems: path from Fig 95, anchored in 2020 with Fig 5; the two series differ by 14–37 Mt. Industry: CO₂ only, scaled to the GHG inventory (about 3 Mt low in 2050). Supply: no fugitive CO₂; 19–20 Mt of other non-energy CO₂ in 2050 are in no sector."
  },
  "2423": {
   "name": "PRIMES · EC impact assessment LIFE",
@@ -177,7 +213,7 @@
     "2015": 1147.8928536532605,
     "2030": 422.405864398607,
     "2040": 69.02123296790472,
-    "2050": 33.10058435343862
+    "2050": 33.182019422750976
    },
    "industry": {
     "2015": 585.6834677169705,
@@ -221,6 +257,24 @@
     "2040": -359.88146705556187,
     "2050": -388.55006961195716
    },
+   "soils": {
+    "2015": 32.0331331002619,
+    "2030": -2.0904995220797655,
+    "2040": -67.75106414534122,
+    "2050": -42.18710254954496
+   },
+   "eco_fig5": {
+    "2015": -306.6838278250114,
+    "2030": -310.0,
+    "2040": -331.6754967678992,
+    "2050": -351.9108610416477
+   },
+   "industry_stored": {
+    "2015": 0.0,
+    "2030": 0.0,
+    "2040": 0.0,
+    "2050": 1.787569360154242
+   },
    "eco_anchor": {
     "2020": -255.4643099630486
    }
@@ -243,7 +297,7 @@
    }
   },
   "cover": "all seven",
-  "caveat": "Base year 2015; ecosystems anchored in 2020 (Fig 5). Industry: energy and process CO₂ only, scaled to the GHG inventory. 2030 values mix two projections of the source (Fig 6 and Fig 36)."
+  "caveat": "Cropland and grassland as reported (Fig 95). Ecosystems: path from Fig 95, anchored in 2020 with Fig 5; the two series differ by 14–37 Mt. Industry: CO₂ only, scaled to the GHG inventory (about 3 Mt low in 2050). Supply: no fugitive CO₂; 19–20 Mt of other non-energy CO₂ in 2050 are in no sector."
  },
  "2400": {
   "name": "POTEnCIA · CETO 2024",
@@ -285,19 +339,19 @@
     "beccs_sup": 19.787804445111238,
     "beccs_ind": 2.137239077691951,
     "daccs": 0.0,
-    "not_counted": 0.0
+    "not_counted": 1.6013708340227915
    },
    "2040": {
     "beccs_sup": 37.004739656795635,
     "beccs_ind": 13.686879511380365,
     "daccs": 30.644650375977804,
-    "not_counted": 0.48750160332915016
+    "not_counted": 25.789249770526055
    },
    "2050": {
     "beccs_sup": 90.71621050086316,
     "beccs_ind": 10.39872690789349,
     "daccs": 46.425477495356205,
-    "not_counted": 3.161309568298009
+    "not_counted": 61.93782117976738
    }
   },
   "cover": "supply, built environment, mobility, ecosystems, removals",
@@ -350,7 +404,7 @@
    }
   },
   "cover": "built environment, mobility, ecosystems, removals",
-  "caveat": "Supply and industry cannot be put on a gross basis consistently; no non-CO₂ variables. Biochar is not counted."
+  "caveat": "Supply and industry cannot be put on a gross basis consistently; no non-CO₂ variables. Biochar is not counted. Its 2020 land value is 70 Mt above the inventory (largest offset, reason not established)."
  },
  "1327": {
   "name": "JRC-EU-TIMES · POLIZERO CLI",
@@ -404,7 +458,7 @@
   },
   "removals": {},
   "cover": "ecosystems",
-  "caveat": "Base year 2018. Sector rows are GHG; transport, agriculture and waste are one combined row."
+  "caveat": "Base year 2018. The land sink is an assumption of the study, not a model result. Sector rows are GHG; transport, agriculture and waste are one combined row."
  },
- "_note": "Sector series of the non-REMIND pathways in the two sets, for the re-scoped sector deck. Reads raw/sectors_nonremind.csv\n(960 rows; every value copied from one source cell with its locator, nothing summed or rescaled there) and the screening\nresult, and writes nonremind.json: per pathway the raw series per sector (Mt, as published), the base year used for the\nharmonisation, the removal components and the set flags. Sums of published rows are formed here and are listed below.\n\nWhat is included, and why the rest is not (see also the notes in the csv):\n  EC 2040 impact assessment S2 (2421), S3 (2422), LIFE (2423) - PRIMES-GAINS-GLOBIOM, base year 2015:\n      supply_gross = Fig 6 'Power & DH' + 'Other Energy' (net) + BECCS (Fig 2) + DACCS (Table 5); equals Fig 5 'En. Supply' in\n                     2040 and 2050. No removals are printed for 2015 (taken as zero).\n      industry     = Fig 36 industry energy CO2 + Fig 53 process CO2 (CO2 only: the ratio to the GHG inventory in 2015 assumes the\n                     non-CO2 of industry falls in step);   waste = Fig 12 'Waste treatment' (non-CO2)\n      buildings    = Fig 36 residential + services (without agriculture energy);   agri_energy = agriculture combustion (Fig 36)\n      mobility     = Table 6 'Transport' (domestic); S2 2050 = sum of the seven domestic modes of Fig 76 (Table 6 prints no S2 value)\n      agri         = Fig 12 'Agriculture' (non-CO2);   eco = Fig 95 net removals (all LULUCF GHG)\n      eco is harmonised at 2020, like the other pathways, with the 2020 value of Fig 5 (the only 2020 LULUCF value the source\n                     prints; Fig 95 has none). Reason: the inventory's land sink was revised strongly between 2015 and 2020, and an\n                     offset set in 2015 (-39.5 Mt) would make the sink 31.5 Mt larger than one set in 2020 (-8.0 Mt). Fig 5 and\n                     Fig 95 differ by 17 Mt in 2015, so the 2020 anchor carries about that much uncertainty.\n      removals     = BECCS in power generation (Fig 2) + DACCS stored underground (Fig 2). Fig 2 has no industry BECCS category.\n                     Not counted: DACCS in materials and biogenic carbon in materials (both Fig 2).\n  POTEnCIA, CETO 2024 (2400), base year 2020, kt converted to Mt:\n      supply_gross = 'Energy sector' + fugitive emissions (gross of BECCS);   buildings = 'Residential, Services'\n      mobility     = road + rail + domestic aviation + coastal shipping and inland waterways + pipeline transport\n      eco          = LULUCF row;   removals = BECCS and DACCS stored underground (power generation, industry, direct air capture).\n      Not included: industry on the new boundary and agrifood (no waste and no agriculture non-CO2 published).\n  POTEnCIA 4.2, CETO 2025 (718), base year 2020:\n      buildings, mobility; eco = land use and land-use change without biochar; removals = geological storage of biogenic CO2\n      (not split by sector) and of direct air capture. Biochar (23 Mt in 2050) is not counted.\n      Not included: supply and industry (the net rows credit more biogenic capture than is stored, and the gross supply variable\n      is internally inconsistent), agrifood (no non-CO2 variables).\n  JRC-EU-TIMES, POLIZERO CLI (1327), base year 2020: buildings, mobility, eco. The report could not be obtained, so the\n      boundaries of these rows are NOT verified. Not included: supply (net of BECCS, BECCS not published), industry (no waste\n      row), agrifood (the agriculture row is an exogenous assumption), removals (DACCS only).\n  Agora 2023 (2000), base year 2018: eco only (Table 3). The sector rows are GHG, buildings include agriculture energy,\n      transport, agriculture and waste exist only as one combined row.\nSet flags come from ../../screen-result-2026-11-24.csv. S3 is not in the 90-95% set; it passes only with the same 10%\ntolerance (capture 452 Mt against 425 Mt) and is shown flagged in that group, as in the main industry figure.\nAI-compiled - pending Secretariat verification."
+ "_note": "Sector series of the non-REMIND pathways in the two sets, for the re-scoped sector deck. Reads raw/sectors_nonremind.csv\n(984 rows; every value copied from one source cell with its locator, nothing summed or rescaled there) and the screening\nresult, and writes nonremind.json: per pathway the raw series per sector (Mt, as published), the base year used for the\nharmonisation, the removal components and the set flags. Sums of published rows are formed here and are listed below.\n\nWhat is included, and why the rest is not (see also the notes in the csv):\n  EC 2040 impact assessment S2 (2421), S3 (2422), LIFE (2423) - PRIMES-GAINS-GLOBIOM, base year 2015:\n      supply_gross = Fig 6 'Power & DH' + 'Other Energy' (net) + BECCS + DACCS stored underground + DACCS in materials (all\n                     Fig 2); equals Fig 5 'En. Supply' in 2040 and 2050. No removals are printed for 2015 (taken as zero).\n                     Not in the series: fugitive CO2. The source books it under 'Other non-energy' (Table 6: 35 Mt in 2015,\n                     19-20 Mt in 2050), which is in no sector here; the inventory series it is scaled to includes CRF 1.B\n                     (fact-check G-6).\n      industry     = Fig 36 industry energy CO2 + Fig 53 process CO2 (CO2 only: the ratio to the GHG inventory in 2015 assumes the\n                     non-CO2 of industry, 18.5 Mt in 2015, falls in step; that is about 3 Mt low in 2050, fact-check G-5).\n      industry_stored = biogenic carbon stored in materials (Fig 2), which the source nets in the process CO2 of the chemical\n                     industry in 2050 (1.5 / 1.4 / 1.8 Mt). It is added back, as the stored carbon of the REMIND rows is\n                     (fact-check G-4).\n      waste        = Fig 12 'Waste treatment' (non-CO2)\n      buildings    = Fig 36 residential + services (without agriculture energy);   agri_energy = agriculture combustion (Fig 36)\n      mobility     = Table 6 'Transport' (domestic); S2 2050 = sum of the seven domestic modes of Fig 76 (Table 6 prints no S2 value)\n      agri         = Fig 12 'Agriculture' (non-CO2);   eco = Fig 95 net removals (all LULUCF GHG)\n      soils        = Fig 95 'Cropland' + 'Grassland' (all GHG of the two land categories): +32.0 Mt in 2015, a net sink from 2040.\n                     The source reports them, so the pathway does not use the constant of the other pathways: the reported\n                     change since 2015 is added to the inventory level of 2015 (CRF 4.B + 4.C CO2). Fact-check G-1.\n      eco is harmonised at 2020, like the other pathways, with the 2020 value of Fig 5 (the only 2020 LULUCF value the source\n                     prints; Fig 95 has none). Reason: the inventory's land sink fell from -363 Mt in 2015 to -263 Mt in 2020,\n                     and an offset set in 2015 (-39.5 Mt) would make the sink 31.5 Mt larger than one set in 2020 (-8.0 Mt).\n                     Fig 5 and Fig 95 are two series: Fig 5 is less negative by 17 Mt in 2015 and by 14 to 37 Mt in 2040 and\n                     2050 (eco_fig5 is kept in the output for this comparison). The recipe assumes they are equal in 2020.\n                     Open owner decision D2 of the fact-check (fact-check G-3).\n      removals     = BECCS in power generation (Fig 2) + DACCS stored underground (Fig 2). Fig 2 has no industry BECCS category.\n                     Not counted: DACCS in materials and biogenic carbon in materials (both Fig 2).\n  POTEnCIA, CETO 2024 (2400), base year 2020, kt converted to Mt:\n      supply_gross = 'Energy sector' + fugitive emissions (gross of BECCS);   buildings = 'Residential, Services'\n      mobility     = road + rail + domestic aviation + coastal shipping and inland waterways + pipeline transport\n      eco          = LULUCF row;   removals = BECCS and DACCS stored underground (power generation, industry, direct air capture).\n      Not counted: carbon stored in chemical feedstock - the feedstock parts of the three capture rows and the whole row\n      'Biogenic origin (capture and direct)' (25 Mt in 2040, 59 Mt in 2050; fact-check G-2).\n      Not included: industry on the new boundary and agrifood (no waste and no agriculture non-CO2 published).\n  POTEnCIA 4.2, CETO 2025 (718), base year 2020:\n      buildings, mobility; eco = land use and land-use change without biochar; removals = geological storage of biogenic CO2\n      (not split by sector) and of direct air capture. Biochar (23 Mt in 2050) is not counted. The 2020 land value is\n      69.6 Mt above the inventory, the largest offset of all pathways; the reason could not be established (fact-check G-7).\n      Not included: supply and industry (the net rows credit more biogenic capture than is stored, and the gross supply variable\n      is internally inconsistent), agrifood (no non-CO2 variables).\n  JRC-EU-TIMES, POLIZERO CLI (1327), base year 2020: buildings, mobility, eco. The report could not be obtained, so the\n      boundaries of these rows are NOT verified. Not included: supply (net of BECCS, BECCS not published), industry (no waste\n      row), agrifood (the agriculture row is an exogenous assumption), removals (DACCS only).\n  Agora 2023 (2000), base year 2018: eco only (Table 3); the land sink is an assumption of the study, not a model result\n      (fact-check G-7). The sector rows are GHG, buildings include agriculture energy,\n      transport, agriculture and waste exist only as one combined row.\nSet flags come from ../../screen-result-2026-11-24.csv. S3 is not in the 90-95% set; it passes only with the same 10%\ntolerance (capture 452 Mt against 425 Mt) and is shown flagged in that group, as in the main industry figure.\nAI-compiled - pending Secretariat verification."
 }

@@ -16,7 +16,8 @@ removal terms per pathway as reported, positive magnitudes)
                  Inventory = old industry scope + CRF 5 (waste, GHG).
   Buildings      no change.     Mobility   no change (CRF 1.A.3 only).
   Agrifood       inventory + CRF 4.B and 4.C (CO2, agricultural soils) + CRF 1.A.4.c (agriculture/fisheries energy, GHG).
-                 Pathways, APPROXIMATION (no model reports the two components separately):
+                 Pathways, APPROXIMATION (REMIND reports neither component; of the pathways shown only the EC impact
+                 assessment does, see below):
                  agri_h(y) + SOILS_2020 + CRF1A4C(2020) * buildings_h(y) / 418.2
                  i.e. agricultural soils held at the 2020 inventory level, and agriculture/fisheries energy assumed to fall
                  at the same rate as the pathway's buildings CO2.
@@ -30,9 +31,12 @@ Units: supply, buildings, mobility, ecosystems and removals are CO2 only; indust
 Non-REMIND pathways (nonremind.json, built by build_nonremind.py from raw/sectors_nonremind.csv): harmonised with the same
 rules at the pathway's own base year b (2015 EC impact assessment, 2018 Agora, 2020 others): ratio to the inventory of year b
 for supply, industry, waste, buildings, mobility and agrifood; offset for ecosystems. Their supply series are already gross of
-removals and their industry rows carry no removals, so nothing is added back. For the EC impact assessment the agriculture
-energy term is the reported one (harmonised to CRF 1.A.4.c), not the buildings proxy; its ecosystems offset is set in 2020. Only sectors that the source publishes
-at a usable boundary are shown (see build_nonremind.py).
+removals. The EC industry row is net of 1-2 Mt of biogenic carbon stored in materials in 2050, which is added back like the
+stored carbon of the REMIND rows (fact-check G-4). For the EC impact assessment the agriculture energy term is the reported
+one (harmonised to CRF 1.A.4.c), not the buildings proxy, and cropland and grassland are the reported series (Fig 95; the
+change since the base year added to the inventory level of the base year), not the 2020 constant (fact-check G-1; set
+SOILS_REPORTED = False to reproduce the constant). Its ecosystems offset is set in 2020. Only sectors that the source
+publishes at a usable boundary are shown (see build_nonremind.py).
 Inventory: ../sector_dump.json (old scopes) + inventory_extra.json (Eurostat env_air_gge, EU27)."""
 import json, os
 import matplotlib.pyplot as plt, numpy as np
@@ -85,6 +89,14 @@ def value(r, sk, y):
     if sk == 'eco': return v - SOILS20
     return v
 
+SOILS_REPORTED = True     # use the reported cropland and grassland series where a pathway publishes it (EC impact assessment)
+def soils_nr(p, y):
+    """Net emissions of cropland and grassland of a non-REMIND pathway: the reported change since the base year, added to the
+    inventory level of the base year (CRF 4.B + 4.C CO2), where the source prints the land categories; else the 2020 level."""
+    s = p['raw'].get('soils'); b = p['base']
+    if not SOILS_REPORTED or not s or s.get(str(y)) is None: return SOILS20
+    return X('CRF4B_CO2')[b] + X('CRF4C_CO2')[b] + s[str(y)] - s[str(b)]
+
 def value_nr(p, sk, y):
     """Non-REMIND pathway p on the new boundary, harmonised at its own base year."""
     b = p['base']; R = p['raw']; g = lambda k: R.get(k, {}).get(str(y)); g0 = lambda k: R[k][str(b)]; ratio = lambda k, inv: None if g(k) is None else g(k) * inv / g0(k)
@@ -92,15 +104,15 @@ def value_nr(p, sk, y):
         c = p['removals'].get(str(y)); return None if not c else -sum(v for k, v in c.items() if k != 'not_counted')
     if sk == 'supply': return ratio('supply_gross', HIST[b]['supply'])
     if sk == 'industry':
-        return None if g('industry') is None or g('waste') is None else ratio('industry', HIST[b]['industry']) + ratio('waste', X('CRF5_GHG')[b])
+        return None if g('industry') is None or g('waste') is None else (g('industry') + nz(g('industry_stored'))) * HIST[b]['industry'] / g0('industry') + ratio('waste', X('CRF5_GHG')[b])
     if sk in ('buildings', 'mobility'): return ratio(sk, HIST[b][sk])
     if sk == 'agri':
-        return None if g('agri') is None or g('agri_energy') is None else ratio('agri', HIST[b]['agri']) + SOILS20 + ratio('agri_energy', X('CRF1A4C_GHG')[b])
+        return None if g('agri') is None or g('agri_energy') is None else ratio('agri', HIST[b]['agri']) + soils_nr(p, y) + ratio('agri_energy', X('CRF1A4C_GHG')[b])
     if sk == 'eco':
         if g('eco') is None: return None
         a = R.get('eco_anchor')          # EC impact assessment: offset set in 2020 (see build_nonremind.py)
         off = HIST[2020]['eco'] - a['2020'] if a else HIST[b]['eco'] - g0('eco')
-        return g('eco') + off - SOILS20
+        return g('eco') + off - soils_nr(p, y)
 
 SECT = [('supply', 'Energy supply'), ('industry', 'Industry'), ('buildings', 'Built environment'), ('mobility', 'Mobility'),
         ('agri', 'Agrifood'), ('eco', 'Ecosystems'), ('removals', 'Removals')]
@@ -215,5 +227,18 @@ for i, p in NR.items():
     VAL[i] = {'name': p['name'], 'model': p['model'], 'scenario': p['scenario'], 'g1': p['g1'], 'g2': p['g2'], 'flag': p['flag'] or p['flag2'], 'nonremind': True,
               **{f'{sk}_{y}': (None if value_nr(p, sk, y) is None else round(value_nr(p, sk, y), 1)) for sk, _ in SECT for y in (2030, 2040, 2050)}}
 STATS['_const'].update(n_remind=len(IDS), n_nonremind=len(NR))
+# Sizes quoted on the slides for the EC impact assessment (fact-check findings G-1, G-3, G-10 of the non-REMIND pass).
+EC = [p for p in NR.values() if p['raw'].get('soils')]; mm = lambda v: [round(min(v), 0), round(max(v), 0)]
+STATS['_const'].update(
+    ec_soils_2015=round(EC[0]['raw']['soils']['2015'], 0),
+    **{f'ec_soils_{y}': mm([p['raw']['soils'][y] for p in EC]) for y in ('2040', '2050')},                      # as reported (Fig 95)
+    **{f'ec_soils_h_{y}': mm([soils_nr(p, y) for p in EC]) for y in ('2040', '2050')},                          # on the inventory level
+    **{f'ec_soils_effect_{y}': mm([SOILS20 - soils_nr(p, y) for p in EC]) for y in ('2040', '2050')},           # against the 2020 constant
+    eco_offset={i: round((HIST[2020]['eco'] - p['raw']['eco_anchor']['2020']) if p['raw'].get('eco_anchor') else (HIST[p['base']]['eco'] - p['raw']['eco'][str(p['base'])]), 1) for i, p in NR.items() if p['raw'].get('eco')},
+    ec_afe_share_2050=mm([p['raw']['agri_energy']['2050'] / p['raw']['agri_energy'][str(p['base'])] * 100 for p in EC]),
+    ec_bld_share_2050=mm([p['raw']['buildings']['2050'] / p['raw']['buildings'][str(p['base'])] * 100 for p in EC]),
+    ec_ind_stored_2050=mm([p['raw']['industry_stored']['2050'] for p in EC]),
+    ec_eco_gap=mm([p['raw']['eco_fig5'][y] - p['raw']['eco'][y] for p in EC for y in ('2015', '2040', '2050')]),   # Fig 5 minus Fig 95
+    ec_afe_const_2050=mm([(p['raw']['agri_energy'][str(p['base'])] - p['raw']['agri_energy']['2050']) * X('CRF1A4C_GHG')[p['base']] / p['raw']['agri_energy'][str(p['base'])] for p in EC]))
 json.dump(STATS, open(os.path.join(H, 'stats.json'), 'w'), indent=1); json.dump(VAL, open(os.path.join(H, 'values.json'), 'w'), indent=1)
 print(json.dumps(STATS))

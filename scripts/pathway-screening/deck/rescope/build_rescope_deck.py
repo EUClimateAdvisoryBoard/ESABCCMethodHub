@@ -27,8 +27,8 @@ B = [('Energy supply', 'BECCS included → here shown under removals', 'Pathways
      ('Industry', 'Waste and industrial carbon management included → removals shown separately', 'Inventory + CRF 5 waste. Pathways: gross of the carbon the model stores in industry (gross − net as reported; REMIND 3.2: derived industry BECCS), + waste (harmonised to CRF 5). Fossil and process CCS stay netted', 'applied'),
      ('Built environment', 'No changes', '–', 'no change'),
      ('Mobility', 'Energy emissions from agriculture/fisheries excluded', 'Already CRF 1.A.3 only', 'no change'),
-     ('Agrifood', 'Net emissions from agricultural soils and energy emissions from agriculture/fisheries included', 'Inventory + net CO₂ of cropland and grassland (CRF 4.B, 4.C) + 1.A.4.c. Pathways: that CO₂ held at the 2020 level, energy follows the pathway’s buildings CO₂', 'approximated'),
-     ('Ecosystems', 'Net emissions from agricultural soils excluded', 'Inventory − net CO₂ of cropland and grassland (CRF 4.B, 4.C). Pathways: − the same amount at the 2020 level', 'approximated'),
+     ('Agrifood', 'Net emissions from agricultural soils and energy emissions from agriculture/fisheries included', 'Inventory + net CO₂ of cropland and grassland (CRF 4.B, 4.C) + 1.A.4.c. Pathways: as reported where the source reports both (EC impact assessment); otherwise that CO₂ held at the 2020 level, energy follows the pathway’s buildings CO₂', 'approximated'),
+     ('Ecosystems', 'Net emissions from agricultural soils excluded', 'Inventory − net CO₂ of cropland and grassland (CRF 4.B, 4.C). Pathways: − the same amount (EC impact assessment: as reported; otherwise at the 2020 level)', 'approximated'),
      ('Removals', 'Separate category, not part of any sector', 'BECCS (supply and industry), DACCS, CCS on synthetic fuels; as reported by the models, not harmonised', 'applied')]
 COLS = {'applied': '#5a9a3a', 'no change': '#8a8a8a', 'approximated': '#c9821f'}
 rows = ''.join(f'<tr><td class="n">{a}</td><td>{b}</td><td>{c}</td><td style="color:{COLS[d]};font-weight:700">{d}</td></tr>' for a, b, c, d in B)
@@ -39,13 +39,18 @@ OUT.append(('', slide('System boundaries', 'Changes relative to PGR 1.0 and how 
 TXT = {'supply': 'Gross of BECCS; BECCS is shown under removals.',
        'industry': f'Now includes waste (inventory +{f0(K["waste2024"])} Mt in 2024); gross of the removals booked to industry.',
        'buildings': 'Unchanged.', 'mobility': 'Unchanged.',
-       'agri': f'Inventory +{f0(K["soils2024"] + K["afe2024"])} Mt in 2024 (cropland and grassland CO₂ {f0(K["soils2024"])}, agriculture/fisheries energy {f0(K["afe2024"])}); pathways approximated.',
-       'eco': f'Inventory −{f0(K["soils2024"])} Mt in 2024 (cropland and grassland CO₂ moved to agrifood); pathways approximated.'}
-CAP = {'agri': 'Pathways, approximation: net CO₂ of cropland and grassland (CRF 4.B, 4.C) held at the 2020 inventory level (46 Mt); agriculture/fisheries energy (76 Mt in 2020) follows each pathway’s buildings CO₂ (EC impact assessment: as reported). '
-               f'Historically it fell more slowly (2005–2024: −{K["afe_hist_pct"]:.0f}% against −{K["bld_hist_pct"]:.0f}% for buildings CO₂); held at the 2020 level, agrifood in 2050 would be {K["afe_const_2050"][0]:.0f}–{K["afe_const_2050"][1]:.0f} Mt higher. No model reports either separately.',
-       'eco': 'Pathways, approximation: net CO₂ of cropland and grassland (CRF 4.B, 4.C; 46 Mt, 2020 inventory level) subtracted in every year. No model reports it separately from LULUCF. Harmonised by offset to the inventory; EC impact assessment anchored in 2020.',
-       'supply': 'Pathways harmonised to the 2020 inventory; REMIND family: BECCS added back with the same harmonisation factor. EC impact assessment and POTEnCIA (CETO 2024): gross supply as published. Red outline: passes only with the 10% tolerance.',
-       'industry': 'Pathways harmonised to the inventory in their base year. REMIND family, added back: the carbon the model stores in industry (gross − net industry CO₂: BECCS, CCS on synthetic fuels, plastics and, in three runs, further stored carbon – see backup); REMIND 3.2: derived industry BECCS. EC impact assessment: energy and process CO₂ of industry, scaled to the GHG inventory in 2015, plus waste as published.'}
+       'agri': f'Inventory +{f0(K["soils2024"] + K["afe2024"])} Mt in 2024 (cropland and grassland CO₂ {f0(K["soils2024"])}, agriculture/fisheries energy {f0(K["afe2024"])}); pathways approximated, except the EC impact assessment.',
+       'eco': f'Inventory −{f0(K["soils2024"])} Mt in 2024 (cropland and grassland CO₂ moved to agrifood); pathways approximated, except the EC impact assessment.'}
+CAP = {'agri': 'REMIND family, approximation: net CO₂ of cropland and grassland (CRF 4.B, 4.C) held at the 2020 inventory level (46 Mt); agriculture/fisheries energy (76 Mt in 2020) follows each pathway’s buildings CO₂. '
+               f'Historically it fell more slowly (2005–2024: −{K["afe_hist_pct"]:.0f}% against −{K["bld_hist_pct"]:.0f}% for buildings CO₂); held at the 2020 level, agrifood in 2050 would be {K["afe_const_2050"][0]:.0f}–{K["afe_const_2050"][1]:.0f} Mt higher (REMIND family). '
+               f'EC impact assessment: both terms as reported. Its cropland and grassland turn from a source ({f0(K["ec_soils_2015"])} Mt in 2015) into a sink ({rng(K["ec_soils_2050"])} Mt in 2050), '
+               f'which puts its agrifood {K["ec_soils_effect_2040"][0]:.0f}–{K["ec_soils_effect_2040"][1]:.0f} Mt (2040) and {K["ec_soils_effect_2050"][0]:.0f}–{K["ec_soils_effect_2050"][1]:.0f} Mt (2050) below the constant. REMIND reports neither term.',
+       'eco': 'Net CO₂ of cropland and grassland (CRF 4.B, 4.C) subtracted: 46 Mt (2020 inventory level) in every year, except for the EC impact assessment, which reports the two land categories (Fig 95). '
+              f'Harmonised by offset to the inventory. EC impact assessment: path from Fig 95, anchored in 2020 with Fig 5; the two series differ by {K["ec_eco_gap"][0]:.0f}–{K["ec_eco_gap"][1]:.0f} Mt. '
+              f'The lower end of the 85–90% range rests on POTEnCIA 4.2 (offset of {f0(K["eco_offset"]["718"])} Mt, reason not established) and Agora (sink assumed by the study). Non-REMIND series: CO₂e as published.',
+       'supply': 'Pathways harmonised to the inventory in their base year (2020; EC impact assessment 2015). REMIND family: BECCS added back with the same harmonisation factor. EC impact assessment: net supply plus the reported BECCS and DACCS; POTEnCIA (CETO 2024): gross as published. Red outline: passes only with the 10% tolerance.',
+       'industry': 'Pathways harmonised to the inventory in their base year. REMIND family, added back: the carbon the model stores in industry (gross − net industry CO₂: BECCS, CCS on synthetic fuels, plastics and, in three runs, further stored carbon – see backup); REMIND 3.2: derived industry BECCS. '
+                   f'EC impact assessment: energy and process CO₂ of industry, plus {K["ec_ind_stored_2050"][0]:.0f}–{K["ec_ind_stored_2050"][1]:.0f} Mt of biogenic carbon stored in materials in 2050, scaled to the GHG inventory in 2015; plus waste (harmonised to CRF 5).'}
 DEF = 'Pathways harmonised to the inventory in their base year (2020; EC impact assessment 2015); shown are the pathways that publish the sector at a usable boundary (see backup). Red outline: passes only with the 10% tolerance.'
 for sk, t in (('supply', 'Energy supply'), ('industry', 'Industry'), ('buildings', 'Built environment'), ('mobility', 'Mobility'), ('agri', 'Agrifood'), ('eco', 'Ecosystems')):
     s = ST[sk]
@@ -75,8 +80,10 @@ OUT.append(('', slide('Data limits', 'What could and could not be re-scoped',
     '<li><b>Removals</b>: the industry share of BECCS is reported, or follows from reported gross variables, for ten REMIND pathways and POTEnCIA (CETO 2024); for the seven REMIND 3.2 runs it is derived, assuming the residual biogenic storage is in industry. '
     'The EC impact assessment reports BECCS in power generation only; POTEnCIA 4.2 (CETO 2025) does not split it.</li>'
     f'<li><b>Supply, industry</b>: harmonised to the inventory; removals are as reported. In the REMIND family the BECCS added back to supply is therefore {K["beccs_gap_pct"][0]:.0f}–{K["beccs_gap_pct"][1]:.0f}% smaller than the BECCS under removals ({K["beccs_gap_2050"][0]:.0f}–{K["beccs_gap_2050"][1]:.0f} Mt per pathway in 2050).</li>'
-    '<li><b>Agrifood, ecosystems</b>: no model splits cropland and grassland out of LULUCF or reports agriculture/fisheries energy, so the pathway values rest on two assumptions; the energy assumption is optimistic against the historical record and against the EC impact assessment, which reports it.</li>'
-    f'<li><b>Stored carbon not counted as a removal</b>: {PL[0]:.0f}–{PL[1]:.0f} Mt in plastics (REMIND-EU, 2050), {NC["1321"]:.0f} Mt of synthetic-fuel carbon in Elec_imp, {NC["3162"] - COMP["3162"]["2050"]["plastics"]:.0f} Mt of CCU accounting in Nzero_57 and {NC["862"]:.0f} Mt in REMIND 2.1. It is added back to industry and shown in no category.</li></ul>',
+    f'<li><b>Agrifood, ecosystems</b>: REMIND reports neither cropland and grassland nor agriculture/fisheries energy, so its values rest on two assumptions. Only the EC impact assessment reports both (POTEnCIA reports the energy term). '
+    f'Against it, the constant for cropland and grassland puts agrifood {K["ec_soils_effect_2050"][0]:.0f}–{K["ec_soils_effect_2040"][1]:.0f} Mt higher (and the ecosystems sink larger by the same), '
+    f'while the energy proxy is optimistic: reported agriculture energy falls to about {(K["ec_afe_share_2050"][0] + K["ec_afe_share_2050"][1]) / 2:.0f}% of 2015 by 2050, buildings CO₂ to {K["ec_bld_share_2050"][0]:.0f}–{K["ec_bld_share_2050"][1]:.0f}%.</li>'
+    f'<li><b>Stored carbon not counted as a removal</b>: {PL[0]:.0f}–{PL[1]:.0f} Mt in plastics (REMIND-EU, 2050), {NC["1321"]:.0f} Mt of synthetic-fuel carbon in Elec_imp, {NC["3162"] - COMP["3162"]["2050"]["plastics"]:.0f} Mt of CCU accounting in Nzero_57 and {NC["862"]:.0f} Mt in REMIND 2.1; these are added back to industry. POTEnCIA (CETO 2024): {NR["2400"]["removals"]["2050"]["not_counted"]:.0f} Mt in chemical feedstock. None of it is shown in any category.</li></ul>',
     'Components: rescope/components.json (REMIND 3.2: IIASA eu-climate-advisory-board database; REMIND-EU: Schreyer et al. 2024, 2025 .mif; Rodrigues et al. 2026 data.rds; REMIND 2.1: ECEMF). AI-compiled — pending Secretariat verification.')))
 
 ORDER = [(i, 'g1') for i in VAL if VAL[i]['g1']] + [(i, 'g2') for i in VAL if VAL[i]['g2']]
@@ -93,7 +100,7 @@ for y in (2040, 2050):
     OUT.append(('', slide('Backup', f'Values behind the charts, {y}', '<table class="bt xs"><tr><th>Pathway</th>' + ''.join(f'<th class="r">{h}</th>' for h in
         ('Energy supply', 'Industry', 'Built environment', 'Mobility', 'Agrifood', 'Ecosystems', 'Removals')) + '</tr>'
         + grp_rows(lambda i: ''.join(f'<td class="r">{f1(VAL[i][f"{k}_{y}"])}</td>' for k in SK), 8).replace('padding', 'padding') + '</table>',
-        'Mt CO₂ (energy supply, built environment, mobility, ecosystems, removals) and Mt CO₂e (industry, agrifood). – : not reported. rescope/values.json.')))
+        'Mt CO₂ (energy supply, built environment, mobility, ecosystems, removals) and Mt CO₂e (industry, agrifood). – : not reported, or not published at a usable boundary (see “Non-REMIND pathways”). Ecosystems of the non-REMIND pathways: CO₂e as published, offset to the CO₂ inventory. rescope/values.json.')))
 BASIS = {'REMIND-EU, BECCS split reported': 'reported', 'REMIND-EU, BECCS split derived': 'gross − net supply', 'REMIND 3.2, industry BECCS derived': 'derived (assumption)',
          'REMIND 2.1, reported (gross variables)': 'gross − net', 'REMIND-EU (Rodrigues 2026), supply BECCS derived': 'total − industry'}
 def comp_cells(i):
@@ -104,9 +111,10 @@ def comp_cells(i):
     c = COMP[i]
     return ''.join(f'<td class="r">{f1(c[y].get(k))}</td>' for k in ('beccs_sup', 'beccs_ind', 'daccs', 'synfuel', 'not_counted', 'other_cdr') for y in ('2040', '2050')) + f'<td>{BASIS[c["_basis"]]}</td>'
 OUT.append(('', slide('Backup', 'Removal components per pathway, as reported', '<table class="bt xs" style="font-size:12.5px"><tr><th>Pathway</th>'
-    + ''.join(f'<th class="r">{h} 2040</th><th class="r">2050</th>' for h in ('BECCS supply', 'BECCS industry', 'DACCS', 'CCS on synth. fuels', 'Not counted: stored in industry', 'Not counted: not named')) + '<th>BECCS split</th></tr>'
+    + ''.join(f'<th class="r">{h} 2040</th><th class="r">2050</th>' for h in ('BECCS supply', 'BECCS industry', 'DACCS', 'CCS on synth. fuels', 'Not counted: stored in materials or products', 'Not counted: not named')) + '<th>BECCS split</th></tr>'
     + grp_rows(comp_cells, 14, lambda i: i in COMP or NR[i]['removals']) + '</table>',
-    'Mt CO₂, positive = removed. – : not reported. “Stored in industry”: carbon added back to industry but not shown as a removal (plastics; Elec_imp: synthetic-fuel carbon the model does not count as removal; Nzero_57: incl. 5 Mt CCU accounting); for non-REMIND pathways: DACCS or biogenic CO₂ stored in materials, biochar (CETO 2025). * BECCS not split by sector. EC impact assessment: BECCS in power generation only; the source has no industry category. '
+    'Mt CO₂, positive = removed. – : not reported or not applicable. “Stored in materials or products”, REMIND family: carbon added back to industry but not shown as a removal (plastics; Elec_imp: synthetic-fuel carbon the model does not count as removal; Nzero_57: incl. 5 Mt CCU accounting; REMIND 2.1: the same 2.3 Mt as in the next column, one amount). '
+    'Non-REMIND pathways: DACCS or biogenic CO₂ stored in materials or chemical feedstock; biochar (CETO 2025). * BECCS not split by sector. EC impact assessment: BECCS in power generation only; the source has no industry category. '
     '“Term not named”: the database’s removal total minus geological storage and DACCS. rescope/components.json.')))
 def waste_cells(i):
     if i in NR:
@@ -119,11 +127,11 @@ OUT.append(('', slide('Backup', 'Waste added to industry, per pathway', '<table 
     + grp_rows(waste_cells, 7, lambda i: i in COMP or 'waste' in NR[i]['raw']) + '</table>',
     f'Mt CO₂e. Harmonised by ratio to the inventory in the base year (CRF 5: {INVX["CRF5_GHG"]["2020"]:.1f} Mt in 2020, {INVX["CRF5_GHG"]["2015"]:.1f} Mt in 2015). REMIND 3.2 and 2.1: CH₄ × 28 + N₂O × 265. EC impact assessment: non-CO₂ of waste treatment (Fig 12).')))
 SET = lambda p: ('85–90%' if p['g1'] else '90–95%') + (', with tolerance' if (p['flag'] or p['flag2']) else '')
-OUT.append(('', slide('Backup', 'Non-REMIND pathways: what is shown and from where', '<table class="bt" style="font-size:18px"><tr><th style="width:23%">Pathway</th><th style="width:13%">Set</th>'
-    '<th style="width:22%">Shown in</th><th style="width:7%">Base year</th><th>Limits</th></tr>'
+OUT.append(('', slide('Backup', 'Non-REMIND pathways: what is shown and from where', '<table class="bt" style="font-size:17px"><tr><th style="width:21%">Pathway</th><th style="width:11%">Set</th>'
+    '<th style="width:19%">Shown in</th><th style="width:7%">Base year</th><th>Limits</th></tr>'
     + ''.join(f'<tr><td class="n">{p["name"]}</td><td>{SET(p)}</td><td>{p["cover"]}</td><td>{p["base"]}</td><td>{p["caveat"]}</td></tr>' for p in NR.values()) + '</table>',
     'Sources: SWD(2024) 63 Annex 8 figures and tables (EC impact assessment); JRC CETO 2024 and CETO 2025 workbooks; POLIZERO results workbook; Agora 2023, Annex tables. Every value with its cell or table locator: rescope/raw/sectors_nonremind.csv. '
-    'Supply series are gross of removals as published; no removals are booked in their industry rows.')))
+    f'Supply series are gross of removals. The EC industry row is net of {K["ec_ind_stored_2050"][0]:.0f}–{K["ec_ind_stored_2050"][1]:.0f} Mt of biogenic carbon stored in materials in 2050, which is added back.')))
 import csv
 SCR = {r['ID']: r for r in csv.DictReader(open(os.path.join(H, '..', '..', 'screen-result-2026-11-24.csv')))}
 NEAR = [('397', 'capture and bioenergy above the risk levels, also with tolerance'), ('1156', 'net GHG 2050 above 50 Mt'), ('2011', 'land sink above 400 Mt'),
@@ -133,9 +141,10 @@ rows = ''.join(f'<tr><td class="n">{SCR[i]["model"]}</td><td>{SCR[i]["scenario"]
                f'<td class="r">{num(SCR[i]["capture"])}</td><td class="r">{num(SCR[i]["bioenergy"], 1)}</td><td class="r">{num(SCR[i]["land_sink"])}</td><td>{why}</td></tr>' for i, why in NEAR)
 OUT.append(('', slide('Backup', 'Further published pathways with sector data: none passes', '<table class="bt" style="font-size:19px"><tr><th>Model</th><th>Scenario</th><th class="r">Cut 2040</th>'
     '<th class="r">Net GHG 2050, Mt</th><th class="r">Capture, Mt</th><th class="r">Bioenergy, EJ</th><th class="r">Land sink, Mt</th><th>Stops at</th></tr>' + rows + '</table>'
-    '<p class="kp" style="margin-top:22px">Nearest candidates outside the REMIND family that publish EU27 sector data. Each stops at one screening rule; no AIM pathway comes close, and no AIM model reports the EU27 as a region.</p>',
+    '<p class="kp" style="margin-top:22px">The four highest-ranked candidates of the research pass outside the REMIND family that publish EU27 sector data, and the best AIM pathway. Each of the four stops at one or two screening limits; the AIM pathway fails three rules, and no AIM model reports the EU27 as a region.</p>',
     'Research pass of 8 December 2026: 1,016 non-REMIND, non-AIM pathways and 302 AIM pathways of the screening file, the public IIASA databases and new datasets (TYNDP 2026 draft, Boitier et al. 2023, CIRCOMOD, ECEMF final runs). '
-    'Values: screen-result-2026-11-24.csv. Risk levels: capture 425 Mt, bioenergy 9 EJ, land sink 400 Mt. Research results not yet fact-checked.')))
+    'Values: screen-result-2026-11-24.csv. Risk levels: capture 425 Mt, bioenergy 9 EJ, land sink 400 Mt. Three further pathways stop at a single limit and were not checked for sector data: '
+    + '; '.join(f'{SCR[i]["model"].split(" (")[0]}{"" if SCR[i]["scenario"] == SCR[i]["model"].split(" (")[0] else " " + SCR[i]["scenario"]} ({w})' for i, w in (('294', 'bioenergy'), ('2012', 'land sink'), ('2050', 'final-energy filter'))) + '. The table values are fact-checked against the screening file; the search of the further databases is not.')))
 
 body = ''.join(f'<section class="slide {c}">{x}<div class="ctr">{k + 1} / {len(OUT)}</div></section>' for k, (c, x) in enumerate(OUT))
 open(os.path.join(ROOT, 'Sectors_new_boundaries.html'), 'w').write(re.sub(r'<title>[^<]*</title>', '<title>Sectors on new boundaries</title>', head + body + tail)); print('slides', len(OUT))
