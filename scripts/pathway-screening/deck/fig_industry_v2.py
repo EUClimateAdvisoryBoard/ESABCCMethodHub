@@ -133,17 +133,14 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
             for y in (2030, 2040, 2050):
                 pts = [(r[f'{sk}_{y}'], fl) for r, fl in mem if r.get(f'{sk}_{y}') is not None]
                 pts += [(IA[s_][(y - 2030) // 10], fl) for s_, fl in ias if s_ in IA]
-                xb = y + (lev - 0.5) * 2.0
-                # non-overlapping placement: dot diameter is about 0.34 years wide and 17 Mt tall at this size; each dot takes the
-                # first offset (0, +s, -s, +2s, ...) where it touches no dot already placed
+                xb = y; side_ = -1 if lev == 0 else 1   # 85-90% left of the year, 90-95% right of it; dots never cross the year line
                 DX, DY = 0.34 * 7.9 / size[0], 17 * sc_ * 3.95 / size[1]
+                cands = sorted({side_ * (0.12 + DX * (0.5 + k * 0.5)) for k in range(0, 14)}, key=abs)   # half-step lanes moving outward
                 placed = []
-                for flg, xo in ((False, -0.42), (True, 0.42)):   # unflagged column left, flagged column right
-                    for v_ in sorted(v for v, fl in pts if fl == flg):
-                        for k in range(0, 9):
-                            d = xo + (0 if k == 0 else ((k + 1) // 2) * DX * (1 if k % 2 else -1))
-                            if all(abs((xb + d) - (xb + dd)) >= DX or abs(v_ - vv) >= DY for (vv, _), dd in placed): break
-                        placed.append(((v_, flg), d))
+                for v_, flg in sorted(pts, key=lambda t: t[0]):
+                    for d in cands:
+                        if all(abs(d - dd) >= DX or abs(v_ - vv) >= DY for (vv, _), dd in placed): break
+                    placed.append(((v_, flg), d))
                 for (v_, fl), d in placed:
                     ax.scatter(xb + d, v_, s=12, facecolor=c, edgecolor=(FLAGC if fl else 'white'), lw=(0.9 if fl else 0.3), zorder=7 if fl else 6, clip_on=False)
     if mode == 'dsets':   # dots for chosen full sets (red = all 14 pathways), offsets centred on the year
