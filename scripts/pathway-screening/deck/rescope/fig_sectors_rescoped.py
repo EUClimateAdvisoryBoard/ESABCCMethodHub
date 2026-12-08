@@ -326,7 +326,7 @@ def draw_overview2(out, grp=BENCH):
     f.savefig(out, dpi=300, facecolor='white'); plt.close(f)
 
 os.makedirs(os.path.join(H, 'png'), exist_ok=True)
-draw_overview(os.path.join(H, 'png', 'overview.png')); draw_overview2(os.path.join(H, 'png', 'overview_pace.png'))
+draw_overview2(os.path.join(H, 'png', 'overview_pace.png'))
 for sk, _ in SECT: draw(sk, os.path.join(H, 'png', f'sector_{sk}.png'))
 draw_split(os.path.join(H, 'png', 'removals_split.png'))
 rg = lambda sk, g, y: [round(min(p[0] for p in pts(sk, y, g)), 0), round(max(p[0] for p in pts(sk, y, g)), 0)]
