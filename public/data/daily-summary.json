@@ -1,24 +1,24 @@
 {
-  "date": "2026-12-07",
-  "generatedAt": "2026-12-07T16:45:52.001Z",
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T05:34:08.776Z",
   "title": "EU Climate & Energy Daily Briefing",
-  "subtitle": "Monday, 7 December 2026 — Key developments from the last 24 hours",
+  "subtitle": "Tuesday, 8 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "DRAFT RECOMMENDATION FOR A DECISION to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central platform, including the fees to cover the costs of the operation and management of the platform - PE798.686v01-00",
-      "summary": "DRAFT RECOMMENDATION FOR A DECISION to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central platform, including the fees to cover the costs of the operation and",
+      "headline": "Press release - MEPs reshape Commission plan for EU carbon market after 2030",
+      "summary": "On Monday, Parliament’s Environment Committee backed EU emissions trading system reform to strengthen EU competitiveness and deliver on the 2040 climate target.&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
       "tag": "EU POLICY",
       "color": "#007B6C"
     },
     {
-      "headline": "COMMENTARY: Europe rewrites its winter gas playbook at its peril - Reuters",
-      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiugFBVV95cUxNNmV1dnRrb1hneEFXWGpRWElzcVNnTkhUZ0hoVnJkS2R5NjloLTI1N2pnbGVoU29jZ0pCRjRiQ3pyYmlNVHl3RHBpd19OSEF4N1hZOTBqR3lNR1I0ZDVSYzh2cFFPMXBUdXp3dURyNnh4TEs3eVZfOUQ2dXNxUFRxTWdMMDNpekxPNTFERGdtN0VPTWt0MUFrcFllTXhCMW1laVhkRXdTZVY0SXBUcklnaDdhY3RsanFBZ2c?oc=5\" target=\"_blank\"&gt;COMMENTARY: Europe rewrites its winter gas playbook at its peril&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "headline": "Chevron’s LNG plant in WA burned off six times more gas than expected, FoI reveals",
+      "summary": "&lt;p&gt;Documents show greenhouse gas footprint of Gorgon project off Pilbara coast significantly larger than estimated, while also releasing unburned methane&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://www.theguardian.com/environment/2025/mar/10/sign-up-for-the-clear-air-australia-environment-newsletter-with-adam-morton?CMP=cvau_sfl\"&gt;Sign up for climate and environment editor Adam Morton’s free Clear Air newsletter here&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;A giant",
       "tag": "ENERGY",
       "color": "#E87722"
     },
     {
-      "headline": "EU makes progress towards 2030 zero-pollution targets, including continued decline of air pollution",
-      "summary": "European Commission Press release Brussels, 07 Dec 2026 Today, the European Commission and the European Environment Agency (EEA) published the third Zero Pollution Monitoring and Outlook report, which provides an overview of the EU's work to meet the 2030 zero pollution targets.",
+      "headline": "Sea level rise: At least one-third of land on tropical atolls to ‘become unsafe’ by 2100",
+      "summary": "More than one-third of “currently safe” land on atolls – low-lying, tropical islands ringed by coral reefs – could be&#8230; The post Sea level rise: At least one-third of land on tropical atolls to ‘become unsafe’ by 2100 appeared first on Carbon Brief.",
       "tag": "CLIMATE",
       "color": "#2E8B57"
     },
@@ -34,6 +34,14 @@
       "id": "eu_policy",
       "title": "EU Policy & Legislation",
       "items": [
+        {
+          "title": "Press release - MEPs reshape Commission plan for EU carbon market after 2030",
+          "link": "https://www.europarl.europa.eu/news/en/press-room/20261204IPR49239/",
+          "source": "EU Parliament ENVI Committee",
+          "description": "On Monday, Parliament’s Environment Committee backed EU emissions trading system reform to strengthen EU competitiveness and deliver on the 2040 climate target.&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
+          "published": "2026-12-07T18:33:02.000Z",
+          "score": 27
+        },
         {
           "title": "DRAFT RECOMMENDATION FOR A DECISION to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central platform, including the fees to cover the costs of the operation and management of the platform - PE798.686v01-00",
           "link": "https://www.europarl.europa.eu/doceo/document/ENVI-RD-798686_EN.pdf",
@@ -57,18 +65,10 @@
       "title": "Energy Transition",
       "items": [
         {
-          "title": "COMMENTARY: Europe rewrites its winter gas playbook at its peril - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNNmV1dnRrb1hneEFXWGpRWElzcVNnTkhUZ0hoVnJkS2R5NjloLTI1N2pnbGVoU29jZ0pCRjRiQ3pyYmlNVHl3RHBpd19OSEF4N1hZOTBqR3lNR1I0ZDVSYzh2cFFPMXBUdXp3dURyNnh4TEs3eVZfOUQ2dXNxUFRxTWdMMDNpekxPNTFERGdtN0VPTWt0MUFrcFllTXhCMW1laVhkRXdTZVY0SXBUcklnaDdhY3RsanFBZ2c?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiugFBVV95cUxNNmV1dnRrb1hneEFXWGpRWElzcVNnTkhUZ0hoVnJkS2R5NjloLTI1N2pnbGVoU29jZ0pCRjRiQ3pyYmlNVHl3RHBpd19OSEF4N1hZOTBqR3lNR1I0ZDVSYzh2cFFPMXBUdXp3dURyNnh4TEs3eVZfOUQ2dXNxUFRxTWdMMDNpekxPNTFERGdtN0VPTWt0MUFrcFllTXhCMW1laVhkRXdTZVY0SXBUcklnaDdhY3RsanFBZ2c?oc=5\" target=\"_blank\"&gt;COMMENTARY: Europe rewrites its winter gas playbook at its peril&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-07T11:02:10.000Z",
-          "score": 8
-        },
-        {
-          "title": "Chevron’s LNG plant in WA burned off six times more gas than expected, FOI reveals",
+          "title": "Chevron’s LNG plant in WA burned off six times more gas than expected, FoI reveals",
           "link": "https://www.theguardian.com/australia-news/2026/dec/08/chevron-lng-pilbara-greenhouse-gas-footprint-methane-flaring-six-times-higher",
           "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Documents show greenhouse gas footprint of Gorgon gas project off Pilbara coast significantly larger than estimated, while also releasing unburned methane&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://www.theguardian.com/environment/2025/mar/10/sign-up-for-the-clear-air-australia-environment-newsletter-with-adam-morton?CMP=cvau_sfl\"&gt;Sign up for climate and environment editor Adam Morton’s free Clear Air newsletter here&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;A g",
+          "description": "&lt;p&gt;Documents show greenhouse gas footprint of Gorgon project off Pilbara coast significantly larger than estimated, while also releasing unburned methane&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://www.theguardian.com/environment/2025/mar/10/sign-up-for-the-clear-air-australia-environment-newsletter-with-adam-morton?CMP=cvau_sfl\"&gt;Sign up for climate and environment editor Adam Morton’s free Clear Air newsletter here&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;A giant",
           "published": "2026-12-07T14:00:27.000Z",
           "score": 7
         },
@@ -81,20 +81,28 @@
           "score": 7
         },
         {
-          "title": "South Korean battery maker LGES partially resumes production after cyberattack - Reuters",
+          "title": "South Korean battery maker LGES resumes some production after cyberattack - Reuters",
           "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcENJSXdCZ2p6SnRlN3JvQ01oaURFMUdPdC1XMmVVTEJnVENOa1lXWTRTSHFBbFNYUlFqaTVpck9zQ3lCYnI1bkNmcjZnSEdaNW43R01saEF0T0lBV2FVS1JLWlpXVmxmem5PenJIWW1jUWF0WEJyTkxXWmloQ1ZhenBPNjRUZ1BrLThIMVN1UmhkVWVlMnNNX3pEOVNmemRYVEdpTXE5VmZmU3ZnUmRUOURsdFE0QzFOVDAzSFY1cmI3SVljSFBIdA?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcENJSXdCZ2p6SnRlN3JvQ01oaURFMUdPdC1XMmVVTEJnVENOa1lXWTRTSHFBbFNYUlFqaTVpck9zQ3lCYnI1bkNmcjZnSEdaNW43R01saEF0T0lBV2FVS1JLWlpXVmxmem5PenJIWW1jUWF0WEJyTkxXWmloQ1ZhenBPNjRUZ1BrLThIMVN1UmhkVWVlMnNNX3pEOVNmemRYVEdpTXE5VmZmU3ZnUmRUOURsdFE0QzFOVDAzSFY1cmI3SVljSFBIdA?oc=5\" target=\"_blank\"&gt;South Korean battery maker LGES partially resumes production after cyberattack&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/fon",
-          "published": "2026-12-07T08:12:55.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcENJSXdCZ2p6SnRlN3JvQ01oaURFMUdPdC1XMmVVTEJnVENOa1lXWTRTSHFBbFNYUlFqaTVpck9zQ3lCYnI1bkNmcjZnSEdaNW43R01saEF0T0lBV2FVS1JLWlpXVmxmem5PenJIWW1jUWF0WEJyTkxXWmloQ1ZhenBPNjRUZ1BrLThIMVN1UmhkVWVlMnNNX3pEOVNmemRYVEdpTXE5VmZmU3ZnUmRUOURsdFE0QzFOVDAzSFY1cmI3SVljSFBIdA?oc=5\" target=\"_blank\"&gt;South Korean battery maker LGES resumes some production after cyberattack&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-07T15:15:20.000Z",
           "score": 7
         },
         {
-          "title": "Scott Reef gas proposal a ‘litmus test’ for Albanese government’s environmental protections, Labor MPs say",
-          "link": "https://www.theguardian.com/australia-news/2026/dec/08/scott-reef-gas-decision-albanese-gov-woodside-browse-kimberley-wa-environment",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Murray Watt expected to make a decision on Woodside’s Browse gas development, off WA’s Kimberley coast, next year&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;Get our &lt;a href=\"https://www.theguardian.com/email-newsletters?CMP=cvau_sfl\"&gt;daily political email&lt;/a&gt;, &lt;a href=\"https://app.adjust.com/w4u7jx3\"&gt;free app&lt;/a&gt; or &lt;a href=\"https://www.theguardian.com/australia-news/series/full-story?CMP=cvau_sfl\"&gt;daily news podcast&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;",
-          "published": "2026-12-07T14:00:27.000Z",
-          "score": 6
+          "title": "Nvidia lawyer says Megaspeed raised no 'red flags' during customer review - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOWdaZS1hdlZUWUNLdG1lTnpJbXUxV1FXWXJ6YTNLQUNYWHoyY2lEa1JpalFzSGQyLUVTY0s0WnA1ZHhMTXQ0U3hKQUtJZ2N3WGYzUTZKVF9jT2FKV21jREpzRHZvN0x4STFxc2k4OHR2bXF5czZ5RE1QbUtoaXA0NTk3LU5FTV9IR09YeG9vM1JldTVfbTZqSlAzRm9qV1FJMERJZDVhT3laeC1uaXdqdDNiM2d2bUVPbDVZ?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOWdaZS1hdlZUWUNLdG1lTnpJbXUxV1FXWXJ6YTNLQUNYWHoyY2lEa1JpalFzSGQyLUVTY0s0WnA1ZHhMTXQ0U3hKQUtJZ2N3WGYzUTZKVF9jT2FKV21jREpzRHZvN0x4STFxc2k4OHR2bXF5czZ5RE1QbUtoaXA0NTk3LU5FTV9IR09YeG9vM1JldTVfbTZqSlAzRm9qV1FJMERJZDVhT3laeC1uaXdqdDNiM2d2bUVPbDVZ?oc=5\" target=\"_blank\"&gt;Nvidia lawyer says Megaspeed raised no 'red flags' during customer review&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-08T03:17:33.000Z",
+          "score": 7
+        },
+        {
+          "title": "BYD to sign protocol for Brazil battery plant in Minas Gerais, incoming secretary says - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNNmdiUS1jQWhZUkNYdE5PdUdIZ1BYZXNtdmdacl9tZ0UzMzV2VEZjWFVjUkNPczVRWDJFbllfdVdYenBkdHVXRVdBeFNSa3FWRXgya0k1YUlxc2gtejdidVptN0dySjFpTE9HcW5Qeko0aklhVUt3QmJhU1NLN2U0aFg2T3ZpR2RYdG5LTTZHd0d3ZVNCRS1Obm5MN3U1UFVOanZBclJRMmt1aFNKa0hmX1pYN3RNQmk1VUd6RkVBb3AyLU4wemxiMGR3?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiygFBVV95cUxNNmdiUS1jQWhZUkNYdE5PdUdIZ1BYZXNtdmdacl9tZ0UzMzV2VEZjWFVjUkNPczVRWDJFbllfdVdYenBkdHVXRVdBeFNSa3FWRXgya0k1YUlxc2gtejdidVptN0dySjFpTE9HcW5Qeko0aklhVUt3QmJhU1NLN2U0aFg2T3ZpR2RYdG5LTTZHd0d3ZVNCRS1Obm5MN3U1UFVOanZBclJRMmt1aFNKa0hmX1pYN3RNQmk1VUd6RkVBb3AyLU4wemxiMGR3?oc=5\" target=\"_blank\"&gt;BYD to sign protocol for Brazil battery plant in Minas Gerais, incoming secretary says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reute",
+          "published": "2026-12-07T19:22:56.000Z",
+          "score": 7
         }
       ]
     },
@@ -103,20 +111,36 @@
       "title": "Climate & Environment",
       "items": [
         {
-          "title": "EU makes progress towards 2030 zero-pollution targets, including continued decline of air pollution",
-          "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2688",
-          "source": "European Commission",
-          "description": "European Commission Press release Brussels, 07 Dec 2026 Today, the European Commission and the European Environment Agency (EEA) published the third Zero Pollution Monitoring and Outlook report, which provides an overview of the EU's work to meet the 2030 zero pollution targets.",
-          "published": "2026-12-06T23:00:00.000Z",
-          "score": 23
+          "title": "Sea level rise: At least one-third of land on tropical atolls to ‘become unsafe’ by 2100",
+          "link": "https://www.carbonbrief.org/sea-level-rise-at-least-one-third-of-land-on-tropical-atolls-to-become-unsafe-by-2100",
+          "source": "Carbon Brief",
+          "description": "More than one-third of “currently safe” land on atolls – low-lying, tropical islands ringed by coral reefs – could be&#8230; The post Sea level rise: At least one-third of land on tropical atolls to ‘become unsafe’ by 2100 appeared first on Carbon Brief.",
+          "published": "2026-12-07T20:00:00.000Z",
+          "score": 13
+        },
+        {
+          "title": "Q&#038;A: How the IPCC narrowly avoided a financial &#8216;precipice&#8217; – and what happens next",
+          "link": "https://www.carbonbrief.org/qa-how-the-ipcc-narrowly-avoided-a-financial-precipice-and-what-happens-next",
+          "source": "Carbon Brief",
+          "description": "The Intergovernmental Panel on Climate Change (IPCC) has agreed on a partial budget for 2027, in what chair Prof Jim&#8230; The post Q&amp;A: How the IPCC narrowly avoided a financial &#8216;precipice&#8217; – and what happens next appeared first on Carbon Brief.",
+          "published": "2026-12-07T17:30:00.000Z",
+          "score": 13
         },
         {
           "title": "For the Marshall Islands, no COP deal was better than a bad deal",
           "link": "https://www.climatechangenews.com/2026/12/07/for-the-marshall-islands-no-cop-deal-was-better-than-a-bad-deal/",
           "source": "Climate Home News",
-          "description": "We were part of a group of countries not willing to compromise our future as the world rushes towards 1.5C overshoot The post For the Marshall Islands, no COP deal was better than a bad deal appeared first on Climate Home News.",
+          "description": "We are part of a group of countries not willing to compromise our future as the world rushes towards 1.5C overshoot The post For the Marshall Islands, no COP deal was better than a bad deal appeared first on Climate Home News.",
           "published": "2026-12-07T10:46:01.000Z",
           "score": 10
+        },
+        {
+          "title": "Government failing to protect homes in England from chronic flooding, green groups say",
+          "link": "https://www.theguardian.com/environment/2026/dec/08/government-failing-protect-homes-england-chronic-flooding-green-groups",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;New climate-resilience plan criticised as one in four properties projected to be vulnerable to flooding or coastal erosion by 2050&lt;/p&gt;&lt;p&gt;The government is failing to protect households from chronic flooding, green groups have said, as a &lt;a href=\"https://www.gov.uk/government/consultations/national-flood-and-coastal-erosion-risk-management-strategy-for-england---consultation\"&gt;long-term plan&lt;/a&gt; to increase England’s climate resilience was published on Tuesday.&lt;",
+          "published": "2026-12-08T00:01:44.000Z",
+          "score": 8
         },
         {
           "title": "Shrinking tubs, higher prices: the climate crisis is the Grinch for Christmas chocolate",
@@ -124,22 +148,6 @@
           "source": "The Guardian - Climate",
           "description": "&lt;p&gt;From Quality Street to Celebrations, Toblerone to Terry’s Chocolate Orange, cocoa price hikes have hit festive confectionery hard&lt;/p&gt;&lt;p&gt;The Christmas tradition of diving into a box of Quality Street or Celebrations costs as much as double what it did only a few years ago, research shows, as tub sizes have shrunk dramatically and manufacturers face soaring costs to keep the festive treats on shelves.&lt;/p&gt;&lt;p&gt;In the last five years, the price per 100g for box of Cele",
           "published": "2026-12-07T06:00:17.000Z",
-          "score": 7
-        },
-        {
-          "title": "I'm expecting a baby this summer. Is that wrong, given the climate crisis? | Jess Harwood",
-          "link": "https://www.theguardian.com/commentisfree/2026/dec/07/expecting-a-baby-in-a-climate-crisis-jess-harwood",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Rather than despair, I have been seeking some wisdom from others&lt;/p&gt;&lt;p&gt;Nothing makes me feel angrier about those in power driving the climate crisis than extreme heat. During the latest heatwave, I’ve been hot, cranky and also pregnant. The higher body temperatures and dangers of heatwaves during pregnancy are no joke. This summer is likely to be one of the hottest on record, and I can’t stop thinking about what summers in the future will be like for those yet to be born.&lt",
-          "published": "2026-12-07T14:00:26.000Z",
-          "score": 7
-        },
-        {
-          "title": "‘Fossil fuel handout’ diesel rebate for big miners should be capped in mid-year budget, unions and environment groups plead",
-          "link": "https://www.theguardian.com/business/2026/dec/08/actu-plea-cap-diesel-rebates-for-big-miners-mid-year-budget-myefo",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Coalition of groups say, without change, fuel tax credit scheme will cost taxpayers $12bn a year by 2028-29&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;Get our &lt;a href=\"https://www.theguardian.com/email-newsletters?CMP=cvau_sfl\"&gt;daily political email&lt;/a&gt;, &lt;a href=\"https://app.adjust.com/w4u7jx3\"&gt;free app&lt;/a&gt; or &lt;a href=\"https://www.theguardian.com/australia-news/series/full-story?CMP=cvau_sfl\"&gt;daily news podcast&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;U",
-          "published": "2026-12-07T13:01:24.000Z",
           "score": 7
         }
       ]
@@ -155,14 +163,6 @@
           "description": "Pakistani authorities want to attract more investors to mining and infrastructure projects, but a recent militant attack has provided a grim reminder of security risks.",
           "published": "2026-12-07T15:54:00.000Z",
           "score": 2
-        },
-        {
-          "title": "Bezos-backed minority investment in Liverpool receives regulatory approval - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNYTR1NGF4TWVqdW9Xbm40T241b1p4VmRRNWlhd0E1Nk9WQ1U2VElvcE1IaVlDZzlaRWJSbENINE1yaDJJZV9lQnJEVTliT3QwbElXbnB4U2lLUVlfX21MTERBQlBfeDNIUFJWZTZBV19vRno1Uk9KQ3JsV0RsMzBrUmI2LUpicDhQNU1WLXVCWW45ME91bFozbGFRS0NxaG5wejU0OTVhV281Vm1hblVtTG5YWXd2ZElCeEt5b0V0d0tzOTJqeEE?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixgFBVV95cUxNYTR1NGF4TWVqdW9Xbm40T241b1p4VmRRNWlhd0E1Nk9WQ1U2VElvcE1IaVlDZzlaRWJSbENINE1yaDJJZV9lQnJEVTliT3QwbElXbnB4U2lLUVlfX21MTERBQlBfeDNIUFJWZTZBV19vRno1Uk9KQ3JsV0RsMzBrUmI2LUpicDhQNU1WLXVCWW45ME91bFozbGFRS0NxaG5wejU0OTVhV281Vm1hblVtTG5YWXd2ZElCeEt5b0V0d0tzOTJqeEE?oc=5\" target=\"_blank\"&gt;Bezos-backed minority investment in Liverpool receives regulatory approval&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-07T12:50:41.000Z",
-          "score": 2
         }
       ]
     },
@@ -177,6 +177,14 @@
           "description": "REPORT on the proposal for a directive of the European Parliament and of the Council amending Directives 2008/98/EC, 2010/75/EU, (EU) 2015/2193 and (EU) 2024/1785 of the European Parliament and of the Council as regards simplification of some requirements and reduction of administrative burden&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Susana Solís Pérez&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© Europe",
           "published": "2026-12-07T08:50:16.000Z",
           "score": 22
+        },
+        {
+          "title": "Video of a committee meeting - Monday, 7 December 2026 - 19:00 - Committee on the Environment, Public Health and Food Safety",
+          "link": "https://multimedia.europarl.europa.eu/en/committees_20261207-1900-COMMITTEE-ENVI_vd",
+          "source": "EU Parliament ENVI Committee",
+          "description": "Length of video : 60'&lt;br /&gt;&lt;br /&gt;Disclaimer : The interpretation of debates serves to facilitate communication and does not constitute an authentic record of proceedings. Only the original speech or the revised written translation is authentic.&lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
+          "published": "2026-12-07T18:21:39.000Z",
+          "score": 18
         },
         {
           "title": "Missions - DEVE-ENVI mission to United Nations Water Conference in Abu-Dhabi - 08-12-2026 - Committee on Development - Committee on the Environment, Public Health and Food Safety",
@@ -195,11 +203,11 @@
           "score": 8
         },
         {
-          "title": "Israel: Gadi Eisenkot tells president he can form government",
-          "link": "https://www.dw.com/en/israel-gadi-eisenkot-tells-president-he-can-form-government/a-80110414?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "Israel&#039;s opposition leader Gadi Eisenkot says he can form a government after weeks of talks. The former military chief still needs to win a vote in parliament before he can replace Benjamin Netanyahu.",
-          "published": "2026-12-06T19:20:00.000Z",
+          "title": "Pentagon readies Ukraine aid halt, European troop drawdown if no budget deal in Congress, memo says - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSndyRHM2VllvM1VBNGFHSHJELTNHTDBmSENlUENreUJSRHl5QTFzdXliUFFmNDFVeTJ5ZW5IY3V1WjVLNVgxZXRfU0ZUYU5yWEJFUzYyQkN0V0Z6eW01RUJGa2dUU3JlOXZxTU1ldjFYdFNyQ3pMQkxQT3RNcmUxcUFrRXc2ajZJa19vbkdBMUt4U1lyVlJaakxBMkY0MXpQd1lpRGZUM2UyWnVlUVZMUVFyOE90Z3FVb1ltRTlsVDRBdw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSndyRHM2VllvM1VBNGFHSHJELTNHTDBmSENlUENreUJSRHl5QTFzdXliUFFmNDFVeTJ5ZW5IY3V1WjVLNVgxZXRfU0ZUYU5yWEJFUzYyQkN0V0Z6eW01RUJGa2dUU3JlOXZxTU1ldjFYdFNyQ3pMQkxQT3RNcmUxcUFrRXc2ajZJa19vbkdBMUt4U1lyVlJaakxBMkY0MXpQd1lpRGZUM2UyWnVlUVZMUVFyOE90Z3FVb1ltRTlsVDRBdw?oc=5\" target=\"_blank\"&gt;Pentagon readies Ukraine aid halt, European troop drawdown if no budget deal in Congress, memo says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Re",
+          "published": "2026-12-08T02:03:44.000Z",
           "score": 8
         }
       ]
@@ -225,36 +233,36 @@
           "score": 8
         },
         {
-          "title": "Meloni and Le Pen meet to mend ties as Europe's right seeks gains - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYW1XMVAzbVB3UHNLeE53cTF0WlRCWXExb1VHMWdWb3hQYlZqRFdkTE1ZSnZTN0VJcVVlSzlHV1dDS3BNNVNxWXRtNndmVGJjOFg1SlZDQWhIbnNpTzhYYmRRSnNpTTFNYm51cVRpUTdDU2ZiYl94WEN3cW5NLUNKU1BvU0NxWHZ5OThWVDJQVkpYbkJiTXBMSnlDZ3huM0JtSXRibXJJQnE?oc=5",
+          "title": "Romanian energy minister quits after less than two months in office - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPN3Z1MmM2aF9qQ29LYTJFVGFuVmdWNHNXaVNUWDlKTDNPNEdmZ2hIelI0bVhkQlNmWFFWMnpDQ1VsOW1vMGRraDJURlRUMGVPSTNORkVYMXFWdGRraE1XclNmcC14bEQyRmZQVmR6cVBaRUZsS2ZabldmZkxJcm5BeHBDR0QtYkdnQkQtOC1FMXRLcXdjVXhBU01RQjJKMzQzc0RPQTQtSTZOYVFodlN6aDBiNA?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYW1XMVAzbVB3UHNLeE53cTF0WlRCWXExb1VHMWdWb3hQYlZqRFdkTE1ZSnZTN0VJcVVlSzlHV1dDS3BNNVNxWXRtNndmVGJjOFg1SlZDQWhIbnNpTzhYYmRRSnNpTTFNYm51cVRpUTdDU2ZiYl94WEN3cW5NLUNKU1BvU0NxWHZ5OThWVDJQVkpYbkJiTXBMSnlDZ3huM0JtSXRibXJJQnE?oc=5\" target=\"_blank\"&gt;Meloni and Le Pen meet to mend ties as Europe's right seeks gains&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-06T18:08:25.000Z",
-          "score": 8
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxPN3Z1MmM2aF9qQ29LYTJFVGFuVmdWNHNXaVNUWDlKTDNPNEdmZ2hIelI0bVhkQlNmWFFWMnpDQ1VsOW1vMGRraDJURlRUMGVPSTNORkVYMXFWdGRraE1XclNmcC14bEQyRmZQVmR6cVBaRUZsS2ZabldmZkxJcm5BeHBDR0QtYkdnQkQtOC1FMXRLcXdjVXhBU01RQjJKMzQzc0RPQTQtSTZOYVFodlN6aDBiNA?oc=5\" target=\"_blank\"&gt;Romanian energy minister quits after less than two months in office&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-07T06:55:52.000Z",
+          "score": 7
         },
         {
-          "title": "EU foreign policy chief says Trump's envoy Kushner 'takes in' Russia's narratives - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYlVKeTZIdmFXWHhVTGIyMW40T2xiOUwwWFBMZG9sSUNrMnROWUNlQWRGdk9uSnJ5Vm1ZMTNhNy1Ua1lNM0J5eXRxVXJscUlWNWI2czZMeU10Mmc0ZEstSVhoQnBlTEtpb3VGVGVvZHpxZ2gzLTJPYTdmcWVHTEdySVFXanhYUXI0NThvbTZuVGQ1RVgzcFdaZVNuVEc4U0FzYkVubG81MU5mbEhIMFVYTThmVHVmVkZEdHdV?oc=5",
+          "title": "LG Energy Solution says it resumes operations at seven plants after cyberattack - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOSldBT1VKODZidnh3NFNvVWRzbUdfNFNNZlQ4Y2kzUjNMTGhuWFpmQ1V3ZVZFQ2RQbVdYQzJDN3lhZlJYbmZBT0VEQUhCbmRoMmYtc1dhT1pDSDFxcEc3WnBnMENGNGN1R2RHaC1kYkc1Sjc3b3JRQW5ldVNFV19nbEd4NUtmVzl5RWloYUJ3SWV0eTNKdnpoeGt3WWtHYTVwclZ3SWJJX1N1QXozVDVlOC1zX1oxWWFQUUlRb0VQTFJiVGxSSmFqZThYcw?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYlVKeTZIdmFXWHhVTGIyMW40T2xiOUwwWFBMZG9sSUNrMnROWUNlQWRGdk9uSnJ5Vm1ZMTNhNy1Ua1lNM0J5eXRxVXJscUlWNWI2czZMeU10Mmc0ZEstSVhoQnBlTEtpb3VGVGVvZHpxZ2gzLTJPYTdmcWVHTEdySVFXanhYUXI0NThvbTZuVGQ1RVgzcFdaZVNuVEc4U0FzYkVubG81MU5mbEhIMFVYTThmVHVmVkZEdHdV?oc=5\" target=\"_blank\"&gt;EU foreign policy chief says Trump's envoy Kushner 'takes in' Russia's narratives&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-06T19:12:09.000Z",
-          "score": 8
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiywFBVV95cUxOSldBT1VKODZidnh3NFNvVWRzbUdfNFNNZlQ4Y2kzUjNMTGhuWFpmQ1V3ZVZFQ2RQbVdYQzJDN3lhZlJYbmZBT0VEQUhCbmRoMmYtc1dhT1pDSDFxcEc3WnBnMENGNGN1R2RHaC1kYkc1Sjc3b3JRQW5ldVNFV19nbEd4NUtmVzl5RWloYUJ3SWV0eTNKdnpoeGt3WWtHYTVwclZ3SWJJX1N1QXozVDVlOC1zX1oxWWFQUUlRb0VQTFJiVGxSSmFqZThYcw?oc=5\" target=\"_blank\"&gt;LG Energy Solution says it resumes operations at seven plants after cyberattack&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt",
+          "published": "2026-12-07T07:18:20.000Z",
+          "score": 7
         },
         {
-          "title": "Meta launches Muse AI agent in EU - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPS3FKV1VxX0xPcjhyZGNoVHo3X19wMmhUSGU0N0JIcEdhR2ZsaHd6TS1wXzdwMmhtY3dlYnE1aUxpcnFQbE1BRFRjSzN5R1lHRDlxZ0N0a21jUmJGeFltN2tLQjlIODlZVHhmLXFydE1iRmw5QnlfMjhMa1M5cmFhTXQyMA?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMigwFBVV95cUxPS3FKV1VxX0xPcjhyZGNoVHo3X19wMmhUSGU0N0JIcEdhR2ZsaHd6TS1wXzdwMmhtY3dlYnE1aUxpcnFQbE1BRFRjSzN5R1lHRDlxZ0N0a21jUmJGeFltN2tLQjlIODlZVHhmLXFydE1iRmw5QnlfMjhMa1M5cmFhTXQyMA?oc=5\" target=\"_blank\"&gt;Meta launches Muse AI agent in EU&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-07T14:29:46.000Z",
-          "score": 8
+          "title": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM",
+          "link": "https://www.bbc.co.uk/news/articles/cmp3e89w1k08o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "Gadi Eisenkot has been negotiating with former coalition partners of Benjamin Netanyahu for weeks.",
+          "published": "2026-12-07T15:21:07.000Z",
+          "score": 6
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 447,
-    "articlesLast24h": 178,
-    "afterDedup": 157,
+    "totalArticlesScanned": 446,
+    "articlesLast24h": 182,
+    "afterDedup": 161,
     "feedsQueried": 19
   }
 }
