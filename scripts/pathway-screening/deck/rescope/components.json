@@ -7,7 +7,9 @@
    "daccs": -0.0,
    "synfuel": -0.0,
    "plastics": 2.1700951,
-   "waste": 104.7770289
+   "waste": 104.7770289,
+   "ind_addback": 2.170095100000026,
+   "not_counted": 2.170095100000026
   },
   "2030": {
    "supply_net": 467.8298715,
@@ -16,7 +18,9 @@
    "daccs": 0.5602816,
    "synfuel": 7.5e-06,
    "plastics": 12.8047806,
-   "waste": 50.9569129
+   "waste": 50.9569129,
+   "ind_addback": 16.058510800000022,
+   "not_counted": 12.80478060000002
   },
   "2040": {
    "supply_net": 45.8759461,
@@ -25,7 +29,9 @@
    "daccs": 0.6411229,
    "synfuel": 1.3296982,
    "plastics": 18.1808527,
-   "waste": 42.5415914
+   "waste": 42.5415914,
+   "ind_addback": 38.4336827,
+   "not_counted": 18.180852599999998
   },
   "2050": {
    "supply_net": -62.1827,
@@ -34,7 +40,9 @@
    "daccs": 0.025089,
    "synfuel": 13.1551955,
    "plastics": 29.4474999,
-   "waste": 39.697496
+   "waste": 39.697496,
+   "ind_addback": 56.8109175,
+   "not_counted": 29.447499900000004
   },
   "_basis": "REMIND-EU, BECCS split reported"
  },
@@ -46,7 +54,9 @@
    "daccs": -0.0,
    "synfuel": -0.0,
    "plastics": 2.1700951,
-   "waste": 104.7770289
+   "waste": 104.7770289,
+   "ind_addback": 2.170095100000026,
+   "not_counted": 2.170095100000026
   },
   "2030": {
    "supply_net": 463.5523198,
@@ -55,7 +65,9 @@
    "daccs": 0.4670109,
    "synfuel": 4.1e-06,
    "plastics": 12.944498,
-   "waste": 50.9569129
+   "waste": 50.9569129,
+   "ind_addback": 15.687339699999995,
+   "not_counted": 12.944497999999996
   },
   "2040": {
    "supply_net": -11.1317095,
@@ -64,7 +76,9 @@
    "daccs": 0.6797883,
    "synfuel": 3.5240989,
    "plastics": 22.4621758,
-   "waste": 42.5415914
+   "waste": 42.5415914,
+   "ind_addback": 50.7046459,
+   "not_counted": 22.462175800000004
   },
   "2050": {
    "supply_net": -110.9258484,
@@ -73,7 +87,9 @@
    "daccs": 0.0309512,
    "synfuel": 13.7883557,
    "plastics": 26.7439986,
-   "waste": 39.697496
+   "waste": 39.697496,
+   "ind_addback": 59.4439302,
+   "not_counted": 26.743998599999994
   },
   "_basis": "REMIND-EU, BECCS split reported"
  },
@@ -85,7 +101,9 @@
    "daccs": -0.0,
    "synfuel": -0.0,
    "plastics": 2.1700951,
-   "waste": 104.7770289
+   "waste": 104.7770289,
+   "ind_addback": 2.170095100000026,
+   "not_counted": 2.170095100000026
   },
   "2030": {
    "supply_net": 470.4655538,
@@ -94,7 +112,9 @@
    "daccs": 0.4973004,
    "synfuel": 2.5e-06,
    "plastics": 12.9445384,
-   "waste": 50.9569129
+   "waste": 50.9569129,
+   "ind_addback": 15.8915973,
+   "not_counted": 12.944538399999999
   },
   "2040": {
    "supply_net": 28.5256139,
@@ -103,7 +123,9 @@
    "daccs": 0.7029227,
    "synfuel": 0.8020353,
    "plastics": 17.5853808,
-   "waste": 42.5415914
+   "waste": 42.5415914,
+   "ind_addback": 41.4533059,
+   "not_counted": 17.585380799999996
   },
   "2050": {
    "supply_net": -105.0003852,
@@ -112,7 +134,9 @@
    "daccs": 0.0322125,
    "synfuel": 16.2982292,
    "plastics": 27.8861476,
-   "waste": 39.697496
+   "waste": 39.697496,
+   "ind_addback": 62.463275100000004,
+   "not_counted": 27.8861476
   },
   "_basis": "REMIND-EU, BECCS split reported"
  },
@@ -124,7 +148,9 @@
    "daccs": -0.0,
    "synfuel": -0.0,
    "plastics": 2.1700951,
-   "waste": 104.7770289
+   "waste": 104.7770289,
+   "ind_addback": 2.170095100000026,
+   "not_counted": 2.170095100000026
   },
   "2030": {
    "supply_net": 469.057031,
@@ -133,7 +159,9 @@
    "daccs": 0.3907453,
    "synfuel": 3.2e-06,
    "plastics": 13.3039267,
-   "waste": 50.9569129
+   "waste": 50.9569129,
+   "ind_addback": 15.64053419999999,
+   "not_counted": 13.303926699999991
   },
   "2040": {
    "supply_net": -60.4765693,
@@ -142,7 +170,9 @@
    "daccs": 0.7340511,
    "synfuel": 1.3174984,
    "plastics": 19.4485355,
-   "waste": 42.5415914
+   "waste": 42.5415914,
+   "ind_addback": 46.9899341,
+   "not_counted": 19.4485355
   },
   "2050": {
    "supply_net": -188.4327,
@@ -151,7 +181,9 @@
    "daccs": 0.0393277,
    "synfuel": 13.4247251,
    "plastics": 24.0338298,
-   "waste": 39.697496
+   "waste": 39.697496,
+   "ind_addback": 62.0350899,
+   "not_counted": 24.033829700000002
   },
   "_basis": "REMIND-EU, BECCS split reported"
  },
@@ -163,7 +195,9 @@
    "daccs": -0.0,
    "synfuel": -0.0,
    "plastics": 2.1700951,
-   "waste": 104.7770289
+   "waste": 104.7770289,
+   "ind_addback": 2.170095100000026,
+   "not_counted": 2.170095100000026
   },
   "2030": {
    "supply_net": 472.4697827,
@@ -172,7 +206,9 @@
    "daccs": 0.418118,
    "synfuel": 6.6e-06,
    "plastics": 12.9448746,
-   "waste": 50.9569129
+   "waste": 50.9569129,
+   "ind_addback": 15.37858829999999,
+   "not_counted": 12.944874699999989
   },
   "2040": {
    "supply_net": -15.1105127,
@@ -181,7 +217,9 @@
    "daccs": 0.73629,
    "synfuel": 0.0957274,
    "plastics": 16.3186915,
-   "waste": 42.5415914
+   "waste": 42.5415914,
+   "ind_addback": 40.2949875,
+   "not_counted": 16.318691599999998
   },
   "2050": {
    "supply_net": -173.0271782,
@@ -190,7 +228,9 @@
    "daccs": 0.0402161,
    "synfuel": 19.3260335,
    "plastics": 26.1960884,
-   "waste": 39.697496
+   "waste": 39.697496,
+   "ind_addback": 68.5863004,
+   "not_counted": 26.1960884
   },
   "_basis": "REMIND-EU, BECCS split reported"
  },
@@ -202,7 +242,11 @@
    "daccs": -0.0,
    "synfuel": -0.0,
    "plastics": null,
-   "waste": 104.3938
+   "waste": 104.3938,
+   "mobility": 924.5998,
+   "eco": -17.1233,
+   "ind_addback": 0.0,
+   "not_counted": 0.0
   },
   "2030": {
    "supply_net": 511.7058,
@@ -211,7 +255,11 @@
    "daccs": 0.0167,
    "synfuel": -0.0,
    "plastics": null,
-   "waste": 92.1503
+   "waste": 92.1503,
+   "mobility": 629.1867,
+   "eco": -57.8967,
+   "ind_addback": 0.0,
+   "not_counted": 4.3520742565306136e-14
   },
   "2040": {
    "supply_net": 73.6743,
@@ -220,7 +268,11 @@
    "daccs": 0.0482,
    "synfuel": 19.5637,
    "plastics": null,
-   "waste": 43.9989
+   "waste": 43.9989,
+   "mobility": 222.7408,
+   "eco": -45.98,
+   "ind_addback": 55.32130000000001,
+   "not_counted": 8.924800000000001
   },
   "2050": {
    "supply_net": -15.6532,
@@ -229,7 +281,11 @@
    "daccs": 0.0441,
    "synfuel": 57.2965,
    "plastics": null,
-   "waste": 39.1209
+   "waste": 39.1209,
+   "mobility": 70.8613,
+   "eco": -36.3367,
+   "ind_addback": 114.4546,
+   "not_counted": 15.291100000000007
   },
   "_basis": "REMIND-EU, BECCS split derived"
  },
@@ -241,7 +297,11 @@
    "daccs": -0.0,
    "synfuel": -0.0,
    "plastics": null,
-   "waste": 104.3938
+   "waste": 104.3938,
+   "mobility": 924.5998,
+   "eco": -17.1233,
+   "ind_addback": 0.0,
+   "not_counted": 0.0
   },
   "2030": {
    "supply_net": 469.3587,
@@ -250,7 +310,11 @@
    "daccs": 0.7117,
    "synfuel": -0.0,
    "plastics": null,
-   "waste": 81.9131
+   "waste": 81.9131,
+   "mobility": 637.6183,
+   "eco": -57.8967,
+   "ind_addback": 0.0,
+   "not_counted": -0.00010000000001575415
   },
   "2040": {
    "supply_net": 1.6844,
@@ -259,7 +323,11 @@
    "daccs": 12.1982,
    "synfuel": 6.8436,
    "plastics": null,
-   "waste": 41.9159
+   "waste": 41.9159,
+   "mobility": 236.882,
+   "eco": -45.98,
+   "ind_addback": 32.4062,
+   "not_counted": 0.000600000000000378
   },
   "2050": {
    "supply_net": -71.9705,
@@ -268,7 +336,11 @@
    "daccs": 29.4718,
    "synfuel": 26.1204,
    "plastics": null,
-   "waste": 39.1209
+   "waste": 39.1209,
+   "mobility": 72.6561,
+   "eco": -36.3367,
+   "ind_addback": 65.5526,
+   "not_counted": 0.17579999999998464
   },
   "_basis": "REMIND-EU, BECCS split derived"
  },
@@ -280,7 +352,11 @@
    "daccs": -0.0,
    "synfuel": -0.0,
    "plastics": null,
-   "waste": 104.3938
+   "waste": 104.3938,
+   "mobility": 924.5998,
+   "eco": -17.1233,
+   "ind_addback": 0.0,
+   "not_counted": 0.0
   },
   "2030": {
    "supply_net": 441.4211,
@@ -289,7 +365,11 @@
    "daccs": 0.025,
    "synfuel": 0.0314,
    "plastics": null,
-   "waste": 65.1944
+   "waste": 65.1944,
+   "mobility": 718.138,
+   "eco": -57.8967,
+   "ind_addback": 1.9388000000000147,
+   "not_counted": 0.0019000000000165412
   },
   "2040": {
    "supply_net": 14.8843,
@@ -298,7 +378,11 @@
    "daccs": 4.2335,
    "synfuel": 56.4837,
    "plastics": null,
-   "waste": 41.9159
+   "waste": 41.9159,
+   "mobility": 356.5459,
+   "eco": -45.98,
+   "ind_addback": 89.3027,
+   "not_counted": 0.6433999999999997
   },
   "2050": {
    "supply_net": -73.0548,
@@ -307,7 +391,11 @@
    "daccs": 17.5659,
    "synfuel": 66.7145,
    "plastics": null,
-   "waste": 39.1209
+   "waste": 39.1209,
+   "mobility": 102.749,
+   "eco": -36.3367,
+   "ind_addback": 94.1053,
+   "not_counted": 0.30349999999999966
   },
   "_basis": "REMIND-EU, BECCS split derived"
  },
@@ -319,7 +407,8 @@
    "daccs": 0.0,
    "synfuel": null,
    "plastics": null,
-   "waste": 100.6346745
+   "waste": 100.6346745,
+   "other_cdr": -0.0
   },
   "2030": {
    "supply_net": 466.0164,
@@ -328,7 +417,8 @@
    "daccs": 1.7972000000000001,
    "synfuel": null,
    "plastics": null,
-   "waste": 54.748463
+   "waste": 54.748463,
+   "other_cdr": 0.0
   },
   "2040": {
    "supply_net": -2.2859,
@@ -337,7 +427,8 @@
    "daccs": 1.4091,
    "synfuel": null,
    "plastics": null,
-   "waste": 40.49566800000001
+   "waste": 40.49566800000001,
+   "other_cdr": 0.00020000000000175433
   },
   "2050": {
    "supply_net": -157.4048,
@@ -346,7 +437,8 @@
    "daccs": 0.0436,
    "synfuel": null,
    "plastics": null,
-   "waste": 37.779334
+   "waste": 37.779334,
+   "other_cdr": 4.172500000000012
   },
   "_basis": "REMIND 3.2, industry BECCS derived"
  },
@@ -358,7 +450,8 @@
    "daccs": 0.0,
    "synfuel": null,
    "plastics": null,
-   "waste": 100.6346745
+   "waste": 100.6346745,
+   "other_cdr": -0.0
   },
   "2030": {
    "supply_net": 460.1647,
@@ -367,7 +460,8 @@
    "daccs": 2.2352,
    "synfuel": null,
    "plastics": null,
-   "waste": 89.919263
+   "waste": 89.919263,
+   "other_cdr": 9.999999999887876e-05
   },
   "2040": {
    "supply_net": -15.2907,
@@ -376,7 +470,8 @@
    "daccs": 1.4091,
    "synfuel": null,
    "plastics": null,
-   "waste": 40.49566800000001
+   "waste": 40.49566800000001,
+   "other_cdr": 0.00020000000000175433
   },
   "2050": {
    "supply_net": -159.1334,
@@ -385,7 +480,8 @@
    "daccs": 0.0424,
    "synfuel": null,
    "plastics": null,
-   "waste": 37.779334
+   "waste": 37.779334,
+   "other_cdr": 6.431800000000025
   },
   "_basis": "REMIND 3.2, industry BECCS derived"
  },
@@ -397,7 +493,8 @@
    "daccs": 0.0,
    "synfuel": null,
    "plastics": null,
-   "waste": 100.6346745
+   "waste": 100.6346745,
+   "other_cdr": -0.0
   },
   "2030": {
    "supply_net": 446.311,
@@ -406,7 +503,8 @@
    "daccs": 2.5305,
    "synfuel": null,
    "plastics": null,
-   "waste": 89.919263
+   "waste": 89.919263,
+   "other_cdr": -9.999999999976694e-05
   },
   "2040": {
    "supply_net": -64.5493,
@@ -415,7 +513,8 @@
    "daccs": 3.7141,
    "synfuel": null,
    "plastics": null,
-   "waste": 40.49566800000001
+   "waste": 40.49566800000001,
+   "other_cdr": 0.000700000000025014
   },
   "2050": {
    "supply_net": -181.4923,
@@ -424,7 +523,8 @@
    "daccs": 8.3733,
    "synfuel": null,
    "plastics": null,
-   "waste": 37.779334
+   "waste": 37.779334,
+   "other_cdr": 7.3718000000000075
   },
   "_basis": "REMIND 3.2, industry BECCS derived"
  },
@@ -436,7 +536,8 @@
    "daccs": 0.0,
    "synfuel": null,
    "plastics": null,
-   "waste": 100.6346745
+   "waste": 100.6346745,
+   "other_cdr": -0.0
   },
   "2030": {
    "supply_net": 455.3926,
@@ -445,7 +546,8 @@
    "daccs": 1.828,
    "synfuel": null,
    "plastics": null,
-   "waste": 54.748463
+   "waste": 54.748463,
+   "other_cdr": -6.661338147750939e-16
   },
   "2040": {
    "supply_net": -16.8866,
@@ -454,7 +556,8 @@
    "daccs": 1.4091,
    "synfuel": null,
    "plastics": null,
-   "waste": 40.49566800000001
+   "waste": 40.49566800000001,
+   "other_cdr": 0.00040000000000839364
   },
   "2050": {
    "supply_net": -157.6008,
@@ -463,7 +566,8 @@
    "daccs": 0.0425,
    "synfuel": null,
    "plastics": null,
-   "waste": 37.779334
+   "waste": 37.779334,
+   "other_cdr": 5.303999999999991
   },
   "_basis": "REMIND 3.2, industry BECCS derived"
  },
@@ -475,7 +579,8 @@
    "daccs": 0.0,
    "synfuel": null,
    "plastics": null,
-   "waste": 100.6346745
+   "waste": 100.6346745,
+   "other_cdr": -0.0
   },
   "2030": {
    "supply_net": 412.1868,
@@ -484,7 +589,8 @@
    "daccs": 2.0702,
    "synfuel": null,
    "plastics": null,
-   "waste": 54.748463
+   "waste": 54.748463,
+   "other_cdr": 0.00010000000000331966
   },
   "2040": {
    "supply_net": -81.9657,
@@ -493,7 +599,8 @@
    "daccs": 3.3481,
    "synfuel": null,
    "plastics": null,
-   "waste": 40.49566800000001
+   "waste": 40.49566800000001,
+   "other_cdr": 0.0004999999999761862
   },
   "2050": {
    "supply_net": -189.8231,
@@ -502,7 +609,8 @@
    "daccs": 7.7901,
    "synfuel": null,
    "plastics": null,
-   "waste": 37.779334
+   "waste": 37.779334,
+   "other_cdr": 7.399500000000013
   },
   "_basis": "REMIND 3.2, industry BECCS derived"
  },
@@ -514,7 +622,8 @@
    "daccs": 0.0,
    "synfuel": null,
    "plastics": null,
-   "waste": 100.6346745
+   "waste": 100.6346745,
+   "other_cdr": -0.0
   },
   "2030": {
    "supply_net": 466.0164,
@@ -523,7 +632,8 @@
    "daccs": 1.7972000000000001,
    "synfuel": null,
    "plastics": null,
-   "waste": 54.748463
+   "waste": 54.748463,
+   "other_cdr": 0.0
   },
   "2040": {
    "supply_net": -4.3658,
@@ -532,7 +642,8 @@
    "daccs": 1.5285000000000002,
    "synfuel": null,
    "plastics": null,
-   "waste": 54.134468
+   "waste": 54.134468,
+   "other_cdr": 0.0001999999999862112
   },
   "2050": {
    "supply_net": -152.6077,
@@ -541,7 +652,8 @@
    "daccs": 0.0488,
    "synfuel": null,
    "plastics": null,
-   "waste": 37.779334
+   "waste": 37.779334,
+   "other_cdr": 5.037700000000001
   },
   "_basis": "REMIND 3.2, industry BECCS derived"
  },
@@ -553,7 +665,8 @@
    "daccs": 0.0,
    "synfuel": null,
    "plastics": null,
-   "waste": 100.6346745
+   "waste": 100.6346745,
+   "other_cdr": -0.0
   },
   "2030": {
    "supply_net": 466.0164,
@@ -562,7 +675,8 @@
    "daccs": 1.7972000000000001,
    "synfuel": null,
    "plastics": null,
-   "waste": 54.748463
+   "waste": 54.748463,
+   "other_cdr": 0.0
   },
   "2040": {
    "supply_net": -52.8804,
@@ -571,7 +685,8 @@
    "daccs": 7.3255,
    "synfuel": null,
    "plastics": null,
-   "waste": 54.134468
+   "waste": 54.134468,
+   "other_cdr": 0.00030000000001528804
   },
   "2050": {
    "supply_net": -175.6731,
@@ -580,7 +695,8 @@
    "daccs": 21.7409,
    "synfuel": null,
    "plastics": null,
-   "waste": 37.779334
+   "waste": 37.779334,
+   "other_cdr": 8.176400000000012
   },
   "_basis": "REMIND 3.2, industry BECCS derived"
  },
@@ -592,36 +708,48 @@
    "daccs": 0.0,
    "synfuel": null,
    "plastics": null,
-   "waste": 99.97571799999999
+   "waste": 99.97571799999999,
+   "ind_addback": 0.0,
+   "other_cdr": -0.0,
+   "not_counted": 0.0
   },
   "2030": {
    "supply_net": 483.7564,
    "beccs_sup": 20.8876,
-   "beccs_ind": 3.468700000000002,
+   "beccs_ind": 1.390500000000003,
    "daccs": 2.0782,
    "synfuel": null,
    "plastics": null,
-   "waste": 57.9499775
+   "waste": 57.9499775,
+   "ind_addback": 1.3904999999999745,
+   "other_cdr": 3.197442310920451e-14,
+   "not_counted": -2.842170943040401e-14
   },
   "2040": {
    "supply_net": -19.4237,
    "beccs_sup": 119.7372,
-   "beccs_ind": 2.9087999999999994,
+   "beccs_ind": 1.3940999999999946,
    "daccs": 1.5147,
    "synfuel": null,
    "plastics": null,
-   "waste": 40.622305499999996
+   "waste": 40.622305499999996,
+   "ind_addback": 1.3940000000000055,
+   "other_cdr": 1.4210854715202004e-14,
+   "not_counted": -9.99999999891088e-05
   },
   "2050": {
    "supply_net": -150.0417,
    "beccs_sup": 178.0083,
-   "beccs_ind": 3.4376000000000033,
+   "beccs_ind": 3.389800000000008,
    "daccs": 0.0478,
    "synfuel": null,
    "plastics": null,
-   "waste": 37.899974
+   "waste": 37.899974,
+   "ind_addback": 5.701699999999988,
+   "other_cdr": 2.311900000000037,
+   "not_counted": 2.31189999999998
   },
-  "_basis": "REMIND 2.1, industry BECCS derived from Carbon Removal|Geological Storage"
+  "_basis": "REMIND 2.1, reported (gross variables)"
  },
  "3162": {
   "2020": {
@@ -635,7 +763,9 @@
    "buildings": 406.16330039999997,
    "mobility": 854.1706973,
    "agri": 343.29740746799996,
-   "eco": -305.85673599999996
+   "eco": -305.85673599999996,
+   "ind_addback": 2.312852000000021,
+   "not_counted": 2.312852000000021
   },
   "2030": {
    "supply_net": 465.34582439999997,
@@ -648,7 +778,9 @@
    "buildings": 305.4003498999999,
    "mobility": 578.8535806,
    "agri": 298.5505490815,
-   "eco": -322.10006930000003
+   "eco": -322.10006930000003,
+   "ind_addback": 5.335710100000028,
+   "not_counted": 5.335710100000028
   },
   "2040": {
    "supply_net": 40.244061099999996,
@@ -661,7 +793,9 @@
    "buildings": 173.4895064,
    "mobility": 149.3796411,
    "agri": 250.6117391555,
-   "eco": -369.3267359999999
+   "eco": -369.3267359999999,
+   "ind_addback": 18.945010199999984,
+   "not_counted": 10.556508199999985
   },
   "2050": {
    "supply_net": -187.35667580000003,
@@ -674,9 +808,11 @@
    "buildings": 59.478765,
    "mobility": 16.576814600000002,
    "agri": 253.30427586749997,
-   "eco": -372.2600693
+   "eco": -372.2600693,
+   "ind_addback": 51.828488,
+   "not_counted": 18.915044300000005
   },
   "_basis": "REMIND-EU (Rodrigues 2026), supply BECCS derived"
  },
- "_note": "Components for the re-scoped sector deck, per pathway and year (2020, 2030, 2040, 2050), Mt CO2(e) as reported:\nsupply_net, beccs_sup, beccs_ind, daccs, synfuel (CCS on synthetic fuels), plastics (carbon stored in plastics), waste (GHG).\nRemoval terms are stored as positive magnitudes. Reads raw/*.json (extracts from the source files) and writes components.json.\n\nHow each term is obtained (D = reported directly, X = derived from reported variables):\n  REMIND-EU, Schreyer et al. 2025 (AllScenarioData.mif) and Rodrigues et al. 2026 (data.rds):\n      beccs_ind D (Emi|CO2|CDR|BECCS|Industry); beccs_sup D (\u2026|BECCS|Pe2Se; Rodrigues: X = BECCS \u2212 BECCS|Industry);\n      daccs D; synfuel D (Emi|CO2|CDR|Industry CCS|Synthetic Fuels); plastics D (Emi|CO2|CDR|Materials|Plastics);\n      supply_net D (Rodrigues: X = Electricity w/ couple prod + Non-electric; that identity holds exactly in the Schreyer file).\n  REMIND-EU, Schreyer et al. 2024 (ScenarioData.mif): beccs_sup X = gross \u2212 net energy supply CO2; beccs_ind X = BECCS \u2212 beccs_sup;\n      plastics not reported.\n  REMIND 3.2, Advisory Board 2023 (IIASA eu-climate-advisory-board): beccs_sup D (Carbon Capture|Storage|Biomass, supply side);\n      beccs_ind X = Carbon Sequestration|CCS|Biomass \u2212 Carbon Capture|Storage|Biomass (the reported totals of the two variable\n      families agree, and the residual 'Carbon Capture|Storage|Other' equals the biogenic + fossil differences exactly);\n      daccs D (Carbon Sequestration|Direct Air Capture); synfuel, plastics not reported.\n  REMIND 2.1, ECEMF: as REMIND 3.2, with total biogenic storage taken from \u2212Carbon Removal|Geological Storage (in REMIND 3.2 this\n      variable equals Carbon Sequestration|CCS|Biomass in every run and year); daccs = Carbon Capture|Storage|Direct Air Capture.\nAI-compiled - pending Secretariat verification."
+ "_note": "Components for the re-scoped sector deck, per pathway and year (2020, 2030, 2040, 2050), Mt CO2(e) as reported:\nsupply_net, beccs_sup, beccs_ind, daccs, synfuel (CCS on synthetic fuels), plastics (carbon stored in plastics), waste (GHG).\nRemoval terms are stored as positive magnitudes. Reads raw/*.json (extracts from the source files) and writes components.json.\n\nHow each term is obtained (D = reported directly, X = derived from reported variables):\n  REMIND-EU, Schreyer et al. 2025 (AllScenarioData.mif) and Rodrigues et al. 2026 (data.rds):\n      beccs_ind D (Emi|CO2|CDR|BECCS|Industry); beccs_sup D (\u2026|BECCS|Pe2Se; Rodrigues: X = BECCS \u2212 BECCS|Industry);\n      daccs D; synfuel D (Emi|CO2|CDR|Industry CCS|Synthetic Fuels); plastics D (Emi|CO2|CDR|Materials|Plastics);\n      supply_net D (Rodrigues: X = Electricity w/ couple prod + Non-electric; that identity holds exactly in the Schreyer file).\n  REMIND-EU, Schreyer et al. 2024 (ScenarioData.mif): beccs_sup X = gross \u2212 net energy supply CO2; beccs_ind X = BECCS \u2212 beccs_sup;\n      plastics not reported.\n  REMIND 3.2, Advisory Board 2023 (IIASA eu-climate-advisory-board): beccs_sup D (Carbon Capture|Storage|Biomass, supply side);\n      beccs_ind X = Carbon Sequestration|CCS|Biomass \u2212 Carbon Capture|Storage|Biomass (the reported totals of the two variable\n      families agree, and the residual 'Carbon Capture|Storage|Other' equals the biogenic + fossil differences exactly);\n      daccs D (Carbon Sequestration|Direct Air Capture); synfuel, plastics not reported.\n  REMIND 2.1, ECEMF (run 862): the file reports gross emissions, so nothing is derived from an assumption:\n      beccs_sup D (Carbon Capture|Storage|Biomass = gross \u2212 net energy supply CO2, asserted below);\n      beccs_ind X = \u2212Carbon Removal|Geological Storage \u2212 DACCS \u2212 beccs_sup (in this file geological storage INCLUDES DACCS);\n      daccs D (Carbon Capture|Storage|Direct Air Capture).\nCorrection pass of 8 Dec 2026 (fact-check findings F-1 to F-4, docs-internal/sectors-new-boundaries-factcheck-2026-12-08.md),\nfrom raw/corrections_raw.json:\n  ind_addback  gross \u2212 net industry energy CO2 as reported (REMIND-EU, Rodrigues, REMIND 2.1); not available for REMIND 3.2.\n  not_counted  ind_addback \u2212 beccs_ind \u2212 synfuel: carbon the model stores in industry and that the gross basis therefore adds\n               back, but that is not shown as a removal (plastics; in run 1321 stored synthetic-fuel carbon the model does not\n               count as removal; in 3162 a CCU accounting term; in 862 a removal term the file does not name).\n  other_cdr    REMIND 3.2 and 2.1: the database's own removal total (excluding land use) minus geological storage and DACCS.\n               Not named by the database, not shown as a removal in the deck, disclosed in the backup.\n  mobility, eco (runs 1321, 1322, 1325): gross transport CO2 and land-use CO2 as reported; 1322 and 1325 were missing from\n               ../sector_dump.json although the Schreyer et al. 2024 file reports them (F-1).\nAI-compiled - pending Secretariat verification."
 }

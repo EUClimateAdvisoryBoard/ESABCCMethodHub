@@ -9,7 +9,9 @@ removal terms per pathway as reported, positive magnitudes)
   Industry       gross of removals, plus waste:
                  industry_h(y) + add_back(y) + waste(y) * CRF5(2020) / waste(2020)
                  add_back: REMIND-EU = (gross - net industry energy CO2) * factor, from ../remind_gross.json (BECCS in industry,
-                 CCS on synthetic fuels, carbon stored in plastics); REMIND 3.2 and 2.1 = derived industry BECCS * factor,
+                 CCS on synthetic fuels, carbon stored in plastics and, in single runs, further stored carbon - see
+                 'not_counted' in build_components.py); REMIND 2.1 = (gross - net industry energy CO2) * factor from
+                 components.json; REMIND 3.2 = derived industry BECCS * factor (no gross variable in the database);
                  factor = 607.5 / (industry energy + process CO2 in 2020), from ../ind_detail.json.
                  Inventory = old industry scope + CRF 5 (waste, GHG).
   Buildings      no change.     Mobility   no change (CRF 1.A.3 only).
@@ -22,7 +24,9 @@ removal terms per pathway as reported, positive magnitudes)
   Removals       -(beccs_sup + beccs_ind + daccs + synfuel), as reported by the models, NOT harmonised. Carbon stored in
                  plastics (REMIND-EU only) is not counted as a removal. No inventory line.
 Rodrigues et al. 2026 (3162) has industry only in ../new_sector.json; its other sectors are harmonised here from
-components.json with the same rules (ratio to the 2020 inventory; ecosystems by offset).
+components.json with the same rules (ratio to the 2020 inventory; ecosystems by offset). The same applies to mobility and
+ecosystems of runs 1322 and 1325, which ../sector_dump.json does not hold (fact-check finding F-1).
+Units: supply, buildings, mobility, ecosystems and removals are CO2 only; industry and agrifood are GHG (CO2e).
 Inventory: ../sector_dump.json (old scopes) + inventory_extra.json (Eurostat env_air_gge, EU27)."""
 import json, os
 import matplotlib.pyplot as plt, numpy as np
@@ -66,7 +70,7 @@ def value(r, sk, y):
     if sk == 'supply': return v + cy['beccs_sup'] * I20['supply'] / c0['supply_net']
     if sk == 'industry':
         if i in GROSS: ab = GROSS[i]['add_back'][str(y)]
-        else: ab = cy['beccs_ind'] * I20['industry'] / (DET[i]['co2e_2020'] + DET[i]['co2p_2020'])
+        else: ab = cy.get('ind_addback', cy['beccs_ind']) * I20['industry'] / (DET[i]['co2e_2020'] + DET[i]['co2p_2020'])
         return v + ab + cy['waste'] * W20 / c0['waste']
     if sk == 'agri':
         b = base(r, 'buildings', y)
@@ -110,7 +114,7 @@ def draw(sk, out, size=(7.9, 3.95)):
                     if all(abs(d - dd) >= DX or abs(v - vv) >= DY for vv, dd in placed): break
                 placed.append((v, d))
                 ax.scatter(y + d, v, s=12, facecolor=COL[g], edgecolor=(FLAGC if fl else 'white'), lw=(0.9 if fl else 0.3), zorder=7 if fl else 6, clip_on=False)
-    ax.axhline(0, color=INK, lw=0.6); ax.set_xlim(*XL); ax.set_xticks((2030, 2040, 2050) if sk == 'removals' else range(2005, 2051, 5)); ax.set_ylabel('Mt CO₂' if sk == 'removals' else 'Mt CO₂e')
+    ax.axhline(0, color=INK, lw=0.6); ax.set_xlim(*XL); ax.set_xticks((2030, 2040, 2050) if sk == 'removals' else range(2005, 2051, 5)); ax.set_ylabel('Mt CO₂e' if sk in ('industry', 'agri') else 'Mt CO₂')
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
     ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True)
     n1 = len(pts(sk, 2050, 'g1')); n2 = len(pts(sk, 2050, 'g2')); tag = TAG.get(sk, '')
@@ -162,6 +166,16 @@ STATS = {sk: {'inv2024_new': round(INV_NEW[sk][2024], 1) if sk in INV_NEW else N
               **{f'{g}_{y}': rg(sk, g, y) for g in ('g1', 'g2') for y in (2030, 2040, 2050)}} for sk, _ in SECT}
 STATS['_const'] = {'soils2020': round(SOILS20, 1), 'afe2020': round(AFE20, 1), 'waste2020': round(W20, 1), 'waste2020_exact': W20,
                    'soils2024': round(X('CRF4B_CO2')[2024] + X('CRF4C_CO2')[2024], 1), 'afe2024': round(X('CRF1A4C_GHG')[2024], 1), 'waste2024': round(X('CRF5_GHG')[2024], 1)}
+# Sizes quoted on the slides (fact-check findings F-4, F-5, F-8).
+IDS = [str(r['id']) for r in ROWS if str(r['id']) in COMP]; RW = {str(r['id']): r for r in ROWS}
+gap = [COMP[i]['2050']['beccs_sup'] * (1 - I20['supply'] / COMP[i]['2020']['supply_net']) for i in IDS]          # supply BECCS under removals minus add-back
+pct = [(1 - I20['supply'] / COMP[i]['2020']['supply_net']) * 100 for i in IDS]
+afe = [AFE20 * (1 - base(RW[i], 'buildings', 2050) / I20['buildings']) for i in IDS]                               # agrifood 2050 if agriculture/fisheries energy stayed at 2020
+oth = [COMP[i]['2050']['other_cdr'] for i in IDS if COMP[i]['2050'].get('other_cdr') is not None and COMP[i]['_basis'].startswith('REMIND 3.2')]
+STATS['_const'].update(beccs_gap_2050=[round(min(gap), 0), round(max(gap), 0)], beccs_gap_pct=[round(min(pct), 0), round(max(pct), 0)],
+                       afe_const_2050=[round(min(afe), 0), round(max(afe), 0)], other_cdr_r32_2050=[round(min(oth), 0), round(max(oth), 0)],
+                       afe_hist_pct=round((1 - X('CRF1A4C_GHG')[2024] / X('CRF1A4C_GHG')[2005]) * 100, 0),
+                       bld_hist_pct=round((1 - HIST[2024]['buildings'] / HIST[2005]['buildings']) * 100, 0))
 # Per-pathway values behind the charts, for the backup tables and the fact-check.
 VAL = {str(r['id']): {'name': NAME[str(r['id'])], 'model': r['model'], 'scenario': r['scenario'], 'g1': bool(r['red']), 'g2': bool(r['esabcc']), 'flag': bool(r['red'] and not r['ecl']),
                       **{f'{sk}_{y}': (None if value(r, sk, y) is None else round(value(r, sk, y), 1)) for sk, _ in SECT for y in (2030, 2040, 2050)}}

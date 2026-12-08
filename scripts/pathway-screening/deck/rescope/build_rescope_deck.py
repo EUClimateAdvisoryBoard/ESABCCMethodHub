@@ -10,23 +10,23 @@ img = lambda f: 'data:image/png;base64,' + base64.b64encode(open(os.path.join(H,
 ST = json.load(open(os.path.join(H, 'stats.json'))); COMP = json.load(open(os.path.join(H, 'components.json')))
 VAL = json.load(open(os.path.join(H, 'values.json'))); K = ST['_const']
 mn = lambda s: s.replace('-', '−')
-f0 = lambda v: mn(f'{v:,.0f}'); f1 = lambda v: '–' if v is None else mn(f'{v:.1f}')
+f0 = lambda v: mn(f'{v:,.0f}'); f1 = lambda v: '–' if v is None else mn(f'{v + 0.0:.1f}'.replace('-0.0', '0.0'))
 rng = lambda a: f'{f0(a[0])} to {f0(a[1])}' if a[0] < 0 else f'{f0(a[0])}–{f0(a[1])}'
 CSS = ('<style>.bt{border-collapse:collapse;width:100%;font-size:21px;margin-top:14px}.bt td,.bt th{padding:9px 13px;border-bottom:1px solid #dfe5e7;'
        'text-align:left;vertical-align:top}.bt th{background:#608c95;color:#fff;font-weight:700}.bt td.n{font-weight:700;background:#eef3f4}'
        '.bt td.r,.bt th.r{text-align:right;font-variant-numeric:tabular-nums}.bt tr.g td{background:#f4f7f8;font-weight:700}'
        '.big{width:100%;max-height:760px;object-fit:contain;display:block;margin:6px auto 0}.cap{font-size:15px;color:#6b6b6b;margin-top:8px}'
-       '.kp{font-size:21px;color:#2c2d2d;margin-top:8px}.fl{color:#d0473c}</style>')
+       '.kp{font-size:21px;color:#2c2d2d;margin-top:8px}.fl{color:#d0473c}.bt.sm td,.bt.sm th{padding:5px 10px}</style>')
 def slide(k, t, body, cap=''):
     return f'{CSS}<p class="kicker">{k}</p><h2 class="m" style="font-size:42px">{t}</h2>{body}' + (f'<p class="cap">{cap}</p>' if cap else '')
 OUT = [('div', '<h1>Policy-gap sectors on the new system boundaries</h1><p>85–90% and 90–95% pathway sets, tolerance pathways flagged, removals shown separately · December 2026</p>')]
 
 B = [('Energy supply', 'BECCS included → here shown under removals', 'Pathways: supply CO₂ gross of BECCS (added back, scaled with the run’s harmonisation)', 'applied'),
-     ('Industry', 'Waste and industrial carbon management included → removals shown separately', 'Inventory + CRF 5 waste. Pathways: gross of the removals the model books to industry, + waste (harmonised to CRF 5). Fossil and process CCS stay netted', 'applied'),
+     ('Industry', 'Waste and industrial carbon management included → removals shown separately', 'Inventory + CRF 5 waste. Pathways: gross of the carbon the model stores in industry (gross − net as reported; REMIND 3.2: derived industry BECCS), + waste (harmonised to CRF 5). Fossil and process CCS stay netted', 'applied'),
      ('Built environment', 'No changes', '–', 'no change'),
      ('Mobility', 'Energy emissions from agriculture/fisheries excluded', 'Already CRF 1.A.3 only', 'no change'),
-     ('Agrifood', 'Net emissions from agricultural soils and energy emissions from agriculture/fisheries included', 'Inventory + CRF 4.B, 4.C (CO₂) + 1.A.4.c. Pathways: soils held at the 2020 level, energy follows the pathway’s buildings CO₂', 'approximated'),
-     ('Ecosystems', 'Net emissions from agricultural soils excluded', 'Inventory − CRF 4.B, 4.C (CO₂). Pathways: − soils at the 2020 level', 'approximated'),
+     ('Agrifood', 'Net emissions from agricultural soils and energy emissions from agriculture/fisheries included', 'Inventory + net CO₂ of cropland and grassland (CRF 4.B, 4.C) + 1.A.4.c. Pathways: that CO₂ held at the 2020 level, energy follows the pathway’s buildings CO₂', 'approximated'),
+     ('Ecosystems', 'Net emissions from agricultural soils excluded', 'Inventory − net CO₂ of cropland and grassland (CRF 4.B, 4.C). Pathways: − the same amount at the 2020 level', 'approximated'),
      ('Removals', 'Separate category, not part of any sector', 'BECCS (supply and industry), DACCS, CCS on synthetic fuels; as reported by the models, not harmonised', 'applied')]
 COLS = {'applied': '#5a9a3a', 'no change': '#8a8a8a', 'approximated': '#c9821f'}
 rows = ''.join(f'<tr><td class="n">{a}</td><td>{b}</td><td>{c}</td><td style="color:{COLS[d]};font-weight:700">{d}</td></tr>' for a, b, c, d in B)
@@ -37,12 +37,13 @@ OUT.append(('', slide('System boundaries', 'Changes relative to PGR 1.0 and how 
 TXT = {'supply': 'Gross of BECCS; BECCS is shown under removals.',
        'industry': f'Now includes waste (inventory +{f0(K["waste2024"])} Mt in 2024); gross of the removals booked to industry.',
        'buildings': 'Unchanged.', 'mobility': 'Unchanged.',
-       'agri': f'Inventory +{f0(K["soils2024"] + K["afe2024"])} Mt in 2024 (soils {f0(K["soils2024"])}, agriculture/fisheries energy {f0(K["afe2024"])}); pathways approximated.',
-       'eco': f'Inventory −{f0(K["soils2024"])} Mt in 2024 (soils moved to agrifood); pathways approximated.'}
-CAP = {'agri': 'Pathways, approximation: agricultural soils held at the 2020 inventory level (46 Mt); agriculture/fisheries energy (76 Mt in 2020) follows each pathway’s buildings CO₂. No model reports either separately.',
-       'eco': 'Pathways, approximation: agricultural soils (46 Mt, 2020 inventory level) subtracted in every year. No model reports them separately from LULUCF.',
+       'agri': f'Inventory +{f0(K["soils2024"] + K["afe2024"])} Mt in 2024 (cropland and grassland CO₂ {f0(K["soils2024"])}, agriculture/fisheries energy {f0(K["afe2024"])}); pathways approximated.',
+       'eco': f'Inventory −{f0(K["soils2024"])} Mt in 2024 (cropland and grassland CO₂ moved to agrifood); pathways approximated.'}
+CAP = {'agri': 'Pathways, approximation: net CO₂ of cropland and grassland (CRF 4.B, 4.C) held at the 2020 inventory level (46 Mt); agriculture/fisheries energy (76 Mt in 2020) follows each pathway’s buildings CO₂. '
+               f'Historically it fell more slowly (2005–2024: −{K["afe_hist_pct"]:.0f}% against −{K["bld_hist_pct"]:.0f}% for buildings CO₂); held at the 2020 level, agrifood in 2050 would be {K["afe_const_2050"][0]:.0f}–{K["afe_const_2050"][1]:.0f} Mt higher. No model reports either separately.',
+       'eco': 'Pathways, approximation: net CO₂ of cropland and grassland (CRF 4.B, 4.C; 46 Mt, 2020 inventory level) subtracted in every year. No model reports it separately from LULUCF.',
        'supply': 'Pathways harmonised to the 2020 inventory; BECCS added back with the same harmonisation factor. Only pathways that report the sector split are shown (REMIND family).',
-       'industry': 'Pathways harmonised to the 2020 inventory. Added back: BECCS in industry, CCS on synthetic fuels and carbon stored in plastics (REMIND-EU); derived industry BECCS (REMIND 3.2, 2.1).'}
+       'industry': 'Pathways harmonised to the 2020 inventory. Added back: the carbon the model stores in industry (gross − net industry CO₂: BECCS, CCS on synthetic fuels, plastics and, in three runs, further stored carbon – see backup); REMIND 3.2: derived industry BECCS.'}
 DEF = 'Pathways harmonised to the 2020 inventory per sector; only pathways that report the sector split are shown (REMIND family). Red outline: passes only with the 10% tolerance.'
 for sk, t in (('supply', 'Energy supply'), ('industry', 'Industry'), ('buildings', 'Built environment'), ('mobility', 'Mobility'), ('agri', 'Agrifood'), ('eco', 'Ecosystems')):
     s = ST[sk]
@@ -55,20 +56,23 @@ s = ST['removals']
 OUT.append(('', slide('Separate category · not part of any sector', 'Removals',
     f'<p class="kp"><b>BECCS, DACCS and CCS on synthetic fuels, as reported.</b> &nbsp; 2040: 85–90% {rng(s["g1_2040"])} Mt, 90–95% {rng(s["g2_2040"])} Mt'
     f' · 2050: 85–90% {rng(s["g1_2050"])} Mt, 90–95% {rng(s["g2_2050"])} Mt</p><img class="big" src="{img("sector_removals.png")}">',
-    'As reported by the models, not harmonised, so sectors and removals do not add up exactly to a pathway’s harmonised total. Carbon stored in plastics (REMIND-EU) is not counted. The land sink is under ecosystems.')))
+    f'As reported by the models, not harmonised: the BECCS added back to supply is {K["beccs_gap_pct"][0]:.0f}–{K["beccs_gap_pct"][1]:.0f}% smaller than the BECCS shown here ({K["beccs_gap_2050"][0]:.0f}–{K["beccs_gap_2050"][1]:.0f} Mt per pathway in 2050). '
+    f'REMIND 3.2: the database’s own removal total is {K["other_cdr_r32_2050"][0]:.0f}–{K["other_cdr_r32_2050"][1]:.0f} Mt higher in 2050 (term not named, not shown). Carbon stored in plastics is not counted. The land sink is under ecosystems.')))
 OUT.append(('', slide('Separate category · not part of any sector', 'Removals by type, 2050',
     f'<img class="big" style="max-height:830px" src="{img("removals_split.png")}">',
-    'BECCS in industry is derived from two reported variables for REMIND 3.2, REMIND 2.1 and the Schreyer et al. 2024 runs (Elec_imp, H2_dom, Synf_imp); reported directly for the other REMIND-EU runs.')))
+    'BECCS in industry: reported for the five Schreyer et al. 2025 runs and Rodrigues et al. 2026; from the reported gross variables for REMIND 2.1 and the Schreyer et al. 2024 runs (Elec_imp, H2_dom, Synf_imp); derived for REMIND 3.2, assuming the residual biogenic storage is in industry.')))
 
 n1, n2 = ST['supply']['n_g1'], ST['supply']['n_g2']
+PL = [f(COMP[i]['2050']['plastics'] for i in COMP if i[0] != '_' and COMP[i]['2050'].get('plastics') is not None) for f in (min, max)]
+NC = {i: COMP[i]['2050']['not_counted'] for i in COMP if i[0] != '_' and COMP[i]['2050'].get('not_counted') is not None}
 OUT.append(('', slide('Data limits', 'What could and could not be re-scoped',
     '<ul style="font-size:25px;line-height:1.45;margin-top:22px;color:#2c2d2d">'
     f'<li><b>Coverage</b>: {n1} of 14 pathways (85–90%, with tolerance) and {n2} of 9 (90–95%) report sectors – all REMIND family: 7 REMIND 3.2, REMIND 2.1, 8 REMIND-EU, Rodrigues et al. 2026. '
     'Agora, POTEnCIA, JRC-EU-TIMES and PRIMES are not yet included.</li>'
-    '<li><b>Removals</b>: reported directly for five REMIND-EU runs and Rodrigues 2026 (supply BECCS = total − industry); the industry share of BECCS is derived for the other eleven.</li>'
-    '<li><b>Supply, industry</b>: harmonised to the 2020 inventory; removals are as reported, so the two do not add up exactly.</li>'
-    '<li><b>Agrifood, ecosystems</b>: no model splits agricultural soils out of LULUCF or reports agriculture/fisheries energy, so the pathway values rest on two assumptions (soils constant; energy follows buildings).</li>'
-    '<li><b>Plastics</b>: carbon stored in plastics (REMIND-EU) is neither in industry nor in removals.</li></ul>',
+    '<li><b>Removals</b>: the industry share of BECCS is reported, or follows from reported gross variables, for ten pathways; for the seven REMIND 3.2 runs it is derived, assuming the residual biogenic storage is in industry.</li>'
+    f'<li><b>Supply, industry</b>: harmonised to the 2020 inventory; removals are as reported. The BECCS added back to supply is therefore {K["beccs_gap_pct"][0]:.0f}–{K["beccs_gap_pct"][1]:.0f}% smaller than the BECCS under removals ({K["beccs_gap_2050"][0]:.0f}–{K["beccs_gap_2050"][1]:.0f} Mt per pathway in 2050).</li>'
+    '<li><b>Agrifood, ecosystems</b>: no model splits cropland and grassland out of LULUCF or reports agriculture/fisheries energy, so the pathway values rest on two assumptions; the energy assumption is optimistic against the historical record.</li>'
+    f'<li><b>Stored carbon not counted as a removal</b>: {PL[0]:.0f}–{PL[1]:.0f} Mt in plastics (REMIND-EU, 2050), {NC["1321"]:.0f} Mt of synthetic-fuel carbon in Elec_imp, {NC["3162"] - COMP["3162"]["2050"]["plastics"]:.0f} Mt of CCU accounting in Nzero_57 and {NC["862"]:.0f} Mt in REMIND 2.1. It is added back to industry and shown in no category.</li></ul>',
     'Components: rescope/components.json (REMIND 3.2: IIASA eu-climate-advisory-board database; REMIND-EU: Schreyer et al. 2024, 2025 .mif; Rodrigues et al. 2026 data.rds; REMIND 2.1: ECEMF). AI-compiled — pending Secretariat verification.')))
 
 ORDER = [i for i in VAL if VAL[i]['g1']] + [i for i in VAL if VAL[i]['g2']]
@@ -85,18 +89,22 @@ for y in (2040, 2050):
     OUT.append(('', slide('Backup', f'Values behind the charts, {y}', '<table class="bt" style="font-size:16px"><tr><th>Pathway</th>' + ''.join(f'<th class="r">{h}</th>' for h in
         ('Energy supply', 'Industry', 'Built environment', 'Mobility', 'Agrifood', 'Ecosystems', 'Removals')) + '</tr>'
         + grp_rows(lambda i: ''.join(f'<td class="r">{f1(VAL[i][f"{k}_{y}"])}</td>' for k in SK), 8).replace('padding', 'padding') + '</table>',
-        'Mt CO₂e on the new boundaries; removals in Mt CO₂ as reported. – : not reported. rescope/values.json.')))
+        'Mt CO₂ (energy supply, built environment, mobility, ecosystems, removals) and Mt CO₂e (industry, agrifood). – : not reported. rescope/values.json.')))
+BASIS = {'REMIND-EU, BECCS split reported': 'reported', 'REMIND-EU, BECCS split derived': 'gross − net supply', 'REMIND 3.2, industry BECCS derived': 'derived (assumption)',
+         'REMIND 2.1, reported (gross variables)': 'gross − net', 'REMIND-EU (Rodrigues 2026), supply BECCS derived': 'total − industry'}
 def comp_cells(i):
-    c = COMP[i]; basis = 'derived' if 'derived' in c['_basis'] and 'supply BECCS' not in c['_basis'] else ('supply derived' if 'supply BECCS' in c['_basis'] else 'reported')
-    return ''.join(f'<td class="r">{f1(c[y][k])}</td>' for k in ('beccs_sup', 'beccs_ind', 'daccs', 'synfuel', 'plastics') for y in ('2040', '2050')) + f'<td>{basis}</td>'
-OUT.append(('', slide('Backup', 'Removal components per pathway, as reported', '<table class="bt" style="font-size:15px"><tr><th>Pathway</th>'
-    + ''.join(f'<th class="r">{h} 2040</th><th class="r">2050</th>' for h in ('BECCS supply', 'BECCS industry', 'DACCS', 'CCS on synthetic fuels', 'Plastics (not counted)')) + '<th>BECCS split</th></tr>'
-    + grp_rows(comp_cells, 12) + '</table>', 'Mt CO₂, positive = removed. – : not reported by the model. rescope/components.json.')))
+    c = COMP[i]
+    return ''.join(f'<td class="r">{f1(c[y].get(k))}</td>' for k in ('beccs_sup', 'beccs_ind', 'daccs', 'synfuel', 'not_counted', 'other_cdr') for y in ('2040', '2050')) + f'<td>{BASIS[c["_basis"]]}</td>'
+OUT.append(('', slide('Backup', 'Removal components per pathway, as reported', '<table class="bt sm" style="font-size:14px"><tr><th>Pathway</th>'
+    + ''.join(f'<th class="r">{h} 2040</th><th class="r">2050</th>' for h in ('BECCS supply', 'BECCS industry', 'DACCS', 'CCS on synth. fuels', 'Not counted: stored in industry', 'Not counted: not named')) + '<th>BECCS split</th></tr>'
+    + grp_rows(comp_cells, 14) + '</table>',
+    'Mt CO₂, positive = removed. – : not reported. “Stored in industry”: carbon added back to industry but not shown as a removal (plastics; Elec_imp: synthetic-fuel carbon the model does not count as removal; Nzero_57: incl. 5 Mt CCU accounting). '
+    '“Term not named”: the database’s removal total minus geological storage and DACCS. rescope/components.json.')))
 OUT.append(('', slide('Backup', 'Waste added to industry, per pathway', '<table class="bt" style="font-size:16px"><tr><th>Pathway</th><th class="r">Waste GHG as reported, 2020</th>'
     '<th class="r">2040</th><th class="r">2050</th><th class="r">Harmonised to CRF 5, 2040</th><th class="r">2050</th></tr>'
     + grp_rows(lambda i: ''.join(f'<td class="r">{f1(COMP[i][y]["waste"])}</td>' for y in ('2020', '2040', '2050'))
                + ''.join(f'<td class="r">{f1(COMP[i][y]["waste"] * K["waste2020_exact"] / COMP[i]["2020"]["waste"])}</td>' for y in ('2040', '2050')), 6) + '</table>',
-    f'Mt CO₂e. Harmonised by ratio to the inventory (CRF 5: {K["waste2020"]} Mt in 2020). REMIND 3.2: CH₄ × 28 + N₂O × 265.')))
+    f'Mt CO₂e. Harmonised by ratio to the inventory (CRF 5: {K["waste2020"]} Mt in 2020). REMIND 3.2 and 2.1: CH₄ × 28 + N₂O × 265.')))
 
 body = ''.join(f'<section class="slide {c}">{x}<div class="ctr">{k + 1} / {len(OUT)}</div></section>' for k, (c, x) in enumerate(OUT))
 open(os.path.join(ROOT, 'Sectors_new_boundaries.html'), 'w').write(re.sub(r'<title>[^<]*</title>', '<title>Sectors on new boundaries</title>', head + body + tail)); print('slides', len(OUT))
