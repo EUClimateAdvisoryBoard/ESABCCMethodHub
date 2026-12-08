@@ -147,6 +147,10 @@ TT = ('<table class="bt" style="font-size:19px;margin-top:10px"><tr><th style="w
 OUT.append(('', slide('Question 2 · tolerance', 'Widening the 85–90% set with a 10% tolerance on the limits', TT + DECBAR('Yes · No'),
     'Shaded: beyond the rule or limit of the 85–90% set (in brackets: how far above). Values as reported in the screening (screen-result-2026-11-24.csv). '
     'Chart of the 14 pathways: backup.')))
+OUT.append(('', slide('Question 2 · tolerance', 'Both sets with the tolerance pathways included and flagged', f'<img class="big" style="max-height:840px" src="{img("f3_industry_v2_flag.png")}">',
+    'Same tolerance in both sets (+10% on the bioenergy and CO₂-capture limits, net GHG 2050 ≤ 50 Mt). 85–90%: adds the 8 pathways of the tolerance set. '
+    '90–95%: adds EC impact assessment S3 (CO₂ capture 452 Mt, risk level 425 Mt); the other 17 candidates are sensitivity variants and are not added. '
+    'Industry harmonised; REMIND-EU gross.')))
 
 # Q2
 OUT.append(('', slide('Question 3 · model diversity', 'Model families in each set', f'<img class="big" style="width:92%" src="{img("meet_families.png")}">',

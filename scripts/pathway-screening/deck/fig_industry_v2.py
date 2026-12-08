@@ -124,6 +124,28 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
                     prev = v_
                 ax.scatter([xb + d for d in dx], vs, s=(7 if BOXES else 13), facecolor=c, edgecolor='white', lw=0.35, zorder=6 + lev, clip_on=False)
                 if MEDIAN and not BOXES: ax.plot([xb - 0.36, xb + 0.36], [np.median(v)] * 2, color=tuple(0.55 * q for q in to_rgba(c)[:3]), lw=1.8, solid_capstyle='butt', zorder=9, clip_on=False)   # median
+    if mode == 'flag':   # two groups incl. the tolerance pathways; tolerance pathways shown with a red outline (flagged)
+        FLAGC = '#d0473c'
+        G = [('ecl', [(r, not r['ecl']) for r in ROWS if r['red']], [('S2', True)]),
+             ('esabcc', [(r, False) for r in ROWS if r['esabcc']], [('LIFE', False), ('S3', True)])]
+        for lev, (key, mem, ias) in enumerate(G):
+            c = BCOL[key]
+            for y in (2030, 2040, 2050):
+                pts = [(r[f'{sk}_{y}'], fl) for r, fl in mem if r.get(f'{sk}_{y}') is not None]
+                pts += [(IA[s_][(y - 2030) // 10], fl) for s_, fl in ias if s_ in IA]
+                xb = y + (lev - 0.5) * 2.0
+                # non-overlapping placement: dot diameter is about 0.34 years wide and 17 Mt tall at this size; each dot takes the
+                # first offset (0, +s, -s, +2s, ...) where it touches no dot already placed
+                DX, DY = 0.34 * 7.9 / size[0], 17 * sc_ * 3.95 / size[1]
+                placed = []
+                for flg, xo in ((False, -0.42), (True, 0.42)):   # unflagged column left, flagged column right
+                    for v_ in sorted(v for v, fl in pts if fl == flg):
+                        for k in range(0, 9):
+                            d = xo + (0 if k == 0 else ((k + 1) // 2) * DX * (1 if k % 2 else -1))
+                            if all(abs((xb + d) - (xb + dd)) >= DX or abs(v_ - vv) >= DY for (vv, _), dd in placed): break
+                        placed.append(((v_, flg), d))
+                for (v_, fl), d in placed:
+                    ax.scatter(xb + d, v_, s=12, facecolor=c, edgecolor=(FLAGC if fl else 'white'), lw=(0.9 if fl else 0.3), zorder=7 if fl else 6, clip_on=False)
     if mode == 'dsets':   # dots for chosen full sets (red = all 14 pathways), offsets centred on the year
         RSEL = {'ecl': lambda r: r['ecl'], 'red': lambda r: r['red'], 'esabcc': lambda r: r['esabcc']}
         DCOL = {k: c for k, c, _, _ in SETS}
@@ -182,7 +204,11 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
     ax.set_xticks([2005, 2010, 2015, 2020, 2025, 2030, 2035, 2040, 2045, 2050]); ax.set_ylabel('Mt CO₂e', fontsize=8.5)
     ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True)
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
-    if mode == 'box':
+    if mode == 'flag':
+        h = [Line2D([], [], marker='o', ls='', ms=4.5, mfc=BCOL['ecl'], mec='white', label='85–90% cut in 2040, net zero by 2050 (6 + 8 flagged = 14 pathways)'),
+             Line2D([], [], marker='o', ls='', ms=4.5, mfc=BCOL['esabcc'], mec='white', label="90–95% cut in 2040, net zero by 2050 (9 + 1 flagged = 10 pathways)"),
+             Line2D([], [], marker='o', ls='', ms=5.5, mfc='white', mec='#d0473c', mew=1.3, label='Flagged: passes only with a 10% tolerance on the limits (net GHG 2050 ≤ 50 Mt)')]
+    elif mode == 'box':
         from matplotlib.patches import Patch
         from matplotlib.colors import to_rgba
         h = ([Patch(facecolor=to_rgba(BCOL[k], 0.35), edgecolor=BCOL[k], label=RLAB[k]) for k in rsets] if BOXES else
@@ -206,7 +232,7 @@ def draw(mode, ets=False, sk='industry', size=(6.3, 3.9), out=None, rsets=('ecl'
     if ets:
         h2 = [Line2D([], [], color=ETSC, lw=1.3, ls=ls, label=f'ETS cap, industry part: {k}') for k, ls in zip(('Current Directive', 'EC proposal', 'EP compromise'), ('-', (0, (5, 2)), (0, (2, 1.5))))]
         f.legend(handles=h2, loc='lower left', bbox_to_anchor=(0.60, 0.0), ncol=1, frameon=False, fontsize=7.2, handlelength=2.4)
-    f.subplots_adjust(left=0.10 * 6.3 / size[0], right=1 - 0.14 * 6.3 / size[0], top=0.97, bottom=(0.04 if INV_LEGEND else 0) + (0.26 if mode not in ('range', 'dsets', 'box') else 0.14 + 0.04 * len(rsets) + (0.03 if mode == 'box' else 0)))
+    f.subplots_adjust(left=0.10 * 6.3 / size[0], right=1 - 0.14 * 6.3 / size[0], top=0.97, bottom=(0.04 if INV_LEGEND else 0) + (0.22 if mode == 'flag' else 0.26 if mode not in ('range', 'dsets', 'box', 'flag') else 0.14 + 0.04 * len(rsets) + (0.03 if mode == 'box' else 0)))
     f.savefig(out or (f'f3_industry_v2_{mode}' + ('_ets' if ets else '') + '.png'), dpi=300, facecolor='white'); plt.close(f)
 for m in ('lines', 'dots'): draw(m)
 draw('dots', ets=True)
@@ -234,4 +260,5 @@ draw('box', rsets=('ecl', 'esabcc'), size=(5.4, 5.0), out='deck_v2/dec1_b_side_b
 draw('box', rsets=('ecl', 'esabcc'), size=(5.4, 5.0), boff=0.0, out='deck_v2/dec1_c_together.png')
 draw('box', rsets=('comb',), size=(5.4, 5.0), out='deck_v2/dec1_d_one_set.png')
 draw('box', rsets=('ecl', 'redx'), size=DS, out='deck_v2/dec2_tolerance.png')
+draw('flag', out='f3_industry_v2_flag.png'); draw('flag', size=(7.9, 3.95), out='deck_v2/f3_industry_v2_flag.png')
 print('ok')
