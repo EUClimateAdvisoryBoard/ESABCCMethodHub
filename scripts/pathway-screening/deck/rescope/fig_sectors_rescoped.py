@@ -58,6 +58,18 @@ INV_NEW['agri'] = {y: INV_OLD['agri'][y] + X('CRF1A4C_GHG')[y] + X('CRF4B_CO2')[
 INV_NEW['eco'] = {y: INV_OLD['eco'][y] - X('CRF4B_CO2')[y] - X('CRF4C_CO2')[y] for y in INV_OLD['eco']}
 I20 = HIST[2020]; W20 = X('CRF5_GHG')[2020]; SOILS20 = X('CRF4B_CO2')[2020] + X('CRF4C_CO2')[2020]; AFE20 = X('CRF1A4C_GHG')[2020]
 nz = lambda v: 0.0 if v is None else v
+# Reference lines, as in the earlier industry figure (fig_industry_v2.py):
+#  Trend  = least-squares linear regression of the inventory 2005-2024, here on the NEW boundary, extended to 2050.
+#  WEM/WAM = Member States' projections (sector_dump.json 'WW', points at 2024, 2030, 2040, 2050), harmonised by ratio to the
+#            2024 inventory. Shown only where the new boundary equals the old one (supply, buildings, mobility): the projection
+#            series we hold have no CRF 5, 1.A.4.c or 4.B/4.C detail, so they cannot be put on the new industry, agrifood or
+#            ecosystems boundary.
+TREND = {}
+for _k, _v in INV_NEW.items():
+    _y = np.array(sorted(_v)); _sl, _ic = np.polyfit(_y, [_v[t] for t in _y], 1); TREND[_k] = (float(_sl), float(_ic))
+WWS = ('supply', 'buildings', 'mobility')
+WWH = {sc: {k: {int(y): v * INV_NEW[k][2024] / SD['WW'][sc][k]['2024'] for y, v in SD['WW'][sc][k].items()} for k in WWS} for sc in ('WEM', 'WAM')}
+TRC = '#f59e2d'; GREY = '#5a5a5a'
 
 def base(r, sk, y):
     """Stored harmonised sector value; for 3162 the non-industry sectors are harmonised here from components.json."""
@@ -116,7 +128,7 @@ def value_nr(p, sk, y):
 
 SECT = [('supply', 'Energy supply'), ('industry', 'Industry'), ('buildings', 'Built environment'), ('mobility', 'Mobility'),
         ('agri', 'Agrifood'), ('eco', 'Ecosystems'), ('removals', 'Removals')]
-COL = {'g1': '#2f8ca3', 'g2': '#5a9a3a'}; FLAGC = '#d0473c'; INK = '#2c2d2d'   # teal / green differ in lightness (CVD-safe), red is outline only
+COL = {'g1': '#2f8ca3', 'g2': '#5a9a3a'}; MED = {'g1': '#1b5f70', 'g2': '#356b1e'}; FLAGC = '#d0473c'; INK = '#2c2d2d'; BAND = '#eef2f4'   # teal / green differ in lightness (CVD-safe), red is outline only; MED = darker shade of the set colour for the median lines
 TAG = {'agri': ', approximated', 'eco': ', approximated', 'removals': ', as reported'}
 
 def pts(sk, y, grp):
@@ -139,11 +151,16 @@ def draw(sk, out, size=(7.9, 3.95)):
     if ys: ax.plot(ys, [new[y] for y in ys], color=INK, lw=2.0, zorder=5)
     if changed: ax.plot(ys, [old[y] for y in ys], color='#9a9a9a', lw=1.3, ls=(0, (4, 2)), zorder=4)
     allv = [p[0] for y in (2030, 2040, 2050) for g in ('g1', 'g2') for p in pts(sk, y, g)] + list(new.values()) + list(old.values())
+    ref = []                                   # (2050 value, label, colour) of the reference lines, labelled at the right
+    if sk in TREND:
+        sl, ic = TREND[sk]; allv += [sl * 2050 + ic]
+    if sk in WWS: allv += [v for sc in ('WEM', 'WAM') for v in WWH[sc][sk].values()]
     lo, hi = min(allv + [0]), max(allv + [0]); span = hi - lo
     ax.set_ylim(lo - 0.06 * span, hi + 0.08 * span)
     sc = (ax.get_ylim()[1] - ax.get_ylim()[0]) / 1030
     XL = (2025, 2054) if sk == 'removals' else (2004, 2052.5)
     DX, DY = 0.34 * 7.9 / size[0] * (XL[1] - XL[0]) / 48.5, 17 * sc * 3.95 / size[1]
+    place = []                    # the pathways have values for 2030, 2040 and 2050 only; dots are spread sideways so that they do not overlap
     for lev, g in enumerate(('g1', 'g2')):
         sd = -1 if lev == 0 else 1
         cands = sorted({sd * (0.12 * (XL[1] - XL[0]) / 48.5 + DX * (0.5 + k * 0.5)) for k in range(14)}, key=abs)
@@ -152,20 +169,49 @@ def draw(sk, out, size=(7.9, 3.95)):
             for v, fl, _ in sorted(pts(sk, y, g)):
                 for d in cands:
                     if all(abs(d - dd) >= DX or abs(v - vv) >= DY for vv, dd in placed): break
-                placed.append((v, d))
-                ax.scatter(y + d, v, s=12, facecolor=COL[g], edgecolor=(FLAGC if fl else 'white'), lw=(0.9 if fl else 0.3), zorder=7 if fl else 6, clip_on=False)
-    ax.axhline(0, color=INK, lw=0.6); ax.set_xlim(*XL); ax.set_xticks((2030, 2040, 2050) if sk == 'removals' else range(2005, 2051, 5)); ax.set_ylabel('Mt CO₂e' if sk in ('industry', 'agri') else 'Mt CO₂')
+                placed.append((v, d)); place.append((y, d, v, fl, g))
+    # One shaded band per year, as wide as the widest cluster and headed by the year, so that the sideways spread is not
+    # read as values for the years in between.
+    W = max(abs(d) for _, d, _, _, _ in place) + 0.8 * DX
+    for y in (2030, 2040, 2050):
+        ax.axvspan(y - W, y + W, color=BAND, lw=0, zorder=0)
+        ax.text(y, 1.012, str(y), transform=ax.get_xaxis_transform(), ha='center', va='bottom', fontsize=8.6, fontweight='bold', color=INK)
+    for y in (2030, 2040, 2050):                     # median of each set, a line across its cluster
+        for g in ('g1', 'g2'):
+            q = [(d, v) for yy, d, v, _, gg in place if yy == y and gg == g]
+            if not q: continue
+            ds = [d for d, _ in q]; m = float(np.median([v for _, v in q]))
+            ax.plot([y + min(ds) - 0.45 * DX, y + max(ds) + 0.45 * DX], [m, m], color=MED[g], lw=1.5, solid_capstyle='butt', zorder=8)
+    for y, d, v, fl, g in place:
+        ax.scatter(y + d, v, s=12, facecolor=COL[g], edgecolor=(FLAGC if fl else 'white'), lw=(0.9 if fl else 0.3), zorder=7 if fl else 6, clip_on=False)
+    if sk in TREND:
+        sl, ic = TREND[sk]
+        t0 = np.array([2005, 2024]); ax.plot(t0, sl * t0 + ic, color=TRC, lw=1.0, ls=(0, (3, 2)), zorder=4)     # fit over the inventory years
+        t1 = np.array([2024, 2050]); ax.plot(t1, sl * t1 + ic, color=TRC, lw=1.3, zorder=2)                     # extrapolation
+        ref.append([sl * 2050 + ic, 'Trend 2005–2024\n(linear regression)', TRC])
+    if sk in WWS:
+        for sc, ls_, lab in (('WEM', (0, (5, 3)), 'With existing\nmeasures (WEM)'), ('WAM', (0, (1.5, 1.5)), 'With additional\nmeasures (WAM)')):
+            yy = sorted(WWH[sc][sk]); ax.plot(yy, [WWH[sc][sk][t] for t in yy], color=GREY, lw=1.2, ls=ls_, marker='o', ms=2.2, zorder=3)
+            ref.append([WWH[sc][sk][2050], lab, GREY])
+    ax.axhline(0, color=INK, lw=0.6); x1 = max(XL[1], 2050 + W + 0.3) + (5.2 if ref else 0); ax.set_xlim(XL[0], x1)
+    ref.sort(); yl = ax.get_ylim(); mg = 0.075 * (yl[1] - yl[0])
+    for q in range(1, len(ref)):
+        if ref[q][0] - ref[q - 1][0] < mg: ref[q][0] = ref[q - 1][0] + mg
+    for v, t, c_ in ref: ax.text(2050 + W + 0.6, v, t, fontsize=6.4, color=c_, fontweight='bold', va='center', ha='left', linespacing=0.95)
+    ax.set_xticks((2030, 2040, 2050) if sk == 'removals' else (2005, 2010, 2015, 2020, 2030, 2040, 2050)); ax.set_ylabel('Mt CO₂e' if sk in ('industry', 'agri') else 'Mt CO₂')
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
-    ax.grid(axis='y', color='#ececec'); ax.set_axisbelow(True)
+    ax.grid(axis='y', color='#e3e7e9'); ax.set_axisbelow(True)
     n1 = len(pts(sk, 2050, 'g1')); n2 = len(pts(sk, 2050, 'g2')); tag = TAG.get(sk, '')
     h = []
     if ys: h.append(Line2D([], [], color=INK, lw=2, label='EU inventory, new boundary' if changed else 'EU inventory'))
     if changed: h.append(Line2D([], [], color='#9a9a9a', lw=1.3, ls=(0, (4, 2)), label='EU inventory, PGR 1.0 boundary'))
     h += [Line2D([], [], marker='o', ls='', ms=4.5, mfc=COL['g1'], mec='white', label=f'85–90% cut in 2040 ({n1} pathways{tag})'),
           Line2D([], [], marker='o', ls='', ms=4.5, mfc=COL['g2'], mec='white', label=f'90–95% cut in 2040 ({n2} pathways{tag})'),
-          Line2D([], [], marker='o', ls='', ms=5, mfc='white', mec=FLAGC, mew=1.2, label='Flagged: passes only with the 10% tolerance')]
-    f.legend(handles=h, loc='lower left', bbox_to_anchor=(0.06, 0.0), ncol=2, frameon=False, fontsize=7.4)
-    f.subplots_adjust(left=0.09, right=0.98, top=0.96, bottom=0.25)
+          Line2D([], [], marker='o', ls='', ms=5, mfc='white', mec=FLAGC, mew=1.2, label='Flagged: passes only with the 10% tolerance'),
+          Line2D([], [], color=MED['g1'], lw=1.5, label='Median, 85–90% set'), Line2D([], [], color=MED['g2'], lw=1.5, label='Median, 90–95% set'),
+          plt.Rectangle((0, 0), 1, 1, color=BAND, label='Pathway years only (dots spread sideways)')]
+    f.legend(handles=h, loc='lower left', bbox_to_anchor=(0.06, 0.0), ncol=3, frameon=False, fontsize=7.0)
+    f.subplots_adjust(left=0.09, right=0.98, top=0.94, bottom=0.25)
     f.savefig(out, dpi=300, facecolor='white'); plt.close(f)
 
 NAME = {'767': 'REMIND 3.2 · NZero', '771': 'REMIND 3.2 · def_300', '772': 'REMIND 3.2 · def_500', '775': 'REMIND 3.2 · flex_300', '776': 'REMIND 3.2 · flex_500',
@@ -205,6 +251,7 @@ for sk, _ in SECT: draw(sk, os.path.join(H, 'png', f'sector_{sk}.png'))
 draw_split(os.path.join(H, 'png', 'removals_split.png'))
 rg = lambda sk, g, y: [round(min(p[0] for p in pts(sk, y, g)), 0), round(max(p[0] for p in pts(sk, y, g)), 0)]
 STATS = {sk: {'inv2024_new': round(INV_NEW[sk][2024], 1) if sk in INV_NEW else None, 'inv2024_old': round(INV_OLD[sk][2024], 1) if sk in INV_OLD else None,
+              **{f'med_{g}_{y}': round(float(np.median([p[0] for p in pts(sk, y, g)])), 0) for g in ('g1', 'g2') for y in (2030, 2040, 2050)},
               'n_g1': len(pts(sk, 2050, 'g1')), 'n_g2': len(pts(sk, 2050, 'g2')),
               **{f'{g}_{y}': rg(sk, g, y) for g in ('g1', 'g2') for y in (2030, 2040, 2050)}} for sk, _ in SECT}
 STATS['_const'] = {'soils2020': round(SOILS20, 1), 'afe2020': round(AFE20, 1), 'waste2020': round(W20, 1), 'waste2020_exact': W20,
@@ -227,6 +274,8 @@ for i, p in NR.items():
     VAL[i] = {'name': p['name'], 'model': p['model'], 'scenario': p['scenario'], 'g1': p['g1'], 'g2': p['g2'], 'flag': p['flag'] or p['flag2'], 'nonremind': True,
               **{f'{sk}_{y}': (None if value_nr(p, sk, y) is None else round(value_nr(p, sk, y), 1)) for sk, _ in SECT for y in (2030, 2040, 2050)}}
 STATS['_const'].update(n_remind=len(IDS), n_nonremind=len(NR))
+STATS['_const'].update(trend={k: {'slope': round(a_, 3), **{str(y): round(a_ * y + b_, 1) for y in (2030, 2040, 2050)}} for k, (a_, b_) in TREND.items()},
+                       wemwam={sc: {k: {str(y): round(v, 1) for y, v in d.items()} for k, d in WWH[sc].items()} for sc in WWH})
 # Sizes quoted on the slides for the EC impact assessment (fact-check findings G-1, G-3, G-10 of the non-REMIND pass).
 EC = [p for p in NR.values() if p['raw'].get('soils')]; mm = lambda v: [round(min(v), 0), round(max(v), 0)]
 STATS['_const'].update(

@@ -52,12 +52,13 @@ CAP = {'agri': 'REMIND family, approximation: net CO₂ of cropland and grasslan
        'industry': 'Pathways harmonised to the inventory in their base year. REMIND family, added back: the carbon the model stores in industry (gross − net industry CO₂: BECCS, CCS on synthetic fuels, plastics and, in three runs, further stored carbon – see backup); REMIND 3.2: derived industry BECCS. '
                    f'EC impact assessment: energy and process CO₂ of industry, plus {K["ec_ind_stored_2050"][0]:.0f}–{K["ec_ind_stored_2050"][1]:.0f} Mt of biogenic carbon stored in materials in 2050, scaled to the GHG inventory in 2015; plus waste (harmonised to CRF 5).'}
 DEF = 'Pathways harmonised to the inventory in their base year (2020; EC impact assessment 2015); shown are the pathways that publish the sector at a usable boundary (see backup). Red outline: passes only with the 10% tolerance.'
+REFN = {k: ' Bars: median per set. Orange: linear regression of the inventory 2005–2024 on the new boundary, extended. ' + ("Grey: Member States' projections with existing / additional measures (2025), harmonised to the 2024 inventory." if k in ('supply', 'buildings', 'mobility') else "Member States' projections not shown: no CRF 5, 1.A.4.c or 4.B/4.C detail to put them on the new boundary.") for k in ('supply', 'industry', 'buildings', 'mobility', 'agri', 'eco')}
 for sk, t in (('supply', 'Energy supply'), ('industry', 'Industry'), ('buildings', 'Built environment'), ('mobility', 'Mobility'), ('agri', 'Agrifood'), ('eco', 'Ecosystems')):
     s = ST[sk]
     kp = (f'<p class="kp"><b>{TXT[sk]}</b> &nbsp; EU inventory 2024: {f0(s["inv2024_new"])} Mt'
           + (f' (PGR 1.0: {f0(s["inv2024_old"])})' if s['inv2024_new'] != s['inv2024_old'] else '')
           + f' · 2050: 85–90% {rng(s["g1_2050"])} Mt, 90–95% {rng(s["g2_2050"])} Mt</p>')
-    OUT.append(('', slide('Sector · new boundary', t, kp + f'<img class="big" src="{img(f"sector_{sk}.png")}">', CAP.get(sk, DEF))))
+    OUT.append(('', slide('Sector · new boundary', t, kp + f'<img class="big" src="{img(f"sector_{sk}.png")}">', CAP.get(sk, DEF) + REFN[sk])))
 
 s = ST['removals']
 OUT.append(('', slide('Separate category · not part of any sector', 'Removals',
