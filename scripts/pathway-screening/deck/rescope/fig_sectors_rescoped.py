@@ -282,13 +282,14 @@ def draw_overview(out):
         ax.axvline(2005, color='#8a8a8a', lw=0.7, ls=(0, (2, 2))); ax.axvline(2024, color='#8a8a8a', lw=0.7, ls=(0, (2, 2)))
         lo, hi = min(v.values()), max(v.values()); pad = 0.35 * (hi - lo); ax.set_ylim(lo - pad, hi + 0.25 * (hi - lo))
         ax.text(2014.5, lo - 0.2 * pad, f"{sc['hist_pct']:+.1f}".replace('-', '−').replace('+', '+') + ' %/yr', ha='center', va='center', fontsize=8.5, fontweight='bold', color=INK)
-        ax.set_xlim(2003, 2036); ax.set_xticks([2005, 2024]); ax.tick_params(labelsize=6.5, length=2); ax.set_yticks([])
+        ax.set_xlim(2003, 2035); ax.set_xticks([2005, 2024]); ax.tick_params(labelsize=6.5, length=2); ax.set_yticks([])
         for s_ in ('top', 'right', 'left'): ax.spines[s_].set_visible(False)
         ax.set_title(NM[sk], fontsize=8.5, color=INK, fontweight='bold', pad=3)
         for j, y in enumerate(('2030', '2040', '2050')):
             yy = hi + 0.1 * (hi - lo) - j * 0.42 * (hi - lo)
-            ax.scatter(2031.5, yy, s=170, color=CATS[sc[y]['cat']][1], zorder=5, clip_on=False)
-            ax.text(2031.5, yy, y[2:], ha='center', va='center', fontsize=6.2, color='white', fontweight='bold', zorder=6)
+            ax.scatter(2029.0, yy, s=120, color=CATS[sc[y]['cat']][1], zorder=5, clip_on=False)
+            ax.text(2030.6, yy, y, ha='left', va='center', fontsize=7, color=INK, zorder=6, clip_on=False)
+        ax.text(2029.0, hi + 0.38 * (hi - lo), 'Progress to', ha='left', va='bottom', fontsize=6.2, color='#6b6b6b', clip_on=False)
     h = [Line2D([], [], marker='o', ls='', ms=7, mfc=c, mec=c, label=l) for l, c in CATS]
     f.legend(handles=h, loc='lower center', ncol=5, frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.01), handletextpad=0.3, columnspacing=1.2)
     f.subplots_adjust(left=0.02, right=0.98, top=0.93, bottom=0.14, wspace=0.12, hspace=0.45)
