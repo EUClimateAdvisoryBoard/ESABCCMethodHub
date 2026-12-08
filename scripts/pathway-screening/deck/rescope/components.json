@@ -1,354 +1,682 @@
 {
- "862": {
-  "2020": {
-   "waste": 99.97571799999999,
-   "daccs": -0.0
-  },
-  "2030": {
-   "waste": 57.9499775,
-   "daccs": -2.0782
-  },
-  "2040": {
-   "waste": 40.622305499999996,
-   "daccs": -1.5147
-  },
-  "2050": {
-   "waste": 37.899974,
-   "daccs": -0.0478
-  }
- },
  "1257": {
   "2020": {
-   "ch4": 3.4078049,
-   "daccs": 0.0,
-   "waste": 104.7770289,
-   "n2o": 35.3150599
+   "supply_net": 1072.6579262,
+   "beccs_sup": -0.0,
+   "beccs_ind": -0.0,
+   "daccs": -0.0,
+   "synfuel": -0.0,
+   "plastics": 2.1700951,
+   "waste": 104.7770289
   },
   "2030": {
-   "ch4": 1.5077953,
-   "daccs": -0.5602816,
-   "waste": 50.9569129,
-   "n2o": 32.9760176
+   "supply_net": 467.8298715,
+   "beccs_sup": 9.5826034,
+   "beccs_ind": 3.2537227,
+   "daccs": 0.5602816,
+   "synfuel": 7.5e-06,
+   "plastics": 12.8047806,
+   "waste": 50.9569129
   },
   "2040": {
-   "ch4": 1.2128171,
-   "daccs": -0.6411229,
-   "waste": 42.5415914,
-   "n2o": 32.3875981
+   "supply_net": 45.8759461,
+   "beccs_sup": 52.6388526,
+   "beccs_ind": 18.9231319,
+   "daccs": 0.6411229,
+   "synfuel": 1.3296982,
+   "plastics": 18.1808527,
+   "waste": 42.5415914
   },
   "2050": {
-   "ch4": 1.1157503,
-   "daccs": -0.025089,
-   "waste": 39.697496,
-   "n2o": 31.9112786
-  }
+   "supply_net": -62.1827,
+   "beccs_sup": 67.6903212,
+   "beccs_ind": 14.2082221,
+   "daccs": 0.025089,
+   "synfuel": 13.1551955,
+   "plastics": 29.4474999,
+   "waste": 39.697496
+  },
+  "_basis": "REMIND-EU, BECCS split reported"
  },
  "1260": {
   "2020": {
-   "ch4": 3.4078049,
-   "daccs": 0.0,
-   "waste": 104.7770289,
-   "n2o": 35.3150599
+   "supply_net": 1072.6579262,
+   "beccs_sup": -0.0,
+   "beccs_ind": -0.0,
+   "daccs": -0.0,
+   "synfuel": -0.0,
+   "plastics": 2.1700951,
+   "waste": 104.7770289
   },
   "2030": {
-   "ch4": 1.5077953,
-   "daccs": -0.4670109,
-   "waste": 50.9569129,
-   "n2o": 32.9760176
+   "supply_net": 463.5523198,
+   "beccs_sup": 12.3072723,
+   "beccs_ind": 2.7428376,
+   "daccs": 0.4670109,
+   "synfuel": 4.1e-06,
+   "plastics": 12.944498,
+   "waste": 50.9569129
   },
   "2040": {
-   "ch4": 1.2128171,
-   "daccs": -0.6797883,
-   "waste": 42.5415914,
-   "n2o": 32.3875981
+   "supply_net": -11.1317095,
+   "beccs_sup": 102.1237568,
+   "beccs_ind": 24.7183712,
+   "daccs": 0.6797883,
+   "synfuel": 3.5240989,
+   "plastics": 22.4621758,
+   "waste": 42.5415914
   },
   "2050": {
-   "ch4": 1.1157503,
-   "daccs": -0.0309512,
-   "waste": 39.697496,
-   "n2o": 31.9112786
-  }
+   "supply_net": -110.9258484,
+   "beccs_sup": 123.4296285,
+   "beccs_ind": 18.9115759,
+   "daccs": 0.0309512,
+   "synfuel": 13.7883557,
+   "plastics": 26.7439986,
+   "waste": 39.697496
+  },
+  "_basis": "REMIND-EU, BECCS split reported"
  },
  "1266": {
   "2020": {
-   "ch4": 3.4078049,
-   "daccs": 0.0,
-   "waste": 104.7770289,
-   "n2o": 35.3150599
+   "supply_net": 1072.6579262,
+   "beccs_sup": -0.0,
+   "beccs_ind": -0.0,
+   "daccs": -0.0,
+   "synfuel": -0.0,
+   "plastics": 2.1700951,
+   "waste": 104.7770289
   },
   "2030": {
-   "ch4": 1.5077953,
-   "daccs": -0.4973004,
-   "waste": 50.9569129,
-   "n2o": 32.9760176
+   "supply_net": 470.4655538,
+   "beccs_sup": 11.4730089,
+   "beccs_ind": 2.9470564,
+   "daccs": 0.4973004,
+   "synfuel": 2.5e-06,
+   "plastics": 12.9445384,
+   "waste": 50.9569129
   },
   "2040": {
-   "ch4": 1.2128171,
-   "daccs": -0.7029227,
-   "waste": 42.5415914,
-   "n2o": 32.3875981
+   "supply_net": 28.5256139,
+   "beccs_sup": 89.1557555,
+   "beccs_ind": 23.0658898,
+   "daccs": 0.7029227,
+   "synfuel": 0.8020353,
+   "plastics": 17.5853808,
+   "waste": 42.5415914
   },
   "2050": {
-   "ch4": 1.1157503,
-   "daccs": -0.0322125,
-   "waste": 39.697496,
-   "n2o": 31.9112786
-  }
+   "supply_net": -105.0003852,
+   "beccs_sup": 118.0752507,
+   "beccs_ind": 18.2788983,
+   "daccs": 0.0322125,
+   "synfuel": 16.2982292,
+   "plastics": 27.8861476,
+   "waste": 39.697496
+  },
+  "_basis": "REMIND-EU, BECCS split reported"
  },
  "1268": {
   "2020": {
-   "ch4": 3.4078049,
-   "daccs": 0.0,
-   "waste": 104.7770289,
-   "n2o": 35.3150599
+   "supply_net": 1072.6579262,
+   "beccs_sup": -0.0,
+   "beccs_ind": -0.0,
+   "daccs": -0.0,
+   "synfuel": -0.0,
+   "plastics": 2.1700951,
+   "waste": 104.7770289
   },
   "2030": {
-   "ch4": 1.5077953,
-   "daccs": -0.3907453,
-   "waste": 50.9569129,
-   "n2o": 32.9760176
+   "supply_net": 469.057031,
+   "beccs_sup": 14.2329803,
+   "beccs_ind": 2.3366043,
+   "daccs": 0.3907453,
+   "synfuel": 3.2e-06,
+   "plastics": 13.3039267,
+   "waste": 50.9569129
   },
   "2040": {
-   "ch4": 1.2128171,
-   "daccs": -0.7340511,
-   "waste": 42.5415914,
-   "n2o": 32.3875981
+   "supply_net": -60.4765693,
+   "beccs_sup": 163.8033136,
+   "beccs_ind": 26.2239002,
+   "daccs": 0.7340511,
+   "synfuel": 1.3174984,
+   "plastics": 19.4485355,
+   "waste": 42.5415914
   },
   "2050": {
-   "ch4": 1.1157503,
-   "daccs": -0.0393277,
-   "waste": 39.697496,
-   "n2o": 31.9112786
-  }
+   "supply_net": -188.4327,
+   "beccs_sup": 211.6662155,
+   "beccs_ind": 24.5765351,
+   "daccs": 0.0393277,
+   "synfuel": 13.4247251,
+   "plastics": 24.0338298,
+   "waste": 39.697496
+  },
+  "_basis": "REMIND-EU, BECCS split reported"
  },
  "1275": {
   "2020": {
-   "ch4": 3.4078049,
-   "daccs": 0.0,
-   "waste": 104.7770289,
-   "n2o": 35.3150599
+   "supply_net": 1072.6579262,
+   "beccs_sup": -0.0,
+   "beccs_ind": -0.0,
+   "daccs": -0.0,
+   "synfuel": -0.0,
+   "plastics": 2.1700951,
+   "waste": 104.7770289
   },
   "2030": {
-   "ch4": 1.5077953,
-   "daccs": -0.418118,
-   "waste": 50.9569129,
-   "n2o": 32.9760176
+   "supply_net": 472.4697827,
+   "beccs_sup": 13.527015,
+   "beccs_ind": 2.433707,
+   "daccs": 0.418118,
+   "synfuel": 6.6e-06,
+   "plastics": 12.9448746,
+   "waste": 50.9569129
   },
   "2040": {
-   "ch4": 1.2128171,
-   "daccs": -0.73629,
-   "waste": 42.5415914,
-   "n2o": 32.3875981
+   "supply_net": -15.1105127,
+   "beccs_sup": 138.2272007,
+   "beccs_ind": 23.8805685,
+   "daccs": 0.73629,
+   "synfuel": 0.0957274,
+   "plastics": 16.3186915,
+   "waste": 42.5415914
   },
   "2050": {
-   "ch4": 1.1157503,
-   "daccs": -0.0402161,
-   "waste": 39.697496,
-   "n2o": 31.9112786
-  }
+   "supply_net": -173.0271782,
+   "beccs_sup": 196.1243963,
+   "beccs_ind": 23.0641785,
+   "daccs": 0.0402161,
+   "synfuel": 19.3260335,
+   "plastics": 26.1960884,
+   "waste": 39.697496
+  },
+  "_basis": "REMIND-EU, BECCS split reported"
  },
  "1321": {
   "2020": {
-   "ch4": 3.3965,
-   "daccs": 0.0,
-   "waste": 104.3938,
-   "n2o": 35.0637
+   "supply_net": 1005.4194,
+   "beccs_sup": 0.0,
+   "beccs_ind": -0.0,
+   "daccs": -0.0,
+   "synfuel": -0.0,
+   "plastics": null,
+   "waste": 104.3938
   },
   "2030": {
-   "ch4": 2.9542,
-   "daccs": -0.0167,
-   "waste": 92.1503,
-   "n2o": 35.5986
+   "supply_net": 511.7058,
+   "beccs_sup": 4.319800000000043,
+   "beccs_ind": -4.3520742565306136e-14,
+   "daccs": 0.0167,
+   "synfuel": -0.0,
+   "plastics": null,
+   "waste": 92.1503
   },
   "2040": {
-   "ch4": 1.2682,
-   "daccs": -0.0482,
-   "waste": 43.9989,
-   "n2o": 32.0302
+   "supply_net": 73.6743,
+   "beccs_sup": 39.950599999999994,
+   "beccs_ind": 26.832800000000006,
+   "daccs": 0.0482,
+   "synfuel": 19.5637,
+   "plastics": null,
+   "waste": 43.9989
   },
   "2050": {
-   "ch4": 1.0985,
-   "daccs": -0.0441,
-   "waste": 39.1209,
-   "n2o": 31.5604
-  }
+   "supply_net": -15.6532,
+   "beccs_sup": 54.5704,
+   "beccs_ind": 41.867,
+   "daccs": 0.0441,
+   "synfuel": 57.2965,
+   "plastics": null,
+   "waste": 39.1209
+  },
+  "_basis": "REMIND-EU, BECCS split derived"
  },
  "1322": {
   "2020": {
-   "ch4": 3.3965,
-   "daccs": 0.0,
-   "waste": 104.3938,
-   "n2o": 35.0637
+   "supply_net": 1005.4194,
+   "beccs_sup": 0.0,
+   "beccs_ind": -0.0,
+   "daccs": -0.0,
+   "synfuel": -0.0,
+   "plastics": null,
+   "waste": 104.3938
   },
   "2030": {
-   "ch4": 2.5895,
-   "daccs": -0.7117,
-   "waste": 81.9131,
-   "n2o": 35.5029
+   "supply_net": 469.3587,
+   "beccs_sup": 9.767499999999984,
+   "beccs_ind": 0.00010000000001575415,
+   "daccs": 0.7117,
+   "synfuel": -0.0,
+   "plastics": null,
+   "waste": 81.9131
   },
   "2040": {
-   "ch4": 1.1939,
-   "daccs": -12.1982,
-   "waste": 41.9159,
-   "n2o": 32.0302
+   "supply_net": 1.6844,
+   "beccs_sup": 91.29780000000001,
+   "beccs_ind": 25.561999999999998,
+   "daccs": 12.1982,
+   "synfuel": 6.8436,
+   "plastics": null,
+   "waste": 41.9159
   },
   "2050": {
-   "ch4": 1.0985,
-   "daccs": -29.4718,
-   "waste": 39.1209,
-   "n2o": 31.5604
-  }
+   "supply_net": -71.9705,
+   "beccs_sup": 113.0221,
+   "beccs_ind": 39.25640000000001,
+   "daccs": 29.4718,
+   "synfuel": 26.1204,
+   "plastics": null,
+   "waste": 39.1209
+  },
+  "_basis": "REMIND-EU, BECCS split derived"
  },
  "1325": {
   "2020": {
-   "ch4": 3.3965,
-   "daccs": 0.0,
-   "waste": 104.3938,
-   "n2o": 35.0637
+   "supply_net": 1005.4194,
+   "beccs_sup": 0.0,
+   "beccs_ind": -0.0,
+   "daccs": -0.0,
+   "synfuel": -0.0,
+   "plastics": null,
+   "waste": 104.3938
   },
   "2030": {
-   "ch4": 1.9945,
-   "daccs": -0.025,
-   "waste": 65.1944,
-   "n2o": 35.2751
+   "supply_net": 441.4211,
+   "beccs_sup": 10.204700000000003,
+   "beccs_ind": 1.9054999999999982,
+   "daccs": 0.025,
+   "synfuel": 0.0314,
+   "plastics": null,
+   "waste": 65.1944
   },
   "2040": {
-   "ch4": 1.1939,
-   "daccs": -4.2335,
-   "waste": 41.9159,
-   "n2o": 32.0302
+   "supply_net": 14.8843,
+   "beccs_sup": 85.7822,
+   "beccs_ind": 32.1756,
+   "daccs": 4.2335,
+   "synfuel": 56.4837,
+   "plastics": null,
+   "waste": 41.9159
   },
   "2050": {
-   "ch4": 1.0985,
-   "daccs": -17.5659,
-   "waste": 39.1209,
-   "n2o": 31.5604
-  }
+   "supply_net": -73.0548,
+   "beccs_sup": 111.1473,
+   "beccs_ind": 27.0873,
+   "daccs": 17.5659,
+   "synfuel": 66.7145,
+   "plastics": null,
+   "waste": 39.1209
+  },
+  "_basis": "REMIND-EU, BECCS split derived"
  },
  "767": {
   "2020": {
-   "waste": 100.6346745,
-   "daccs": 0
+   "supply_net": 998.1933,
+   "beccs_sup": 0.0,
+   "beccs_ind": 0.0,
+   "daccs": 0.0,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 100.6346745
   },
   "2030": {
-   "waste": 54.748463,
-   "daccs": -1.7972000000000001
+   "supply_net": 466.0164,
+   "beccs_sup": 18.1287,
+   "beccs_ind": 3.6594000000000015,
+   "daccs": 1.7972000000000001,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 54.748463
   },
   "2040": {
-   "waste": 40.49566800000001,
-   "daccs": -1.4091
+   "supply_net": -2.2859,
+   "beccs_sup": 105.8697,
+   "beccs_ind": 36.3785,
+   "daccs": 1.4091,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 40.49566800000001
   },
   "2050": {
-   "waste": 37.779334,
-   "daccs": -0.0436
-  }
+   "supply_net": -157.4048,
+   "beccs_sup": 187.1148,
+   "beccs_ind": 46.53729999999999,
+   "daccs": 0.0436,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 37.779334
+  },
+  "_basis": "REMIND 3.2, industry BECCS derived"
  },
  "771": {
   "2020": {
-   "waste": 100.6346745,
-   "daccs": 0
+   "supply_net": 998.1933,
+   "beccs_sup": 0.0,
+   "beccs_ind": 0.0,
+   "daccs": 0.0,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 100.6346745
   },
   "2030": {
-   "waste": 89.919263,
-   "daccs": -2.2352
+   "supply_net": 460.1647,
+   "beccs_sup": 20.4355,
+   "beccs_ind": 1.3493999999999993,
+   "daccs": 2.2352,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 89.919263
   },
   "2040": {
-   "waste": 40.49566800000001,
-   "daccs": -1.4091
+   "supply_net": -15.2907,
+   "beccs_sup": 109.4425,
+   "beccs_ind": 34.22489999999999,
+   "daccs": 1.4091,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 40.49566800000001
   },
   "2050": {
-   "waste": 37.779334,
-   "daccs": -0.0424
-  }
+   "supply_net": -159.1334,
+   "beccs_sup": 187.7267,
+   "beccs_ind": 45.302899999999994,
+   "daccs": 0.0424,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 37.779334
+  },
+  "_basis": "REMIND 3.2, industry BECCS derived"
  },
  "772": {
   "2020": {
-   "waste": 100.6346745,
-   "daccs": 0
+   "supply_net": 998.1933,
+   "beccs_sup": 0.0,
+   "beccs_ind": 0.0,
+   "daccs": 0.0,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 100.6346745
   },
   "2030": {
-   "waste": 89.919263,
-   "daccs": -2.5305
+   "supply_net": 446.311,
+   "beccs_sup": 21.6458,
+   "beccs_ind": 1.3079999999999998,
+   "daccs": 2.5305,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 89.919263
   },
   "2040": {
-   "waste": 40.49566800000001,
-   "daccs": -3.7141
+   "supply_net": -64.5493,
+   "beccs_sup": 123.7987,
+   "beccs_ind": 34.17609999999999,
+   "daccs": 3.7141,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 40.49566800000001
   },
   "2050": {
-   "waste": 37.779334,
-   "daccs": -8.3733
-  }
+   "supply_net": -181.4923,
+   "beccs_sup": 200.1074,
+   "beccs_ind": 39.01659999999998,
+   "daccs": 8.3733,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 37.779334
+  },
+  "_basis": "REMIND 3.2, industry BECCS derived"
  },
  "775": {
   "2020": {
-   "waste": 100.6346745,
-   "daccs": 0
+   "supply_net": 998.1933,
+   "beccs_sup": 0.0,
+   "beccs_ind": 0.0,
+   "daccs": 0.0,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 100.6346745
   },
   "2030": {
-   "waste": 54.748463,
-   "daccs": -1.828
+   "supply_net": 455.3926,
+   "beccs_sup": 19.8594,
+   "beccs_ind": 3.5808999999999997,
+   "daccs": 1.828,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 54.748463
   },
   "2040": {
-   "waste": 40.49566800000001,
-   "daccs": -1.4091
+   "supply_net": -16.8866,
+   "beccs_sup": 109.8318,
+   "beccs_ind": 36.0415,
+   "daccs": 1.4091,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 40.49566800000001
   },
   "2050": {
-   "waste": 37.779334,
-   "daccs": -0.0425
-  }
+   "supply_net": -157.6008,
+   "beccs_sup": 185.553,
+   "beccs_ind": 46.511300000000006,
+   "daccs": 0.0425,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 37.779334
+  },
+  "_basis": "REMIND 3.2, industry BECCS derived"
  },
  "776": {
   "2020": {
-   "waste": 100.6346745,
-   "daccs": 0
+   "supply_net": 998.1933,
+   "beccs_sup": 0.0,
+   "beccs_ind": 0.0,
+   "daccs": 0.0,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 100.6346745
   },
   "2030": {
-   "waste": 54.748463,
-   "daccs": -2.0702
+   "supply_net": 412.1868,
+   "beccs_sup": 26.9061,
+   "beccs_ind": 3.4619999999999997,
+   "daccs": 2.0702,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 54.748463
   },
   "2040": {
-   "waste": 40.49566800000001,
-   "daccs": -3.3481
+   "supply_net": -81.9657,
+   "beccs_sup": 139.3271,
+   "beccs_ind": 35.91980000000001,
+   "daccs": 3.3481,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 40.49566800000001
   },
   "2050": {
-   "waste": 37.779334,
-   "daccs": -7.7901
-  }
+   "supply_net": -189.8231,
+   "beccs_sup": 208.0893,
+   "beccs_ind": 40.18119999999999,
+   "daccs": 7.7901,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 37.779334
+  },
+  "_basis": "REMIND 3.2, industry BECCS derived"
  },
  "779": {
   "2020": {
-   "waste": 100.6346745,
-   "daccs": 0
+   "supply_net": 998.1933,
+   "beccs_sup": 0.0,
+   "beccs_ind": 0.0,
+   "daccs": 0.0,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 100.6346745
   },
   "2030": {
-   "waste": 54.748463,
-   "daccs": -1.7972000000000001
+   "supply_net": 466.0164,
+   "beccs_sup": 18.1287,
+   "beccs_ind": 3.6594000000000015,
+   "daccs": 1.7972000000000001,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 54.748463
   },
   "2040": {
-   "waste": 54.134468,
-   "daccs": -1.5285000000000002
+   "supply_net": -4.3658,
+   "beccs_sup": 110.8723,
+   "beccs_ind": 16.906000000000006,
+   "daccs": 1.5285000000000002,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 54.134468
   },
   "2050": {
-   "waste": 37.779334,
-   "daccs": -0.0488
-  }
+   "supply_net": -152.6077,
+   "beccs_sup": 186.5967,
+   "beccs_ind": 42.12819999999999,
+   "daccs": 0.0488,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 37.779334
+  },
+  "_basis": "REMIND 3.2, industry BECCS derived"
  },
  "780": {
   "2020": {
-   "waste": 100.6346745,
-   "daccs": 0
+   "supply_net": 998.1933,
+   "beccs_sup": 0.0,
+   "beccs_ind": 0.0,
+   "daccs": 0.0,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 100.6346745
   },
   "2030": {
-   "waste": 54.748463,
-   "daccs": -1.7972000000000001
+   "supply_net": 466.0164,
+   "beccs_sup": 18.1287,
+   "beccs_ind": 3.6594000000000015,
+   "daccs": 1.7972000000000001,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 54.748463
   },
   "2040": {
-   "waste": 54.134468,
-   "daccs": -7.3255
+   "supply_net": -52.8804,
+   "beccs_sup": 118.7385,
+   "beccs_ind": 16.48899999999999,
+   "daccs": 7.3255,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 54.134468
   },
   "2050": {
-   "waste": 37.779334,
-   "daccs": -21.7409
-  }
- }
+   "supply_net": -175.6731,
+   "beccs_sup": 195.8348,
+   "beccs_ind": 37.259600000000006,
+   "daccs": 21.7409,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 37.779334
+  },
+  "_basis": "REMIND 3.2, industry BECCS derived"
+ },
+ "862": {
+  "2020": {
+   "supply_net": 1009.3362,
+   "beccs_sup": 0.0,
+   "beccs_ind": -0.0,
+   "daccs": 0.0,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 99.97571799999999
+  },
+  "2030": {
+   "supply_net": 483.7564,
+   "beccs_sup": 20.8876,
+   "beccs_ind": 3.468700000000002,
+   "daccs": 2.0782,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 57.9499775
+  },
+  "2040": {
+   "supply_net": -19.4237,
+   "beccs_sup": 119.7372,
+   "beccs_ind": 2.9087999999999994,
+   "daccs": 1.5147,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 40.622305499999996
+  },
+  "2050": {
+   "supply_net": -150.0417,
+   "beccs_sup": 178.0083,
+   "beccs_ind": 3.4376000000000033,
+   "daccs": 0.0478,
+   "synfuel": null,
+   "plastics": null,
+   "waste": 37.899974
+  },
+  "_basis": "REMIND 2.1, industry BECCS derived from Carbon Removal|Geological Storage"
+ },
+ "3162": {
+  "2020": {
+   "supply_net": 1045.4254246,
+   "beccs_sup": 0.0,
+   "beccs_ind": -0.0,
+   "daccs": -0.0,
+   "synfuel": -0.0,
+   "plastics": 2.312851999999999,
+   "waste": 108.8234132,
+   "buildings": 406.16330039999997,
+   "mobility": 854.1706973,
+   "agri": 343.29740746799996,
+   "eco": -305.85673599999996
+  },
+  "2030": {
+   "supply_net": 465.34582439999997,
+   "beccs_sup": 12.802443500000003,
+   "beccs_ind": -0.0,
+   "daccs": 0.768319,
+   "synfuel": -0.0,
+   "plastics": 5.3245860999999985,
+   "waste": 57.0770194,
+   "buildings": 305.4003498999999,
+   "mobility": 578.8535806,
+   "agri": 298.5505490815,
+   "eco": -322.10006930000003
+  },
+  "2040": {
+   "supply_net": 40.244061099999996,
+   "beccs_sup": 126.62151960000003,
+   "beccs_ind": 8.285728099999998,
+   "daccs": 0.7550326999999999,
+   "synfuel": 0.10277390000000002,
+   "plastics": 10.349971899999998,
+   "waste": 48.109646,
+   "buildings": 173.4895064,
+   "mobility": 149.3796411,
+   "agri": 250.6117391555,
+   "eco": -369.3267359999999
+  },
+  "2050": {
+   "supply_net": -187.35667580000003,
+   "beccs_sup": 254.75364919999993,
+   "beccs_ind": 25.189523499999996,
+   "daccs": 0.0490212,
+   "synfuel": 7.723920199999999,
+   "plastics": 13.8495774,
+   "waste": 43.65213800000001,
+   "buildings": 59.478765,
+   "mobility": 16.576814600000002,
+   "agri": 253.30427586749997,
+   "eco": -372.2600693
+  },
+  "_basis": "REMIND-EU (Rodrigues 2026), supply BECCS derived"
+ },
+ "_note": "Components for the re-scoped sector deck, per pathway and year (2020, 2030, 2040, 2050), Mt CO2(e) as reported:\nsupply_net, beccs_sup, beccs_ind, daccs, synfuel (CCS on synthetic fuels), plastics (carbon stored in plastics), waste (GHG).\nRemoval terms are stored as positive magnitudes. Reads raw/*.json (extracts from the source files) and writes components.json.\n\nHow each term is obtained (D = reported directly, X = derived from reported variables):\n  REMIND-EU, Schreyer et al. 2025 (AllScenarioData.mif) and Rodrigues et al. 2026 (data.rds):\n      beccs_ind D (Emi|CO2|CDR|BECCS|Industry); beccs_sup D (\u2026|BECCS|Pe2Se; Rodrigues: X = BECCS \u2212 BECCS|Industry);\n      daccs D; synfuel D (Emi|CO2|CDR|Industry CCS|Synthetic Fuels); plastics D (Emi|CO2|CDR|Materials|Plastics);\n      supply_net D (Rodrigues: X = Electricity w/ couple prod + Non-electric; that identity holds exactly in the Schreyer file).\n  REMIND-EU, Schreyer et al. 2024 (ScenarioData.mif): beccs_sup X = gross \u2212 net energy supply CO2; beccs_ind X = BECCS \u2212 beccs_sup;\n      plastics not reported.\n  REMIND 3.2, Advisory Board 2023 (IIASA eu-climate-advisory-board): beccs_sup D (Carbon Capture|Storage|Biomass, supply side);\n      beccs_ind X = Carbon Sequestration|CCS|Biomass \u2212 Carbon Capture|Storage|Biomass (the reported totals of the two variable\n      families agree, and the residual 'Carbon Capture|Storage|Other' equals the biogenic + fossil differences exactly);\n      daccs D (Carbon Sequestration|Direct Air Capture); synfuel, plastics not reported.\n  REMIND 2.1, ECEMF: as REMIND 3.2, with total biogenic storage taken from \u2212Carbon Removal|Geological Storage (in REMIND 3.2 this\n      variable equals Carbon Sequestration|CCS|Biomass in every run and year); daccs = Carbon Capture|Storage|Direct Air Capture.\nAI-compiled - pending Secretariat verification."
 }
