@@ -2,6 +2,9 @@
 
 > AI-compiled — pending Secretariat verification.
 
+Working context for the industry report (sets, sector deck on the new boundaries, open decisions, how to resume):
+[`src/lib/scenario-pathways/CONTEXT.md`](../../src/lib/scenario-pathways/CONTEXT.md).
+
 This folder extends the three-set EU pathway screening in
 [`EU_pathway_screening_three_sets.xlsx`](../../EU_pathway_screening_three_sets.xlsx) (built 23 Nov 2026) with
 sources that are not in its database. The workbook's own build script (`build_xlsx3.py`) reads files that are
