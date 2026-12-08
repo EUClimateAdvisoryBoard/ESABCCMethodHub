@@ -413,5 +413,145 @@
    51.0,
    52.0
   ]
+ },
+ "_score": {
+  "supply": {
+   "hist_rate": -39.2,
+   "hist_pct": -2.8,
+   "bench_set": "g1",
+   "2030": {
+    "cat": 1,
+    "ratio": 1.24,
+    "req_rate": -48.7,
+    "benchmark": 359.9
+   },
+   "2040": {
+    "cat": 1,
+    "ratio": 0.7,
+    "req_rate": -27.6,
+    "benchmark": 84.0
+   },
+   "2050": {
+    "cat": 1,
+    "ratio": 0.14,
+    "req_rate": -5.4,
+    "benchmark": 29.8
+   }
+  },
+  "industry": {
+   "hist_rate": -21.5,
+   "hist_pct": -2.1,
+   "bench_set": "g1",
+   "2030": {
+    "cat": 0,
+    "ratio": 0.91,
+    "req_rate": -19.5,
+    "benchmark": 521.9
+   },
+   "2040": {
+    "cat": 2,
+    "ratio": 1.52,
+    "req_rate": -32.7,
+    "benchmark": 194.9
+   },
+   "2050": {
+    "cat": 0,
+    "ratio": 0.41,
+    "req_rate": -8.7,
+    "benchmark": 107.7
+   }
+  },
+  "buildings": {
+   "hist_rate": -11.3,
+   "hist_pct": -2.0,
+   "bench_set": "g1",
+   "2030": {
+    "cat": 1,
+    "ratio": 1.11,
+    "req_rate": -12.6,
+    "benchmark": 267.8
+   },
+   "2040": {
+    "cat": 2,
+    "ratio": 1.51,
+    "req_rate": -17.1,
+    "benchmark": 97.1
+   },
+   "2050": {
+    "cat": 1,
+    "ratio": 0.73,
+    "req_rate": -8.3,
+    "benchmark": 14.4
+   }
+  },
+  "mobility": {
+   "hist_rate": -2.4,
+   "hist_pct": -0.3,
+   "bench_set": "g1",
+   "2030": {
+    "cat": 3,
+    "ratio": 20.43,
+    "req_rate": -49.0,
+    "benchmark": 500.5
+   },
+   "2040": {
+    "cat": 3,
+    "ratio": 14.85,
+    "req_rate": -35.6,
+    "benchmark": 144.2
+   },
+   "2050": {
+    "cat": 3,
+    "ratio": 5.43,
+    "req_rate": -13.0,
+    "benchmark": 13.8
+   }
+  },
+  "agri": {
+   "hist_rate": -3.1,
+   "hist_pct": -0.6,
+   "bench_set": "g1",
+   "2030": {
+    "cat": 3,
+    "ratio": 2.65,
+    "req_rate": -8.2,
+    "benchmark": 419.8
+   },
+   "2040": {
+    "cat": 3,
+    "ratio": 2.37,
+    "req_rate": -7.3,
+    "benchmark": 346.5
+   },
+   "2050": {
+    "cat": 3,
+    "ratio": 0.87,
+    "req_rate": -2.7,
+    "benchmark": 319.4
+   }
+  },
+  "eco": {
+   "hist_rate": 8.7,
+   "hist_pct": 1.8,
+   "bench_set": "g1",
+   "2030": {
+    "cat": 4,
+    "ratio": null,
+    "req_rate": -4.5,
+    "benchmark": -336.0
+   },
+   "2040": {
+    "cat": 4,
+    "ratio": null,
+    "req_rate": -0.6,
+    "benchmark": -342.4
+   },
+   "2050": {
+    "cat": 4,
+    "ratio": null,
+    "req_rate": -0.4,
+    "benchmark": -346.5
+   }
+  }
  }
 }

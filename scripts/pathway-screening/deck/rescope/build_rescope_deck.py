@@ -23,6 +23,15 @@ def slide(k, t, body, cap=''):
     return f'{CSS}<p class="kicker">{k}</p><h2 class="m" style="font-size:42px">{t}</h2>{body}' + (f'<p class="cap">{cap}</p>' if cap else '')
 OUT = [('div', '<h1>Policy-gap sectors on the new system boundaries</h1><p>85–90% and 90–95% pathway sets, tolerance pathways flagged, removals shown separately · December 2026</p>')]
 
+SC = ST['_score']; CATN = ['on track', 'almost on track', 'somewhat off track', 'considerably off track', 'wrong direction']
+OUT.append(('', slide('Overview · progress by sector', 'Where each sector stands against the pathways',
+    '<div style="display:flex;gap:34px;align-items:flex-start;margin-top:10px"><img src="' + img('overview.png') + '" style="width:66%;display:block">'
+    '<ul style="font-size:21px;line-height:1.45;color:#2c2d2d;margin-top:30px;padding-left:22px">'
+    '<li>The <b>number</b> is the annual change of the sector’s emissions from 2005 to 2024, in % of the 2005 level (EU inventory, new boundary; for ecosystems, of the 2005 sink).</li>'
+    '<li>The <b>circles</b> score progress towards 2030, 2040 and 2050: the pace needed to reach the median of the 85–90% pathway set, compared with the pace of 2005–2024.</li>'
+    '<li>Categories as in the Advisory Board’s progress report: required pace ≤ 1× the historical pace on track, up to 1.5× almost, up to 2× somewhat off track, more considerably off track; moving away from the benchmark wrong direction.</li></ul></div>',
+    'Method: Advisory Board (2024), Towards EU climate neutrality, Table 1; a later period cannot score better than the period to 2030. Required pace: straight line 2024→2030, 2030→2040, 2040→2050 between the set medians. '
+    'Mobility needs about ' + f'{SC["mobility"]["2030"]["ratio"]:.0f}' + '× its historical pace to 2030, agrifood ' + f'{SC["agri"]["2030"]["ratio"]:.1f}' + '×; the ecosystems sink shrank by ' + f'{SC["eco"]["hist_rate"]:.0f}' + ' Mt a year. Values: rescope/stats.json (_score). AI-compiled — pending Secretariat verification.')))
 B = [('Energy supply', 'BECCS included → here shown under removals', 'Pathways: supply CO₂ gross of BECCS (added back, scaled with the run’s harmonisation)', 'applied'),
      ('Industry', 'Waste and industrial carbon management included → removals shown separately', 'Inventory + CRF 5 waste. Pathways: gross of the carbon the model stores in industry (gross − net as reported; REMIND 3.2: derived industry BECCS), + waste (harmonised to CRF 5). Fossil and process CCS stay netted', 'applied'),
      ('Built environment', 'No changes', '–', 'no change'),

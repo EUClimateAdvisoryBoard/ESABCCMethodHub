@@ -246,7 +246,56 @@ def draw_split(out, y='2050'):
     leg.get_texts()[-1].set_color(FLAGC)
     f.subplots_adjust(left=0.31, right=0.98, top=0.98, bottom=0.2); f.savefig(out, dpi=300, facecolor='white'); plt.close(f)
 
+# Overview: progress of each sector, scored with the method of the Advisory Board's progress report
+# (Advisory Board 2024, 'Towards EU climate neutrality', ch. 3 'Five categories of progress', Table 1).
+#   historical rate = (inventory 2024 - inventory 2005) / 19 (Mt per year), on the new boundary;
+#   required rate   = linear path to the benchmark: 2024 -> 2030, 2030 -> 2040, 2040 -> 2050;
+#   benchmark       = median of the pathway set BENCH (values.json, as in the sector charts);
+#   required change = required rate / historical rate:  <= 1 on track, 1-1.5 almost on track, 1.5-2 somewhat off
+#                     track, >= 2 considerably off track; history moving away from the benchmark = wrong direction;
+#                     no further reduction needed = on track. As in the report, the category of a later period is
+#                     limited to the category of the period up to 2030.
+#   The number on each tile is the annual change 2005-2024 in % of the 2005 level (relative to |2005| for the sink).
+BENCH = 'g1'                     # 85-90% set (ECL-compatible); 'g2' for the 90-95% set
+CATS = [('On track', '#3a8f4b'), ('Almost on track', '#a6c64a'), ('Somewhat off track', '#f2b632'), ('Considerably off track', '#e0702e'), ('Wrong direction', '#b0302a')]
+def score(sk, grp=BENCH):
+    v = INV_NEW[sk]; hr = (v[2024] - v[2005]) / 19
+    med = {y: float(np.median([p[0] for p in pts(sk, y, grp)])) for y in (2030, 2040, 2050)}
+    legs = {2030: (v[2024], med[2030], 6), 2040: (med[2030], med[2040], 10), 2050: (med[2040], med[2050], 10)}
+    out = {}; cap = 0
+    for y, (a, b, n) in legs.items():
+        rr = (b - a) / n
+        if rr >= 0: k, ratio = 0, None                      # no reduction needed on this leg
+        elif hr >= 0: k, ratio = 4, None                    # history moves away from the benchmark
+        else:
+            ratio = rr / hr; k = 0 if ratio <= 1 else 1 if ratio < 1.5 else 2 if ratio < 2 else 3
+        if y == 2030: cap = k
+        elif k != 4: k = max(k, cap)                        # limited to the 2030 category
+        out[str(y)] = {'cat': k, 'ratio': None if ratio is None else round(ratio, 2), 'req_rate': round(rr, 1), 'benchmark': round(b, 1)}
+    return {'hist_rate': round(hr, 1), 'hist_pct': round((v[2024] - v[2005]) / abs(v[2005]) / 19 * 100, 1), 'bench_set': grp, **out}
+SCORE = {sk: score(sk) for sk in ('supply', 'industry', 'buildings', 'mobility', 'agri', 'eco')}
+def draw_overview(out):
+    f, axs = plt.subplots(2, 3, figsize=(7.9, 4.0)); NM = dict(SECT)
+    for ax, sk in zip(axs.flat, SCORE):
+        v = INV_NEW[sk]; ys = sorted(v); sc = SCORE[sk]
+        ax.plot(ys, [v[y] for y in ys], color='#4a6b7c', lw=1.4)
+        ax.axvline(2005, color='#8a8a8a', lw=0.7, ls=(0, (2, 2))); ax.axvline(2024, color='#8a8a8a', lw=0.7, ls=(0, (2, 2)))
+        lo, hi = min(v.values()), max(v.values()); pad = 0.35 * (hi - lo); ax.set_ylim(lo - pad, hi + 0.25 * (hi - lo))
+        ax.text(2014.5, lo - 0.2 * pad, f"{sc['hist_pct']:+.1f}".replace('-', '−').replace('+', '+') + ' %/yr', ha='center', va='center', fontsize=8.5, fontweight='bold', color=INK)
+        ax.set_xlim(2003, 2036); ax.set_xticks([2005, 2024]); ax.tick_params(labelsize=6.5, length=2); ax.set_yticks([])
+        for s_ in ('top', 'right', 'left'): ax.spines[s_].set_visible(False)
+        ax.set_title(NM[sk], fontsize=8.5, color=INK, fontweight='bold', pad=3)
+        for j, y in enumerate(('2030', '2040', '2050')):
+            yy = hi + 0.1 * (hi - lo) - j * 0.42 * (hi - lo)
+            ax.scatter(2031.5, yy, s=170, color=CATS[sc[y]['cat']][1], zorder=5, clip_on=False)
+            ax.text(2031.5, yy, y[2:], ha='center', va='center', fontsize=6.2, color='white', fontweight='bold', zorder=6)
+    h = [Line2D([], [], marker='o', ls='', ms=7, mfc=c, mec=c, label=l) for l, c in CATS]
+    f.legend(handles=h, loc='lower center', ncol=5, frameon=False, fontsize=7, bbox_to_anchor=(0.5, -0.01), handletextpad=0.3, columnspacing=1.2)
+    f.subplots_adjust(left=0.02, right=0.98, top=0.93, bottom=0.14, wspace=0.12, hspace=0.45)
+    f.savefig(out, dpi=300, facecolor='white'); plt.close(f)
+
 os.makedirs(os.path.join(H, 'png'), exist_ok=True)
+draw_overview(os.path.join(H, 'png', 'overview.png'))
 for sk, _ in SECT: draw(sk, os.path.join(H, 'png', f'sector_{sk}.png'))
 draw_split(os.path.join(H, 'png', 'removals_split.png'))
 rg = lambda sk, g, y: [round(min(p[0] for p in pts(sk, y, g)), 0), round(max(p[0] for p in pts(sk, y, g)), 0)]
@@ -274,6 +323,7 @@ for i, p in NR.items():
     VAL[i] = {'name': p['name'], 'model': p['model'], 'scenario': p['scenario'], 'g1': p['g1'], 'g2': p['g2'], 'flag': p['flag'] or p['flag2'], 'nonremind': True,
               **{f'{sk}_{y}': (None if value_nr(p, sk, y) is None else round(value_nr(p, sk, y), 1)) for sk, _ in SECT for y in (2030, 2040, 2050)}}
 STATS['_const'].update(n_remind=len(IDS), n_nonremind=len(NR))
+STATS['_score'] = SCORE
 STATS['_const'].update(trend={k: {'slope': round(a_, 3), **{str(y): round(a_ * y + b_, 1) for y in (2030, 2040, 2050)}} for k, (a_, b_) in TREND.items()},
                        wemwam={sc: {k: {str(y): round(v, 1) for y, v in d.items()} for k, d in WWH[sc].items()} for sc in WWH})
 # Sizes quoted on the slides for the EC impact assessment (fact-check findings G-1, G-3, G-10 of the non-REMIND pass).
