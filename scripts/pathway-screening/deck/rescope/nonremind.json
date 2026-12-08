@@ -1,0 +1,410 @@
+{
+ "2421": {
+  "name": "PRIMES · EC impact assessment S2",
+  "model": "PRIMES-GAINS-GLOBIOM",
+  "scenario": "S2",
+  "base": 2015,
+  "g1": true,
+  "flag": true,
+  "g2": false,
+  "flag2": false,
+  "raw": {
+   "supply_gross": {
+    "2015": 1147.8928536532605,
+    "2030": 422.405864398607,
+    "2040": 79.51096445850929,
+    "2050": 42.32056675447636
+   },
+   "industry": {
+    "2015": 585.6834677169705,
+    "2030": 397.0958688852239,
+    "2040": 179.66919683381968,
+    "2050": 9.256569383511042
+   },
+   "waste": {
+    "2015": 118.4290015759,
+    "2030": 86.91024602648,
+    "2040": 55.06565083262341,
+    "2050": 31.823461623226706
+   },
+   "buildings": {
+    "2015": 451.51561618367464,
+    "2030": 192.0303731702357,
+    "2040": 63.45197030174713,
+    "2050": 0.7831745734471602
+   },
+   "mobility": {
+    "2015": 764.0,
+    "2030": 577.0,
+    "2040": 141.0,
+    "2050": 7.041513309331062
+   },
+   "agri": {
+    "2015": 374.73397217084005,
+    "2030": 351.03006936335004,
+    "2040": 291.4698671101272,
+    "2050": 238.84579474295032
+   },
+   "agri_energy": {
+    "2015": 62.90131444873467,
+    "2030": 32.56165975887132,
+    "2040": 28.9187413502408,
+    "2050": 18.61272379827541
+   },
+   "eco": {
+    "2015": -323.723365256256,
+    "2030": -309.53167694212135,
+    "2040": -316.0008878173558,
+    "2050": -331.87006695630186
+   },
+   "eco_anchor": {
+    "2020": -255.41665289321426
+   }
+  },
+  "removals": {
+   "2030": {
+    "beccs_sup": 4.408101588710058,
+    "daccs": 0.0,
+    "not_counted": 0.0
+   },
+   "2040": {
+    "beccs_sup": 33.947751602559194,
+    "daccs": 14.874347835180554,
+    "not_counted": 0.0
+   },
+   "2050": {
+    "beccs_sup": 59.20639294741672,
+    "daccs": 51.7302556189714,
+    "not_counted": 5.934627189191824
+   }
+  },
+  "cover": "all seven",
+  "caveat": "Base year 2015; ecosystems anchored in 2020 (Fig 5). Industry: energy and process CO₂ only, scaled to the GHG inventory. 2030 values mix two projections of the source (Fig 6 and Fig 36)."
+ },
+ "2422": {
+  "name": "PRIMES · EC impact assessment S3",
+  "model": "PRIMES-GAINS-GLOBIOM",
+  "scenario": "S3",
+  "base": 2015,
+  "g1": false,
+  "flag": false,
+  "g2": true,
+  "flag2": true,
+  "raw": {
+   "supply_gross": {
+    "2015": 1147.8928536532605,
+    "2030": 422.405864398607,
+    "2040": 53.70451678563017,
+    "2050": 38.99683292497113
+   },
+   "industry": {
+    "2015": 585.6834677169705,
+    "2030": 397.0958688852239,
+    "2040": 87.52184797971736,
+    "2050": 12.760851704186766
+   },
+   "waste": {
+    "2015": 118.4290015759,
+    "2030": 86.91024602648,
+    "2040": 55.06565083262341,
+    "2050": 31.823461623226706
+   },
+   "buildings": {
+    "2015": 451.51561618367464,
+    "2030": 192.0303731702357,
+    "2040": 47.71431116439026,
+    "2050": 0.7861107929729186
+   },
+   "mobility": {
+    "2015": 764.0,
+    "2030": 577.0,
+    "2040": 117.0,
+    "2050": 6.0
+   },
+   "agri": {
+    "2015": 374.73397217084005,
+    "2030": 351.03006936335004,
+    "2040": 260.5094386825581,
+    "2050": 238.84579474295032
+   },
+   "agri_energy": {
+    "2015": 62.90131444873467,
+    "2030": 32.56165975887132,
+    "2040": 27.05251935586028,
+    "2050": 18.62164166332391
+   },
+   "eco": {
+    "2015": -323.723365256256,
+    "2030": -309.53167694212135,
+    "2040": -316.6637467390042,
+    "2050": -333.3574813394339
+   },
+   "eco_anchor": {
+    "2020": -255.33291981189032
+   }
+  },
+  "removals": {
+   "2030": {
+    "beccs_sup": 4.408101588710058,
+    "daccs": 0.0,
+    "not_counted": 0.0
+   },
+   "2040": {
+    "beccs_sup": 32.64035454723467,
+    "daccs": 41.98735741435368,
+    "not_counted": 0.0
+   },
+   "2050": {
+    "beccs_sup": 56.2181847326986,
+    "daccs": 53.17372928946139,
+    "not_counted": 5.5939262774728835
+   }
+  },
+  "cover": "all seven",
+  "caveat": "Base year 2015; ecosystems anchored in 2020 (Fig 5). Industry: energy and process CO₂ only, scaled to the GHG inventory. 2030 values mix two projections of the source (Fig 6 and Fig 36)."
+ },
+ "2423": {
+  "name": "PRIMES · EC impact assessment LIFE",
+  "model": "PRIMES-GAINS-GLOBIOM",
+  "scenario": "LIFE",
+  "base": 2015,
+  "g1": false,
+  "flag": false,
+  "g2": true,
+  "flag2": false,
+  "raw": {
+   "supply_gross": {
+    "2015": 1147.8928536532605,
+    "2030": 422.405864398607,
+    "2040": 69.02123296790472,
+    "2050": 33.10058435343862
+   },
+   "industry": {
+    "2015": 585.6834677169705,
+    "2030": 397.0958688852239,
+    "2040": 96.59891731442967,
+    "2050": 12.986320450281088
+   },
+   "waste": {
+    "2015": 118.4290015759,
+    "2030": 86.91024602648,
+    "2040": 55.06565083262341,
+    "2050": 31.823461623226706
+   },
+   "buildings": {
+    "2015": 451.51561618367464,
+    "2030": 192.0303731702357,
+    "2040": 63.03321799518744,
+    "2050": 9.991772619230208
+   },
+   "mobility": {
+    "2015": 764.0,
+    "2030": 577.0,
+    "2040": 132.0,
+    "2050": 8.0
+   },
+   "agri": {
+    "2015": 374.73397217084005,
+    "2030": 351.03006936335004,
+    "2040": 199.415787708695,
+    "2050": 183.6655792273172
+   },
+   "agri_energy": {
+    "2015": 62.90131444873467,
+    "2030": 32.56165975887132,
+    "2040": 28.72296630241937,
+    "2050": 19.49226225502066
+   },
+   "eco": {
+    "2015": -323.723365256256,
+    "2030": -309.53167694212135,
+    "2040": -359.88146705556187,
+    "2050": -388.55006961195716
+   },
+   "eco_anchor": {
+    "2020": -255.4643099630486
+   }
+  },
+  "removals": {
+   "2030": {
+    "beccs_sup": 4.408101588710058,
+    "daccs": 0.0,
+    "not_counted": 0.0
+   },
+   "2040": {
+    "beccs_sup": 27.046819429908453,
+    "daccs": 0.0,
+    "not_counted": 0.0
+   },
+   "2050": {
+    "beccs_sup": 36.7522143269755,
+    "daccs": 0.0,
+    "not_counted": 4.869004429466598
+   }
+  },
+  "cover": "all seven",
+  "caveat": "Base year 2015; ecosystems anchored in 2020 (Fig 5). Industry: energy and process CO₂ only, scaled to the GHG inventory. 2030 values mix two projections of the source (Fig 6 and Fig 36)."
+ },
+ "2400": {
+  "name": "POTEnCIA · CETO 2024",
+  "model": "POTEnCIA",
+  "scenario": "CETO 2024 scenario",
+  "base": 2020,
+  "g1": true,
+  "flag": false,
+  "g2": false,
+  "flag2": false,
+  "raw": {
+   "supply_gross": {
+    "2020": 897.3228631605283,
+    "2030": 378.15482857364685,
+    "2040": 145.17531404809753,
+    "2050": 67.72788100237327
+   },
+   "buildings": {
+    "2020": 423.08871570849743,
+    "2030": 159.54647951555785,
+    "2040": 19.62551442206451,
+    "2050": 12.646304285866528
+   },
+   "eco": {
+    "2020": -240.77918337999995,
+    "2030": -237.97662573476111,
+    "2040": -308.50533824349804,
+    "2050": -302.7757345544371
+   },
+   "mobility": {
+    "2020": 699.6245853493203,
+    "2030": 571.4296114474741,
+    "2040": 126.58385256513421,
+    "2050": 22.408976307229523
+   }
+  },
+  "removals": {
+   "2030": {
+    "beccs_sup": 19.787804445111238,
+    "beccs_ind": 2.137239077691951,
+    "daccs": 0.0,
+    "not_counted": 0.0
+   },
+   "2040": {
+    "beccs_sup": 37.004739656795635,
+    "beccs_ind": 13.686879511380365,
+    "daccs": 30.644650375977804,
+    "not_counted": 0.48750160332915016
+   },
+   "2050": {
+    "beccs_sup": 90.71621050086316,
+    "beccs_ind": 10.39872690789349,
+    "daccs": 46.425477495356205,
+    "not_counted": 3.161309568298009
+   }
+  },
+  "cover": "supply, built environment, mobility, ecosystems, removals",
+  "caveat": "No waste and no agriculture non-CO₂ published, so no industry or agrifood on the new boundary. Supply includes coke ovens and blast furnaces."
+ },
+ "718": {
+  "name": "POTEnCIA 4.2 · CETO 2025",
+  "model": "POTEnCIA 4.2",
+  "scenario": "Clean Energy Technology Observatory 2025 Scenario",
+  "base": 2020,
+  "g1": true,
+  "flag": true,
+  "g2": false,
+  "flag2": false,
+  "raw": {
+   "buildings": {
+    "2020": 421.0483262640653,
+    "2030": 172.9847667695769,
+    "2040": 13.83236039105784,
+    "2050": 10.72598700425374
+   },
+   "mobility": {
+    "2020": 700.4697353483512,
+    "2030": 580.6663676308901,
+    "2040": 166.4116698572162,
+    "2050": 32.4958885179525
+   },
+   "eco": {
+    "2020": -193.82372776,
+    "2030": -221.0418527302088,
+    "2040": -334.3374253236616,
+    "2050": -340.1633725109539
+   }
+  },
+  "removals": {
+   "2030": {
+    "beccs_unsplit": 7.670057411282841,
+    "daccs": 0.0,
+    "not_counted": 1.017456948573841
+   },
+   "2040": {
+    "beccs_unsplit": 39.01656074690553,
+    "daccs": 20.42906028647499,
+    "not_counted": 21.6829937404318
+   },
+   "2050": {
+    "beccs_unsplit": 89.06570803172802,
+    "daccs": 57.58618361721152,
+    "not_counted": 23.10249885381164
+   }
+  },
+  "cover": "built environment, mobility, ecosystems, removals",
+  "caveat": "Supply and industry cannot be put on a gross basis consistently; no non-CO₂ variables. Biochar is not counted."
+ },
+ "1327": {
+  "name": "JRC-EU-TIMES · POLIZERO CLI",
+  "model": "JRC-EU-TIMES",
+  "scenario": "CLI",
+  "base": 2020,
+  "g1": true,
+  "flag": true,
+  "g2": false,
+  "flag2": false,
+  "raw": {
+   "buildings": {
+    "2020": 432.32012000000003,
+    "2030": 434.15440884428983,
+    "2040": 75.58922622845017,
+    "2050": 13.534205391455732
+   },
+   "mobility": {
+    "2020": 737.221438422496,
+    "2030": 517.4073457768703,
+    "2040": 149.06974281339313,
+    "2050": 1.6036446530803289e-06
+   },
+   "eco": {
+    "2020": -241.03805793,
+    "2030": -257.44263624567225,
+    "2040": -277.36467634224397,
+    "2050": -319.34612985380556
+   }
+  },
+  "removals": {},
+  "cover": "built environment, mobility, ecosystems",
+  "caveat": "Boundaries of the rows not verified (report not obtainable). Supply is net of BECCS and BECCS is not published."
+ },
+ "2000": {
+  "name": "Agora · EU Gas Exit Pathway",
+  "model": "Agora (Artelys METIS, TEP, Wuppertal)",
+  "scenario": "EU Gas Exit Pathway (Central Scenario)",
+  "base": 2018,
+  "g1": true,
+  "flag": false,
+  "g2": false,
+  "flag2": false,
+  "raw": {
+   "eco": {
+    "2018": -251.0,
+    "2030": -310.0,
+    "2040": -361.0,
+    "2050": -400.0
+   }
+  },
+  "removals": {},
+  "cover": "ecosystems",
+  "caveat": "Base year 2018. Sector rows are GHG; transport, agriculture and waste are one combined row."
+ },
+ "_note": "Sector series of the non-REMIND pathways in the two sets, for the re-scoped sector deck. Reads raw/sectors_nonremind.csv\n(960 rows; every value copied from one source cell with its locator, nothing summed or rescaled there) and the screening\nresult, and writes nonremind.json: per pathway the raw series per sector (Mt, as published), the base year used for the\nharmonisation, the removal components and the set flags. Sums of published rows are formed here and are listed below.\n\nWhat is included, and why the rest is not (see also the notes in the csv):\n  EC 2040 impact assessment S2 (2421), S3 (2422), LIFE (2423) - PRIMES-GAINS-GLOBIOM, base year 2015:\n      supply_gross = Fig 6 'Power & DH' + 'Other Energy' (net) + BECCS (Fig 2) + DACCS (Table 5); equals Fig 5 'En. Supply' in\n                     2040 and 2050. No removals are printed for 2015 (taken as zero).\n      industry     = Fig 36 industry energy CO2 + Fig 53 process CO2 (CO2 only: the ratio to the GHG inventory in 2015 assumes the\n                     non-CO2 of industry falls in step);   waste = Fig 12 'Waste treatment' (non-CO2)\n      buildings    = Fig 36 residential + services (without agriculture energy);   agri_energy = agriculture combustion (Fig 36)\n      mobility     = Table 6 'Transport' (domestic); S2 2050 = sum of the seven domestic modes of Fig 76 (Table 6 prints no S2 value)\n      agri         = Fig 12 'Agriculture' (non-CO2);   eco = Fig 95 net removals (all LULUCF GHG)\n      eco is harmonised at 2020, like the other pathways, with the 2020 value of Fig 5 (the only 2020 LULUCF value the source\n                     prints; Fig 95 has none). Reason: the inventory's land sink was revised strongly between 2015 and 2020, and an\n                     offset set in 2015 (-39.5 Mt) would make the sink 31.5 Mt larger than one set in 2020 (-8.0 Mt). Fig 5 and\n                     Fig 95 differ by 17 Mt in 2015, so the 2020 anchor carries about that much uncertainty.\n      removals     = BECCS in power generation (Fig 2) + DACCS stored underground (Fig 2). Fig 2 has no industry BECCS category.\n                     Not counted: DACCS in materials and biogenic carbon in materials (both Fig 2).\n  POTEnCIA, CETO 2024 (2400), base year 2020, kt converted to Mt:\n      supply_gross = 'Energy sector' + fugitive emissions (gross of BECCS);   buildings = 'Residential, Services'\n      mobility     = road + rail + domestic aviation + coastal shipping and inland waterways + pipeline transport\n      eco          = LULUCF row;   removals = BECCS and DACCS stored underground (power generation, industry, direct air capture).\n      Not included: industry on the new boundary and agrifood (no waste and no agriculture non-CO2 published).\n  POTEnCIA 4.2, CETO 2025 (718), base year 2020:\n      buildings, mobility; eco = land use and land-use change without biochar; removals = geological storage of biogenic CO2\n      (not split by sector) and of direct air capture. Biochar (23 Mt in 2050) is not counted.\n      Not included: supply and industry (the net rows credit more biogenic capture than is stored, and the gross supply variable\n      is internally inconsistent), agrifood (no non-CO2 variables).\n  JRC-EU-TIMES, POLIZERO CLI (1327), base year 2020: buildings, mobility, eco. The report could not be obtained, so the\n      boundaries of these rows are NOT verified. Not included: supply (net of BECCS, BECCS not published), industry (no waste\n      row), agrifood (the agriculture row is an exogenous assumption), removals (DACCS only).\n  Agora 2023 (2000), base year 2018: eco only (Table 3). The sector rows are GHG, buildings include agriculture energy,\n      transport, agriculture and waste exist only as one combined row.\nSet flags come from ../../screen-result-2026-11-24.csv. S3 is not in the 90-95% set; it passes only with the same 10%\ntolerance (capture 452 Mt against 425 Mt) and is shown flagged in that group, as in the main industry figure.\nAI-compiled - pending Secretariat verification."
+}

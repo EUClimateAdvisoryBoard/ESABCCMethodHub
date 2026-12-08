@@ -27,6 +27,12 @@ Rodrigues et al. 2026 (3162) has industry only in ../new_sector.json; its other 
 components.json with the same rules (ratio to the 2020 inventory; ecosystems by offset). The same applies to mobility and
 ecosystems of runs 1322 and 1325, which ../sector_dump.json does not hold (fact-check finding F-1).
 Units: supply, buildings, mobility, ecosystems and removals are CO2 only; industry and agrifood are GHG (CO2e).
+Non-REMIND pathways (nonremind.json, built by build_nonremind.py from raw/sectors_nonremind.csv): harmonised with the same
+rules at the pathway's own base year b (2015 EC impact assessment, 2018 Agora, 2020 others): ratio to the inventory of year b
+for supply, industry, waste, buildings, mobility and agrifood; offset for ecosystems. Their supply series are already gross of
+removals and their industry rows carry no removals, so nothing is added back. For the EC impact assessment the agriculture
+energy term is the reported one (harmonised to CRF 1.A.4.c), not the buildings proxy; its ecosystems offset is set in 2020. Only sectors that the source publishes
+at a usable boundary are shown (see build_nonremind.py).
 Inventory: ../sector_dump.json (old scopes) + inventory_extra.json (Eurostat env_air_gge, EU27)."""
 import json, os
 import matplotlib.pyplot as plt, numpy as np
@@ -37,6 +43,7 @@ SD = json.load(open('sector_dump.json')); ROWS = SD['rows'] + json.load(open('ne
 GROSS = json.load(open('remind_gross.json'))['rows']; COMP = json.load(open(os.path.join(H, 'components.json')))
 DET = {str(d['id']): d for d in json.load(open('ind_detail.json'))}
 INVX = json.load(open(os.path.join(H, 'inventory_extra.json')))
+NR = {k: v for k, v in json.load(open(os.path.join(H, 'nonremind.json'))).items() if k[0] != '_'}
 HIST = {int(k): v for k, v in SD['H'].items()}; YRS = range(2005, 2025)
 inv = lambda k: {y: HIST[y][k] for y in YRS if y in HIST}
 X = lambda k: {int(y): v for y, v in INVX[k].items()}
@@ -78,6 +85,23 @@ def value(r, sk, y):
     if sk == 'eco': return v - SOILS20
     return v
 
+def value_nr(p, sk, y):
+    """Non-REMIND pathway p on the new boundary, harmonised at its own base year."""
+    b = p['base']; R = p['raw']; g = lambda k: R.get(k, {}).get(str(y)); g0 = lambda k: R[k][str(b)]; ratio = lambda k, inv: None if g(k) is None else g(k) * inv / g0(k)
+    if sk == 'removals':
+        c = p['removals'].get(str(y)); return None if not c else -sum(v for k, v in c.items() if k != 'not_counted')
+    if sk == 'supply': return ratio('supply_gross', HIST[b]['supply'])
+    if sk == 'industry':
+        return None if g('industry') is None or g('waste') is None else ratio('industry', HIST[b]['industry']) + ratio('waste', X('CRF5_GHG')[b])
+    if sk in ('buildings', 'mobility'): return ratio(sk, HIST[b][sk])
+    if sk == 'agri':
+        return None if g('agri') is None or g('agri_energy') is None else ratio('agri', HIST[b]['agri']) + SOILS20 + ratio('agri_energy', X('CRF1A4C_GHG')[b])
+    if sk == 'eco':
+        if g('eco') is None: return None
+        a = R.get('eco_anchor')          # EC impact assessment: offset set in 2020 (see build_nonremind.py)
+        off = HIST[2020]['eco'] - a['2020'] if a else HIST[b]['eco'] - g0('eco')
+        return g('eco') + off - SOILS20
+
 SECT = [('supply', 'Energy supply'), ('industry', 'Industry'), ('buildings', 'Built environment'), ('mobility', 'Mobility'),
         ('agri', 'Agrifood'), ('eco', 'Ecosystems'), ('removals', 'Removals')]
 COL = {'g1': '#2f8ca3', 'g2': '#5a9a3a'}; FLAGC = '#d0473c'; INK = '#2c2d2d'   # teal / green differ in lightness (CVD-safe), red is outline only
@@ -90,6 +114,10 @@ def pts(sk, y, grp):
         if grp == 'g2' and not r['esabcc']: continue
         v = value(r, sk, y)
         if v is not None: out.append((v, grp == 'g1' and not r['ecl'], r['id']))
+    for i, p in NR.items():
+        if not p[grp]: continue
+        v = value_nr(p, sk, y)
+        if v is not None: out.append((v, p['flag'] if grp == 'g1' else p['flag2'], int(i)))
     return out
 
 def draw(sk, out, size=(7.9, 3.95)):
@@ -132,30 +160,33 @@ NAME = {'767': 'REMIND 3.2 · NZero', '771': 'REMIND 3.2 · def_300', '772': 'RE
         '779': 'REMIND 3.2 · rigid_300', '780': 'REMIND 3.2 · rigid_500', '862': 'REMIND 2.1 · NetZero (ECEMF)', '1257': 'REMIND-EU · CCS110_highImp',
         '1260': 'REMIND-EU · CCS180', '1266': 'REMIND-EU · CCS180_highImp', '1268': 'REMIND-EU · CCS350', '1275': 'REMIND-EU · CCS350_highImp',
         '1321': 'REMIND-EU · Elec_imp', '1322': 'REMIND-EU · H2_dom', '1325': 'REMIND-EU · Synf_imp', '3162': 'REMIND-EU · Nzero_57_bio7p5'}
-# Removal types: two blues (dark/light), amber, grey - separated by lightness as well as hue (colour-vision-deficiency safe).
-RCOL = [('beccs_sup', 'BECCS in energy supply', '#1f5f7a'), ('beccs_ind', 'BECCS in industry', '#7fbfd2'), ('daccs', 'DACCS', '#e0a030'),
-        ('synfuel', 'CCS on synthetic fuels', '#8a8a8a')]
+# Removal types: three blues (dark/mid/light) for BECCS, amber, grey - separated by lightness as well as hue (colour-vision-deficiency safe).
+RCOL = [('beccs_sup', 'BECCS in energy supply', '#1f5f7a'), ('beccs_ind', 'BECCS in industry', '#7fbfd2'), ('beccs_unsplit', 'BECCS, sector not reported', '#4a8fa8'),
+        ('daccs', 'DACCS', '#e0a030'), ('synfuel', 'CCS on synthetic fuels', '#8a8a8a')]
 
 def draw_split(out, y='2050'):
-    order = [r for r in ROWS if str(r['id']) in COMP and r['red']] + [r for r in ROWS if str(r['id']) in COMP and r['esabcc']]
-    n1 = sum(1 for r in order if r['red']); f, ax = plt.subplots(figsize=(7.9, 4.6)); pos = []
-    for k, r in enumerate(order):
-        p = k + (0.8 if k >= n1 else 0); pos.append(p); left = 0.0; c = COMP[str(r['id'])][y]
+    def rows(grp):
+        a = [(NAME[str(r['id'])], COMP[str(r['id'])][y], (grp == 'g1' and not r['ecl'])) for r in ROWS if str(r['id']) in COMP and (r['red'] if grp == 'g1' else r['esabcc'])]
+        b = [(p['name'], p['removals'][y], p['flag'] if grp == 'g1' else p['flag2']) for p in NR.values() if p[grp] and p['removals']]
+        return a + b
+    r1, r2 = rows('g1'), rows('g2'); order = r1 + r2; n1 = len(r1); f, ax = plt.subplots(figsize=(7.9, 4.9)); pos = []
+    for k, (nm, c, fl) in enumerate(order):
+        p = k + (0.9 if k >= n1 else 0); pos.append(p); left = 0.0
         for key, _, col in RCOL:
-            v = nz(c[key]); ax.barh(p, v, left=left, color=col, height=0.72, edgecolor='white', lw=0.4); left += v
-        ax.text(left + 3, p, f'{left:.0f}', va='center', fontsize=7.4, color=INK)
-    ax.set_yticks(pos); ax.set_yticklabels([NAME[str(r['id'])] for r in order], fontsize=7.6)
-    for t, r in zip(ax.get_yticklabels(), order):
-        if r['red'] and not r['ecl']: t.set_color(FLAGC)
-    ax.invert_yaxis(); ax.set_xlabel(f'Mt CO₂ removed in {y}, as reported'); ax.set_xlim(0, 320)
-    ax.text(318, pos[0] - 0.75, '85–90% cut in 2040', ha='right', va='center', fontsize=8, color=COL['g1'], fontweight='bold')
-    ax.text(318, pos[n1] - 0.75, '90–95% cut in 2040', ha='right', va='center', fontsize=8, color=COL['g2'], fontweight='bold')
+            v = nz(c.get(key)); ax.barh(p, v, left=left, color=col, height=0.72, edgecolor='white', lw=0.4); left += v
+        ax.text(left + 3, p, f'{left:.0f}', va='center', fontsize=6.6, color=INK)
+    ax.set_yticks(pos); ax.set_yticklabels([o[0] for o in order], fontsize=6.6)
+    for t, o in zip(ax.get_yticklabels(), order):
+        if o[2]: t.set_color(FLAGC)
+    ax.invert_yaxis(); ax.set_xlabel(f'Mt CO₂ removed in {y}, as reported'); ax.set_xlim(0, 320); ax.set_ylim(pos[-1] + 0.6, pos[0] - 1.3)
+    ax.text(318, pos[0] - 0.8, '85–90% cut in 2040', ha='right', va='center', fontsize=8, color=COL['g1'], fontweight='bold')
+    ax.text(318, pos[n1] - 0.8, '90–95% cut in 2040', ha='right', va='center', fontsize=8, color=COL['g2'], fontweight='bold')
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
     ax.grid(axis='x', color='#ececec'); ax.set_axisbelow(True)
     h = [plt.Rectangle((0, 0), 1, 1, color=col, label=lab) for _, lab, col in RCOL] + [Line2D([], [], ls='', marker='s', ms=0, label='Red name: passes only with the 10% tolerance')]
-    leg = f.legend(handles=h, loc='lower left', bbox_to_anchor=(0.02, 0.0), ncol=5, frameon=False, fontsize=7.2, handlelength=1.2, columnspacing=1.2)
+    leg = f.legend(handles=h, loc='lower left', bbox_to_anchor=(0.01, 0.0), ncol=3, frameon=False, fontsize=7.0, handlelength=1.2, columnspacing=1.2)
     leg.get_texts()[-1].set_color(FLAGC)
-    f.subplots_adjust(left=0.29, right=0.98, top=0.97, bottom=0.17); f.savefig(out, dpi=300, facecolor='white'); plt.close(f)
+    f.subplots_adjust(left=0.31, right=0.98, top=0.98, bottom=0.2); f.savefig(out, dpi=300, facecolor='white'); plt.close(f)
 
 os.makedirs(os.path.join(H, 'png'), exist_ok=True)
 for sk, _ in SECT: draw(sk, os.path.join(H, 'png', f'sector_{sk}.png'))
@@ -180,5 +211,9 @@ STATS['_const'].update(beccs_gap_2050=[round(min(gap), 0), round(max(gap), 0)], 
 VAL = {str(r['id']): {'name': NAME[str(r['id'])], 'model': r['model'], 'scenario': r['scenario'], 'g1': bool(r['red']), 'g2': bool(r['esabcc']), 'flag': bool(r['red'] and not r['ecl']),
                       **{f'{sk}_{y}': (None if value(r, sk, y) is None else round(value(r, sk, y), 1)) for sk, _ in SECT for y in (2030, 2040, 2050)}}
        for r in ROWS if str(r['id']) in COMP}
+for i, p in NR.items():
+    VAL[i] = {'name': p['name'], 'model': p['model'], 'scenario': p['scenario'], 'g1': p['g1'], 'g2': p['g2'], 'flag': p['flag'] or p['flag2'], 'nonremind': True,
+              **{f'{sk}_{y}': (None if value_nr(p, sk, y) is None else round(value_nr(p, sk, y), 1)) for sk, _ in SECT for y in (2030, 2040, 2050)}}
+STATS['_const'].update(n_remind=len(IDS), n_nonremind=len(NR))
 json.dump(STATS, open(os.path.join(H, 'stats.json'), 'w'), indent=1); json.dump(VAL, open(os.path.join(H, 'values.json'), 'w'), indent=1)
 print(json.dumps(STATS))
