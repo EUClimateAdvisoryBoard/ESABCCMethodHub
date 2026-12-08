@@ -295,8 +295,38 @@ def draw_overview(out):
     f.subplots_adjust(left=0.02, right=0.98, top=0.93, bottom=0.14, wspace=0.12, hspace=0.45)
     f.savefig(out, dpi=300, facecolor='white'); plt.close(f)
 
+def draw_overview2(out, grp=BENCH):
+    """Variant: pace achieved against pace needed. Inventory, the 2005-2024 pace continued, and the median of the set with
+    its range; the median dots carry the progress category of the leg that ends there."""
+    f, axs = plt.subplots(2, 3, figsize=(7.9, 4.25)); NM = dict(SECT)
+    for ax, sk in zip(axs.flat, SCORE):
+        v = INV_NEW[sk]; ys = sorted(v); sc = SCORE[sk]; b5 = abs(v[2005])
+        med = {y: sc[str(y)]['benchmark'] for y in (2030, 2040, 2050)}
+        rg = {y: [p[0] for p in pts(sk, y, grp)] for y in (2030, 2040, 2050)}
+        ax.plot(ys, [v[y] for y in ys], color=INK, lw=1.4, zorder=4)
+        tx = np.array([2024, 2050]); ax.plot(tx, v[2024] + sc['hist_rate'] * (tx - 2024), color='#8a8a8a', lw=1.0, ls=(0, (3, 2)), zorder=3)
+        ax.plot([2024, 2030, 2040, 2050], [v[2024], med[2030], med[2040], med[2050]], color=COL[grp], lw=1.2, zorder=4)
+        for y in (2030, 2040, 2050):
+            ax.plot([y, y], [min(rg[y]), max(rg[y])], color=COL[grp], lw=3.2, alpha=0.25, solid_capstyle='butt', zorder=2)
+            ax.scatter(y, med[y], s=34, color=CATS[sc[str(y)]['cat']][1], edgecolor='white', lw=0.6, zorder=6)
+        allv = list(v.values()) + [x for y in rg for x in rg[y]] + [v[2024] + sc['hist_rate'] * 26, 0]
+        lo, hi = min(allv), max(allv); ax.set_ylim(lo - 0.08 * (hi - lo), hi + 0.08 * (hi - lo)); ax.axhline(0, color='#bdbdbd', lw=0.5, zorder=1)
+        ax.set_xlim(2004, 2052); ax.set_xticks([2005, 2024, 2030, 2040, 2050]); ax.set_xticklabels(['2005', '24', '30', '40', '50']); ax.tick_params(labelsize=6.2, length=2)
+        ax.tick_params(axis='y', labelsize=6); ax.grid(axis='y', color='#eeeeee'); ax.set_axisbelow(True)
+        for s_ in ('top', 'right'): ax.spines[s_].set_visible(False)
+        need = (med[2030] - v[2024]) / 6 / b5 * 100
+        ax.set_title(NM[sk], fontsize=8.3, color=INK, fontweight='bold', pad=13)
+        ax.text(0.5, 1.015, f"achieved {sc['hist_pct']:+.1f} %/yr · needed {need:+.1f} %/yr to 2030".replace('-', '−'),
+                transform=ax.transAxes, ha='center', va='bottom', fontsize=6.3, color='#4a4a4a')
+    h = [Line2D([], [], color=INK, lw=1.4, label='EU inventory (new boundary)'), Line2D([], [], color='#8a8a8a', lw=1.0, ls=(0, (3, 2)), label='Pace 2005–2024 continued'),
+         Line2D([], [], color=COL[grp], lw=1.2, label=('85–90%' if grp == 'g1' else '90–95%') + ' set: median'), plt.Rectangle((0, 0), 1, 1, color=COL[grp], alpha=0.25, label='range')]
+    h += [Line2D([], [], marker='o', ls='', ms=5.5, mfc=c, mec='white', label=l) for l, c in CATS]
+    f.legend(handles=h, loc='lower center', ncol=5, frameon=False, fontsize=6.4, bbox_to_anchor=(0.5, -0.01), handletextpad=0.4, columnspacing=1.0)
+    f.subplots_adjust(left=0.06, right=0.99, top=0.9, bottom=0.17, wspace=0.22, hspace=0.62)
+    f.savefig(out, dpi=300, facecolor='white'); plt.close(f)
+
 os.makedirs(os.path.join(H, 'png'), exist_ok=True)
-draw_overview(os.path.join(H, 'png', 'overview.png'))
+draw_overview(os.path.join(H, 'png', 'overview.png')); draw_overview2(os.path.join(H, 'png', 'overview_pace.png'))
 for sk, _ in SECT: draw(sk, os.path.join(H, 'png', f'sector_{sk}.png'))
 draw_split(os.path.join(H, 'png', 'removals_split.png'))
 rg = lambda sk, g, y: [round(min(p[0] for p in pts(sk, y, g)), 0), round(max(p[0] for p in pts(sk, y, g)), 0)]

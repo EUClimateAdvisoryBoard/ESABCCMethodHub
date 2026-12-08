@@ -32,6 +32,10 @@ OUT.append(('', slide('Overview · progress by sector', 'Where each sector stand
     '<li>Categories as in the Advisory Board’s progress report: required pace ≤ 1× the historical pace on track, up to 1.5× almost, up to 2× somewhat off track, more considerably off track; moving away from the benchmark wrong direction.</li></ul></div>',
     'Method: Advisory Board (2024), Towards EU climate neutrality, Table 1; a later period cannot score better than the period to 2030. Required pace: straight line 2024→2030, 2030→2040, 2040→2050 between the set medians. '
     'Mobility needs about ' + f'{SC["mobility"]["2030"]["ratio"]:.0f}' + '× its historical pace to 2030, agrifood ' + f'{SC["agri"]["2030"]["ratio"]:.1f}' + '×; the ecosystems sink shrank by ' + f'{SC["eco"]["hist_rate"]:.0f}' + ' Mt a year. Values: rescope/stats.json (_score). AI-compiled — pending Secretariat verification.')))
+OUT.append(('', slide('Overview · progress by sector', 'Pace achieved against pace needed',
+    '<img class="big" style="max-height:800px" src="' + img('overview_pace.png') + '">',
+    'Mt CO₂ (supply, built environment, mobility, ecosystems) and Mt CO₂e (industry, agrifood), EU inventory on the new boundary. Achieved: average change 2005–2024; needed: straight line from 2024 to the 2030 median of the 85–90% set; both in % of the 2005 level per year (ecosystems: of the 2005 sink). '
+    'Dot colour: progress category of the period ending there (Advisory Board 2024, Table 1), as on the previous slide. Shaded bar: range of the set. AI-compiled — pending Secretariat verification.')))
 B = [('Energy supply', 'BECCS included → here shown under removals', 'Pathways: supply CO₂ gross of BECCS (added back, scaled with the run’s harmonisation)', 'applied'),
      ('Industry', 'Waste and industrial carbon management included → removals shown separately', 'Inventory + CRF 5 waste. Pathways: gross of the carbon the model stores in industry (gross − net as reported; REMIND 3.2: derived industry BECCS), + waste (harmonised to CRF 5). Fossil and process CCS stay netted', 'applied'),
      ('Built environment', 'No changes', '–', 'no change'),
