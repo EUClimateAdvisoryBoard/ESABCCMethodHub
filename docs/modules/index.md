@@ -101,6 +101,14 @@ Every production module now sits inside a shared **User Space** — see
 <span class="mh-module__cta">Open →</span>
 </a></li>
 
+<li markdown><a class="mh-module" href="../modules/indicator-database/" markdown>
+<div class="mh-module__header"><span>M · 57</span><span>Main · file-based</span></div>
+<div class="mh-module__num">57</div>
+<h3 class="mh-module__title">Indicator Database</h3>
+<p class="mh-module__desc">229 indicators · benchmarks for 2030/2040/2050 · choose period and method · scored progress · Excel workbook.</p>
+<span class="mh-module__cta">Open →</span>
+</a></li>
+
 </ul>
 
 ## Beta modules with deep-dives
