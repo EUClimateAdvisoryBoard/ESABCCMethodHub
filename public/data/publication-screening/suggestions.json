@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:45:15.716Z",
+  "generatedAt": "2026-12-09T18:10:13.357Z",
   "windowDays": 60,
   "journals": [
     "Nature Climate Change",
@@ -20,6 +20,26 @@
     "Mitigation and Adaptation Strategies for Global Change"
   ],
   "suggestions": [
+    {
+      "doi": "10.1088/1748-9326/aecb84",
+      "title": "Unpacking downward adjustments in emission and temperature projections in the decade after the Paris Agreement",
+      "journal": "Environmental Research Letters",
+      "authors": "Matthias Weitzel, Kimon Keramidas, Javier Aycart Lazo et al.",
+      "published": "2026-12-08",
+      "url": "https://doi.org/10.1088/1748-9326/aecb84",
+      "abstract": "The bottom-up architecture of the Paris Agreement triggered a stream of research aiming to track energy and climate policy developments and their combined effect in reaching global targets. Analysing how these model-based scenarios have evolved over the past decade can provide valuable insight to improve quantitative assessments, but large scenario databases complicate comparison over time due to changes in composition, inconsistent scenario set-up, and infrequent updates. Here, we leverage a series of annually updated model-based assessments over the past ten years – the Global Energy and Climate Outlook (GECO) of the European Commission – based on a consistent methodological framework and legislated current-policy scenario rationale to reveal key trends in outcomes and drivers of emission projections across countries and sectors. Our analysis shows that a decade of increasingly ambitious climate policies and lower costs for key abatement technologies have continuously reduced projected emissions and end-of-century temperature. End-of-century temperature projections have declined from 3.5°C (projections made in 2015) to 2.6°C (2024), mainly due to lower fossil energy-related CO2 emissions, accounting for 0.74°C of the 0.88°C difference. Furthermore, 0.56°C of the total difference comes from changes in projections since GECO 2019. Lower projections for fossil energy related CO2 emissions are driven by lower growth of economic activity as well as reduced carbon intensity of en",
+      "suggestedOn": "2026-12-09",
+      "projects": [
+        {
+          "projectId": "policy-gap-2-0",
+          "score": 7,
+          "matched": [
+            "decarbonization",
+            "paris agreement"
+          ]
+        }
+      ]
+    },
     {
       "doi": "10.1016/j.erss.2026.105095",
       "title": "Charting the blind spots: A participatory assessment of knowledge gaps in industrial decarbonisation modelling in four European industry regions",
@@ -226,45 +246,6 @@
           "score": 4,
           "matched": [
             "energy transition"
-          ]
-        }
-      ]
-    },
-    {
-      "doi": "10.1088/1748-9326/aeb1e2",
-      "title": "Nearly ninety percent of Indonesian coffee area is classified as deforestation-free under the European Union Deforestation Regulation (EUDR)",
-      "journal": "Environmental Research Letters",
-      "authors": "Tin Widyani Satriawan, Xiangzhong (Remi) Luo, Shafira N Ramdhania et al.",
-      "published": "2026-10-08",
-      "url": "https://doi.org/10.1088/1748-9326/aeb1e2",
-      "abstract": "Indonesia is the third-largest coffee producer globally and exports a substantial share of its production to European Union (EU) countries. Recent implementation of the EU Deforestation Regulation (EUDR), which requires deforestation-free supply chains, highlights the need for spatially-explicit coffee mapping to support the assessment of coffee-associated deforestation. In this study, we utilized multitemporal and multi-sensor remote sensing to produce annual maps of coffee distribution from 2016 to 2024. We analyzed the spatial patterns of annual coffee distribution during this period, and evaluated the potential implications of EUDR for coffee production in Indonesia. Our maps of coffee agroecosystems demonstrate an overall classification accuracy exceeding 80%, and are broadly consistent with independent coffee datasets (i.e., national statistics and coffee probability maps from the Forest Data Partnership). We detected a net increase of ~15% in coffee area over the eight-year period, although the patterns of change vary across provinces. Based on these maps, we estimate that 87.9% of the coffee area in 2024 meets the EUDR deforestation-free criterion, and only a relatively small proportion of agroecosystems are classified as non-deforestation-free. These findings highlight opportunities for spatially targeted EUDR implementation, where deforestation-free coffee agroecosystems can be supported towards meeting broader EUDR requirements, while areas associated with forest c",
-      "suggestedOn": "2026-10-09",
-      "projects": [
-        {
-          "projectId": "policy-gap-2-0",
-          "score": 5,
-          "matched": [
-            "european union"
-          ]
-        }
-      ]
-    },
-    {
-      "doi": "10.1016/j.enpol.2026.115653",
-      "title": "Driving low-carbon technology diffusion in heterogeneous steel enterprises through carbon emissions trading: An evolutionary game analysis",
-      "journal": "Energy Policy",
-      "authors": "Hui Wang, Yujian Sun, Zhenghua Rao et al.",
-      "published": "2027-01",
-      "url": "https://doi.org/10.1016/j.enpol.2026.115653",
-      "abstract": "",
-      "suggestedOn": "2026-10-09",
-      "projects": [
-        {
-          "projectId": "industry-project",
-          "score": 6,
-          "matched": [
-            "steel",
-            "emissions trading"
           ]
         }
       ]
