@@ -267,7 +267,7 @@ export default async function HomePage() {
   const domainCount = new Set(policies.map((p) => p.domain)).size;
   const recommendationCount = ALL_ESABCC_RECOMMENDATIONS.length;
 
-  // The three main modules — the pillars of the Hub. They get the featured
+  // The four main modules — the pillars of the Hub. They get the featured
   // section at the top of the page and are the only module links in the
   // site header's top bar (see SiteHeader.tsx).
   const mainModules = [
@@ -304,10 +304,21 @@ export default async function HomePage() {
         { label: 'SECTORS', value: '6' },
       ],
     },
+    {
+      code: 'M · 57',
+      title: 'Indicator Database',
+      description:
+        'Every progress indicator with its source, series, framework location, 2030/2040/2050 benchmarks and WEM/WAM. Choose benchmarks, period and method; charts, required change and scores follow. Also as Excel.',
+      href: '/indicator-database',
+      stats: [
+        { label: 'INDICATORS', value: '229' },
+        { label: 'SYSTEMS', value: '6' },
+      ],
+    },
   ];
 
   // The other six production modules — stable and shipped, but one tier
-  // below the three main modules in the navigation hierarchy.
+  // below the four main modules in the navigation hierarchy.
   const coreModules = [
     {
       code: 'M · 02',
@@ -474,7 +485,7 @@ export default async function HomePage() {
               href="#modules"
               className="inline-flex items-center justify-center px-4 sm:px-5 py-3 sm:py-2.5 text-[14px] sm:text-[13px] font-semibold text-white bg-[#00928F] border border-[#00928F] rounded-sm hover:bg-[#007a77] transition-colors touch-target shadow-sm"
             >
-              The three main modules
+              The four main modules
               <svg className="ml-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M12 5v14M5 12h14" />
               </svg>
@@ -529,13 +540,14 @@ export default async function HomePage() {
               Main modules
             </p>
             <h2 className="mt-3 text-[22px] sm:text-[30px] lg:text-[36px] font-bold text-[#3D5265] leading-[1.15]">
-              The three main modules.
+              The four main modules.
             </h2>
             <p className="mt-3 max-w-2xl text-[13.5px] text-[#3D5265]/75 leading-relaxed">
               The <strong className="text-[#3D5265]">Reference Manager</strong>, the{' '}
-              <strong className="text-[#3D5265]">Project Workspace</strong> and{' '}
-              <strong className="text-[#3D5265]">Scenarios</strong> are the daily entry points
-              for Secretariat work — every other module feeds into or supports these three. They are the
+              <strong className="text-[#3D5265]">Project Workspace</strong>,{' '}
+              <strong className="text-[#3D5265]">Scenarios</strong> and the{' '}
+              <strong className="text-[#3D5265]">Indicator Database</strong> are the daily entry points
+              for Secretariat work — every other module feeds into or supports these four. They are the
               only modules pinned to the top navigation bar.
             </p>
           </div>
@@ -546,7 +558,7 @@ export default async function HomePage() {
         </div>
         <div className="mt-4 border-t border-[#3D5265]" />
 
-        <div className="mt-6 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
           {mainModules.map((m, i) => (
             <Link
               key={m.href}
@@ -600,7 +612,7 @@ export default async function HomePage() {
 
       {/* ─────────────────────────────────────────────────────────
           THE OTHER SIX PRODUCTION MODULES
-          Stable and shipped, but one tier below the three main modules.
+          Stable and shipped, but one tier below the four main modules.
           Any beta module under `beta/modules/` must not appear here —
           that separation is the whole point of the scope lock.
           ───────────────────────────────────────────────────────── */}
@@ -616,7 +628,7 @@ export default async function HomePage() {
             </h2>
             <p className="mt-3 max-w-2xl text-[13.5px] text-[#3D5265]/75 leading-relaxed">
               Everything in this row is <strong className="text-[#3D5265]">stable</strong>, covered by migrations,
-              RLS policies, retention jobs and IT handoff scripts. Together with the three main modules above,
+              RLS policies, retention jobs and IT handoff scripts. Together with the four main modules above,
               this is the only code path EEA IT needs to care about on day one.
             </p>
           </div>

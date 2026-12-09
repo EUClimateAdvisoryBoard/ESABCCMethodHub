@@ -1,0 +1,3236 @@
+{
+ "_note": "Written by fig_sectors_rescoped.py. Sets: g1 = 85-90 % cut in 2040 with the 10 % tolerance, g2 = 90-95 %. Values in Mt CO2e on the new system boundaries; ecosystems and removals negative = net removal.",
+ "names": {
+  "supply": "Energy supply",
+  "industry": "Industry",
+  "buildings": "Built environment",
+  "mobility": "Mobility",
+  "agri": "Agrifood",
+  "eco": "Ecosystems",
+  "removals": "Removals"
+ },
+ "score": {
+  "supply": {
+   "hist_rate": -39.2,
+   "hist_pct": -2.8,
+   "bench_set": "g1",
+   "2030": {
+    "cat": 1,
+    "ratio": 1.24,
+    "req_rate": -48.7,
+    "benchmark": 359.9
+   },
+   "2040": {
+    "cat": 1,
+    "ratio": 0.7,
+    "req_rate": -27.6,
+    "benchmark": 84.0
+   },
+   "2050": {
+    "cat": 1,
+    "ratio": 0.14,
+    "req_rate": -5.4,
+    "benchmark": 29.8
+   }
+  },
+  "industry": {
+   "hist_rate": -21.5,
+   "hist_pct": -2.1,
+   "bench_set": "g1",
+   "2030": {
+    "cat": 0,
+    "ratio": 0.91,
+    "req_rate": -19.5,
+    "benchmark": 521.9
+   },
+   "2040": {
+    "cat": 2,
+    "ratio": 1.52,
+    "req_rate": -32.7,
+    "benchmark": 194.9
+   },
+   "2050": {
+    "cat": 0,
+    "ratio": 0.41,
+    "req_rate": -8.7,
+    "benchmark": 107.7
+   }
+  },
+  "buildings": {
+   "hist_rate": -11.3,
+   "hist_pct": -2.0,
+   "bench_set": "g1",
+   "2030": {
+    "cat": 1,
+    "ratio": 1.11,
+    "req_rate": -12.6,
+    "benchmark": 267.8
+   },
+   "2040": {
+    "cat": 2,
+    "ratio": 1.51,
+    "req_rate": -17.1,
+    "benchmark": 97.1
+   },
+   "2050": {
+    "cat": 1,
+    "ratio": 0.73,
+    "req_rate": -8.3,
+    "benchmark": 14.4
+   }
+  },
+  "mobility": {
+   "hist_rate": -2.4,
+   "hist_pct": -0.3,
+   "bench_set": "g1",
+   "2030": {
+    "cat": 3,
+    "ratio": 20.43,
+    "req_rate": -49.0,
+    "benchmark": 500.5
+   },
+   "2040": {
+    "cat": 3,
+    "ratio": 14.85,
+    "req_rate": -35.6,
+    "benchmark": 144.2
+   },
+   "2050": {
+    "cat": 3,
+    "ratio": 5.43,
+    "req_rate": -13.0,
+    "benchmark": 13.8
+   }
+  },
+  "agri": {
+   "hist_rate": -3.1,
+   "hist_pct": -0.6,
+   "bench_set": "g1",
+   "2030": {
+    "cat": 3,
+    "ratio": 2.65,
+    "req_rate": -8.2,
+    "benchmark": 419.8
+   },
+   "2040": {
+    "cat": 3,
+    "ratio": 2.37,
+    "req_rate": -7.3,
+    "benchmark": 346.5
+   },
+   "2050": {
+    "cat": 3,
+    "ratio": 0.87,
+    "req_rate": -2.7,
+    "benchmark": 319.4
+   }
+  },
+  "eco": {
+   "hist_rate": 8.7,
+   "hist_pct": 1.8,
+   "bench_set": "g1",
+   "2030": {
+    "cat": 4,
+    "ratio": null,
+    "req_rate": -4.5,
+    "benchmark": -336.0
+   },
+   "2040": {
+    "cat": 4,
+    "ratio": null,
+    "req_rate": -0.6,
+    "benchmark": -342.4
+   },
+   "2050": {
+    "cat": 4,
+    "ratio": null,
+    "req_rate": -0.4,
+    "benchmark": -346.5
+   }
+  }
+ },
+ "inventory": {
+  "supply": {
+   "2005": 1397.5,
+   "2006": 1406.8,
+   "2007": 1414.0,
+   "2008": 1346.6,
+   "2009": 1253.7,
+   "2010": 1266.2,
+   "2011": 1253.6,
+   "2012": 1238.4,
+   "2013": 1178.2,
+   "2014": 1116.4,
+   "2015": 1124.2,
+   "2016": 1099.6,
+   "2017": 1096.8,
+   "2018": 1035.0,
+   "2019": 915.5,
+   "2020": 786.8,
+   "2021": 848.4,
+   "2022": 868.3,
+   "2023": 707.4,
+   "2024": 651.8
+  },
+  "industry": {
+   "2005": 1046.708,
+   "2006": 1027.469,
+   "2007": 1034.418,
+   "2008": 980.47,
+   "2009": 819.958,
+   "2010": 860.233,
+   "2011": 840.756,
+   "2012": 802.131,
+   "2013": 777.81,
+   "2014": 763.814,
+   "2015": 770.43,
+   "2016": 772.525,
+   "2017": 787.51,
+   "2018": 783.249,
+   "2019": 762.171,
+   "2020": 723.633,
+   "2021": 764.645,
+   "2022": 702.55,
+   "2023": 648.978,
+   "2024": 638.875
+  },
+  "mobility": {
+   "2005": 840.3,
+   "2006": 853.7,
+   "2007": 855.1,
+   "2008": 836.5,
+   "2009": 815.5,
+   "2010": 809.6,
+   "2011": 800.2,
+   "2012": 770.8,
+   "2013": 764.6,
+   "2014": 770.1,
+   "2015": 785.3,
+   "2016": 802.4,
+   "2017": 816.7,
+   "2018": 819.1,
+   "2019": 824.3,
+   "2020": 713.2,
+   "2021": 773.7,
+   "2022": 794.6,
+   "2023": 785.7,
+   "2024": 794.7
+  },
+  "buildings": {
+   "2005": 557.4,
+   "2006": 559.6,
+   "2007": 486.0,
+   "2008": 528.3,
+   "2009": 518.3,
+   "2010": 546.9,
+   "2011": 476.9,
+   "2012": 487.9,
+   "2013": 492.7,
+   "2014": 418.9,
+   "2015": 442.6,
+   "2016": 448.6,
+   "2017": 446.7,
+   "2018": 433.8,
+   "2019": 425.2,
+   "2020": 418.2,
+   "2021": 428.0,
+   "2022": 377.3,
+   "2023": 347.7,
+   "2024": 343.1
+  },
+  "agri": {
+   "2005": 527.905,
+   "2006": 528.374,
+   "2007": 542.973,
+   "2008": 521.555,
+   "2009": 519.169,
+   "2010": 512.883,
+   "2011": 512.734,
+   "2012": 500.22,
+   "2013": 509.383,
+   "2014": 508.29,
+   "2015": 497.175,
+   "2016": 502.779,
+   "2017": 508.184,
+   "2018": 484.461,
+   "2019": 495.383,
+   "2020": 493.003,
+   "2021": 495.954,
+   "2022": 481.891,
+   "2023": 485.228,
+   "2024": 469.032
+  },
+  "eco": {
+   "2005": -475.32,
+   "2006": -488.846,
+   "2007": -450.767,
+   "2008": -477.977,
+   "2009": -480.2,
+   "2010": -471.476,
+   "2011": -460.295,
+   "2012": -463.195,
+   "2013": -459.354,
+   "2014": -430.659,
+   "2015": -414.797,
+   "2016": -408.183,
+   "2017": -362.89,
+   "2018": -303.021,
+   "2019": -315.111,
+   "2020": -309.826,
+   "2021": -304.628,
+   "2022": -300.406,
+   "2023": -305.81,
+   "2024": -309.255
+  }
+ },
+ "trend": {
+  "supply": {
+   "slope": -38.70571428571477,
+   "intercept": 79072.92142857237
+  },
+  "industry": {
+   "slope": -18.3413120300753,
+   "intercept": 37763.989734586685
+  },
+  "mobility": {
+   "slope": -3.194661654135361,
+   "intercept": 7236.950902255682
+  },
+  "buildings": {
+   "slope": -10.091052631579066,
+   "intercept": 20787.63052631602
+  },
+  "agri": {
+   "slope": -2.8086135338346123,
+   "intercept": 6162.780763909825
+  },
+  "eco": {
+   "slope": 11.901515789473878,
+   "intercept": -24375.20435789512
+  }
+ },
+ "wemwam": {
+  "WEM": {
+   "supply": {
+    "2024": 651.8,
+    "2030": 424.64,
+    "2040": 283.38,
+    "2050": 220.88
+   },
+   "buildings": {
+    "2024": 343.1,
+    "2030": 289.46,
+    "2040": 197.06,
+    "2050": 151.87
+   },
+   "mobility": {
+    "2024": 794.7,
+    "2030": 683.92,
+    "2040": 409.65,
+    "2050": 247.19
+   }
+  },
+  "WAM": {
+   "supply": {
+    "2024": 651.8,
+    "2030": 378.9,
+    "2040": 226.8,
+    "2050": 163.8
+   },
+   "buildings": {
+    "2024": 343.1,
+    "2030": 257.28,
+    "2040": 144.11,
+    "2050": 95.62
+   },
+   "mobility": {
+    "2024": 794.7,
+    "2030": 602.45,
+    "2040": 320.42,
+    "2050": 156.05
+   }
+  }
+ },
+ "points": {
+  "supply": {
+   "g1": {
+    "2030": [
+     {
+      "id": 779,
+      "value": 381.59,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 393.38,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 350.13,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 353.52,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 356.42,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 403.78,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 374.94,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 353.39,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 359.86,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 413.69,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": 331.58,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     }
+    ],
+    "2040": [
+     {
+      "id": 779,
+      "value": 83.99,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 78.24,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 72.21,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 86.3,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 90.29,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 88.96,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 72.75,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 78.73,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 125.59,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 77.75,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": 127.29,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     }
+    ],
+    "2050": [
+     {
+      "id": 779,
+      "value": 26.78,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 21.76,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 4.05,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 9.61,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 16.96,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 30.5,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 32.15,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 29.78,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 50.72,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 41.65,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": 59.39,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     }
+    ]
+   },
+   "g2": {
+    "2030": [
+     {
+      "id": 767,
+      "value": 381.59,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 378.81,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 368.86,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 374.55,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 346.11,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 381.59,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 349.03,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 354.44,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 413.69,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 413.69,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2040": [
+     {
+      "id": 767,
+      "value": 81.65,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 74.17,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 46.68,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 73.27,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 45.22,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 51.89,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 66.71,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 75.75,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 52.58,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 67.6,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2050": [
+     {
+      "id": 767,
+      "value": 23.39,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 22.57,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 14.73,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 22.06,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 14.42,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 15.86,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 9.14,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 17.06,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 38.52,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 32.5,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ]
+   }
+  },
+  "industry": {
+   "g1": {
+    "2030": [
+     {
+      "id": 779,
+      "value": 459.39,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 541.76,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 431.96,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 431.6,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 434.02,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 571.71,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 587.12,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 545.18,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 514.64,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 529.19,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     }
+    ],
+    "2040": [
+     {
+      "id": 779,
+      "value": 244.82,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 203.54,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 150.44,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 163.17,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 170.29,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 184.06,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 219.13,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 186.18,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 311.2,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 255.71,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     }
+    ],
+    "2050": [
+     {
+      "id": 779,
+      "value": 123.76,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 153.74,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 80.74,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 86.85,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 91.3,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 107.69,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 125.34,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 107.66,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 137.31,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 44.75,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     }
+    ]
+   },
+   "g2": {
+    "2030": [
+     {
+      "id": 767,
+      "value": 459.39,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 506.11,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 501.58,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 455.82,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 453.92,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 459.39,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 432.11,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 436.97,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 529.19,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 529.19,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2040": [
+     {
+      "id": 767,
+      "value": 187.51,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 182.49,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 152.45,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 182.23,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 153.83,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 185.07,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 131.56,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 144.27,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 153.76,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 163.8,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2050": [
+     {
+      "id": 767,
+      "value": 104.3,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 101.76,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 85.02,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 99.68,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 85.21,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 91.33,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 81.62,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 84.75,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 48.6,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 49.24,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ]
+   }
+  },
+  "buildings": {
+   "g1": {
+    "2030": [
+     {
+      "id": 779,
+      "value": 258.8,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 274.5,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 258.7,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 267.8,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 266.7,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 295.7,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 310.3,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 299.1,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 314.45,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 188.24,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": 157.7,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     },
+     {
+      "id": 718,
+      "value": 171.81,
+      "flag": true,
+      "name": "POTEnCIA 4.2 \u00b7 CETO 2025"
+     },
+     {
+      "id": 1327,
+      "value": 419.97,
+      "flag": true,
+      "name": "JRC-EU-TIMES \u00b7 POLIZERO CLI"
+     }
+    ],
+    "2040": [
+     {
+      "id": 779,
+      "value": 123.1,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 78.5,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 68.6,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 97.1,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 105.1,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 102.8,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 121.0,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 130.4,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 178.63,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 62.2,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": 19.4,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     },
+     {
+      "id": 718,
+      "value": 13.74,
+      "flag": true,
+      "name": "POTEnCIA 4.2 \u00b7 CETO 2025"
+     },
+     {
+      "id": 1327,
+      "value": 73.12,
+      "flag": true,
+      "name": "JRC-EU-TIMES \u00b7 POLIZERO CLI"
+     }
+    ],
+    "2050": [
+     {
+      "id": 779,
+      "value": 14.4,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 0.1,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 5.6,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 25.3,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 37.8,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 16.0,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 28.6,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 36.9,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 61.24,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 0.77,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": 12.5,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     },
+     {
+      "id": 718,
+      "value": 10.65,
+      "flag": true,
+      "name": "POTEnCIA 4.2 \u00b7 CETO 2025"
+     },
+     {
+      "id": 1327,
+      "value": 13.09,
+      "flag": true,
+      "name": "JRC-EU-TIMES \u00b7 POLIZERO CLI"
+     }
+    ]
+   },
+   "g2": {
+    "2030": [
+     {
+      "id": 767,
+      "value": 258.8,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 259.4,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 257.9,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 257.3,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 259.0,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 258.8,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 261.2,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 267.3,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 188.24,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 188.24,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2040": [
+     {
+      "id": 767,
+      "value": 106.6,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 97.7,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 70.2,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 97.5,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 69.7,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 78.7,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 73.2,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 86.0,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 46.77,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 61.79,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2050": [
+     {
+      "id": 767,
+      "value": 12.2,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 11.0,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 1.6,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 9.8,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 1.7,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 1.5,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 13.4,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 22.8,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 0.77,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 9.79,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ]
+   }
+  },
+  "mobility": {
+   "g1": {
+    "2030": [
+     {
+      "id": 779,
+      "value": 505.3,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 515.5,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 498.0,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 497.3,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 496.9,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 485.3,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 491.83,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 553.94,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 483.32,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 593.09,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": 582.52,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     },
+     {
+      "id": 718,
+      "value": 591.22,
+      "flag": true,
+      "name": "POTEnCIA 4.2 \u00b7 CETO 2025"
+     },
+     {
+      "id": 1327,
+      "value": 500.55,
+      "flag": true,
+      "name": "JRC-EU-TIMES \u00b7 POLIZERO CLI"
+     }
+    ],
+    "2040": [
+     {
+      "id": 779,
+      "value": 96.3,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 152.1,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 84.1,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 85.9,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 88.0,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 171.8,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 182.72,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 275.03,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 124.73,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 144.93,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": 129.04,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     },
+     {
+      "id": 718,
+      "value": 169.44,
+      "flag": true,
+      "name": "POTEnCIA 4.2 \u00b7 CETO 2025"
+     },
+     {
+      "id": 1327,
+      "value": 144.21,
+      "flag": true,
+      "name": "JRC-EU-TIMES \u00b7 POLIZERO CLI"
+     }
+    ],
+    "2050": [
+     {
+      "id": 779,
+      "value": 18.3,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 11.3,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 0.1,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 1.5,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 7.1,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 54.7,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 56.04,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 79.26,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 13.84,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 7.24,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": 22.84,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     },
+     {
+      "id": 718,
+      "value": 33.09,
+      "flag": true,
+      "name": "POTEnCIA 4.2 \u00b7 CETO 2025"
+     },
+     {
+      "id": 1327,
+      "value": 0.0,
+      "flag": true,
+      "name": "JRC-EU-TIMES \u00b7 POLIZERO CLI"
+     }
+    ]
+   },
+   "g2": {
+    "2030": [
+     {
+      "id": 767,
+      "value": 505.3,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 505.2,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 504.2,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 504.6,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 503.5,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 505.3,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 497.4,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 497.1,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 593.09,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 593.09,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2040": [
+     {
+      "id": 767,
+      "value": 91.7,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 90.8,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 86.5,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 90.9,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 86.1,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 89.4,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 83.6,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 84.2,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 120.26,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 135.68,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2050": [
+     {
+      "id": 767,
+      "value": 14.8,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 15.1,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 12.4,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 15.2,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 12.3,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 13.3,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 1.7,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 5.3,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 6.17,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 8.22,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ]
+   }
+  },
+  "agri": {
+   "g1": {
+    "2030": [
+     {
+      "id": 779,
+      "value": 417.41,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 422.16,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 406.49,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 408.14,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 407.14,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 471.12,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 473.07,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 471.14,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 425.84,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 403.99,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     }
+    ],
+    "2040": [
+     {
+      "id": 779,
+      "value": 368.82,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 343.61,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 321.51,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 326.59,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 328.25,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 358.03,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 353.64,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 355.55,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 349.39,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 290.28,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     }
+    ],
+    "2050": [
+     {
+      "id": 779,
+      "value": 322.75,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": 319.04,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": 312.14,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": 315.73,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": 318.3,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": 319.74,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": 319.73,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": 321.44,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": 330.94,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": 248.24,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     }
+    ]
+   },
+   "g2": {
+    "2030": [
+     {
+      "id": 767,
+      "value": 417.41,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 422.91,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 419.14,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 415.23,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 407.54,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 417.41,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 406.74,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 407.65,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 403.99,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 403.99,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2040": [
+     {
+      "id": 767,
+      "value": 353.22,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 355.9,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 346.0,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 347.56,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 342.41,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 353.14,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 322.64,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 325.07,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 257.76,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 183.36,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2050": [
+     {
+      "id": 767,
+      "value": 321.85,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": 321.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": 320.12,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": 321.51,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": 320.24,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": 320.0,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": 314.36,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": 316.17,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": 249.86,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": 182.49,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ]
+   }
+  },
+  "eco": {
+   "g1": {
+    "2030": [
+     {
+      "id": 779,
+      "value": -345.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": -345.63,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": -283.03,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": -283.03,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": -283.03,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": -350.63,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": -350.6,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": -350.6,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": -326.07,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": -334.99,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": -307.02,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     },
+     {
+      "id": 718,
+      "value": -337.04,
+      "flag": true,
+      "name": "POTEnCIA 4.2 \u00b7 CETO 2025"
+     },
+     {
+      "id": 1327,
+      "value": -326.23,
+      "flag": true,
+      "name": "JRC-EU-TIMES \u00b7 POLIZERO CLI"
+     },
+     {
+      "id": 2000,
+      "value": -370.33,
+      "flag": false,
+      "name": "Agora \u00b7 EU Gas Exit Pathway"
+     }
+    ],
+    "2040": [
+     {
+      "id": 779,
+      "value": -374.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": -374.73,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": -281.43,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": -281.43,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": -281.43,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": -338.73,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": -338.68,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": -338.68,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": -373.3,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": -291.13,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": -377.55,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     },
+     {
+      "id": 718,
+      "value": -450.34,
+      "flag": true,
+      "name": "POTEnCIA 4.2 \u00b7 CETO 2025"
+     },
+     {
+      "id": 1327,
+      "value": -346.15,
+      "flag": true,
+      "name": "JRC-EU-TIMES \u00b7 POLIZERO CLI"
+     },
+     {
+      "id": 2000,
+      "value": -421.33,
+      "flag": false,
+      "name": "Agora \u00b7 EU Gas Exit Pathway"
+     }
+    ],
+    "2050": [
+     {
+      "id": 779,
+      "value": -363.73,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": -363.83,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": -279.83,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": -279.83,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": -279.83,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": -329.03,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": -329.04,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": -329.04,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": -376.23,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": -329.25,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": -371.82,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     },
+     {
+      "id": 718,
+      "value": -456.17,
+      "flag": true,
+      "name": "POTEnCIA 4.2 \u00b7 CETO 2025"
+     },
+     {
+      "id": 1327,
+      "value": -388.13,
+      "flag": true,
+      "name": "JRC-EU-TIMES \u00b7 POLIZERO CLI"
+     },
+     {
+      "id": 2000,
+      "value": -460.33,
+      "flag": false,
+      "name": "Agora \u00b7 EU Gas Exit Pathway"
+     }
+    ]
+   },
+   "g2": {
+    "2030": [
+     {
+      "id": 767,
+      "value": -345.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": -345.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": -345.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": -345.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": -345.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": -345.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": -283.03,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": -283.03,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": -335.07,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": -334.94,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2040": [
+     {
+      "id": 767,
+      "value": -374.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": -374.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": -374.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": -374.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": -374.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": -374.53,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": -281.43,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": -281.43,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": -292.26,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": -319.63,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2050": [
+     {
+      "id": 767,
+      "value": -363.73,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": -363.73,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": -363.73,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": -363.73,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": -363.73,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": -363.73,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": -279.83,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": -279.83,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": -332.44,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": -373.86,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ]
+   }
+  },
+  "removals": {
+   "g1": {
+    "2030": [
+     {
+      "id": 779,
+      "value": -23.59,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": -24.36,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": -13.4,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": -14.92,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": -16.38,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": -4.34,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": -10.48,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": -12.17,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": -13.57,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": -4.41,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": -21.93,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     },
+     {
+      "id": 718,
+      "value": -7.67,
+      "flag": true,
+      "name": "POTEnCIA 4.2 \u00b7 CETO 2025"
+     }
+    ],
+    "2040": [
+     {
+      "id": 779,
+      "value": -129.31,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": -122.65,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": -73.53,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": -113.73,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": -162.94,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": -86.4,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": -135.9,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": -178.68,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": -135.77,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": -48.82,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": -81.34,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     },
+     {
+      "id": 718,
+      "value": -59.45,
+      "flag": true,
+      "name": "POTEnCIA 4.2 \u00b7 CETO 2025"
+     }
+    ],
+    "2050": [
+     {
+      "id": 779,
+      "value": -228.77,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_300"
+     },
+     {
+      "id": 862,
+      "value": -181.45,
+      "flag": true,
+      "name": "REMIND 2.1 \u00b7 NetZero (ECEMF)"
+     },
+     {
+      "id": 1257,
+      "value": -95.08,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 CCS110_highImp"
+     },
+     {
+      "id": 1266,
+      "value": -152.68,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180_highImp"
+     },
+     {
+      "id": 1275,
+      "value": -238.55,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350_highImp"
+     },
+     {
+      "id": 1321,
+      "value": -153.78,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Elec_imp"
+     },
+     {
+      "id": 1322,
+      "value": -207.87,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 H2_dom"
+     },
+     {
+      "id": 1325,
+      "value": -222.51,
+      "flag": true,
+      "name": "REMIND-EU \u00b7 Synf_imp"
+     },
+     {
+      "id": 3162,
+      "value": -287.72,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 Nzero_57_bio7p5"
+     },
+     {
+      "id": 2421,
+      "value": -110.94,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S2"
+     },
+     {
+      "id": 2400,
+      "value": -147.54,
+      "flag": false,
+      "name": "POTEnCIA \u00b7 CETO 2024"
+     },
+     {
+      "id": 718,
+      "value": -146.65,
+      "flag": true,
+      "name": "POTEnCIA 4.2 \u00b7 CETO 2025"
+     }
+    ]
+   },
+   "g2": {
+    "2030": [
+     {
+      "id": 767,
+      "value": -23.59,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": -24.02,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": -25.48,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": -25.27,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": -32.44,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": -23.59,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": -15.52,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": -16.96,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": -4.41,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": -4.41,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2040": [
+     {
+      "id": 767,
+      "value": -143.66,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": -145.08,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": -161.69,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": -147.28,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": -178.59,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": -142.55,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": -131.05,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": -192.08,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": -74.63,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": -27.05,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ],
+    "2050": [
+     {
+      "id": 767,
+      "value": -233.7,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 NZero"
+     },
+     {
+      "id": 771,
+      "value": -233.07,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_300"
+     },
+     {
+      "id": 772,
+      "value": -247.5,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 def_500"
+     },
+     {
+      "id": 775,
+      "value": -232.11,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_300"
+     },
+     {
+      "id": 776,
+      "value": -256.06,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 flex_500"
+     },
+     {
+      "id": 780,
+      "value": -254.84,
+      "flag": false,
+      "name": "REMIND 3.2 \u00b7 rigid_500"
+     },
+     {
+      "id": 1260,
+      "value": -156.16,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS180"
+     },
+     {
+      "id": 1268,
+      "value": -249.71,
+      "flag": false,
+      "name": "REMIND-EU \u00b7 CCS350"
+     },
+     {
+      "id": 2422,
+      "value": -109.39,
+      "flag": true,
+      "name": "PRIMES \u00b7 EC impact assessment S3"
+     },
+     {
+      "id": 2423,
+      "value": -36.75,
+      "flag": false,
+      "name": "PRIMES \u00b7 EC impact assessment LIFE"
+     }
+    ]
+   }
+  }
+ }
+}
