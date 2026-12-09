@@ -1,0 +1,495 @@
+{
+ "1257": {
+  "2020": {
+   "stor_bio": 0.0,
+   "stor_synf": 0.0,
+   "eco_raw": 150.7,
+   "ind_e": 548.010808,
+   "ind_e_gross": 550.1809031,
+   "mobility_gross": 797.1743001
+  },
+  "2030": {
+   "stor_bio": 3.2537227,
+   "stor_synf": 7.5e-06,
+   "eco_raw": 134.4566667,
+   "ind_e": 298.4845794,
+   "ind_e_gross": 314.5430902,
+   "mobility_gross": 556.6930072
+  },
+  "2040": {
+   "stor_bio": 18.9231319,
+   "stor_synf": 1.3296982,
+   "eco_raw": 87.23,
+   "ind_e": 25.5605514,
+   "ind_e_gross": 63.9942341,
+   "mobility_gross": 94.0028787
+  },
+  "2050": {
+   "stor_bio": 14.2082221,
+   "stor_synf": 13.1551955,
+   "eco_raw": 84.2966667,
+   "ind_e": -50.4099209,
+   "ind_e_gross": 6.4009966,
+   "mobility_gross": 0.0627527
+  }
+ },
+ "1260": {
+  "2020": {
+   "stor_bio": 0.0,
+   "stor_synf": 0.0,
+   "eco_raw": 150.7,
+   "ind_e": 548.010808,
+   "ind_e_gross": 550.1809031,
+   "mobility_gross": 797.1743001
+  },
+  "2030": {
+   "stor_bio": 2.7428376,
+   "stor_synf": 4.1e-06,
+   "eco_raw": 134.4566667,
+   "ind_e": 298.4824623,
+   "ind_e_gross": 314.169802,
+   "mobility_gross": 556.008498
+  },
+  "2040": {
+   "stor_bio": 24.7183712,
+   "stor_synf": 3.5240989,
+   "eco_raw": 87.23,
+   "ind_e": -4.2809461,
+   "ind_e_gross": 46.4236998,
+   "mobility_gross": 93.4862652
+  },
+  "2050": {
+   "stor_bio": 18.9115759,
+   "stor_synf": 13.7883557,
+   "eco_raw": 84.2966667,
+   "ind_e": -49.8190939,
+   "ind_e_gross": 9.6248363,
+   "mobility_gross": 1.9440342
+  }
+ },
+ "1266": {
+  "2020": {
+   "stor_bio": 0.0,
+   "stor_synf": 0.0,
+   "eco_raw": 150.7,
+   "ind_e": 548.010808,
+   "ind_e_gross": 550.1809031,
+   "mobility_gross": 797.1743001
+  },
+  "2030": {
+   "stor_bio": 2.9470564,
+   "stor_synf": 2.5e-06,
+   "eco_raw": 134.4566667,
+   "ind_e": 297.9818092,
+   "ind_e_gross": 313.8734065,
+   "mobility_gross": 555.8697643
+  },
+  "2040": {
+   "stor_bio": 23.0658898,
+   "stor_synf": 0.8020353,
+   "eco_raw": 87.23,
+   "ind_e": 35.9935085,
+   "ind_e_gross": 77.4468144,
+   "mobility_gross": 96.0395757
+  },
+  "2050": {
+   "stor_bio": 18.2788983,
+   "stor_synf": 16.2982292,
+   "eco_raw": 84.2966667,
+   "ind_e": -47.3674076,
+   "ind_e_gross": 15.0958675,
+   "mobility_gross": 1.6731519
+  }
+ },
+ "1268": {
+  "2020": {
+   "stor_bio": 0.0,
+   "stor_synf": 0.0,
+   "eco_raw": 150.7,
+   "ind_e": 548.010808,
+   "ind_e_gross": 550.1809031,
+   "mobility_gross": 797.1743001
+  },
+  "2030": {
+   "stor_bio": 2.3366043,
+   "stor_synf": 3.2e-06,
+   "eco_raw": 134.4566667,
+   "ind_e": 302.9998738,
+   "ind_e_gross": 318.640408,
+   "mobility_gross": 555.6647872
+  },
+  "2040": {
+   "stor_bio": 26.2239002,
+   "stor_synf": 1.3174984,
+   "eco_raw": 87.23,
+   "ind_e": 12.2274551,
+   "ind_e_gross": 59.2173892,
+   "mobility_gross": 94.1684272
+  },
+  "2050": {
+   "stor_bio": 24.5765351,
+   "stor_synf": 13.4247251,
+   "eco_raw": 84.2966667,
+   "ind_e": -44.9830629,
+   "ind_e_gross": 17.052027,
+   "mobility_gross": 5.9704016
+  }
+ },
+ "1275": {
+  "2020": {
+   "stor_bio": 0.0,
+   "stor_synf": 0.0,
+   "eco_raw": 150.7,
+   "ind_e": 548.010808,
+   "ind_e_gross": 550.1809031,
+   "mobility_gross": 797.1743001
+  },
+  "2030": {
+   "stor_bio": 2.433707,
+   "stor_synf": 6.6e-06,
+   "eco_raw": 134.4566667,
+   "ind_e": 300.6358451,
+   "ind_e_gross": 316.0144334,
+   "mobility_gross": 555.3970329
+  },
+  "2040": {
+   "stor_bio": 23.8805685,
+   "stor_synf": 0.0957274,
+   "eco_raw": 87.23,
+   "ind_e": 43.5872888,
+   "ind_e_gross": 83.8822763,
+   "mobility_gross": 98.3196242
+  },
+  "2050": {
+   "stor_bio": 23.0641785,
+   "stor_synf": 19.3260335,
+   "eco_raw": 84.2966667,
+   "ind_e": -44.5922041,
+   "ind_e_gross": 23.9940963,
+   "mobility_gross": 7.9230802
+  }
+ },
+ "1321": {
+  "2020": {
+   "stor_bio": 0.0,
+   "stor_synf": 0.0,
+   "eco_raw": -17.1233,
+   "ind_e": 625.6675,
+   "ind_e_gross": 625.6675,
+   "mobility_gross": 924.5998
+  },
+  "2030": {
+   "stor_bio": 0.0,
+   "stor_synf": 0.0,
+   "eco_raw": -57.8967,
+   "ind_e": 465.6896,
+   "ind_e_gross": 465.6896,
+   "mobility_gross": 629.1867
+  },
+  "2040": {
+   "stor_bio": 26.8328,
+   "stor_synf": 28.4885,
+   "eco_raw": -45.98,
+   "ind_e": 43.3715,
+   "ind_e_gross": 98.6928,
+   "mobility_gross": 222.7408
+  },
+  "2050": {
+   "stor_bio": 41.867,
+   "stor_synf": 72.5877,
+   "eco_raw": -36.3367,
+   "ind_e": -73.1403,
+   "ind_e_gross": 41.3143,
+   "mobility_gross": 70.8613
+  }
+ },
+ "1322": {
+  "2020": {
+   "stor_bio": 0.0,
+   "stor_synf": 0.0,
+   "eco_raw": -17.1233,
+   "ind_e": 625.6675,
+   "ind_e_gross": 625.6675,
+   "mobility_gross": 924.5998
+  },
+  "2030": {
+   "stor_bio": 0.0,
+   "stor_synf": 0.0,
+   "eco_raw": -57.8967,
+   "ind_e": 498.1816,
+   "ind_e_gross": 498.1816,
+   "mobility_gross": 637.6183
+  },
+  "2040": {
+   "stor_bio": 25.562,
+   "stor_synf": 6.8442,
+   "eco_raw": -45.98,
+   "ind_e": 107.015,
+   "ind_e_gross": 139.4212,
+   "mobility_gross": 236.882
+  },
+  "2050": {
+   "stor_bio": 39.2564,
+   "stor_synf": 26.2962,
+   "eco_raw": -36.3367,
+   "ind_e": -20.427,
+   "ind_e_gross": 45.1256,
+   "mobility_gross": 72.6561
+  }
+ },
+ "1325": {
+  "2020": {
+   "stor_bio": 0.0,
+   "stor_synf": 0.0,
+   "eco_raw": -17.1233,
+   "ind_e": 625.6675,
+   "ind_e_gross": 625.6675,
+   "mobility_gross": 924.5998
+  },
+  "2030": {
+   "stor_bio": 1.9056,
+   "stor_synf": 0.0332,
+   "eco_raw": -57.8967,
+   "ind_e": 468.9187,
+   "ind_e_gross": 470.8575,
+   "mobility_gross": 718.138
+  },
+  "2040": {
+   "stor_bio": 32.1757,
+   "stor_synf": 57.1271,
+   "eco_raw": -45.98,
+   "ind_e": 11.0023,
+   "ind_e_gross": 100.305,
+   "mobility_gross": 356.5459
+  },
+  "2050": {
+   "stor_bio": 27.0874,
+   "stor_synf": 67.018,
+   "eco_raw": -36.3367,
+   "ind_e": -68.0353,
+   "ind_e_gross": 26.07,
+   "mobility_gross": 102.749
+  }
+ },
+ "862": {
+  "2020": {
+   "cdr_tot": -271.248,
+   "supply_net": 1009.3362,
+   "cdr_geo": 0.0,
+   "cdr_land": -271.248,
+   "ind_e": 677.4631,
+   "ind_e_gross": 677.4631,
+   "supply_gross": 1009.3362
+  },
+  "2030": {
+   "cdr_tot": -331.3863,
+   "supply_net": 483.7564,
+   "cdr_geo": -24.3563,
+   "cdr_land": -307.03,
+   "ind_e": 508.4171,
+   "ind_e_gross": 509.8076,
+   "supply_gross": 504.644
+  },
+  "2040": {
+   "cdr_tot": -458.7488,
+   "supply_net": -19.4237,
+   "cdr_geo": -122.646,
+   "cdr_land": -336.1028,
+   "ind_e": 140.641,
+   "ind_e_gross": 142.035,
+   "supply_gross": 100.3135
+  },
+  "2050": {
+   "cdr_tot": -509.0282,
+   "supply_net": -150.0417,
+   "cdr_geo": -181.4459,
+   "cdr_land": -325.2704,
+   "ind_e": 85.5053,
+   "ind_e_gross": 91.207,
+   "supply_gross": 27.9666
+  }
+ },
+ "767": {
+  "2020": {
+   "ccu_liq": 0.0,
+   "cdr_tot": 0.0,
+   "cdr_geo": 0.0,
+   "dac": 0.0
+  },
+  "2030": {
+   "ccu_liq": 0.0,
+   "cdr_tot": -23.5853,
+   "cdr_geo": -21.7881,
+   "dac": 1.7972000000000001
+  },
+  "2040": {
+   "ccu_liq": 0.0016,
+   "cdr_tot": -143.6575,
+   "cdr_geo": -142.2482,
+   "dac": 1.4091
+  },
+  "2050": {
+   "ccu_liq": 21.1943,
+   "cdr_tot": -237.8682,
+   "cdr_geo": -233.6521,
+   "dac": 0.0436
+  }
+ },
+ "771": {
+  "2020": {
+   "ccu_liq": 0.0,
+   "cdr_tot": 0.0,
+   "cdr_geo": 0.0,
+   "dac": 0.0
+  },
+  "2030": {
+   "ccu_liq": 0.0,
+   "cdr_tot": -24.0202,
+   "cdr_geo": -21.7849,
+   "dac": 2.2352
+  },
+  "2040": {
+   "ccu_liq": 0.0016,
+   "cdr_tot": -145.0767,
+   "cdr_geo": -143.6674,
+   "dac": 1.4091
+  },
+  "2050": {
+   "ccu_liq": 29.3955,
+   "cdr_tot": -239.5038,
+   "cdr_geo": -233.0296,
+   "dac": 0.0424
+  }
+ },
+ "772": {
+  "2020": {
+   "ccu_liq": 0.0,
+   "cdr_tot": 0.0,
+   "cdr_geo": 0.0,
+   "dac": 0.0
+  },
+  "2030": {
+   "ccu_liq": 0.0,
+   "cdr_tot": -25.4842,
+   "cdr_geo": -22.9538,
+   "dac": 2.5305
+  },
+  "2040": {
+   "ccu_liq": 0.0016,
+   "cdr_tot": -161.6896,
+   "cdr_geo": -157.9748,
+   "dac": 3.7141
+  },
+  "2050": {
+   "ccu_liq": 53.9314,
+   "cdr_tot": -254.8691,
+   "cdr_geo": -239.124,
+   "dac": 8.3733
+  }
+ },
+ "775": {
+  "2020": {
+   "ccu_liq": 0.0,
+   "cdr_tot": 0.0,
+   "cdr_geo": 0.0,
+   "dac": 0.0
+  },
+  "2030": {
+   "ccu_liq": 0.0,
+   "cdr_tot": -25.2683,
+   "cdr_geo": -23.4403,
+   "dac": 1.828
+  },
+  "2040": {
+   "ccu_liq": 0.0016,
+   "cdr_tot": -147.2828,
+   "cdr_geo": -145.8733,
+   "dac": 1.4091
+  },
+  "2050": {
+   "ccu_liq": 28.7254,
+   "cdr_tot": -237.4108,
+   "cdr_geo": -232.0643,
+   "dac": 0.0425
+  }
+ },
+ "776": {
+  "2020": {
+   "ccu_liq": 0.0,
+   "cdr_tot": 0.0,
+   "cdr_geo": 0.0,
+   "dac": 0.0
+  },
+  "2030": {
+   "ccu_liq": 0.0,
+   "cdr_tot": -32.4384,
+   "cdr_geo": -30.3681,
+   "dac": 2.0702
+  },
+  "2040": {
+   "ccu_liq": 0.0016,
+   "cdr_tot": -178.5955,
+   "cdr_geo": -175.2469,
+   "dac": 3.3481
+  },
+  "2050": {
+   "ccu_liq": 57.4423,
+   "cdr_tot": -263.4601,
+   "cdr_geo": -248.2705,
+   "dac": 7.7901
+  }
+ },
+ "779": {
+  "2020": {
+   "ccu_liq": 0.0,
+   "cdr_tot": 0.0,
+   "cdr_geo": 0.0,
+   "dac": 0.0
+  },
+  "2030": {
+   "ccu_liq": 0.0,
+   "cdr_tot": -23.5853,
+   "cdr_geo": -21.7881,
+   "dac": 1.7972000000000001
+  },
+  "2040": {
+   "ccu_liq": 0.0016,
+   "cdr_tot": -129.307,
+   "cdr_geo": -127.7783,
+   "dac": 1.5285000000000002
+  },
+  "2050": {
+   "ccu_liq": 34.2159,
+   "cdr_tot": -233.8114,
+   "cdr_geo": -228.7249,
+   "dac": 0.0488
+  }
+ },
+ "780": {
+  "2020": {
+   "ccu_liq": 0.0,
+   "cdr_tot": 0.0,
+   "cdr_geo": 0.0,
+   "dac": 0.0
+  },
+  "2030": {
+   "ccu_liq": 0.0,
+   "cdr_tot": -23.5853,
+   "cdr_geo": -21.7881,
+   "dac": 1.7972000000000001
+  },
+  "2040": {
+   "ccu_liq": 0.0016,
+   "cdr_tot": -142.5533,
+   "cdr_geo": -135.2275,
+   "dac": 7.3255
+  },
+  "2050": {
+   "ccu_liq": 56.7033,
+   "cdr_tot": -263.0117,
+   "cdr_geo": -233.0944,
+   "dac": 21.7409
+  }
+ },
+ "_note": "Extra raw values for the correction pass after the fact-check of 8 Dec 2026 (findings F-1 to F-6 of\ndocs-internal/sectors-new-boundaries-factcheck-2026-12-08.md). Writes corrections_raw.json next to this script.\nThe earlier raw files are left untouched. Mt CO2 per year, EU27, as reported.\n  REMIND-EU (Schreyer et al. 2024, 2025 .mif): gross and net industry energy CO2, gross transport CO2, land-use CO2,\n      carbon stored in industry from synthetic fuels and from biomass (Carbon Management|Storage|Industry Energy|+|...).\n  REMIND 2.1 (ECEMF csv, run 862): gross industry and supply CO2, Carbon Removal and Carbon Removal|Land Use.\n  REMIND 3.2 (IIASA eu-climate-advisory-board, fresh pull of 8 Dec 2026 by the fact-check): Carbon Removal (total),\n      Carbon Removal|Geological Storage, Carbon Sequestration|Direct Air Capture, Carbon Capture|Usage|Liquids.\nUsage: python3 extract_corrections.py <scratchpad>   (the session scratchpad that holds the downloaded source files)\nAI-compiled - pending Secretariat verification."
+}

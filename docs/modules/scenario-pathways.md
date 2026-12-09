@@ -11,6 +11,10 @@ Route: `/scenario-pathways`.
     AI-compiled; with the default settings they reproduce the EEA export
     exactly (see *Parity* below), any other setting is exploratory.
 
+The offline pathway work for Chapter I of the industry report (extended screening, sector deck on the
+new system boundaries, open decisions) is summarised in `src/lib/scenario-pathways/CONTEXT.md` in the
+repository.
+
 ## User story
 
 A Secretariat analyst wants to know how the six sector pictures of the 2040
