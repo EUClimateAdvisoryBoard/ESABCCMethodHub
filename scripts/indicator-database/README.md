@@ -10,9 +10,15 @@ Builds `public/data/indicator-database/indicators.json` (read by the
   `fig_sectors_rescoped.py`; system series, scenario points, WEM/WAM);
 * `scripts/esabcc-indicators/extract.json` via the explicit mapping in
   `report-benchmarks.json` (every exclusion has a reason under `notUsed`);
-* the Raw sheet of `EU_pathway_screening_three_sets.xlsx` for scenario coverage.
+* the Raw sheet of `EU_pathway_screening_three_sets.xlsx` for scenario coverage;
+* **the team workbook** `team/Indicator_database_team.xlsx` (second source,
+  filled in by hand by the Secretariat), read with the same parser the page
+  uses (`src/lib/indicator-database/team.ts`). Any row with a problem stops
+  the build with its sheet and row number. The build also writes the empty
+  template and a copy of the team workbook to `public/data/indicator-database/`.
 
 ```bash
+npx tsx scripts/indicator-database/team-template.ts --init-master   # only if team/ has no workbook yet
 npx tsx scripts/indicator-database/build.ts
 python3 scripts/indicator-database/check_xlsx.py   # needs LibreOffice (soffice)
 ```

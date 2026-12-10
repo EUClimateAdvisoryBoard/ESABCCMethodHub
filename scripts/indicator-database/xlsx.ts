@@ -109,6 +109,7 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
     ['Indicators, series and stored targets: the Policy Gap 2.0 indicator database (src/data/*-indicators.ts), each with its publisher and URL on sheet Indicators.', 'text'],
     ['System emissions, set medians and ranges, WEM/WAM: pathway screening of 24 Nov 2026 and the sector deck on the new system boundaries (scripts/pathway-screening/deck/rescope/).', 'text'],
     ['Framework locations: the sector assessment frameworks of the 2024 report (src/data/sector-frameworks.ts), report board, beta board and Advanced version 1.', 'text'],
+    ['Team workbook (second source): indicators, benchmarks and WEM/WAM the Secretariat adds by hand in "Indicator database — team input" (Indicator_database_team.xlsx). They are merged at build time and marked "Team workbook" in column "Source of record"; they are not AI-compiled — ask the person in column "Added by".', 'text'],
     [`Sets: ${file.sets.g1}; ${file.sets.g2}.`, 'text'],
   ];
   lines.forEach(([t, kind], i) => {
@@ -128,14 +129,15 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
 
   // ── Indicators ───────────────────────────────────────────────────────────
   const wi = wb.addWorksheet('Indicators');
-  header(wi, 1, ['Pick-list label', 'Indicator id', 'Code', 'Name', 'System', 'Unit', 'Direction', 'Share (pp shown)', 'Catalogue', 'Provisional', 'Description', 'Source', 'Source URL', 'Framework location(s)', 'First year', 'Latest year', 'Latest value', 'Benchmarks', 'WEM/WAM', 'Storyline'],
-    [48, 30, 10, 48, 16, 14, 10, 9, 26, 10, 70, 40, 40, 70, 8, 8, 12, 10, 10, 60]);
+  header(wi, 1, ['Pick-list label', 'Indicator id', 'Code', 'Name', 'System', 'Unit', 'Direction', 'Share (pp shown)', 'Catalogue', 'Provisional', 'Description', 'Source', 'Source URL', 'Framework location(s)', 'First year', 'Latest year', 'Latest value', 'Benchmarks', 'WEM/WAM', 'Storyline', 'Source of record', 'Added by'],
+    [48, 30, 10, 48, 16, 14, 10, 9, 26, 10, 70, 40, 40, 70, 8, 8, 12, 10, 10, 60, 22, 10]);
   ind.forEach((d, i) => {
     const last = d.series[d.series.length - 1];
     wi.getRow(i + 2).values = [
       pickLabel(d), d.id, d.code ?? '', d.name, SYSTEM_BY_ID[d.system].name, d.unit, d.direction, d.isShare ? 'Yes' : 'No',
       GROUP_LABEL[d.group] ?? d.group, d.provisional ? 'Yes' : 'No', d.description, d.source, d.sourceUrl, locText(d) || '(not placed in a framework figure; system from its data category)',
       d.series[0]?.year ?? '', last?.year ?? '', last?.value ?? '', d.benchmarks.length, d.projections.map((p) => p.id).join(', ') || 'No', d.storyline ?? '',
+      d.origin ? 'Team workbook' : 'Curated build', d.addedBy ?? '',
     ];
     wi.getRow(i + 2).alignment = { vertical: 'top' };
   });
@@ -159,11 +161,11 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
 
   // ── Benchmarks ───────────────────────────────────────────────────────────
   const bm = wb.addWorksheet('Benchmarks');
-  header(bm, 1, ['Key (id|#)', 'Indicator id', '#', 'Benchmark', 'Kind', 'Year', 'Value', 'Low', 'High', 'n', 'Description', 'Source', 'Source URL', 'Selected by default'],
-    [36, 30, 4, 34, 16, 7, 10, 10, 10, 5, 80, 50, 40, 10]);
+  header(bm, 1, ['Key (id|#)', 'Indicator id', '#', 'Benchmark', 'Kind', 'Year', 'Value', 'Low', 'High', 'n', 'Description', 'Source', 'Source URL', 'Selected by default', 'Source of record', 'Added by'],
+    [36, 30, 4, 34, 16, 7, 10, 10, 10, 5, 80, 50, 40, 10, 16, 10]);
   let br = 2;
   for (const d of ind) d.benchmarks.forEach((b, k) => {
-    bm.getRow(br++).values = [`${d.id}|${k + 1}`, d.id, k + 1, b.label, b.kind, b.year, b.value, b.low ?? '', b.high ?? '', b.n ?? '', b.description, b.source, b.sourceUrl ?? '', b.defaultOn ? 'Yes' : 'No'];
+    bm.getRow(br++).values = [`${d.id}|${k + 1}`, d.id, k + 1, b.label, b.kind, b.year, b.value, b.low ?? '', b.high ?? '', b.n ?? '', b.description, b.source, b.sourceUrl ?? '', b.defaultOn ? 'Yes' : 'No', b.origin ? 'Team workbook' : 'Curated build', b.addedBy ?? ''];
   });
 
   // ── Projections ──────────────────────────────────────────────────────────
