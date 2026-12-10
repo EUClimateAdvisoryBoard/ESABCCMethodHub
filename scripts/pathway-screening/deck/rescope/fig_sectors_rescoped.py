@@ -370,5 +370,16 @@ STATS['_const'].update(
     ec_ind_stored_2050=mm([p['raw']['industry_stored']['2050'] for p in EC]),
     ec_eco_gap=mm([p['raw']['eco_fig5'][y] - p['raw']['eco'][y] for p in EC for y in ('2015', '2040', '2050')]),   # Fig 5 minus Fig 95
     ec_afe_const_2050=mm([(p['raw']['agri_energy'][str(p['base'])] - p['raw']['agri_energy']['2050']) * X('CRF1A4C_GHG')[p['base']] / p['raw']['agri_energy'][str(p['base'])] for p in EC]))
+# Export for the Indicator Database (M·57): the new-boundary inventory, every pathway value per set, the trend and the
+# harmonised WEM/WAM, exactly as drawn on the slides. Read by scripts/indicator-database/build.ts.
+SYS_EXPORT = {'_note': 'Written by fig_sectors_rescoped.py. Sets: g1 = 85-90 % cut in 2040 with the 10 % tolerance, g2 = 90-95 %. '
+                       'Values in Mt CO2e on the new system boundaries; ecosystems and removals negative = net removal.',
+              'names': dict(SECT), 'score': SCORE,
+              'inventory': {k: {str(y): round(v, 3) for y, v in d.items()} for k, d in INV_NEW.items()},
+              'trend': {k: {'slope': a_, 'intercept': b_} for k, (a_, b_) in TREND.items()},
+              'wemwam': {sc: {k: {str(y): round(v, 2) for y, v in d.items()} for k, d in WWH[sc].items()} for sc in WWH},
+              'points': {sk: {g: {str(y): [{'id': i, 'value': round(v, 2), 'flag': bool(fl), 'name': VAL.get(str(i), {}).get('name', str(i))}
+                                            for v, fl, i in pts(sk, y, g)] for y in (2030, 2040, 2050)} for g in ('g1', 'g2')} for sk, _ in SECT}}
+json.dump(SYS_EXPORT, open(os.path.join(H, 'systems_export.json'), 'w'), indent=1)
 json.dump(STATS, open(os.path.join(H, 'stats.json'), 'w'), indent=1); json.dump(VAL, open(os.path.join(H, 'values.json'), 'w'), indent=1)
 print(json.dumps(STATS))

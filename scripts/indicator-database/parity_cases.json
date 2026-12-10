@@ -1,0 +1,1064 @@
+[
+ {
+  "id": "system-supply",
+  "label": "SYS-ENERGY · Energy supply — net GHG emissions on the new system boundary [system-supply]",
+  "start": 2005,
+  "end": 2027,
+  "method": "endpoints",
+  "mode": "chained",
+  "abs": -39.247368421052634,
+  "pct": -2.808398455889276,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -48.65,
+    "pct": -3.481216457960644,
+    "category": 1
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -27.589999999999996,
+    "pct": -1.9742397137745973,
+    "category": 1
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -5.42,
+    "pct": -0.38783542039355995,
+    "category": 1
+   }
+  ]
+ },
+ {
+  "id": "system-supply",
+  "label": "SYS-ENERGY · Energy supply — net GHG emissions on the new system boundary [system-supply]",
+  "start": 2010,
+  "end": 2027,
+  "method": "regression",
+  "mode": "from-latest",
+  "abs": -43.63749999997162,
+  "pct": -3.3111326520723647,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -48.65,
+    "pct": -3.6914718653320038,
+    "category": 1
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -35.4875,
+    "pct": -2.692725751715714,
+    "category": 1
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -23.923076923076923,
+    "pct": -1.81523875423868,
+    "category": 1
+   }
+  ]
+ },
+ {
+  "id": "system-supply",
+  "label": "SYS-ENERGY · Energy supply — net GHG emissions on the new system boundary [system-supply]",
+  "start": 2005,
+  "end": 2027,
+  "method": "cagr",
+  "mode": "chained",
+  "abs": -39.247368421052634,
+  "pct": -3.9347207681750485,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -48.65,
+    "pct": -3.481216457960644,
+    "category": 1
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -27.589999999999996,
+    "pct": -1.9742397137745973,
+    "category": 1
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -5.42,
+    "pct": -0.38783542039355995,
+    "category": 1
+   }
+  ]
+ },
+ {
+  "id": "system-industry",
+  "label": "SYS-INDUSTRY · Industry — net GHG emissions on the new system boundary [system-industry]",
+  "start": 2005,
+  "end": 2027,
+  "method": "endpoints",
+  "mode": "chained",
+  "abs": -21.46489473684211,
+  "pct": -2.050705138094111,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -19.495833333333337,
+    "pct": -1.862585681329782,
+    "category": 0
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -32.7,
+    "pct": -3.1240804503261654,
+    "category": 2
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -8.72,
+    "pct": -0.8330881200869774,
+    "category": 0
+   }
+  ]
+ },
+ {
+  "id": "system-industry",
+  "label": "SYS-INDUSTRY · Industry — net GHG emissions on the new system boundary [system-industry]",
+  "start": 2010,
+  "end": 2027,
+  "method": "regression",
+  "mode": "from-latest",
+  "abs": -12.060985714282308,
+  "pct": -1.4283821098135534,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -19.495833333333337,
+    "pct": -2.3088908492996376,
+    "category": 2
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -27.7484375,
+    "pct": -3.2862464676783705,
+    "category": 3
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -20.42980769230769,
+    "pct": -2.419501399464188,
+    "category": 2
+   }
+  ]
+ },
+ {
+  "id": "system-industry",
+  "label": "SYS-INDUSTRY · Industry — net GHG emissions on the new system boundary [system-industry]",
+  "start": 2005,
+  "end": 2027,
+  "method": "cagr",
+  "mode": "chained",
+  "abs": -21.46489473684211,
+  "pct": -2.56493446388415,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -19.495833333333337,
+    "pct": -1.862585681329782,
+    "category": 0
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -32.7,
+    "pct": -3.1240804503261654,
+    "category": 2
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -8.72,
+    "pct": -0.8330881200869774,
+    "category": 0
+   }
+  ]
+ },
+ {
+  "id": "system-buildings",
+  "label": "SYS-BUILT · Built environment — net GHG emissions on the new system boundary [system-buildings]",
+  "start": 2005,
+  "end": 2027,
+  "method": "endpoints",
+  "mode": "chained",
+  "abs": -11.27894736842105,
+  "pct": -2.023492531112496,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -12.550000000000002,
+    "pct": -2.2515249372084685,
+    "category": 1
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -17.07,
+    "pct": -3.0624327233584503,
+    "category": 2
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -8.27,
+    "pct": -1.4836742016505202,
+    "category": 1
+   }
+  ]
+ },
+ {
+  "id": "system-buildings",
+  "label": "SYS-BUILT · Built environment — net GHG emissions on the new system boundary [system-buildings]",
+  "start": 2010,
+  "end": 2027,
+  "method": "regression",
+  "mode": "from-latest",
+  "abs": -10.947499999985808,
+  "pct": -2.1370740126766123,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -12.550000000000002,
+    "pct": -2.4498998729505606,
+    "category": 1
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -15.375000000000002,
+    "pct": -3.001371358296005,
+    "category": 1
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -12.642307692307694,
+    "pct": -2.4679193632817937,
+    "category": 1
+   }
+  ]
+ },
+ {
+  "id": "system-buildings",
+  "label": "SYS-BUILT · Built environment — net GHG emissions on the new system boundary [system-buildings]",
+  "start": 2005,
+  "end": 2027,
+  "method": "cagr",
+  "mode": "chained",
+  "abs": -11.27894736842105,
+  "pct": -2.5216672928592643,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -12.550000000000002,
+    "pct": -2.2515249372084685,
+    "category": 1
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -17.07,
+    "pct": -3.0624327233584503,
+    "category": 2
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -8.27,
+    "pct": -1.4836742016505202,
+    "category": 1
+   }
+  ]
+ },
+ {
+  "id": "system-mobility",
+  "label": "SYS-MOBILITY · Mobility — net GHG emissions on the new system boundary [system-mobility]",
+  "start": 2005,
+  "end": 2027,
+  "method": "endpoints",
+  "mode": "chained",
+  "abs": -2.399999999999995,
+  "pct": -0.2856122813280965,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -49.01666666666667,
+    "pct": -5.833234162402317,
+    "category": 3
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -35.64,
+    "pct": -4.241342377722242,
+    "category": 3
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -13.039999999999997,
+    "pct": -1.5518267285493275,
+    "category": 3
+   }
+  ]
+ },
+ {
+  "id": "system-mobility",
+  "label": "SYS-MOBILITY · Mobility — net GHG emissions on the new system boundary [system-mobility]",
+  "start": 2010,
+  "end": 2027,
+  "method": "regression",
+  "mode": "from-latest",
+  "abs": -0.3996428571712403,
+  "pct": -0.0505153939566852,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -49.01666666666667,
+    "pct": -6.195772507074286,
+    "category": 3
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -40.65625,
+    "pct": -5.139004610487704,
+    "category": 3
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -30.03461538461539,
+    "pct": -3.7964157278589,
+    "category": 3
+   }
+  ]
+ },
+ {
+  "id": "system-mobility",
+  "label": "SYS-MOBILITY · Mobility — net GHG emissions on the new system boundary [system-mobility]",
+  "start": 2005,
+  "end": 2027,
+  "method": "cagr",
+  "mode": "chained",
+  "abs": -2.399999999999995,
+  "pct": -0.2932233947526619,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -49.01666666666667,
+    "pct": -5.833234162402317,
+    "category": 3
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -35.64,
+    "pct": -4.241342377722242,
+    "category": 3
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -13.039999999999997,
+    "pct": -1.5518267285493275,
+    "category": 3
+   }
+  ]
+ },
+ {
+  "id": "system-agri",
+  "label": "SYS-AGRIFOOD · Agrifood — net GHG emissions on the new system boundary [system-agri]",
+  "start": 2005,
+  "end": 2027,
+  "method": "endpoints",
+  "mode": "chained",
+  "abs": -3.0985789473684204,
+  "pct": -0.5869576812813708,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -8.205333333333328,
+    "pct": -1.5543200639003854,
+    "category": 3
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -7.330000000000001,
+    "pct": -1.3885074018999632,
+    "category": 3
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -2.710000000000002,
+    "pct": -0.5133499398566034,
+    "category": 3
+   }
+  ]
+ },
+ {
+  "id": "system-agri",
+  "label": "SYS-AGRIFOOD · Agrifood — net GHG emissions on the new system boundary [system-agri]",
+  "start": 2010,
+  "end": 2027,
+  "method": "regression",
+  "mode": "from-latest",
+  "abs": -2.4468464285561016,
+  "pct": -0.4758229936703073,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -8.205333333333328,
+    "pct": -1.595640096233325,
+    "category": 3
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -7.658249999999999,
+    "pct": -1.4892522059204014,
+    "category": 3
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -5.755076923076923,
+    "pct": -1.1191539846484386,
+    "category": 3
+   }
+  ]
+ },
+ {
+  "id": "system-agri",
+  "label": "SYS-AGRIFOOD · Agrifood — net GHG emissions on the new system boundary [system-agri]",
+  "start": 2005,
+  "end": 2027,
+  "method": "cagr",
+  "mode": "chained",
+  "abs": -3.0985789473684204,
+  "pct": -0.6204113822151136,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -8.205333333333328,
+    "pct": -1.5543200639003854,
+    "category": 3
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -7.330000000000001,
+    "pct": -1.3885074018999632,
+    "category": 3
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -2.710000000000002,
+    "pct": -0.5133499398566034,
+    "category": 3
+   }
+  ]
+ },
+ {
+  "id": "system-eco",
+  "label": "SYS-ECOSYSTEMS · Ecosystems — net GHG emissions on the new system boundary [system-eco]",
+  "start": 2005,
+  "end": 2027,
+  "method": "endpoints",
+  "mode": "chained",
+  "abs": 8.740263157894736,
+  "pct": 1.8388166199391436,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -4.4575000000000005,
+    "pct": -0.9377892788016494,
+    "category": 4
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -0.6399999999999977,
+    "pct": -0.13464613313136364,
+    "category": 4
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -0.41000000000000225,
+    "pct": -0.08625767903728063,
+    "category": 4
+   }
+  ]
+ },
+ {
+  "id": "system-eco",
+  "label": "SYS-ECOSYSTEMS · Ecosystems — net GHG emissions on the new system boundary [system-eco]",
+  "start": 2010,
+  "end": 2027,
+  "method": "regression",
+  "mode": "from-latest",
+  "abs": 14.865496428573415,
+  "pct": 3.1056989124388714,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -4.4575000000000005,
+    "pct": -0.9312607196613341,
+    "category": 4
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -2.071562499999999,
+    "pct": -0.4327907536900575,
+    "category": 4
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -1.4325,
+    "pct": -0.29927784204483704,
+    "category": 4
+   }
+  ]
+ },
+ {
+  "id": "system-eco",
+  "label": "SYS-ECOSYSTEMS · Ecosystems — net GHG emissions on the new system boundary [system-eco]",
+  "start": 2005,
+  "end": 2027,
+  "method": "cagr",
+  "mode": "chained",
+  "abs": 8.740263157894736,
+  "pct": 2.236825122470809,
+  "required": [
+   {
+    "year": 2030,
+    "label": "85–90 % set median 2030",
+    "abs": -4.4575000000000005,
+    "pct": -0.9377892788016494,
+    "category": 4
+   },
+   {
+    "year": 2040,
+    "label": "85–90 % set median 2040",
+    "abs": -0.6399999999999977,
+    "pct": -0.13464613313136364,
+    "category": 4
+   },
+   {
+    "year": 2050,
+    "label": "85–90 % set median 2050",
+    "abs": -0.41000000000000225,
+    "pct": -0.08625767903728063,
+    "category": 4
+   }
+  ]
+ },
+ {
+  "id": "esabcc-o2-pec",
+  "label": "O2 (PEC) · Primary energy consumption (EU-27) [esabcc-o2-pec]",
+  "start": 2005,
+  "end": 2027,
+  "method": "endpoints",
+  "mode": "chained",
+  "abs": -186.10526315789474,
+  "pct": -1.0684038300585266,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -390.0375000000001,
+    "pct": -2.2391497789769796,
+    "category": 3
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -130.83874999999998,
+    "pct": -0.7511266433205119,
+    "category": 3
+   }
+  ]
+ },
+ {
+  "id": "esabcc-o2-pec",
+  "label": "O2 (PEC) · Primary energy consumption (EU-27) [esabcc-o2-pec]",
+  "start": 2010,
+  "end": 2027,
+  "method": "regression",
+  "mode": "from-latest",
+  "abs": -179.37964285736993,
+  "pct": -1.069149782089435,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -390.0375000000001,
+    "pct": -2.3247259359485057,
+    "category": 3
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -190.65384615384616,
+    "pct": -1.1363469946920037,
+    "category": 3
+   }
+  ]
+ },
+ {
+  "id": "esabcc-o2-pec",
+  "label": "O2 (PEC) · Primary energy consumption (EU-27) [esabcc-o2-pec]",
+  "start": 2005,
+  "end": 2027,
+  "method": "cagr",
+  "mode": "chained",
+  "abs": -186.10526315789474,
+  "pct": -1.1870899017546122,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -390.0375000000001,
+    "pct": -2.2391497789769796,
+    "category": 3
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -130.83874999999998,
+    "pct": -0.7511266433205119,
+    "category": 3
+   }
+  ]
+ },
+ {
+  "id": "esabcc-o2-fec",
+  "label": "O2 (FEC) · Final energy consumption (EU-27) [esabcc-o2-fec]",
+  "start": 2005,
+  "end": 2027,
+  "method": "endpoints",
+  "mode": "chained",
+  "abs": -86.22105263157898,
+  "pct": -0.7119822678082492,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -266.35166666666646,
+    "pct": -2.199435728048443,
+    "category": 3
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -137.9345,
+    "pct": -1.1390132122213048,
+    "category": 3
+   }
+  ]
+ },
+ {
+  "id": "esabcc-o2-fec",
+  "label": "O2 (FEC) · Final energy consumption (EU-27) [esabcc-o2-fec]",
+  "start": 2010,
+  "end": 2027,
+  "method": "regression",
+  "mode": "from-latest",
+  "abs": -74.81678571428571,
+  "pct": -0.6400506597162522,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -266.35166666666646,
+    "pct": -2.278613794203291,
+    "category": 3
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -167.56923076923073,
+    "pct": -1.4335392208851856,
+    "category": 3
+   }
+  ]
+ },
+ {
+  "id": "esabcc-o2-fec",
+  "label": "O2 (FEC) · Final energy consumption (EU-27) [esabcc-o2-fec]",
+  "start": 2005,
+  "end": 2027,
+  "method": "cagr",
+  "mode": "chained",
+  "abs": -86.22105263157898,
+  "pct": -0.7620584855721257,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -266.35166666666646,
+    "pct": -2.199435728048443,
+    "category": 3
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -137.9345,
+    "pct": -1.1390132122213048,
+    "category": 3
+   }
+  ]
+ },
+ {
+  "id": "esabcc-e1-energy-supply-ghg",
+  "label": "E1 · Energy supply GHG emissions [esabcc-e1-energy-supply-ghg]",
+  "start": 2005,
+  "end": 2027,
+  "method": "endpoints",
+  "mode": "chained",
+  "abs": -42.1,
+  "pct": -2.8274009402283413,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -33.35,
+    "pct": -2.2397582269979854,
+    "category": 0
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -21.95,
+    "pct": -1.4741437206178643,
+    "category": 0
+   }
+  ]
+ },
+ {
+  "id": "esabcc-e1-energy-supply-ghg",
+  "label": "E1 · Energy supply GHG emissions [esabcc-e1-energy-supply-ghg]",
+  "start": 2010,
+  "end": 2027,
+  "method": "regression",
+  "mode": "from-latest",
+  "abs": -46.54107142858562,
+  "pct": -3.3199021144985243,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -33.35,
+    "pct": -2.3789468553257693,
+    "category": 0
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -24.58076923076923,
+    "pct": -1.7534136030892624,
+    "category": 0
+   }
+  ]
+ },
+ {
+  "id": "esabcc-e1-energy-supply-ghg",
+  "label": "E1 · Energy supply GHG emissions [esabcc-e1-energy-supply-ghg]",
+  "start": 2005,
+  "end": 2027,
+  "method": "cagr",
+  "mode": "chained",
+  "abs": -42.1,
+  "pct": -3.9740044225709648,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -33.35,
+    "pct": -2.2397582269979854,
+    "category": 0
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -21.95,
+    "pct": -1.4741437206178643,
+    "category": 0
+   }
+  ]
+ },
+ {
+  "id": "esabcc-e2-fossil-power-share",
+  "label": "E2 (fossil) · Fossil share of EU electricity mix [esabcc-e2-fossil-power-share]",
+  "start": 2005,
+  "end": 2027,
+  "method": "endpoints",
+  "mode": "chained",
+  "abs": -1.2484210526315789,
+  "pct": -2.4086842612995927,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -1.5795000000000001,
+    "pct": -3.0474628593478683,
+    "category": 1
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -0.5936999999999999,
+    "pct": -1.1454755932857417,
+    "category": 1
+   }
+  ]
+ },
+ {
+  "id": "esabcc-e2-fossil-power-share",
+  "label": "E2 (fossil) · Fossil share of EU electricity mix [esabcc-e2-fossil-power-share]",
+  "start": 2010,
+  "end": 2027,
+  "method": "regression",
+  "mode": "from-latest",
+  "abs": -1.1591428571442763,
+  "pct": -2.405060289534457,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -1.5795000000000001,
+    "pct": -3.2772429247233386,
+    "category": 1
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -0.8211923076923077,
+    "pct": -1.703859879849222,
+    "category": 1
+   }
+  ]
+ },
+ {
+  "id": "esabcc-e2-fossil-power-share",
+  "label": "E2 (fossil) · Fossil share of EU electricity mix [esabcc-e2-fossil-power-share]",
+  "start": 2005,
+  "end": 2027,
+  "method": "cagr",
+  "mode": "chained",
+  "abs": -1.2484210526315789,
+  "pct": -3.1689329395213406,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -1.5795000000000001,
+    "pct": -3.0474628593478683,
+    "category": 1
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -0.5936999999999999,
+    "pct": -1.1454755932857417,
+    "category": 1
+   }
+  ]
+ },
+ {
+  "id": "esabcc-e2-res-noBio-power-share",
+  "label": "E2 (RES) · Non-biomass renewable share of EU electricity mix [esabcc-e2-res-noBio-power-share]",
+  "start": 2005,
+  "end": 2027,
+  "method": "endpoints",
+  "mode": "chained",
+  "abs": 1.523684210526316,
+  "pct": 10.68502251420979,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": 0.8729999999999999,
+    "pct": 6.1220196353436185,
+    "category": 0
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": 0.93385,
+    "pct": 6.548737727910238,
+    "category": 0
+   }
+  ]
+ },
+ {
+  "id": "esabcc-e2-res-noBio-power-share",
+  "label": "E2 (RES) · Non-biomass renewable share of EU electricity mix [esabcc-e2-res-noBio-power-share]",
+  "start": 2010,
+  "end": 2027,
+  "method": "regression",
+  "mode": "from-latest",
+  "abs": 1.5245714285716947,
+  "pct": 8.664963408827502,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": 0.8729999999999999,
+    "pct": 4.961730827523952,
+    "category": 0
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": 0.9198076923076923,
+    "pct": 5.2277642409126495,
+    "category": 0
+   }
+  ]
+ },
+ {
+  "id": "esabcc-e2-res-noBio-power-share",
+  "label": "E2 (RES) · Non-biomass renewable share of EU electricity mix [esabcc-e2-res-noBio-power-share]",
+  "start": 2005,
+  "end": 2027,
+  "method": "cagr",
+  "mode": "chained",
+  "abs": 1.523684210526316,
+  "pct": 6.008392634535964,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": 0.8729999999999999,
+    "pct": 6.1220196353436185,
+    "category": 0
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": 0.93385,
+    "pct": 6.548737727910238,
+    "category": 0
+   }
+  ]
+ },
+ {
+  "id": "esabcc-e3-grid-co2-intensity",
+  "label": "E3 · Average GHG intensity of EU electricity [esabcc-e3-grid-co2-intensity]",
+  "start": 2005,
+  "end": 2027,
+  "method": "endpoints",
+  "mode": "chained",
+  "abs": -10.08421052631579,
+  "pct": -2.660741563671712,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -11.233333333333334,
+    "pct": -2.963940193491645,
+    "category": 1
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -5.8,
+    "pct": -1.5303430079155673,
+    "category": 1
+   }
+  ]
+ },
+ {
+  "id": "esabcc-e3-grid-co2-intensity",
+  "label": "E3 · Average GHG intensity of EU electricity [esabcc-e3-grid-co2-intensity]",
+  "start": 2010,
+  "end": 2027,
+  "method": "regression",
+  "mode": "from-latest",
+  "abs": -10.692857142857143,
+  "pct": -2.9986418976576035,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -11.233333333333334,
+    "pct": -3.1502098581938482,
+    "category": 1
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -7.053846153846154,
+    "pct": -1.978139082376461,
+    "category": 1
+   }
+  ]
+ },
+ {
+  "id": "esabcc-e3-grid-co2-intensity",
+  "label": "E3 · Average GHG intensity of EU electricity [esabcc-e3-grid-co2-intensity]",
+  "start": 2005,
+  "end": 2027,
+  "method": "cagr",
+  "mode": "chained",
+  "abs": -10.08421052631579,
+  "pct": -3.6389333329739038,
+  "required": [
+   {
+    "year": 2030,
+    "label": "Report benchmark 2030",
+    "abs": -11.233333333333334,
+    "pct": -2.963940193491645,
+    "category": 1
+   },
+   {
+    "year": 2050,
+    "label": "Report benchmark 2050",
+    "abs": -5.8,
+    "pct": -1.5303430079155673,
+    "category": 1
+   }
+  ]
+ }
+]
