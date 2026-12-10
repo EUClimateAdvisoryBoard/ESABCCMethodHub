@@ -47,7 +47,7 @@ import { IndicatorChart, PALETTE, ScoreChip, Sparkline, SystemTile, type ChartMo
 const DATA_URL = '/data/indicator-database/indicators.json';
 const XLSX_URL = '/data/indicator-database/Indicator_database_v1.xlsx';
 const XLSX_TITLE =
-  'Indicator database v1 (Excel). Tabs: Read me · Calculator (pick an indicator, period, method and benchmarks; live formulas) · Scoreboard · Indicators · Time series · Benchmarks · Projections · Framework · Scenario points (embargoed) · Scenario coverage · Scoring.';
+  'Indicator database v1 — master Excel workbook. Tabs: Dashboard (settings + every indicator by system, scored live) · Indicator dashboard (one indicator in detail, with chart) · How to add an indicator · Derivations (live formulas from source data) · Sources · Derivation check · Indicators · Time series · Benchmarks · Projections · Framework · Scenario points (embargoed) · Scenario coverage · Scoring · About.';
 
 const SOURCES: { label: string; url: string }[] = [
   { label: 'ESABCC (2024) — Towards EU climate neutrality: progress, policy gaps and opportunities (method: Table 1; indicators and benchmarks)', url: 'https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities' },

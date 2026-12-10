@@ -22,11 +22,18 @@
  * Outputs (both behind the site-auth middleware):
  *   public/data/indicator-database/indicators.json
  *   public/data/indicator-database/Indicator_database_v1.xlsx
- *   scripts/indicator-database/parity_cases.json (for check_xlsx.py)
+ *   scripts/indicator-database/parity_cases.json, dashboard_cases.json (for check_xlsx.py)
+ *
+ * The workbook is then finished by finish_xlsx.py (run from here): it copies
+ * sheets Derivations and Sources from the combined background workbook
+ * (scripts/indicator-database/inputs/ESABCC_IndicatorCombined_202607.xlsx),
+ * links every time-series value that agrees with its derivation, lists the
+ * ones that do not on sheet "Derivation check", and adds the charts.
  *
  * AI-compiled — pending Secretariat verification.
  */
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import ExcelJS from 'exceljs';
 import { POLICY_GAP_SEED_INDICATORS } from '../../src/data/workspace-indicator-seed';
@@ -506,8 +513,11 @@ async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(path.join(OUT_DIR, 'indicators.json'), JSON.stringify(file));
   const xlsxPath = path.join(OUT_DIR, `Indicator_database_${VERSION}.xlsx`);
-  const cases = await writeWorkbook(file, xlsxPath);
+  const { cases, dashCases } = await writeWorkbook(file, xlsxPath);
   fs.writeFileSync(path.join(__dirname, 'parity_cases.json'), JSON.stringify(cases, null, 1));
+  fs.writeFileSync(path.join(__dirname, 'dashboard_cases.json'), JSON.stringify(dashCases));
+  // Finish the workbook in Python (openpyxl): derivations, links, charts. Fails loudly.
+  execFileSync('python3', [path.join(__dirname, 'finish_xlsx.py'), xlsxPath, path.join(__dirname, 'inputs/ESABCC_IndicatorCombined_202607.xlsx')], { stdio: 'inherit' });
   const nb = indicators.filter((d) => d.benchmarks.length).length;
   console.log(`Wrote ${indicators.length} indicators (${nb} with benchmarks, ${indicators.filter((d) => d.projections.length).length} with WEM/WAM, ${indicators.filter((d) => d.locations.length).length} placed in a framework) to ${path.relative(ROOT, OUT_DIR)}`);
 }

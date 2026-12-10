@@ -12,6 +12,12 @@ Builds `public/data/indicator-database/indicators.json` (read by the
   `report-benchmarks.json` (every exclusion has a reason under `notUsed`);
 * the Raw sheet of `EU_pathway_screening_three_sets.xlsx` for scenario coverage.
 
+The workbook is written by `xlsx.ts` (data sheets, Indicator dashboard) and
+`dashboard.ts` (Dashboard), then finished by `finish_xlsx.py` (openpyxl),
+which copies Derivations and Sources from
+`inputs/ESABCC_IndicatorCombined_202607.xlsx`, links agreeing time-series
+values to them, writes sheet *Derivation check* and adds the charts.
+
 ```bash
 npx tsx scripts/indicator-database/build.ts
 python3 scripts/indicator-database/check_xlsx.py   # needs LibreOffice (soffice)
