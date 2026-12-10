@@ -26,46 +26,9 @@ import path from 'node:path';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { references } from '@/data/references';
-import { policies } from '@/data/policies';
-import { scenarios } from '@/data/scenarios';
-import { newsFeedItems } from '@/data/newsfeed';
-import { ALL_ESABCC_RECOMMENDATIONS } from '@/data/esabcc-recommendations';
 import { getServerSupabase } from '@/lib/supabase-server';
 
 export const dynamic = 'force-dynamic';
-
-type DailySummaryItem = {
-  title?: string;
-  source?: string;
-  link?: string;
-};
-
-type DailySummarySection = {
-  id?: string;
-  title?: string;
-  items?: DailySummaryItem[];
-};
-
-type DailySummary = {
-  date?: string;
-  generatedAt?: string;
-  sections?: DailySummarySection[];
-  stats?: {
-    totalArticlesScanned?: number;
-    articlesLast24h?: number;
-    afterDedup?: number;
-    feedsQueried?: number;
-  };
-};
-
-async function readJson<T>(rel: string, fallback: T): Promise<T> {
-  try {
-    const raw = await fs.readFile(path.join(process.cwd(), rel), 'utf-8');
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
-  }
-}
 
 async function countFaqItems(): Promise<number> {
   try {
@@ -219,8 +182,7 @@ function TopoArrow({ label, vertical }: { label: string; vertical?: boolean }) {
 }
 
 export default async function HomePage() {
-  const [dailySummary, faqCount, liveRefs] = await Promise.all([
-    readJson<DailySummary>('public/data/daily-summary.json', {}),
+  const [faqCount, liveRefs] = await Promise.all([
     countFaqItems(),
     getLiveReferenceStats(),
   ]);
@@ -232,40 +194,6 @@ export default async function HomePage() {
   const refsTotal = liveRefs.total;
   const refsSyncedLabel = fmtCetTime(liveRefs.lastAddedAt) || '—';
 
-  // ── Scenarios ────────────────────────────────────────────────────────
-  const scenarioPairs = new Set(
-    scenarios.map((s) => `${s.model}|${s.scenario}`)
-  );
-  const scenarioCount = scenarioPairs.size;
-  const datapointCount = scenarios.reduce(
-    (sum, s) =>
-      sum + Object.values(s.values).filter((v) => v !== null && v !== undefined).length,
-    0
-  );
-
-  // ── Secretariat News ─────────────────────────────────────────────────
-  // SOURCES = count of distinct source labels seen across today's briefing
-  // sections and the seeded static feed. This is a real "distinct unique"
-  // count rather than feedsQueried, which counts RSS endpoints polled.
-  const distinctSources = new Set<string>();
-  for (const section of dailySummary.sections ?? []) {
-    for (const item of section.items ?? []) {
-      const s = (item.source ?? '').trim();
-      if (s) distinctSources.add(s);
-    }
-  }
-  for (const item of newsFeedItems) {
-    const s = (item.sourceLabel ?? '').trim();
-    if (s) distinctSources.add(s);
-  }
-  const newsSources = distinctSources.size;
-  const newsToday =
-    dailySummary.stats?.afterDedup ?? dailySummary.stats?.articlesLast24h ?? newsFeedItems.length;
-
-  // ── EU Policy Navigator ──────────────────────────────────────────────
-  const policyCount = policies.length;
-  const domainCount = new Set(policies.map((p) => p.domain)).size;
-  const recommendationCount = ALL_ESABCC_RECOMMENDATIONS.length;
 
   // The four main modules — the pillars of the Hub. They get the featured
   // section at the top of the page and are the only module links in the
@@ -313,77 +241,6 @@ export default async function HomePage() {
       stats: [
         { label: 'INDICATORS', value: '229' },
         { label: 'SYSTEMS', value: '6' },
-      ],
-    },
-  ];
-
-  // The other six production modules — stable and shipped, but one tier
-  // below the four main modules in the navigation hierarchy.
-  const coreModules = [
-    {
-      code: 'M · 02',
-      title: 'Data & Scenario Explorer',
-      description:
-        'Eurostat indicators alongside IPCC AR6 and IIASA scenario projections in one queryable view.',
-      href: '/scenarios',
-      stats: [
-        { label: 'SCENARIOS', value: fmt(scenarioCount) },
-        { label: 'DATAPOINTS', value: fmt(datapointCount) },
-      ],
-    },
-    {
-      code: 'M · 03',
-      title: 'Secretariat News',
-      description:
-        'Curated climate policy feed, daily 24h EU briefing, and the Brussels Bulletin export pipeline.',
-      href: '/news-feed',
-      stats: [
-        { label: 'SOURCES', value: fmt(newsSources) },
-        { label: 'TODAY', value: `${fmt(newsToday)} items` },
-      ],
-    },
-    {
-      code: 'M · 04',
-      title: 'EU Policy Navigator',
-      description:
-        `Network map of ${fmt(policyCount)} EU climate policies with annotations and 2030 / 2040 / 2050 sector milestones.`,
-      href: '/policy-navigator',
-      stats: [
-        { label: 'POLICIES', value: fmt(policyCount) },
-        { label: 'DOMAINS', value: fmt(domainCount) },
-      ],
-    },
-    {
-      code: 'M · 05',
-      title: 'Content Analysis',
-      description:
-        'Qualitative tagging for EU policy texts and references — hierarchical tag system, EUR-Lex PDF ingestion, AI pre-tagging and cross-document coherence.',
-      href: '/content-analysis',
-      stats: [
-        { label: 'POLICIES', value: fmt(policyCount) },
-        { label: 'TAGGING', value: 'MAXQDA-style' },
-      ],
-    },
-    {
-      code: 'M · 06',
-      title: 'Voting Tool',
-      description:
-        'Build private ballots for Advisory Board members. Externals receive a single-use link; submissions stay isolated from the rest of the Hub and feed straight into the analysis surface.',
-      href: '/voting',
-      stats: [
-        { label: 'ACCESS', value: 'Single-use links' },
-        { label: 'ANALYSIS', value: 'Priority + tally' },
-      ],
-    },
-    {
-      code: 'M · 08',
-      title: 'Recommendations',
-      description:
-        'Tracker for the Advisory Board recommendations — implementation status and dated uptake events against EU legislation, labelled by source report. Shares its data with Policy Gap 2.0.',
-      href: '/recommendations',
-      stats: [
-        { label: 'TRACKED', value: fmt(recommendationCount) },
-        { label: 'SOURCE', value: 'ESABCC reports' },
       ],
     },
   ];
@@ -457,28 +314,17 @@ export default async function HomePage() {
           infrastructure as the long-term home.
           ───────────────────────────────────────────────────────── */}
       <section className="relative border-b border-[#E6E7E8] overflow-hidden">
-        {/* Subtle decorative grid + teal gradient — no imagery, still distinct */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.35]"
-             style={{
-               backgroundImage:
-                 'linear-gradient(#00928F0C 1px, transparent 1px), linear-gradient(90deg, #00928F0C 1px, transparent 1px)',
-               backgroundSize: '32px 32px',
-             }} />
-        <div aria-hidden className="pointer-events-none absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full"
-             style={{ background: 'radial-gradient(closest-side, #00928F22, transparent 70%)' }} />
-
         <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 py-8 sm:py-14 lg:py-20">
           <h1 className="text-[24px] sm:text-[34px] lg:text-[44px] font-bold leading-[1.15] text-[#3D5265] max-w-4xl tracking-tight pb-2 border-b-4 border-[#00928F] inline-block">
             ESABCC Secretariat MethodHub
           </h1>
           <p className="mt-4 sm:mt-5 text-[14px] sm:text-[15px] lg:text-[17px] text-[#3D5265]/80 max-w-3xl leading-relaxed">
-            An integrated, internal research workspace for the European Scientific Advisory Board on Climate Change Secretariat.
-            Three main modules — the <strong className="text-[#3D5265]">Reference Manager</strong>, the{' '}
-            <strong className="text-[#3D5265]">Project Workspace</strong> and{' '}
-            <strong className="text-[#3D5265]">Scenarios</strong> — supported by six further production
-            modules and a ribbon of beta prototypes, packaged as a single self-contained Next.js service. It is <strong className="text-[#3D5265]">hosted on Vercel (EU region) today</strong>{' '}
-            and built to be redeployed onto <strong className="text-[#3D5265]">EEA infrastructure</strong>, with the codebase
-            stewarded by <strong className="text-[#3D5265]">CCE5</strong>.
+            Internal research workspace of the Secretariat of the European Scientific Advisory Board on
+            Climate Change. Four main modules (Reference Manager, Project Workspace, Scenarios and
+            Indicator Database) and six further production modules, available from the navigation menu.
+            Beta prototypes are listed separately below and are not part of the production scope. The
+            service currently runs on Vercel (EU region) and is being prepared for deployment on EEA
+            infrastructure; the codebase is maintained by CCE5.
           </p>
 
           <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3">
@@ -487,9 +333,6 @@ export default async function HomePage() {
               className="inline-flex items-center justify-center px-4 sm:px-5 py-3 sm:py-2.5 text-[14px] sm:text-[13px] font-semibold text-white bg-[#00928F] border border-[#00928F] rounded-sm hover:bg-[#007a77] transition-colors touch-target shadow-sm"
             >
               The four main modules
-              <svg className="ml-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
             </Link>
             <Link
               href="#infrastructure"
@@ -502,35 +345,17 @@ export default async function HomePage() {
               className="inline-flex items-center justify-center px-4 sm:px-5 py-3 sm:py-2.5 text-[14px] sm:text-[13px] font-medium text-[#3D5265] bg-white border border-[#3D5265]/30 rounded-sm hover:border-[#3D5265] transition-colors touch-target"
             >
               Documentation
-              <svg className="ml-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
             </a>
           </div>
 
-          {/* Quick facts row */}
-          <dl className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#E6E7E8] border border-[#E6E7E8] rounded-sm overflow-hidden max-w-4xl">
-            {[
-              { k: 'Production modules', v: '8', sub: '2 main · 6 more' },
-              { k: 'Policies tracked',   v: fmt(policyCount), sub: `${domainCount} domains` },
-              { k: 'Scenarios',          v: fmt(scenarioCount), sub: `${fmt(datapointCount)} datapoints` },
-              { k: 'References',         v: fmt(refsTotal), sub: 'DOI-indexed' },
-            ].map((s) => (
-              <div key={s.k} className="bg-white px-3 py-2.5 sm:px-4 sm:py-3">
-                <dt className="font-mono text-[10px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.1em] uppercase text-[#8A95A3]">{s.k}</dt>
-                <dd className="mt-1 text-[20px] sm:text-[22px] font-bold text-[#3D5265] tabular-nums leading-none">{s.v}</dd>
-                <dd className="mt-1 text-[11px] text-[#3D5265]/60">{s.sub}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
       <div id="modules" className="scroll-mt-20" />
 
       {/* ─────────────────────────────────────────────────────────
-          MAIN MODULES  (Reference Manager · Project Workspace · Scenarios)
-          The three pillars of the Hub. They lead the page and are the only
+          MAIN MODULES  (Reference Manager · Project Workspace · Scenarios ·
+          Indicator Database). The four pillars of the Hub. They lead the page and are the only
           module links in the site header's top bar (see SiteHeader.tsx).
           ───────────────────────────────────────────────────────── */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 lg:pt-20">
@@ -548,8 +373,7 @@ export default async function HomePage() {
               <strong className="text-[#3D5265]">Project Workspace</strong>,{' '}
               <strong className="text-[#3D5265]">Scenarios</strong> and the{' '}
               <strong className="text-[#3D5265]">Indicator Database</strong> are the daily entry points
-              for Secretariat work — every other module feeds into or supports these four. They are the
-              only modules pinned to the top navigation bar.
+              for Secretariat work. They are the only modules pinned to the top navigation bar.
             </p>
           </div>
           <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-[#3D5265]/70 inline-flex items-center gap-2 px-2 py-1 bg-white border border-[#00928F]/40 rounded-sm">
@@ -560,15 +384,12 @@ export default async function HomePage() {
         <div className="mt-4 border-t border-[#3D5265]" />
 
         <div className="mt-6 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {mainModules.map((m, i) => (
+          {mainModules.map((m) => (
             <Link
               key={m.href}
               href={m.href}
-              className="group relative bg-white border-2 border-[#00928F]/30 p-5 sm:p-7 rounded-sm hover:border-[#00928F] hover:shadow-lg hover:-translate-y-[2px] transition flex flex-col"
+              className="group relative bg-white border border-[#3D5265]/25 border-t-2 border-t-[#00928F] p-5 sm:p-7 rounded-sm hover:border-[#00928F] transition-colors flex flex-col"
             >
-              {/* Always-on accent bar — main modules carry the accent even at rest */}
-              <span aria-hidden className="absolute inset-x-0 top-0 h-[4px] bg-gradient-to-r from-[#00928F] to-[#00928F]/10" />
-
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] tracking-[0.14em] text-[#8A95A3]">
                   {m.code}
@@ -579,10 +400,7 @@ export default async function HomePage() {
                 </span>
               </div>
 
-              <div className="mt-4 flex items-baseline gap-3">
-                <span className="font-mono text-[34px] font-bold text-[#00928F]/25 leading-none tabular-nums">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
+              <div className="mt-4">
                 <h3 className="text-[19px] sm:text-[21px] font-bold text-[#3D5265] leading-snug group-hover:text-[#00928F] transition">
                   {m.title}
                 </h3>
@@ -600,90 +418,9 @@ export default async function HomePage() {
                 ))}
               </dl>
 
-              <span className="mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#E87722] group-hover:gap-2 transition-all">
+              <span className="mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#004B7F] group-hover:underline">
                 Open module
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────
-          THE OTHER SIX PRODUCTION MODULES
-          Stable and shipped, but one tier below the four main modules.
-          Any beta module under `beta/modules/` must not appear here —
-          that separation is the whole point of the scope lock.
-          ───────────────────────────────────────────────────────── */}
-      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 lg:pt-16">
-        <div className="flex items-end justify-between gap-4 flex-wrap">
-          <div>
-            <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#00928F] font-semibold">
-              <span className="inline-block w-6 border-t border-[#00928F] align-middle mr-2" />
-              Scope · v1.0
-            </p>
-            <h2 className="mt-3 text-[20px] sm:text-[26px] lg:text-[30px] font-bold text-[#3D5265] leading-[1.15]">
-              Six more production modules.
-            </h2>
-            <p className="mt-3 max-w-2xl text-[13.5px] text-[#3D5265]/75 leading-relaxed">
-              Everything in this row is <strong className="text-[#3D5265]">stable</strong>, covered by migrations,
-              RLS policies, retention jobs and IT handoff scripts. Together with the four main modules above,
-              this is the only code path EEA IT needs to care about on day one.
-            </p>
-          </div>
-          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-[#3D5265]/70 inline-flex items-center gap-2 px-2 py-1 bg-white border border-[#00928F]/40 rounded-sm">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00928F]" aria-hidden />
-            Stable · in production
-          </span>
-        </div>
-        <div className="mt-4 border-t border-[#3D5265]" />
-
-        <div className="mt-6 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {coreModules.map((m, i) => (
-            <Link
-              key={m.href}
-              href={m.href}
-              className="group relative bg-white border border-[#E6E7E8] p-4 sm:p-5 rounded-sm hover:border-[#00928F] hover:shadow-md hover:-translate-y-[1px] transition flex flex-col"
-            >
-              {/* Numbered accent bar */}
-              <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#00928F] to-[#00928F]/0 opacity-0 group-hover:opacity-100 transition" />
-
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] tracking-[0.14em] text-[#8A95A3]">
-                  {m.code}
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[10.5px] font-medium text-[#00928F]">
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00928F]" aria-hidden />
-                  Stable
-                </span>
-              </div>
-
-              <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-mono text-[24px] font-bold text-[#00928F]/20 leading-none tabular-nums">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 className="text-[15.5px] font-bold text-[#3D5265] leading-snug group-hover:text-[#00928F] transition">
-                  {m.title}
-                </h3>
-              </div>
-              <p className="mt-2 text-[12px] text-[#3D5265]/75 leading-relaxed flex-1">
-                {m.description}
-              </p>
-
-              <dl className="mt-4 border-t border-[#E6E7E8] pt-2.5 font-mono text-[10.5px] text-[#3D5265]/80 divide-y divide-[#E6E7E8]/80">
-                {m.stats.map((s) => (
-                  <div key={s.label} className="flex justify-between py-0.5">
-                    <dt className="tracking-[0.1em] text-[#8A95A3]">{s.label}</dt>
-                    <dd className="tabular-nums text-[#3D5265]">{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <span className="mt-4 inline-flex items-center gap-1 text-[12px] font-semibold text-[#E87722] group-hover:gap-2 transition-all">
-                Open module
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </span>
@@ -709,11 +446,11 @@ export default async function HomePage() {
               Beta · on the roadmap
             </p>
             <h2 className="mt-3 text-[20px] sm:text-[26px] lg:text-[30px] font-bold text-[#3D5265] leading-[1.15]">
-              Out of scope for v1.0 — but on the roadmap.
+              Beta prototypes (outside the production scope).
             </h2>
             <p className="mt-3 max-w-3xl text-[13px] text-[#3D5265]/75 leading-relaxed">
-              Eighteen experimental modules live under <code className="font-mono text-[12px] bg-[#FBFBFA] border border-[#E6E7E8] px-1.5 py-0.5 rounded-sm">beta/modules/</code> and are exposed at <code className="font-mono text-[12px] bg-[#FBFBFA] border border-[#E6E7E8] px-1.5 py-0.5 rounded-sm">/beta/&lt;slug&gt;</code>.
-              Click any card to open the prototype.
+              {experimentalModules.length} experimental modules live under <code className="font-mono text-[12px] bg-[#FBFBFA] border border-[#E6E7E8] px-1.5 py-0.5 rounded-sm">beta/modules/</code> and are exposed at <code className="font-mono text-[12px] bg-[#FBFBFA] border border-[#E6E7E8] px-1.5 py-0.5 rounded-sm">/beta/&lt;slug&gt;</code>.
+              Each module page states its own verification status.
             </p>
           </div>
           <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-[#3D5265]/70 inline-flex items-center gap-2 px-2 py-1 bg-[#FFF7EE] border border-[#E87722]/40 rounded-sm">
