@@ -43,7 +43,6 @@ import {
   type HistoricRate, type Method, type Required, type RequiredMode,
 } from '@/lib/indicator-database/calc';
 import { IndicatorChart, PALETTE, ScoreChip, Sparkline, SystemTile, type ChartMode } from './charts';
-import { TeamBadge, TeamPanel, useTeamOverlay } from './TeamWorkbook';
 
 const DATA_URL = '/data/indicator-database/indicators.json';
 const XLSX_URL = '/data/indicator-database/Indicator_database_v1.xlsx';
@@ -216,12 +215,8 @@ function SourcesPanel() {
 type U = ReturnType<typeof useUrlState<typeof SCHEMA>>[0];
 type SetU = ReturnType<typeof useUrlState<typeof SCHEMA>>[1];
 
-function Explorer({ file: base }: { file: IndicatorDatabaseFile }) {
+function Explorer({ file }: { file: IndicatorDatabaseFile }) {
   const [u, setU] = useUrlState(SCHEMA);
-  // Second source: a team workbook loaded in this browser replaces the shared
-  // team rows of the build while it is loaded.
-  const overlay = useTeamOverlay(base);
-  const file = overlay.file;
   const byId = useMemo(() => new Map(file.indicators.map((d) => [d.id, d])), [file]);
   const defaults = useMemo(
     () => new Map(file.indicators.map((d) => [d.id, analyse(d, { method: u.method as Method, mode: u.mode as RequiredMode, bm: null })])),
@@ -256,7 +251,6 @@ function Explorer({ file: base }: { file: IndicatorDatabaseFile }) {
           Built {file.built} · same calculations as this page (live formulas on sheet Calculator)
         </span>
       </div>
-      <TeamPanel base={base} overlay={overlay} />
       <div className="mt-5">
         <ModeSwitcher
           ariaLabel="What do you want to do?"
@@ -382,7 +376,6 @@ function FindView({ file, u, setU, defaults, open }: { file: IndicatorDatabaseFi
                         {d.code ? <span className="mr-1.5 font-mono text-[11px] text-tertiary">{d.code}</span> : null}
                         {d.name}
                       </button>
-                      <TeamBadge origin={d.origin} by={d.addedBy} />
                       <div className="text-[11px] text-tertiary dark:text-[var(--mh-muted)]">
                         {GROUP_LABEL[d.group] ?? d.group}
                         {d.provisional ? ' · provisional' : ''} · {d.benchmarks.length} benchmark{d.benchmarks.length === 1 ? '' : 's'}
@@ -468,7 +461,7 @@ function AnalyseView({ file, ind, u, setU }: { file: IndicatorDatabaseFile; ind:
                         <span className="font-semibold">{b.label}</span>{' '}
                         <span className="font-mono tabular-nums">{fmt(b.value, 2)}</span>
                         {b.low != null && <span className="font-mono text-[11px] text-tertiary"> ({fmt(b.low)}–{fmt(b.high)}, n = {b.n})</span>}
-                        <span className="block text-[10.5px] text-tertiary dark:text-[var(--mh-muted)]">{KIND_LABEL[b.kind]}<TeamBadge origin={b.origin} by={b.addedBy} /></span>
+                        <span className="block text-[10.5px] text-tertiary dark:text-[var(--mh-muted)]">{KIND_LABEL[b.kind]}</span>
                       </span>
                     </label>
                   ))}
@@ -489,15 +482,9 @@ function AnalyseView({ file, ind, u, setU }: { file: IndicatorDatabaseFile; ind:
           <p className="text-[11px] uppercase tracking-[0.1em] text-tertiary dark:text-[var(--mh-muted)]">
             {SYSTEM_BY_ID[ind.system].name} · {GROUP_LABEL[ind.group] ?? ind.group}{ind.code ? ` · ${ind.code}` : ''}{ind.provisional ? ' · provisional series' : ''}
           </p>
-          <h2 className="mt-1 text-xl font-bold text-tertiary-dark dark:text-[var(--mh-fg)]">{ind.name}<TeamBadge origin={ind.origin} by={ind.addedBy} /></h2>
-          {ind.origin && (
-            <p className="mt-1 text-[12px] text-tertiary dark:text-[var(--mh-muted)]">
-              Added by {ind.addedBy}{ind.addedOn ? ` on ${ind.addedOn}` : ''} in {ind.teamFile ?? 'the team workbook'}
-              {ind.origin === 'team-upload' ? ' (loaded in this browser only)' : ''}. Entered by hand, not AI-compiled: questions to {ind.addedBy}.
-            </p>
-          )}
+          <h2 className="mt-1 text-xl font-bold text-tertiary-dark dark:text-[var(--mh-fg)]">{ind.name}</h2>
           <p className="mt-1 text-[12.5px] text-tertiary dark:text-[var(--mh-muted)]">
-            ID <code className="select-all font-mono text-[11.5px] text-tertiary-dark dark:text-[var(--mh-fg)]" title="Use this ID on sheet Benchmarks or Projections of the team workbook">{ind.id}</code> · Unit: {ind.unit} · {ind.direction === 'down' ? 'lower is better' : 'higher is better'} · {ind.series.length ? `${ind.series[0].year}–${last.year}, ${ind.series.length} values` : 'no historic series'}
+            Unit: {ind.unit} · {ind.direction === 'down' ? 'lower is better' : 'higher is better'} · {ind.series.length ? `${ind.series[0].year}–${last.year}, ${ind.series.length} values` : 'no historic series'}
           </p>
         </header>
 
@@ -613,7 +600,7 @@ function AnalyseView({ file, ind, u, setU }: { file: IndicatorDatabaseFile; ind:
             <ul className="mt-2 space-y-2">
               {a.selected.map((b) => (
                 <li key={b.id}>
-                  <span className="font-semibold">{b.label}</span><TeamBadge origin={b.origin} by={b.addedBy} /> — {b.description}{' '}
+                  <span className="font-semibold">{b.label}</span> — {b.description}{' '}
                   <span className="text-tertiary">Source: {b.sourceUrl ? <a className="mh-focus text-primary hover:underline dark:text-[#74CBC8]" href={b.sourceUrl} target="_blank" rel="noreferrer">{b.source} ↗</a> : b.source}</span>
                 </li>
               ))}

@@ -105,10 +105,6 @@ export interface Benchmark {
   sourceUrl?: string;
   /** Selected when the indicator is first opened. */
   defaultOn: boolean;
-  /** Set on benchmarks that come from the team workbook (second source). */
-  origin?: 'team' | 'team-upload';
-  /** Initials of the team member who added it. */
-  addedBy?: string;
 }
 
 export interface Projection {
@@ -117,8 +113,6 @@ export interface Projection {
   points: { year: number; value: number }[];
   source: string;
   note: string;
-  /** Set on projections from the team workbook (second source). */
-  origin?: 'team' | 'team-upload';
 }
 
 export interface ScenarioPoint {
@@ -156,23 +150,14 @@ export interface DbIndicator {
   /** Unit is a percentage, so changes are also shown in percentage points. */
   isShare: boolean;
   system: SystemId;
-  /** 'framework' = placed on a framework chip; 'category' = assigned from its data category; 'team' = chosen in the team workbook. */
-  systemBasis: 'framework' | 'category' | 'deck' | 'team';
+  /** 'framework' = placed on a framework chip; 'category' = assigned from its data category. */
+  systemBasis: 'framework' | 'category' | 'deck';
   locations: FrameworkLocation[];
   series: SeriesPoint[];
   benchmarks: Benchmark[];
   projections: Projection[];
   scenarioPoints: ScenarioPoint[];
   duplicateOf?: string;
-  /**
-   * Second source. Absent = curated build. 'team' = committed team workbook
-   * (merged at build time); 'team-upload' = a workbook loaded in this browser.
-   */
-  origin?: 'team' | 'team-upload';
-  addedBy?: string;
-  addedOn?: string;
-  /** File the team rows came from. */
-  teamFile?: string;
 }
 
 export interface ScenarioCoverageRow {
@@ -199,6 +184,4 @@ export const GROUP_LABEL: Record<string, string> = {
   'beta-adaptation': 'Beta adaptation indicators (provisional)',
   advanced: 'Advanced indicators',
   'advanced-adaptation': 'Advanced adaptation indicators',
-  team: 'Team-added indicators (team workbook)',
-  'team-upload': 'Loaded from your Excel (this browser only)',
 };

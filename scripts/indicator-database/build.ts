@@ -18,16 +18,10 @@
  *   4. EU_pathway_screening_three_sets.xlsx (sheet Raw, embargoed): which
  *      screening variables the set members report — the "level of
  *      disaggregation" question.
- *   5. The team workbook (second source, filled in by hand by the
- *      Secretariat): scripts/indicator-database/team/Indicator_database_team.xlsx,
- *      read with the same parser the page uses (src/lib/indicator-database/team.ts).
- *      Any row with a problem stops the build, with sheet and row number.
  *
  * Outputs (both behind the site-auth middleware):
  *   public/data/indicator-database/indicators.json
  *   public/data/indicator-database/Indicator_database_v1.xlsx
- *   public/data/indicator-database/Indicator_database_team_template.xlsx (empty template)
- *   public/data/indicator-database/Indicator_database_team.xlsx (copy of the shared team workbook)
  *   scripts/indicator-database/parity_cases.json (for check_xlsx.py)
  *
  * AI-compiled — pending Secretariat verification.
@@ -55,8 +49,6 @@ import type {
 } from '../../src/lib/indicator-database/types';
 import { historicRate, requiredChanges } from '../../src/lib/indicator-database/calc';
 import { writeWorkbook } from './xlsx';
-import { writeTeamTemplate } from './team-template';
-import { applyTeam, formatIssue, loadTeamWorkbook, parseTeam, readTeamWorkbook } from '../../src/lib/indicator-database/team';
 
 const ROOT = path.resolve(__dirname, '../..');
 const OUT_DIR = path.join(ROOT, 'public/data/indicator-database');
@@ -503,7 +495,7 @@ async function main() {
     SYS.points[k].g1[y].forEach((p) => g1.add(p.id));
     SYS.points[k].g2[y].forEach((p) => g2.add(p.id));
   }
-  const curatedFile: IndicatorDatabaseFile = {
+  const file: IndicatorDatabaseFile = {
     version: VERSION,
     built: new Date().toISOString().slice(0, 10),
     caveat: CAVEAT,
@@ -511,33 +503,13 @@ async function main() {
     indicators,
     scenarioCoverage: await scenarioCoverage(g1, g2),
   };
-
-  // Second source: the team workbook. Merged after the parity check, so a
-  // team benchmark on a system indicator never trips the deck comparison.
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  let file = curatedFile;
-  const teamPath = path.join(__dirname, 'team/Indicator_database_team.xlsx');
-  if (fs.existsSync(teamPath)) {
-    const buf = fs.readFileSync(teamPath);
-    const twb = await loadTeamWorkbook(ExcelJS, buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer);
-    const t = parseTeam(readTeamWorkbook(twb), new Map(indicators.map((d) => [d.id, d])), 'Indicator_database_team.xlsx', 'team');
-    if (t.errors.length) throw new Error(`The team workbook has ${t.errors.length} problem(s) — fix them and rebuild:\n  ${t.errors.map(formatIssue).join('\n  ')}`);
-    file = applyTeam(curatedFile, t);
-    const nb = [...t.benchmarkAdds.values()].reduce((a, l) => a + l.length, 0);
-    console.log(`Team workbook: ${t.indicators.length} indicator(s), ${nb} benchmark(s) added to curated indicators, ${t.skippedExamples} example row(s) skipped.`);
-    fs.copyFileSync(teamPath, path.join(OUT_DIR, 'Indicator_database_team.xlsx'));
-  } else {
-    console.warn(`No team workbook at ${path.relative(ROOT, teamPath)} — building from the curated source only.`);
-  }
-  await writeTeamTemplate(path.join(OUT_DIR, 'Indicator_database_team_template.xlsx'));
-
   fs.writeFileSync(path.join(OUT_DIR, 'indicators.json'), JSON.stringify(file));
   const xlsxPath = path.join(OUT_DIR, `Indicator_database_${VERSION}.xlsx`);
   const cases = await writeWorkbook(file, xlsxPath);
   fs.writeFileSync(path.join(__dirname, 'parity_cases.json'), JSON.stringify(cases, null, 1));
-  const all = file.indicators;
-  const nb = all.filter((d) => d.benchmarks.length).length;
-  console.log(`Wrote ${all.length} indicators (${nb} with benchmarks, ${all.filter((d) => d.projections.length).length} with WEM/WAM, ${all.filter((d) => d.locations.length).length} placed in a framework, ${all.filter((d) => d.origin).length} from the team workbook) to ${path.relative(ROOT, OUT_DIR)}`);
+  const nb = indicators.filter((d) => d.benchmarks.length).length;
+  console.log(`Wrote ${indicators.length} indicators (${nb} with benchmarks, ${indicators.filter((d) => d.projections.length).length} with WEM/WAM, ${indicators.filter((d) => d.locations.length).length} placed in a framework) to ${path.relative(ROOT, OUT_DIR)}`);
 }
 
 main().catch((e) => {
