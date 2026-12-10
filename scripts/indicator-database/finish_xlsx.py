@@ -20,10 +20,15 @@ Run by build.ts after xlsx.ts has written the workbook:
 3. Adds the charts: one on Indicator dashboard (series, historic pace
    continued, selected benchmarks) and six small system charts on Dashboard.
 
+Writes <workbook>.linked.json (indicator id -> year -> linked derivation
+value) so build.ts can compute the parity cases on the values the workbook
+actually uses.
+
 Fails (exit 1) if a sheet it needs is missing, so a half-finished workbook
 cannot pass as finished. AI-compiled — pending Secretariat verification.
 """
 import copy
+import json
 import sys
 
 import openpyxl
@@ -142,6 +147,7 @@ def main(out, src):
 
     bl = blocks(swb['Derivations'], svals['Derivations'])
     linked = differ = only_deriv = 0
+    linked_values = {}  # id -> {year: derivation value}, for build.ts's parity cases
     issues = []
     unmatched = []
     for code, (hrow, vals) in bl.items():
@@ -166,6 +172,7 @@ def main(out, src):
             if abs(dval - cur) <= max(1e-9, TOL * abs(cur)):
                 ts.cell(tr, c).value = f'=Derivations!B{drow}'
                 ts.cell(tr, c).font = Font(color='FF00703C')
+                linked_values.setdefault(iid, {})[str(y)] = dval
                 linked += 1
             else:
                 ts.cell(tr, c).fill = ORANGE
@@ -254,7 +261,7 @@ def main(out, src):
     CC = 130  # chart data columns, far right of the dashboard
     years = list(range(int(first_year), 2051))
     ts_last = openpyxl.utils.get_column_letter(ts.max_column)
-    anchors = ['K16', 'O16', 'S16', 'K31', 'O31', 'S31']
+    anchors = ['J16', 'N16', 'R16', 'J31', 'N31', 'R31']
     base = 5
     da.cell(base - 1, CC, 'Chart data for the system charts (do not edit)').font = Font(italic=True, color='FF8C8C8C')
     for j, y in enumerate(years):
@@ -273,7 +280,7 @@ def main(out, src):
         sc = ScatterChart()
         sc.title = name
         sc.style = 2
-        sc.height, sc.width = 6.2, 9.5
+        sc.height, sc.width = 6.2, 9.0
         sc.legend = None
         sc.x_axis.scaling.min, sc.x_axis.scaling.max = 2005, 2050
         sc.x_axis.delete = False
@@ -290,6 +297,8 @@ def main(out, src):
         sc.series.extend([s1, s2])
         da.add_chart(sc, anchors[i])
 
+    with open(out + '.linked.json', 'w') as fh:
+        json.dump(linked_values, fh)
     wb.active = 0
     for ws in wb.worksheets:
         ws.sheet_view.tabSelected = ws.title == 'Dashboard'

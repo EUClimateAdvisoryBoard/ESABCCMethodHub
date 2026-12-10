@@ -314,18 +314,20 @@ export function writeDashboard(ws: ExcelJS.Worksheet, ctx: DashCtx): DashCase[] 
   ws.getCell(`A${H - 2}`).font = { bold: true, size: 12, color: { argb: 'FF004B7F' } };
 
   ws.views = [{ state: 'frozen', ySplit: 0 }];
+  ws.pageSetup = { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0, printArea: `A1:U${lastBody}`, printTitlesRow: `${H}:${H}` };
   ws.properties.outlineProperties = { summaryBelow: false, summaryRight: false };
 
-  // ── Parity cases ─────────────────────────────────────────────────────────
+  return dashboardCases(file, YEND);
+}
+
+/** Expected Dashboard results (calc.ts) for the settings check_xlsx.py tries. */
+export function dashboardCases(file: IndicatorDatabaseFile, YEND: number): DashCase[] {
   const caseSettings: DashSettings[] = [
     { from: 2005, to: YEND, method: 'endpoints', mode: 'chained', set: 'Default benchmarks' },
     { from: 2010, to: YEND, method: 'regression', mode: 'from-latest', set: 'Pathways 90–95 % (median)' },
     { from: 2005, to: 2022, method: 'cagr', mode: 'chained', set: 'Policy targets & report benchmarks' },
   ];
-  return caseSettings.map((st) => ({
-    settings: st,
-    rows: ind.map((d) => expected(d, st)),
-  }));
+  return caseSettings.map((st) => ({ settings: st, rows: file.indicators.map((d) => expected(d, st)) }));
 }
 
 function expected(d: DbIndicator, st: DashSettings) {

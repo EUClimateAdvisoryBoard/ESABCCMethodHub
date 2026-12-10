@@ -552,11 +552,20 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
   nav(about, 1);
   writeLines(about, lines, 3);
 
+  const cases = calculatorCases(file);
+
+  await wb.xlsx.writeFile(out);
+  return { cases, dashCases };
+}
+
+/** Expected Indicator dashboard results (calc.ts) for the cases check_xlsx.py tries. */
+export function calculatorCases(file: IndicatorDatabaseFile): ParityCase[] {
+  const Y1 = Math.max(...file.indicators.flatMap((d) => d.series.map((p) => p.year)));
+  const ind = file.indicators;
   const cases: ParityCase[] = [];
   const order = new Map(SYSTEMS.map((s, i) => [s.id, i]));
   const scored = ind.filter((d) => d.benchmarks.some((b) => b.defaultOn) && d.series.length >= 2).sort((a, b) => (order.get(a.system)! - order.get(b.system)!));
 
-  // ── Parity cases for check_xlsx.py ───────────────────────────────────────
   const pick = [
     ...ind.filter((d) => d.group === 'system' && d.series.length),
     ...scored.filter((d) => d.group !== 'system').slice(0, 6),
@@ -574,6 +583,5 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
     });
   }
 
-  await wb.xlsx.writeFile(out);
-  return { cases, dashCases };
+  return cases;
 }
