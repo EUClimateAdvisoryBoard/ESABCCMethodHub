@@ -1,71 +1,76 @@
 {
   "date": "2026-12-10",
-  "generatedAt": "2026-12-10T01:19:14.024Z",
+  "generatedAt": "2026-12-10T20:40:59.651Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Thursday, 10 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Seeking new fossil-fuel imports after Hormuz ‘like Stockholm syndrome’, says IEA’s Birol",
-      "summary": "Fossil-fuel importing nations looking for new oil-and-gas supplies from volatile international markets in the wake of the Hormuz crisis “reminds&#8230; The post Seeking new fossil-fuel imports after Hormuz ‘like Stockholm syndrome’, says IEA’s Birol appeared first on Carbon Brief.",
+      "headline": "RECOMMENDATION FOR A DECISION to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central platform, including the fees to cover the costs of the operation and management of the platform - B10-0600/2025",
+      "summary": "RECOMMENDATION FOR A DECISION&lt;br/&gt;pursuant to Rule 114(6) of the Rules of Procedure&lt;br/&gt;to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central plat",
+      "tag": "EU POLICY",
+      "color": "#007B6C"
+    },
+    {
+      "headline": "France to spend €100bn on nuclear power as EDF gives projects green light",
+      "summary": "&lt;p&gt;State-owned utility committed to investing in first phase of six nuclear power plants to operate from 2038&lt;/p&gt;&lt;p&gt;Europe’s biggest nuclear power renaissance of this century is to move ahead as France prepares to spend €100bn (£83bn) on the first phase of its most ambitious atomic programme of the last two decades.&lt;/p&gt;&lt;p&gt;The French state-owned utility EDF committed on Thursday to investing in six nuclear power plants that will start operating from 2038, launching E",
       "tag": "ENERGY",
       "color": "#E87722"
     },
     {
-      "headline": "UK climate adviser says she has ‘real worry’ ministers will weaken pledges",
-      "summary": "&lt;p&gt;Julia King says Britain must show global leadership, as CCC says Scottish government failing to act quickly enough on extreme weather&lt;/p&gt;&lt;p&gt;​A leading member of the UK’s climate advisory body has a “real worry” that ministers could start watering down their climate pledges and cut funding for net zero policies.&lt;/p&gt;&lt;p&gt;Julia King, the chair of the Climate Change Committee’s adaptation group, said there was “a concern nationally about potential backsliding”, with mi",
+      "headline": "Commission proposes new European Product Act to strengthen product safety, simplify rules, and support refurbishment",
+      "summary": "European Commission Press release Brussels, 10 Dec 2026 Today, the European Commission adopted its proposal for a European Product Act. The Act will strengthen enforcement to prevent unsafe and non-compliant products from reaching EU markets, including those sold online.",
       "tag": "CLIMATE",
       "color": "#2E8B57"
+    },
+    {
+      "headline": "India equity fund flows slump to 42-month low as November rally spurs profit taking - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxObHQxMnRaeXJybGpJeUxIc3lRMzM1WWVUSDBDUXY5Rk16a1VqYVJmVFlFTUJSM1NjTDhkNjUtTWM1WlpvQjlXZ1dGOEIxODlLdXpsS0NzbE5ISDhlOGxwTDdXSzdKQ3k2N01vbjYyWFVsV1JzQ1NRR0JYbHJHN1dlc3JtN3lSbi1kdE9aN2RWSXFDUDJBOUItcGZDb19ENEdxM2cwNThLbThoT0hRQmpKVHZrWk4zNzktOUQ3bWNn?oc=5\" target=\"_blank\"&gt;India equity fund flows slump to 42-month low as November rally spurs profit taking&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "tag": "FINANCE",
+      "color": "#7C3AED"
     }
   ],
   "sections": [
     {
       "id": "eu_policy",
       "title": "EU Policy & Legislation",
-      "items": []
+      "items": [
+        {
+          "title": "RECOMMENDATION FOR A DECISION to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central platform, including the fees to cover the costs of the operation and management of the platform - B10-0600/2025",
+          "link": "https://www.europarl.europa.eu/doceo/document/B-10-2025-0600_EN.html",
+          "source": "EU Parliament ENVI Committee",
+          "description": "RECOMMENDATION FOR A DECISION&lt;br/&gt;pursuant to Rule 114(6) of the Rules of Procedure&lt;br/&gt;to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central plat",
+          "published": "2026-12-10T15:33:08.000Z",
+          "score": 27
+        }
+      ]
     },
     {
       "id": "energy",
       "title": "Energy Transition",
       "items": [
         {
-          "title": "Seeking new fossil-fuel imports after Hormuz ‘like Stockholm syndrome’, says IEA’s Birol",
-          "link": "https://www.carbonbrief.org/seeking-new-fossil-fuel-imports-after-hormuz-like-stockholm-syndrome-says-ieas-birol",
-          "source": "Carbon Brief",
-          "description": "Fossil-fuel importing nations looking for new oil-and-gas supplies from volatile international markets in the wake of the Hormuz crisis “reminds&#8230; The post Seeking new fossil-fuel imports after Hormuz ‘like Stockholm syndrome’, says IEA’s Birol appeared first on Carbon Brief.",
-          "published": "2026-12-09T10:22:00.000Z",
-          "score": 13
+          "title": "France to spend €100bn on nuclear power as EDF gives projects green light",
+          "link": "https://www.theguardian.com/world/2026/dec/10/france-spend-100bn-nuclear-power-edf-gives-projects-green-light",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;State-owned utility committed to investing in first phase of six nuclear power plants to operate from 2038&lt;/p&gt;&lt;p&gt;Europe’s biggest nuclear power renaissance of this century is to move ahead as France prepares to spend €100bn (£83bn) on the first phase of its most ambitious atomic programme of the last two decades.&lt;/p&gt;&lt;p&gt;The French state-owned utility EDF committed on Thursday to investing in six nuclear power plants that will start operating from 2038, launching E",
+          "published": "2026-12-10T18:59:41.000Z",
+          "score": 9
         },
         {
-          "title": "EU export ban on battery waste to non-OECD countries takes effect - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVjhLbExxNG9nVnE5Nk9DaE9oNTBDZTVzUDZ5SzBnajR3a3VIWFR1VnJpZHNDbUo0RDhIcVdYYjBobThSYkFzQm9sN2VCUnlPUWxxcmNFRk9wXzZXa2FLcTRONkllSWFuYk1YZFpLUVB0eG9hUmQ2a0JVTXlqT0hSTDRmYXl6WGJGXzMzVk1zR1dHM0hHQ0tLRFZsdUd6THVSSWY1WUZfTUt3UGM?oc=5",
+          "title": "Putin wants to convert Arctic coal mines into underground data centres with US - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbHFSd2hyWVlNa202Z0M3clVQN1IySG5adVhiUmZCUWdKTWx6ak5nd0lTTE8yMzJua2ZPOFpGTTd4a1BqZjFlZWhwR25TLTBmWGpwV2loWkZYZjZkZmxFMnNfZjdmOGNzLTlQLXdyclRSLWpJdXg3NFNvUl96dmRfcFFFWkN1VXJ1S3VSeTIxcE1jNWJ5VG0ySFlpcU1LVGE0RVNoS3h5T205MF92V095andveFgxMm1z?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVjhLbExxNG9nVnE5Nk9DaE9oNTBDZTVzUDZ5SzBnajR3a3VIWFR1VnJpZHNDbUo0RDhIcVdYYjBobThSYkFzQm9sN2VCUnlPUWxxcmNFRk9wXzZXa2FLcTRONkllSWFuYk1YZFpLUVB0eG9hUmQ2a0JVTXlqT0hSTDRmYXl6WGJGXzMzVk1zR1dHM0hHQ0tLRFZsdUd6THVSSWY1WUZfTUt3UGM?oc=5\" target=\"_blank\"&gt;EU export ban on battery waste to non-OECD countries takes effect&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-09T18:54:22.000Z",
-          "score": 13
-        },
-        {
-          "title": "Global carbon emissions from fossil fuel companies hit record high last year, data shows",
-          "link": "https://www.theguardian.com/environment/2026/dec/09/carbon-emissions-hit-record-high-2025-coal-gas",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Emissions from burning and producing gas had risen by more than 10% since 2015 and coal use also grew, study finds&lt;/p&gt;&lt;p&gt;Global carbon emissions from fossil fuel majors were the highest ever recorded last year, new data has shown, with emissions from burning and producing gas rising by more than 10% since 2015 and the use of coal also rising.&lt;/p&gt;&lt;p&gt;Gas has been touted as a “transition fuel”, while the world moves away from coal, which has higher emissions. But ac",
-          "published": "2026-12-09T10:00:38.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbHFSd2hyWVlNa202Z0M3clVQN1IySG5adVhiUmZCUWdKTWx6ak5nd0lTTE8yMzJua2ZPOFpGTTd4a1BqZjFlZWhwR25TLTBmWGpwV2loWkZYZjZkZmxFMnNfZjdmOGNzLTlQLXdyclRSLWpJdXg3NFNvUl96dmRfcFFFWkN1VXJ1S3VSeTIxcE1jNWJ5VG0ySFlpcU1LVGE0RVNoS3h5T205MF92V095andveFgxMm1z?oc=5\" target=\"_blank\"&gt;Putin wants to convert Arctic coal mines into underground data centres with US&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-10T16:52:46.000Z",
           "score": 7
         },
         {
-          "title": "Is Britain’s power grid impossible to manage? | Letter",
-          "link": "https://www.theguardian.com/business/2026/dec/09/is-britains-power-grid-impossible-to-manage",
+          "title": "First gas exploration licence in more than a decade approved by NSW government",
+          "link": "https://www.theguardian.com/australia-news/2026/dec/10/first-gas-exploration-license-in-more-than-a-decade-approved-by-nsw-government",
           "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Things are badly wrong in managing generation, writes &lt;strong&gt;Brian Griffiths&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;The resignation of Fintan Slye seems to be a case of shooting the messenger (&lt;a href=\"https://www.theguardian.com/business/2026/dec/03/neso-grid-operator-fintan-slye-resigns-concern-power-blackouts\"&gt;Boss of Great Britain’s grid operator quits amid concern over power blackouts, 3 December&lt;/a&gt;). The National Energy System Operator (Neso) is the publicly owned bo",
-          "published": "2026-12-09T18:01:42.000Z",
-          "score": 7
-        },
-        {
-          "title": "Reform UK plans to scrap renewable energy subsidies ‘could cause bills to rise by up to £400 a year’",
-          "link": "https://www.theguardian.com/environment/2026/dec/09/reform-uk-plans-to-scrap-renewable-energy-subsidies-could-cause-bills-to-rise-by-up-to-400-a-year",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Policy change would also undermine investor confidence in UK at an ‘unprecedented’ scale, report finds&lt;/p&gt;&lt;p&gt;Household energy bills could soar by up to £400 a year if Nigel Farage were to succeed in scrapping Great Britain’s renewable energy subsidies, according to researchers.&lt;/p&gt;&lt;p&gt;A report has found that Reform UK’s plan to pull the plug on the government’s renewable energy support would undermine investor confidence in the UK at an “unprecedented” scale and f",
-          "published": "2026-12-09T06:00:03.000Z",
-          "score": 7
+          "description": "&lt;p&gt;Achilles Energy to explore 8,800 sq km area in state’s far west, a move criticised as a ‘major threat’ to land, water and communities&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt; Get our &lt;a href=\"https://www.theguardian.com/email-newsletters?CMP=cvau_sfl\"&gt;breaking news email&lt;/a&gt;, &lt;a href=\"https://app.adjust.com/w4u7jx3\"&gt;free app&lt;/a&gt; or &lt;a href=\"https://www.theguardian.com/australia-news/series/full-story?CMP=cvau_sfl\"&gt;daily news podcast&lt;/a&gt;&lt;/p&gt;&lt;/li",
+          "published": "2026-12-10T04:52:41.000Z",
+          "score": 4
         }
       ]
     },
@@ -74,43 +79,43 @@
       "title": "Climate & Environment",
       "items": [
         {
-          "title": "UK climate adviser says she has ‘real worry’ ministers will weaken pledges",
-          "link": "https://www.theguardian.com/environment/2026/dec/09/uk-climate-adviser-says-she-has-real-worry-ministers-will-weaken-pledges",
+          "title": "Commission proposes new European Product Act to strengthen product safety, simplify rules, and support refurbishment",
+          "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2738",
+          "source": "European Commission",
+          "description": "European Commission Press release Brussels, 10 Dec 2026 Today, the European Commission adopted its proposal for a European Product Act. The Act will strengthen enforcement to prevent unsafe and non-compliant products from reaching EU markets, including those sold online.",
+          "published": "2026-12-09T23:00:00.000Z",
+          "score": 22
+        },
+        {
+          "title": "UN land report: Five key takeaways for climate, food, nature and people",
+          "link": "https://www.carbonbrief.org/un-land-report-five-key-takeaways-for-climate-food-nature-and-people",
+          "source": "Carbon Brief",
+          "description": "Land degradation and desertification pose a “grave and immediate threat” to people and nature, according to a new UN report.&#8230; The post UN land report: Five key takeaways for climate, food, nature and people appeared first on Carbon Brief.",
+          "published": "2026-12-10T06:00:00.000Z",
+          "score": 13
+        },
+        {
+          "title": "High court rules New Zealand&#8217;s climate plan is too weak",
+          "link": "https://www.climatechangenews.com/2026/12/10/high-court-rules-new-zealands-climate-plan-is-too-weak/",
+          "source": "Climate Home News",
+          "description": "The government is considering its response to a judgement that its emissions reduction plan puts at risk the country's legally binding carbon budget The post High court rules New Zealand&#8217;s climate plan is too weak appeared first on Climate Home News.",
+          "published": "2026-12-10T17:51:20.000Z",
+          "score": 13
+        },
+        {
+          "title": "South Korea and SE Asia seek to boost cleantech ties with trade deal upgrade",
+          "link": "https://www.climatechangenews.com/2026/12/10/south-korea-and-se-asia-seek-to-boost-cleantech-ties-with-trade-deal-upgrade/",
+          "source": "Climate Home News",
+          "description": "Negotiations on an updated trade deal could help Seoul and Southeast Asian nations ease their dependence on China as they look to boost manufacturing of green technologies The post South Korea and SE Asia seek to boost cleantech ties with trade deal upgrade appeared first on Climate Home News.",
+          "published": "2026-12-10T13:51:38.000Z",
+          "score": 10
+        },
+        {
+          "title": "UK suffers worst ever harvest after record heat and drought devastate crops",
+          "link": "https://www.theguardian.com/world/2026/dec/10/uk-worst-ever-harvest-record-heat-drought-devastate-crops",
           "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Julia King says Britain must show global leadership, as CCC says Scottish government failing to act quickly enough on extreme weather&lt;/p&gt;&lt;p&gt;​A leading member of the UK’s climate advisory body has a “real worry” that ministers could start watering down their climate pledges and cut funding for net zero policies.&lt;/p&gt;&lt;p&gt;Julia King, the chair of the Climate Change Committee’s adaptation group, said there was “a concern nationally about potential backsliding”, with mi",
-          "published": "2026-12-09T05:00:04.000Z",
-          "score": 11
-        },
-        {
-          "title": "Scotland's climate risk outpacing preparedness, advisors warn",
-          "link": "https://www.bbc.co.uk/news/articles/c3n0lw95w1z4o?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "The Climate Change Committee says progress is being made but not quickly enough to meet the growing threat.",
-          "published": "2026-12-09T06:04:41.000Z",
-          "score": 11
-        },
-        {
-          "title": "Collapse of vital Atlantic current is ‘existential threat’, says Iceland’s climate minister",
-          "link": "https://www.theguardian.com/environment/2026/dec/09/collapse-atlantic-current-amoc-existential-threat-iceland-climate",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Other governments urged to take risk of weakening Amoc seriously as it would ‘hit almost everything we depend on’&lt;/p&gt;&lt;p&gt;The collapse of the key Atlantic current that warms western Europe is an “existential threat” that would “hit almost everything we depend on”, Iceland’s climate minister has said, urging other governments to seriously reckon with its effects.&lt;/p&gt;&lt;p&gt;Brutal cold would grip western Europe in winter months if the Atlantic meridional overturning circ",
-          "published": "2026-12-09T06:00:02.000Z",
-          "score": 9
-        },
-        {
-          "title": "Meta loses appeal against EU&#039;s ban on targeted advertising",
-          "link": "https://www.dw.com/en/meta-loses-appeal-against-eu-s-ban-on-targeted-advertising/a-80179087?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "The European Union&#039;s second-highest court rejected Meta&#039;s challenge to the bloc&#039;s limits on targeted advertising. The judges cited the scale and intrusive nature of the data processing affecting millions of users.",
-          "published": "2026-12-09T11:48:00.000Z",
-          "score": 8
-        },
-        {
-          "title": "John Healey promises to put ‘cheap energy first’ in 10-year plan",
-          "link": "https://www.theguardian.com/money/2026/dec/09/john-healey-promises-to-put-cheap-energy-first-in-10-year-plan",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Chancellor declines to commit to further help for households with soaring bills, as he visits India on trade trip&lt;/p&gt;&lt;p&gt;John Healey has declared the government will put “cheap energy first” with measures to reduce prices in its forthcoming 10-year plan, but would not commit to any further help on soaring bills this winter.&lt;/p&gt;&lt;p&gt;The chancellor spoke about the pressure facing UK households &lt;a href=\"https://www.theguardian.com/politics/2026/dec/08/john-healey-on",
-          "published": "2026-12-09T18:00:04.000Z",
+          "description": "&lt;p&gt;Extreme heat killed plants and made some farms economically unviable, with total losses of up to £322m according to the ECIU&lt;/p&gt;&lt;p&gt;The UK has suffered its worst harvest since records began, analysis shows, with the summer’s record heat and drought to blame.&lt;/p&gt;&lt;p&gt;Four of the five worst harvests on record have taken place since 2020, according to analysis of government figures by the Energy and Climate Intelligence Unit (ECIU).&lt;/p&gt; &lt;a href=\"https://www.th",
+          "published": "2026-12-10T13:53:57.000Z",
           "score": 7
         }
       ]
@@ -118,27 +123,52 @@
     {
       "id": "finance",
       "title": "Green Finance & Investment",
-      "items": []
+      "items": [
+        {
+          "title": "India equity fund flows slump to 42-month low as November rally spurs profit taking - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxObHQxMnRaeXJybGpJeUxIc3lRMzM1WWVUSDBDUXY5Rk16a1VqYVJmVFlFTUJSM1NjTDhkNjUtTWM1WlpvQjlXZ1dGOEIxODlLdXpsS0NzbE5ISDhlOGxwTDdXSzdKQ3k2N01vbjYyWFVsV1JzQ1NRR0JYbHJHN1dlc3JtN3lSbi1kdE9aN2RWSXFDUDJBOUItcGZDb19ENEdxM2cwNThLbThoT0hRQmpKVHZrWk4zNzktOUQ3bWNn?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxObHQxMnRaeXJybGpJeUxIc3lRMzM1WWVUSDBDUXY5Rk16a1VqYVJmVFlFTUJSM1NjTDhkNjUtTWM1WlpvQjlXZ1dGOEIxODlLdXpsS0NzbE5ISDhlOGxwTDdXSzdKQ3k2N01vbjYyWFVsV1JzQ1NRR0JYbHJHN1dlc3JtN3lSbi1kdE9aN2RWSXFDUDJBOUItcGZDb19ENEdxM2cwNThLbThoT0hRQmpKVHZrWk4zNzktOUQ3bWNn?oc=5\" target=\"_blank\"&gt;India equity fund flows slump to 42-month low as November rally spurs profit taking&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-10T09:49:34.000Z",
+          "score": 2
+        }
+      ]
     },
     {
       "id": "eu_general",
       "title": "Beyond Climate — Other Major EU News",
       "items": [
         {
-          "title": "ADDENDUM on the proposal for a regulation of the European Parliament and of the Council suspending the application of the rules on the appointment of an authorised representative for extended producer responsibility for batteries and waste batteries and packaging and packaging waste (COM(2025)0982 ; C10-0335/2025 ; 2025/0395(COD)) - A10-0266/2026(ERR01)",
-          "link": "https://www.europarl.europa.eu/doceo/document/A-10-2026-0266-ERR01_EN.pdf",
+          "title": "AMENDMENTS 1 - 114 - Draft opinion Discharge 2025: General budget of the EU - Commission - PE798.712v01-00",
+          "link": "https://www.europarl.europa.eu/doceo/document/ENVI-AM-798712_EN.pdf",
           "source": "EU Parliament ENVI Committee",
-          "description": "ADDENDUM on the proposal for a regulation of the European Parliament and of the Council suspending the application of the rules on the appointment of an authorised representative for extended producer responsibility for batteries and waste batteries and packaging and packaging waste (COM(2025)0982 ; C10-0335/2025 ; 2025/0395(COD))&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Ingeborg Ter Laak&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.eur",
-          "published": "2026-12-09T11:13:53.000Z",
+          "description": "AMENDMENTS 1 - 114 - Draft opinion Discharge 2025: General budget of the EU - Commission&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Pierfrancesco Maran&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
+          "published": "2026-12-10T10:06:05.000Z",
           "score": 22
         },
         {
-          "title": "REPORT on the proposal for a regulation of the European Parliament and of the Council amending Regulations (EU) 2015/757 and (EU) 2023/1805 to simplify and streamline monitoring, reporting and verification and to align with revisions of the EU Emissions Trading System - A10-0335/2026",
-          "link": "https://www.europarl.europa.eu/doceo/document/A-10-2026-0335_EN.html",
+          "title": "Video of a committee meeting - Thursday, 10 December 2026 - 11:00 - Committee on the Environment, Public Health and Food Safety",
+          "link": "https://multimedia.europarl.europa.eu/en/committees_20261210-1100-COMMITTEE-ENVI-PECH_vd",
           "source": "EU Parliament ENVI Committee",
-          "description": "REPORT on the proposal for a regulation of the European Parliament and of the Council amending Regulations (EU) 2015/757 and (EU) 2023/1805 to simplify and streamline monitoring, reporting and verification and to align with revisions of the EU Emissions Trading System&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Peter Liese&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
-          "published": "2026-12-09T08:13:24.000Z",
-          "score": 22
+          "description": "Length of video : 90'&lt;br /&gt;&lt;br /&gt;Disclaimer : The interpretation of debates serves to facilitate communication and does not constitute an authentic record of proceedings. Only the original speech or the revised written translation is authentic.&lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
+          "published": "2026-12-10T11:19:12.000Z",
+          "score": 18
+        },
+        {
+          "title": "EU agrees deal to speed up military movements across the bloc",
+          "link": "https://www.dw.com/en/eu-agrees-deal-to-speed-up-military-movements-across-the-bloc/a-80188258?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "The European Union has reached a provisional agreement to simplify cross-border military transport. The deal comes amid uncertainty over future US military support for Europe and Ukraine.",
+          "published": "2026-12-10T10:08:00.000Z",
+          "score": 8
+        },
+        {
+          "title": "How Russia&#039;s war against Ukraine is changing life in Kaliningrad",
+          "link": "https://www.dw.com/en/how-russia-s-war-against-ukraine-is-changing-life-in-kaliningrad/a-80183619?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Kaliningrad was long thought of as the most &quot;European&quot; part of Russia. But since Russia&#039;s full-scale invasion of Ukraine, it&#039;s become increasingly isolated. On social media, residents talk of fear and financial woes.",
+          "published": "2026-12-10T05:46:00.000Z",
+          "score": 4
         }
       ]
     },
@@ -147,52 +177,52 @@
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
-          "title": "EU announces economic protection measures",
-          "link": "https://www.dw.com/en/eu-announces-economic-protection-measures/a-80183068?maca=en-rss-en-all-1573-xml-mrss",
+          "title": "South Korea parliament impeaches chief justice over martial law cases - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQb3VFdTgyblVQQng5OU0yUERHMlJvRlJrMU5yNnFCRFNvaUtEZmZHVmZxLXJNdlA1ZUFkZTJmX0k5OW9yOXo0NlRPLURBWDBjRFJGRXl6V05ZeGNjak10MjQ0WVE3ZkJSUTVpR0o3dHFtbDJNaTlYNzRYZDNKWG9WRDZIc3k3dkRJRTdkMUpvOTRyN2hGZkRzdVhKcmpnSl9HcVBTa2x4LWVycUIzZ0k2UHVXT1czZ3hwRXRv?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxQb3VFdTgyblVQQng5OU0yUERHMlJvRlJrMU5yNnFCRFNvaUtEZmZHVmZxLXJNdlA1ZUFkZTJmX0k5OW9yOXo0NlRPLURBWDBjRFJGRXl6V05ZeGNjak10MjQ0WVE3ZkJSUTVpR0o3dHFtbDJNaTlYNzRYZDNKWG9WRDZIc3k3dkRJRTdkMUpvOTRyN2hGZkRzdVhKcmpnSl9HcVBTa2x4LWVycUIzZ0k2UHVXT1czZ3hwRXRv?oc=5\" target=\"_blank\"&gt;South Korea parliament impeaches chief justice over martial law cases&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-10T11:24:20.000Z",
+          "score": 12
+        },
+        {
+          "title": "South Korean police investigate car fire outside parliament ahead of impeachment vote, Yonhap reports - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQVE5mVDZVM3lVb3R0OEJDRTZNRi1QR2pXNEdLWndqZHhPX21ZcVlPb3MyLUF6OFlac0tlTkJTT1FIT3RHdV9namRWN1otOVI1WFI1RVk2Q01qUkpYT01IZVVHYkhkeEJGVXZ3OUZLVXotMzNPbjd1SW52d21CWnAxOW1hblhnaFo5czlqRnlBbmVZeXdxeU45QVEzUXpIWVJIQ2JSYi04SWlKM2NVNjFtaW52U2xpeFc2M09qbXlOck9qbGF3NnoyQnFFaVc?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMizAFBVV95cUxQVE5mVDZVM3lVb3R0OEJDRTZNRi1QR2pXNEdLWndqZHhPX21ZcVlPb3MyLUF6OFlac0tlTkJTT1FIT3RHdV9namRWN1otOVI1WFI1RVk2Q01qUkpYT01IZVVHYkhkeEJGVXZ3OUZLVXotMzNPbjd1SW52d21CWnAxOW1hblhnaFo5czlqRnlBbmVZeXdxeU45QVEzUXpIWVJIQ2JSYi04SWlKM2NVNjFtaW52U2xpeFc2M09qbXlOck9qbGF3NnoyQnFFaVc?oc=5\" target=\"_blank\"&gt;South Korean police investigate car fire outside parliament ahead of impeachment vote, Yonhap reports&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=",
+          "published": "2026-12-10T06:04:26.000Z",
+          "score": 12
+        },
+        {
+          "title": "EU reaches key agreement on digital euro",
+          "link": "https://www.dw.com/en/eu-reaches-key-agreement-on-digital-euro/a-80187046?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
-          "description": "Although not mentioned by name, China appears to be the target of a package of European Union economic protection proposals. The EU insists that it is &quot;not seeking revenge&quot; on anybody and is merely looking to diversify.",
-          "published": "2026-12-09T16:47:00.000Z",
+          "description": "The digital euro is intended to complement cash and be Europe&#039;s response to a growing dependency on US payment systems such as Visa and MasterCard.",
+          "published": "2026-12-10T09:40:00.000Z",
           "score": 8
         },
         {
-          "title": "Iran opposition leader urges EU to tie Tehran relations to end of executions - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPcVpIMDBTRzJQSm53R3dyc0VMTGdQRlR6NmRYcGFSRVJKMUMwT3FMVk9HRHRGUy1IRFcybXdfcnZ2Nnh2ZEhHX05sVUZSMHFGNlg1RWU4QTlQMmZRQjZQQzU1XzdlellrdlBRVmZnbWw4cHJuWXRraFk2MTdkemhOc1phdkY4Qm5IQ0NVV2ZRQWpxMjFCckxqcHZjbnNaSWlqckRKdkt2RTVBY1dFdXc?oc=5",
+          "title": "EU to target magnets, inverters as first step to cut reliance on China - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRzZKem9tU19xdDEzSW03QWZQTWZhUG8xR09Xa0RPazlldHFCNWdfUmwwZ2M2dUdPWElWeXRteHE4bGN5RnJiWGYwM1lMNG9fSGxrV000RDdhVXBQOXBCelNhYnNqb0ZzQS12ZWJKWEZaTU9hQk5iODRxbzQ2NGRmZm9FUWViLS1JRzlPSnMteW41cllSQllxRU04aVZHaFhsX25UY2ZPN0loV2U1ZWNGbGRaNC1HSzdyTktjU2QwNm5EUQ?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxPcVpIMDBTRzJQSm53R3dyc0VMTGdQRlR6NmRYcGFSRVJKMUMwT3FMVk9HRHRGUy1IRFcybXdfcnZ2Nnh2ZEhHX05sVUZSMHFGNlg1RWU4QTlQMmZRQjZQQzU1XzdlellrdlBRVmZnbWw4cHJuWXRraFk2MTdkemhOc1phdkY4Qm5IQ0NVV2ZRQWpxMjFCckxqcHZjbnNaSWlqckRKdkt2RTVBY1dFdXc?oc=5\" target=\"_blank\"&gt;Iran opposition leader urges EU to tie Tehran relations to end of executions&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-09T13:32:55.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRzZKem9tU19xdDEzSW03QWZQTWZhUG8xR09Xa0RPazlldHFCNWdfUmwwZ2M2dUdPWElWeXRteHE4bGN5RnJiWGYwM1lMNG9fSGxrV000RDdhVXBQOXBCelNhYnNqb0ZzQS12ZWJKWEZaTU9hQk5iODRxbzQ2NGRmZm9FUWViLS1JRzlPSnMteW41cllSQllxRU04aVZHaFhsX25UY2ZPN0loV2U1ZWNGbGRaNC1HSzdyTktjU2QwNm5EUQ?oc=5\" target=\"_blank\"&gt;EU to target magnets, inverters as first step to cut reliance on China&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-09T21:12:32.000Z",
           "score": 8
         },
         {
-          "title": "Only half of euro zone workers find AI useful, ECB poll shows - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQX1NicE1DLVVzay1aRldmcXZqOER0bFBHUjF2b2xvRExPWlcyZDh3WnRwVy1XRjFtWUFmY0djNGUtbE9JQWlHbDdGdkZvTE9CVEJFY1lhTFNLTXlOenNiWHF0ZEM4SEJsMkZBRzRZT0lwcjh3RzJlQ1hPUVpLM0RnX3hGbld0UWFtU0ZsY2VSN0xkbkd1RlkyZExFdE14TEgwMGpkTDZLenBuLUkxcUpkb2V5LUlHdVU?oc=5",
+          "title": "EU delays budget showdown to January after Spain says it cannot agree deal this month - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQOTl3QWtsQU9lS0taU0lJRTZ2VS1MZUpDTEJtWktVSlg4NVBHWVAxRVFSY3owV2ttMFBidkE1YWtzTW5ZQVM2S1BFb0xFc0JsOTlmcnUyY2JFQVBidU5EallVTmFUN2hNWmYxb04tV3d1eFJQU2VxN0U1NEgyckVIU0R2SVFZTWszSnRJbVBsX0plN2REM3BQMVp1d1dpMlR5SExyVzVOZV93OTZkZmJ5ZTloalhlQQ?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxQX1NicE1DLVVzay1aRldmcXZqOER0bFBHUjF2b2xvRExPWlcyZDh3WnRwVy1XRjFtWUFmY0djNGUtbE9JQWlHbDdGdkZvTE9CVEJFY1lhTFNLTXlOenNiWHF0ZEM4SEJsMkZBRzRZT0lwcjh3RzJlQ1hPUVpLM0RnX3hGbld0UWFtU0ZsY2VSN0xkbkd1RlkyZExFdE14TEgwMGpkTDZLenBuLUkxcUpkb2V5LUlHdVU?oc=5\" target=\"_blank\"&gt;Only half of euro zone workers find AI useful, ECB poll shows&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-09T07:14:42.000Z",
-          "score": 8
-        },
-        {
-          "title": "EU proposes ban on crypto exchange KuCoin in Russia sanctions package, document shows - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPamdZTlM2NEJOQkNMOGp0a0xtWW1zSmhhVTZuY1dtZEZSSzVhUFUwaWxZSmhKbUxSaXBZV29qOWl3Nld5a0c0bWdFcDBWa0NHNnZxNTVnYklsRHMzRUV5V3QzVmRnYk05SFNaTW1JMkVoTnBXUGRsR2tEUEF5b3lXeE44UzYyTnBMU2x3WG9UQTBWR0FBTFJSTW9VckNjUGFkTV80dnFEMkpUUFVzU192VGdvYks?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxPamdZTlM2NEJOQkNMOGp0a0xtWW1zSmhhVTZuY1dtZEZSSzVhUFUwaWxZSmhKbUxSaXBZV29qOWl3Nld5a0c0bWdFcDBWa0NHNnZxNTVnYklsRHMzRUV5V3QzVmRnYk05SFNaTW1JMkVoTnBXUGRsR2tEUEF5b3lXeE44UzYyTnBMU2x3WG9UQTBWR0FBTFJSTW9VckNjUGFkTV80dnFEMkpUUFVzU192VGdvYks?oc=5\" target=\"_blank\"&gt;EU proposes ban on crypto exchange KuCoin in Russia sanctions package, document shows&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-09T16:52:02.000Z",
-          "score": 8
-        },
-        {
-          "title": "EU should weigh sanctions to counter Russia's recruitment of foreign fighters, diplomatic service says - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSFYtc29tNGVHd0Y3UjBxX1Q5c0VSYUR2dUtRTHBqY2tsSGFaZ0QzWHZLTGVsTUlTMXItenV4MlJ6VWZQeDVNVk9hSHk5NjNYeTVlU282M3lUOXhjbEtKWXFCbHFRQ2IwdjJpREtJSWljajluUExQcXZlVnU0UlBGNjV5cXp3ZmJkMXdNNW1MLUxfWU9oaHlCRS11SmVfUTl4elRGeVFWX3Z0eS1MRkE0dm1n?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxOSFYtc29tNGVHd0Y3UjBxX1Q5c0VSYUR2dUtRTHBqY2tsSGFaZ0QzWHZLTGVsTUlTMXItenV4MlJ6VWZQeDVNVk9hSHk5NjNYeTVlU282M3lUOXhjbEtKWXFCbHFRQ2IwdjJpREtJSWljajluUExQcXZlVnU0UlBGNjV5cXp3ZmJkMXdNNW1MLUxfWU9oaHlCRS11SmVfUTl4elRGeVFWX3Z0eS1MRkE0dm1n?oc=5\" target=\"_blank\"&gt;EU should weigh sanctions to counter Russia's recruitment of foreign fighters, diplomatic service says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-09T12:17:43.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxQOTl3QWtsQU9lS0taU0lJRTZ2VS1MZUpDTEJtWktVSlg4NVBHWVAxRVFSY3owV2ttMFBidkE1YWtzTW5ZQVM2S1BFb0xFc0JsOTlmcnUyY2JFQVBidU5EallVTmFUN2hNWmYxb04tV3d1eFJQU2VxN0U1NEgyckVIU0R2SVFZTWszSnRJbVBsX0plN2REM3BQMVp1d1dpMlR5SExyVzVOZV93OTZkZmJ5ZTloalhlQQ?oc=5\" target=\"_blank\"&gt;EU delays budget showdown to January after Spain says it cannot agree deal this month&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-10T15:32:11.000Z",
           "score": 8
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 444,
-    "articlesLast24h": 160,
-    "afterDedup": 148,
+    "totalArticlesScanned": 446,
+    "articlesLast24h": 175,
+    "afterDedup": 161,
     "feedsQueried": 19
   }
 }
