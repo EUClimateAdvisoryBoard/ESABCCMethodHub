@@ -6,6 +6,14 @@ const nextConfig = {
   output: 'standalone',
   trailingSlash: true,
 
+  // Security: switch off the built-in image optimiser. Next.js 14 has
+  // unpatched critical advisories (remote code execution and denial of
+  // service) in the Image Optimization API, and no 14.x release fixes them.
+  // The app does not use next/image, so nothing changes visibly; the
+  // middleware also answers /_next/image with 404. Remove both once the
+  // app is on a patched Next.js release (see docs/infrastructure/security.md).
+  images: { unoptimized: true },
+
   // Bundle the Brussels Bulletin Word template into the serverless function
   // so the docx-export route can read it via fs.readFile at runtime.
   experimental: {

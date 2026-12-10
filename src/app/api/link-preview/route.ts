@@ -1,4 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { safeFetch, UnsafeUrlError } from '@/lib/security/safe-fetch';
+
+export const runtime = 'nodejs';
 
 /**
  * GET /api/link-preview?url=<encoded-url>
@@ -30,33 +33,20 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Only http/https URLs are supported' }, { status: 400 });
   }
 
-  // Block private / loopback IPs to prevent SSRF
-  const host = parsed.hostname.toLowerCase();
-  if (
-    host === 'localhost' ||
-    host === '127.0.0.1' ||
-    host === '::1' ||
-    host.startsWith('10.') ||
-    host.startsWith('192.168.') ||
-    host.startsWith('172.') ||
-    host.endsWith('.local')
-  ) {
-    return NextResponse.json({ error: 'Private URLs are not allowed' }, { status: 400 });
-  }
-
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-
-    const res = await fetch(rawUrl, {
-      signal: controller.signal,
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; LinkPreviewBot/1.0)',
-        Accept: 'text/html, application/xhtml+xml',
+    // safeFetch refuses private, loopback, link-local and metadata
+    // addresses (including after DNS resolution) and re-checks every
+    // redirect hop, so this endpoint cannot be used for SSRF.
+    const { response: res } = await safeFetch(
+      parsed.toString(),
+      {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; LinkPreviewBot/1.0)',
+          Accept: 'text/html, application/xhtml+xml',
+        },
       },
-      redirect: 'follow',
-    });
-    clearTimeout(timeout);
+      { timeoutMs: FETCH_TIMEOUT_MS, maxRedirects: 3 },
+    );
 
     if (!res.ok) {
       return NextResponse.json(
@@ -93,11 +83,14 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(meta, {
       headers: {
-        'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800',
+        'Cache-Control': 'private, max-age=86400',
       },
     });
   } catch (err: unknown) {
-    if (err instanceof DOMException && err.name === 'AbortError') {
+    if (err instanceof UnsafeUrlError) {
+      return NextResponse.json({ error: err.message }, { status: 400 });
+    }
+    if (err instanceof Error && err.name === 'AbortError') {
       return NextResponse.json({ error: 'Request timed out' }, { status: 504 });
     }
     const message = err instanceof Error ? err.message : 'Unknown error';

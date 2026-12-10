@@ -17,17 +17,27 @@ import {
   checkSitePassword,
   issueSiteAuthToken,
 } from '@/lib/site-auth';
+import { rateLimit, clientIp } from '@/lib/security/rate-limit';
+import { safeNextPath } from '@/lib/security/safe-redirect';
 
 export const runtime = 'edge';
 
-function safeNext(raw: string | null): string {
-  if (!raw) return '/';
-  // Only allow same-origin relative paths to avoid open-redirect
-  if (!raw.startsWith('/') || raw.startsWith('//')) return '/';
-  return raw;
-}
+const safeNext = safeNextPath;
+
+// Brute-force brake: at most 10 attempts per client address per 15 minutes,
+// on top of the fixed delay after a wrong password.
+const LOGIN_LIMIT = 10;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(`site-login:${clientIp(req.headers)}`, LOGIN_LIMIT, LOGIN_WINDOW_MS);
+  if (!limited.ok) {
+    return NextResponse.json(
+      { ok: false, error: 'Too many login attempts. Try again later.' },
+      { status: 429, headers: { 'Retry-After': String(limited.retryAfterSeconds) } },
+    );
+  }
+
   const ct = req.headers.get('content-type') || '';
   const wantsJson = (req.headers.get('accept') || '').includes('application/json')
     || ct.includes('application/json');

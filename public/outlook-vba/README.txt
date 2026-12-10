@@ -37,7 +37,11 @@ INSTALL
 3. If Windows SmartScreen warns about an unverified publisher, click
    "More info" > "Run anyway". The installer is plain PowerShell -
    no binaries, no admin.
-4. The installer copies OutlookFeedSync.ps1 and run-hidden.vbs to
+4. The installer asks once for the webhook secret (ask the MethodHub
+   maintainers in CCE5; it is not included in this download) and saves
+   it to %LOCALAPPDATA%\ESABCC\webhook-secret.txt, readable only by you.
+   To change it later, delete that file and run install.cmd again.
+5. The installer copies OutlookFeedSync.ps1 and run-hidden.vbs to
    %LOCALAPPDATA%\ESABCC, registers the scheduled task, drops a
    "Push Outlook Feed Now" shortcut on your Desktop, and fires a
    first sync run.

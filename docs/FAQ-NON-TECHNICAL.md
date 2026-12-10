@@ -347,9 +347,12 @@ Mechanically:
   styled `/site-login` page.
 - A successful login issues an HMAC-signed, HttpOnly cookie
   (signed with `SITE_AUTH_SECRET`) that lasts 30 days. After that
-  the user is signed in for every page in the deployment.
-- API routes, the Word add-in's task pane and webhooks have their
-  own auth and bypass the gate so they keep working.
+  the user is signed in for every page in the deployment. Changing
+  the password signs everyone out.
+- The same gate protects the API. Only the Word add-in's task pane,
+  the voting ballot and a few scheduled jobs and webhooks, each with
+  its own secret, are reachable without it (see the
+  [security model](infrastructure/security.md)).
 
 This replaces the older PasswordGate React component (which shipped
 the password in the JS bundle) and the older StaticCrypt-on-Pages
@@ -1313,8 +1316,17 @@ honest state today:
   authorisation inside Postgres, so a defect in a route handler
   cannot grant access to rows outside the authenticated user's
   scope. This layer is fully in place.
+- **Access to the API.** Since December 2026 every API request needs
+  the site sign-in, except a short, documented list of routes that
+  carry their own secret. Routes that fetch web pages on a user's
+  behalf refuse internal and private network addresses. Details and
+  the open items are in the
+  [security model](infrastructure/security.md).
 - **Supply-chain layer.** Automated dependency-vulnerability
   scanning on every PR is **not yet** configured in CI (Q39).
+  Next.js 14 has known critical advisories that need an upgrade to a
+  newer major version; until then the affected image-optimisation
+  feature is switched off.
   Dependency updates today rely on GitHub's default Dependabot
   alerts at the repository level.
 - **Container layer.** The production image runs as a

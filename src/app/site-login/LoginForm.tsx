@@ -1,4 +1,5 @@
 'use client';
+import { safeNextPath } from '@/lib/security/safe-redirect';
 import { useState } from 'react';
 
 export default function LoginForm({ next, hasError }: { next: string; hasError: boolean }) {
@@ -18,7 +19,7 @@ export default function LoginForm({ next, hasError }: { next: string; hasError: 
         body: JSON.stringify({ password, next }),
       });
       if (res.ok) {
-        window.location.assign(next && next.startsWith('/') ? next : '/');
+        window.location.assign(safeNextPath(next));
         return;
       }
       const data = await res.json().catch(() => ({}));

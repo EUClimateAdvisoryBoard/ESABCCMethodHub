@@ -96,6 +96,13 @@ export async function GET(req: NextRequest) {
     }
   }
 
+  // The job id is interpolated into a path on the internal PyPSA service, so
+  // restrict it to a plain token: no slashes, dots or encoded characters that
+  // could walk to another endpoint on that service.
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(jobId)) {
+    return NextResponse.json({ error: 'Invalid job id' }, { status: 400 });
+  }
+
   const path =
     kind === 'result'
       ? `/energy-system/result/${jobId}`

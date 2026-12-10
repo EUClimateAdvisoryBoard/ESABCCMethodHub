@@ -136,7 +136,7 @@ ones that matter operationally:
   prototype phase (reference store).
 - `ANTHROPIC_API_KEY` / `AZURE_OPENAI_*` — LLM provider for the daily
   summariser and classification pipelines.
-- `INBOUND_EMAIL_SECRET` — HMAC for the inbound-email webhook.
+- `INBOUND_EMAIL_SECRET` — shared secret for the inbound-email webhook (no default; the webhook refuses all requests while it is unset).
 - `MEDIA_MONITORING_SECRET` — cron trigger guard.
 - `SITE_PASSWORD` / `SITE_AUTH_SECRET` — site-wide password gate
   (Edge middleware) protecting both `/` and `/docs/`.

@@ -11,11 +11,18 @@ import { SITE_AUTH_COOKIE, verifySiteAuthToken } from '@/lib/site-auth';
  *    who viewed source. This middleware enforces the gate at the edge using
  *    a server-only `SITE_PASSWORD` env var and an HMAC-signed HttpOnly
  *    cookie (see `src/lib/site-auth.ts`). Page requests without a valid
- *    cookie are 302'd to `/site-login`. We intentionally do NOT gate
- *    `/api/*`, `/word-addin/*` or `/word-addin-dist/*` so that webhooks,
- *    cron secrets, and the Office Add-in (loaded by Microsoft Word from a
- *    public URL) keep working — each of those paths has its own auth
- *    mechanism (Bearer secret, RLS, or runs inside Office's sandbox).
+ *    cookie are 302'd to `/site-login`.
+ *
+ *    The same gate now also covers `/api/*` (default deny). Until December
+ *    2026 the API was exempt and every route had to protect itself; an
+ *    audit found 69 of 159 routes with no auth check at all, several of
+ *    them writing to the database with the service-role key. Requests to
+ *    `/api/*` without a valid site cookie now get 401, except for the
+ *    short, explicit `PUBLIC_API_ROUTES` list below: machine-to-machine
+ *    routes that verify their own shared secret (and fail closed), the
+ *    single-use voting ballot, and the two read-only lookups the Word
+ *    add-in taskpane calls from inside Office. Routes keep their own
+ *    checks as a second layer. See docs/infrastructure/security.md.
  *
  * 2. Dynamic CORS for /api/*. The Office host set we need to accept
  *    (word.office.com, outlook.office.com, *.officeapps.live.com,
@@ -65,6 +72,45 @@ function withCors(req: NextRequest, res: NextResponse): NextResponse {
   return res;
 }
 
+// API routes reachable WITHOUT the site cookie. Keep this list short and
+// justify every entry: each one must enforce its own authentication.
+// `exact: true` matches only that path (sub-paths stay gated); `methods`
+// restricts which HTTP methods are let through (OPTIONS is always allowed
+// for CORS preflight). Trailing slashes are normalised away first
+// (next.config.js sets trailingSlash: true).
+type PublicApiRoute = { path: string; exact?: boolean; methods?: string[]; why: string };
+const PUBLIC_API_ROUTES: PublicApiRoute[] = [
+  { path: '/api/auth/site-login', exact: true, methods: ['POST'], why: 'the login form itself; rate-limited' },
+  { path: '/api/auth/site-logout', exact: true, methods: ['POST'], why: 'clears the cookie' },
+  { path: '/api/voting/ballot', methods: ['GET', 'POST'], why: 'external Board members vote with a single-use token' },
+  { path: '/api/inbound-email', exact: true, methods: ['POST'], why: 'Outlook webhook; INBOUND_EMAIL_SECRET, fails closed' },
+  { path: '/api/admin/retention', exact: true, methods: ['POST'], why: 'GDPR cron; RETENTION_CRON_SECRET, fails closed' },
+  { path: '/api/media-monitoring/fetch', exact: true, methods: ['GET'], why: 'cron; MEDIA_MONITORING_SECRET, fails closed' },
+  { path: '/api/media-monitoring/cluster', exact: true, methods: ['GET'], why: 'cron; MEDIA_MONITORING_SECRET, fails closed' },
+  { path: '/api/references/library/backfill', exact: true, methods: ['POST'], why: 'admin job; REFS_ADMIN_TOKEN, fails closed' },
+  { path: '/api/citations/used', exact: true, methods: ['POST'], why: 'Word add-in citation log; BRIDGE_AUTH_TOKEN, fails closed (reads stay gated)' },
+  { path: '/api/doi-lookup', exact: true, methods: ['GET'], why: 'Word add-in taskpane (Office iframe, no cookie); read-only public lookup' },
+  { path: '/api/similar-papers', exact: true, methods: ['GET'], why: 'Word add-in taskpane (Office iframe, no cookie); read-only public lookup' },
+];
+
+function normalisePath(pathname: string): string {
+  return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+}
+
+function isPublicApiRoute(pathname: string, method: string): boolean {
+  const p = normalisePath(pathname);
+  const extra = (process.env.API_EXTRA_PUBLIC_PATHS || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((path) => ({ path: normalisePath(path), exact: true, why: 'API_EXTRA_PUBLIC_PATHS' }) as PublicApiRoute);
+  return [...PUBLIC_API_ROUTES, ...extra].some((r) => {
+    const pathOk = r.exact ? p === r.path : p === r.path || p.startsWith(r.path + '/');
+    if (!pathOk) return false;
+    return !r.methods || r.methods.includes(method);
+  });
+}
+
 // Path prefixes that bypass the site-wide password gate.
 const SITE_AUTH_BYPASS_PREFIXES = [
   '/site-login',
@@ -103,13 +149,34 @@ function isSiteAuthBypass(pathname: string): boolean {
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // CORS for API routes (preflight + actual). API routes are NOT site-gated;
-  // each route enforces its own auth (Bearer secret, Supabase JWT, RLS).
+  // The Next.js 14 image optimiser has unpatched critical advisories (RCE,
+  // DoS). The app does not use it (images.unoptimized in next.config.js),
+  // so refuse the endpoint outright instead of exposing it.
+  if (pathname === '/_next/image' || pathname === '/_next/image/') {
+    return new NextResponse(null, { status: 404 });
+  }
+
+  // CORS for API routes (preflight + actual). API routes are site-gated
+  // (default deny) except for PUBLIC_API_ROUTES; routes keep their own
+  // auth checks (Bearer secret, Supabase JWT, RLS) as a second layer.
   if (req.method === 'OPTIONS' && pathname.startsWith('/api/')) {
     return withCors(req, new NextResponse(null, { status: 204 }));
   }
   if (pathname.startsWith('/api/')) {
-    return withCors(req, NextResponse.next());
+    if (isPublicApiRoute(pathname, req.method)) {
+      return withCors(req, NextResponse.next());
+    }
+    const apiToken = req.cookies.get(SITE_AUTH_COOKIE)?.value;
+    if (await verifySiteAuthToken(apiToken)) {
+      return withCors(req, NextResponse.next());
+    }
+    return withCors(
+      req,
+      NextResponse.json(
+        { error: 'Authentication required' },
+        { status: 401, headers: { 'Cache-Control': 'no-store' } },
+      ),
+    );
   }
 
   // Site-wide access gate for HTML pages.
@@ -132,6 +199,7 @@ export const config = {
   // Run on every request except Next internals and obvious static assets.
   // The function above further routes API hits to CORS-only handling.
   matcher: [
+    '/_next/image',
     '/((?!_next/static|_next/image|_next/data|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|xml|txt|webmanifest|js|css|map|woff|woff2|ttf|otf|eot|mp4|webm|mp3|wav|pdf)$).*)',
   ],
 };

@@ -18,6 +18,7 @@
  *     client so the bridge does not need a Supabase session.
  */
 import { NextRequest, NextResponse } from 'next/server';
+import { secretMatches, bearerToken } from '@/lib/security/secrets';
 import { createAdminClient, createServerClient } from '@/lib/supabase-server';
 import type { FundingEntry } from '@/lib/references/types';
 import { isEuFunder } from '@/lib/references/types';
@@ -33,10 +34,7 @@ interface UsageBody {
 }
 
 function bridgeAuthorized(req: NextRequest): boolean {
-  const token = process.env.BRIDGE_AUTH_TOKEN;
-  if (!token) return false;
-  const header = req.headers.get('authorization') || '';
-  return header.replace(/^Bearer\s+/i, '').trim() === token;
+  return secretMatches(bearerToken(req.headers.get('authorization')), process.env.BRIDGE_AUTH_TOKEN);
 }
 
 export async function POST(request: NextRequest) {

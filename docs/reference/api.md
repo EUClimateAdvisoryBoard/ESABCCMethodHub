@@ -4,6 +4,12 @@ Every `src/app/api/**/route.ts` in one place. Grouped by module; each
 row names the HTTP verbs, the purpose, the authentication
 expectation, and any salient caveat.
 
+!!! warning "Authentication"
+    Every `/api/*` route requires the site sign-in cookie, enforced in
+    `src/middleware.ts`, except the short allowlist documented in
+    [Security model](../infrastructure/security.md#api-gate-default-deny).
+    The "Notes" column below describes each route's own, additional checks.
+
 !!! info "Source of truth"
     The file-level JSDoc at the top of each route handler is the
     primary source. This table is maintained alongside those
@@ -18,9 +24,9 @@ expectation, and any salient caveat.
 | `/api/references`                         | `GET`, `POST` | List / create references (combines seed + custom store)          | VBA-sanitised · Node runtime pin                 |
 | `/api/references/doi`                     | `POST`        | Upsert-by-DOI; resolves via Crossref, falls back to DataCite     | Idempotent                                       |
 | `/api/references/pdf`                     | `GET`         | Stream a reference PDF by id                                     | Hides Supabase / S3 URLs from clients            |
-| `/api/references/fetch-pdf`               | `POST`        | Server-side PDF fetcher for CORS-blocked publisher URLs          | 50 MB cap · http(s) only · 3-hop redirect limit  |
+| `/api/references/fetch-pdf`               | `GET`         | Server-side PDF fetcher for CORS-blocked publisher URLs          | 50 MB cap · SSRF guard (public hosts only, every hop re-checked) · 3-hop redirect limit |
 | `/api/references/library`                 | `GET`, `POST`, `DELETE` | Per-library CRUD against the custom store              | RLS at the store layer                           |
-| `/api/references/library/backfill`        | `POST`        | Bulk-import legacy bibliography (EndNote / BibTeX / RIS)         | Admin-gated · `admin_audit_log`-written           |
+| `/api/references/library/backfill`        | `POST`        | Bulk-import legacy bibliography (EndNote / BibTeX / RIS)         | `REFS_ADMIN_TOKEN` required (fails closed) · `admin_audit_log`-written |
 | `/api/resolve-doi`                        | `GET`         | Normalise + look up a DOI through Crossref                       | 30-day cache · 422 on not-found · lifts CrossRef `funder[]` into `csl.funder` |
 | `/api/similar-papers`                     | `GET`         | "Find similar" — Semantic Scholar with bundled-corpus fallback    | Query-only · no user data sent                   |
 | `/api/citations/used`                     | `GET`, `POST` | Citation-insertion event log (writes from Word add-in; reads roll-ups for the audit-report Live tab) | Snapshots `funding` + `doi` at write time so reads don't need to join across reference tables |
@@ -51,10 +57,10 @@ expectation, and any salient caveat.
 | `/api/policy-clock`          | `GET`  | Timeline events (deadlines, reviews, sunsets)                  | Backs the PolicyClock component          |
 | `/api/policy-clock/events`   | `GET`  | Raw event rows for the clock                                   | —                                        |
 | `/api/eu-calendar`           | `GET`  | EU institutional calendar feed                                 | Aux                                      |
-| `/api/link-preview`          | `GET`  | Open-Graph preview for a URL                                   | Unfurls links in the news cards          |
-| `/api/inbound-email`         | `POST` | Webhook handler for inbound-email ingestion                    | HMAC-signed (`INBOUND_EMAIL_SECRET`)     |
+| `/api/link-preview`          | `GET`  | Open-Graph preview for a URL                                   | Unfurls links in the news cards · SSRF guard |
+| `/api/inbound-email`         | `POST` | Webhook handler for inbound-email ingestion                    | Shared secret `INBOUND_EMAIL_SECRET` (Bearer header or `?secret=`), no default, fails closed |
 | `/api/inbound-email/summarize` | `POST` | Summarise an already-ingested email                          | LLM · user-initiated                     |
-| `/api/inbound-email/backfill`  | `POST` | Re-ingest a range of emails                                   | Admin-gated                              |
+| `/api/inbound-email/backfill`  | `POST` | Re-ingest a range of emails                                   | Site sign-in (no route-level check yet) |
 
 ## Module — EU Policy Navigator (M·04)
 

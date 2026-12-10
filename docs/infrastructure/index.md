@@ -10,6 +10,7 @@ have to host, and who keeps the code moving afterwards?
 - [Copilot — technical deep-dive](copilot.md) — OAuth scopes, code shape, fallback.
 - [Tech stack](tech-stack.md) — full dependency inventory, grouped by responsibility.
 - [Data & GDPR](data-gdpr.md) — RLS, retention, erasure, audit.
+- [Security model](security.md) — site and API gate, machine secrets, SSRF guard, known gaps.
 - [ESABCC publication archive](esabcc-archive.md) — temporary public mirror of the official publications page.
 
 ## One-page summary

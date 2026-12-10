@@ -50,9 +50,24 @@ async function hmac(message: string): Promise<string> {
   return base64url(new Uint8Array(sig));
 }
 
+// The signature covers a fingerprint of the current SITE_PASSWORD, so
+// changing the password invalidates every cookie issued under the old one
+// (e.g. after the password has leaked). Without this, a rotated password
+// left all existing 30-day sessions valid. Rotating SITE_AUTH_SECRET has
+// the same effect.
+async function passwordFingerprint(): Promise<string> {
+  const pw = process.env.SITE_PASSWORD || '';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`site-password:${pw}`));
+  return base64url(new Uint8Array(digest)).slice(0, 16);
+}
+
+async function signedPayload(exp: string): Promise<string> {
+  return hmac(`${exp}.${await passwordFingerprint()}`);
+}
+
 export async function issueSiteAuthToken(): Promise<string> {
   const exp = Date.now() + SITE_AUTH_MAX_AGE_SECONDS * 1000;
-  const sig = await hmac(String(exp));
+  const sig = await signedPayload(String(exp));
   return `${exp}.${sig}`;
 }
 
@@ -64,7 +79,9 @@ export async function verifySiteAuthToken(token: string | undefined | null): Pro
   const sig = token.slice(dot + 1);
   const expTs = Number(exp);
   if (!Number.isFinite(expTs) || expTs < Date.now()) return false;
-  const expected = await hmac(exp);
+  // Reject expiry dates further out than a freshly issued cookie could have.
+  if (expTs > Date.now() + SITE_AUTH_MAX_AGE_SECONDS * 1000 + 60_000) return false;
+  const expected = await signedPayload(exp);
   return timingSafeEqual(sig, expected);
 }
 

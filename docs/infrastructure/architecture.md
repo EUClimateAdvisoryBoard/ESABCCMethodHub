@@ -110,17 +110,21 @@ flowchart TD
 1. **Site-wide access gate.** HTML page requests must carry a valid
    HMAC-signed `HttpOnly` cookie (`src/lib/site-auth.ts`), checked at the
    edge using a server-only `SITE_PASSWORD`. Requests without it are
-   302'd to `/site-login`. `/api/*`, the Word add-in paths, and the
-   public voting-ballot pages are intentionally exempt — each has its own
-   auth mechanism. **(live)**
+   302'd to `/site-login`. The Word add-in pages and the public
+   voting-ballot pages are exempt. Since December 2026 the gate also
+   covers `/api/*` (default deny, `401` without the cookie), apart from a
+   short allowlist of routes with their own secret; see
+   [Security model](security.md). **(live)**
 2. **Dynamic CORS for `/api/*`.** The Office host set (Word/Outlook on
    the web) can't be expressed as one static `Access-Control-Allow-Origin`,
    so origins are matched against an allowlist and reflected back
    per-request with `Vary: Origin`. **(live)**
 
-API routes are not site-gated; each enforces its own auth — a Bearer
-cron secret for scheduled jobs, a Supabase JWT for user calls, or RLS at
-the database. Security headers (HSTS, CSP, `X-Frame-Options`, etc.) are
+API routes are site-gated by default and keep their own checks as a second
+layer: a shared secret for scheduled jobs and webhooks (compared in
+constant time, failing closed when unset), a Supabase JWT for user calls,
+and RLS at the database. The few routes reachable without the site cookie
+are listed in [Security model](security.md#api-gate-default-deny). Security headers (HSTS, CSP, `X-Frame-Options`, etc.) are
 set globally in `next.config.js`.
 
 ## The production modules and their code

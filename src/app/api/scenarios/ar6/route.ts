@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { scenarios as staticScenarios, ScenarioDataPoint } from '@/data/scenarios';
+import { GET as iiasaGET } from '../iiasa/route';
 
 // ---------------------------------------------------------------------------
 // AR6 Scenario Data API – combines static data with live IIASA queries
@@ -56,11 +57,6 @@ export async function GET(request: NextRequest) {
   // ---- LIVE IIASA DATA ----
   if (source === 'iiasa') {
     try {
-      // Build the proxy URL to our own IIASA endpoint
-      const baseUrl = request.nextUrl.origin || process.env.VERCEL_URL
-        ? `https://${process.env.VERCEL_URL}`
-        : 'http://localhost:3000';
-
       const params = new URLSearchParams({ action: 'data' });
       if (modelsFilter.length > 0) params.set('models', modelsFilter.join(','));
       if (regionFilter) params.set('regions', regionFilter);
@@ -76,9 +72,14 @@ export async function GET(request: NextRequest) {
       if (scenariosParam) params.set('scenarios', scenariosParam);
       if (sp.get('maxRuns')) params.set('maxRuns', sp.get('maxRuns')!);
 
-      const iiasaResp = await fetch(`${baseUrl}/api/scenarios/iiasa?${params}`, {
-        cache: 'no-store',
-      });
+      // Call the IIASA proxy handler in-process rather than over HTTP. The
+      // old self-fetch built its base URL from a mis-parenthesised
+      // expression (`origin || VERCEL_URL ? … : …`), which produced
+      // https://undefined when self-hosted, and an HTTP self-call would now
+      // also need the caller's site cookie to pass the API gate.
+      const iiasaResp = await iiasaGET(
+        new NextRequest(new URL(`/api/scenarios/iiasa?${params}`, request.nextUrl.origin)),
+      );
 
       if (!iiasaResp.ok) {
         const errText = await iiasaResp.text();

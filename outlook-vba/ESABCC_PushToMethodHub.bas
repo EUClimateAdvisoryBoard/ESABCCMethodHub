@@ -116,11 +116,12 @@ Option Explicit
 
 ' -- Configuration --
 ' Update WEBHOOK_SECRET to match INBOUND_EMAIL_SECRET in Vercel.
-' The default below matches the fallback in
-' src/app/api/inbound-email/route.ts so it works out of the box against a
-' freshly-deployed instance that hasn't set the env var yet.
+' There is deliberately no working default: the webhook refuses every
+' request until INBOUND_EMAIL_SECRET is set on the server, and this value
+' must be replaced with that secret before the macro is used. Never commit
+' the real value.
 Private Const WEBHOOK_URL As String = "https://methodhub.vercel.app/api/inbound-email"
-Private Const WEBHOOK_SECRET As String = "esabcc-email-webhook-2024"
+Private Const WEBHOOK_SECRET As String = "REPLACE_WITH_INBOUND_EMAIL_SECRET"
 
 ' Max characters of body text to include in the POST. The webhook trims
 ' further server-side; this cap just keeps the request payload sane.

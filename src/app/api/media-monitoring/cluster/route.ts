@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { secretMatches } from '@/lib/security/secrets';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { authoriseMediaMutation } from '@/lib/media-auth';
 import { clusterArticle, type ClusterableArticle } from '@/lib/media-clustering';
@@ -174,8 +175,8 @@ export async function POST(request: NextRequest) {
 
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
-  const expected = process.env.MEDIA_MONITORING_SECRET;
-  if (expected && url.searchParams.get('secret') !== expected) {
+  // Fail closed: with MEDIA_MONITORING_SECRET unset, the cron path is refused.
+  if (!secretMatches(url.searchParams.get('secret'), process.env.MEDIA_MONITORING_SECRET)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   const result = await runClustering(url.searchParams.get('full') === 'true');
