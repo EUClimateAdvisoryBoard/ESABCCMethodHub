@@ -92,6 +92,12 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
   // Rows of the Calculator benchmark table (largest built indicator has fewer).
   const K = Math.max(25, ...ind.map((d) => d.benchmarks.length));
   const TSLAST = col(3 + YRS.length);
+  // Columns of the hidden sheet Series calc (see below).
+  const NY = YRS.length;
+  const pCol = (j: number) => col(4 + j); // year if a value is in the reference period
+  const aCol = (j: number) => col(4 + NY + j); // year if a value exists
+  const st = (k: number) => col(4 + 2 * NY + k);
+  const SC = { n: st(0), y0: st(1), y1: st(2), v0: st(3), v1: st(4), sx: st(5), sy: st(6), sxy: st(7), sxx: st(8), fy: st(9), ly: st(10), lv: st(11) };
   const dupRule = (ws: ExcelJS.Worksheet, ref: string, formula: string) =>
     ws.addConditionalFormatting({
       ref,
@@ -222,12 +228,12 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
   });
   // Derived columns are formulas on every row, built or added by hand.
   for (let r = 2; r <= MAXI; r++) {
-    const tsRow = `INDEX('Time series'!$D$1:$${TSLAST}$${MAXI},MATCH($B${r},'Time series'!$A$1:$A$${MAXI},0),0)`;
-    const yrs = `'Time series'!$D$1:$${TSLAST}$1`;
+    const tsM = `MATCH($B${r},'Time series'!$A$1:$A$${MAXI},0)`;
+    const scv = (c: string) => `IFERROR(INDEX('Series calc'!$${c}$1:$${c}$${MAXI},${tsM}),"")`;
     wi.getCell(`A${r}`).value = { formula: `IF($B${r}="","",IF($C${r}<>"",$C${r}&" · ","")&$D${r}&" ["&$B${r}&"]")` };
-    wi.getCell(`O${r}`).value = { formula: `IF($B${r}="","",IFERROR(IF(COUNT(${tsRow})=0,"",3000-SUMPRODUCT(MAX((${tsRow}<>"")*(3000-${yrs})))),""))` };
-    wi.getCell(`P${r}`).value = { formula: `IF($B${r}="","",IFERROR(IF(COUNT(${tsRow})=0,"",SUMPRODUCT(MAX((${tsRow}<>"")*${yrs}))),""))` };
-    wi.getCell(`Q${r}`).value = { formula: `IF(P${r}="","",INDEX(${tsRow},1,P${r}-${Y0}+1))` };
+    wi.getCell(`O${r}`).value = { formula: `IF($B${r}="","",${scv(SC.fy)})` };
+    wi.getCell(`P${r}`).value = { formula: `IF($B${r}="","",${scv(SC.ly)})` };
+    wi.getCell(`Q${r}`).value = { formula: `IF($B${r}="","",${scv(SC.lv)})` };
     wi.getCell(`R${r}`).value = { formula: `IF($B${r}="","",COUNTIF(Benchmarks!$B$2:$B$${MAXB},$B${r}))` };
     wi.getCell(`W${r}`).value = { formula: `IF($B${r}="","",$E${r}&"|"&COUNTIFS($E$2:$E${r},$E${r},$B$2:$B${r},"<>"))` };
     wi.getCell(`Y${r}`).value = { formula: `IF($X${r}="","",HYPERLINK("#'Derivations'!A"&$X${r},"Derivation ↗"))` };
@@ -263,6 +269,45 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
     }
   });
   ts.views = [{ state: 'frozen', ySplit: 1, xSplit: 3 }];
+
+  // ── Series calc (hidden) ─────────────────────────────────────────────────
+  // One row per Time series row. Every statistic the dashboards need is a
+  // plain function over a plain row range here, so no formula anywhere feeds
+  // a function-returned row (INDEX(…,r,0)) into array maths. Excel and
+  // LibreOffice evaluate that construct differently; this layout is safe in
+  // every Excel version without array entry.
+  const sc0 = wb.addWorksheet('Series calc', { state: 'hidden' });
+  sc0.getCell('A1').value = 'Helper sheet, do not edit: one row per row of sheet Time series.';
+  YRS.forEach((y, j) => {
+    sc0.getCell(1, 4 + j).value = y;
+    sc0.getCell(1, 4 + NY + j).value = y;
+  });
+  Object.entries(SC).forEach(([k, c]) => (sc0.getCell(`${c}1`).value = k));
+  for (let r = 2; r <= MAXI; r++) {
+    YRS.forEach((_, j) => {
+      const t = `'Time series'!${col(4 + j)}${r}`;
+      sc0.getCell(`${pCol(j)}${r}`).value = { formula: `IF(AND(ISNUMBER(${t}),${pCol(j)}$1>=Dashboard!$C$6,${pCol(j)}$1<=Dashboard!$C$7),${pCol(j)}$1,"")` };
+      sc0.getCell(`${aCol(j)}${r}`).value = { formula: `IF(ISNUMBER(${t}),${aCol(j)}$1,"")` };
+    });
+    const P = `$${pCol(0)}${r}:$${pCol(NY - 1)}${r}`;
+    const A = `$${aCol(0)}${r}:$${aCol(NY - 1)}${r}`;
+    const T = `'Time series'!$D${r}:$${TSLAST}${r}`;
+    const f: Record<string, string> = {
+      n: `COUNT(${P})`,
+      y0: `IF($${SC.n}${r}=0,"",MIN(${P}))`,
+      y1: `IF($${SC.n}${r}=0,"",MAX(${P}))`,
+      v0: `IF($${SC.n}${r}=0,"",INDEX(${T},1,$${SC.y0}${r}-${Y0}+1))`,
+      v1: `IF($${SC.n}${r}=0,"",INDEX(${T},1,$${SC.y1}${r}-${Y0}+1))`,
+      sx: `SUM(${P})`,
+      sy: `SUMPRODUCT(--ISNUMBER(${P}),${T})`,
+      sxy: `SUMPRODUCT(${P},${T})`,
+      sxx: `SUMSQ(${P})`,
+      fy: `IF(COUNT(${A})=0,"",MIN(${A}))`,
+      ly: `IF(COUNT(${A})=0,"",MAX(${A}))`,
+      lv: `IF($${SC.ly}${r}="","",INDEX(${T},1,$${SC.ly}${r}-${Y0}+1))`,
+    };
+    for (const [k, c] of Object.entries(SC)) sc0.getCell(`${c}${r}`).value = { formula: f[k] };
+  }
 
   // ── Benchmarks ───────────────────────────────────────────────────────────
   const bm = wb.addWorksheet('Benchmarks');
@@ -547,7 +592,7 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
   });
 
   // ── Dashboard (live) and About ───────────────────────────────────────────
-  const dashCases = writeDashboard(dash, { file, Y0, YEND, MAXI, MAXB, TSLAST, nav });
+  const dashCases = writeDashboard(dash, { file, Y0, YEND, MAXI, MAXB, TSLAST, SC, nav });
   const about = wb.addWorksheet('About');
   nav(about, 1);
   writeLines(about, lines, 3);

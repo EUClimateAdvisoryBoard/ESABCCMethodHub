@@ -79,6 +79,8 @@ export interface DashCtx {
   MAXI: number;
   MAXB: number;
   TSLAST: string;
+  /** Column letters of the hidden sheet Series calc. */
+  SC: Record<string, string>;
   nav: (ws: ExcelJS.Worksheet, row: number) => void;
 }
 
@@ -86,7 +88,7 @@ export interface DashCtx {
 export const DASH_HEAD = 46;
 
 export function writeDashboard(ws: ExcelJS.Worksheet, ctx: DashCtx): DashCase[] {
-  const { file, Y0, YEND, MAXI, MAXB, TSLAST } = ctx;
+  const { file, Y0, YEND, MAXI, MAXB, SC } = ctx;
   const ind = file.indicators;
 
   ws.getCell('A1').value = `Indicator database ${file.version} — Dashboard`;
@@ -156,7 +158,7 @@ export function writeDashboard(ws: ExcelJS.Worksheet, ctx: DashCtx): DashCase[] 
     c.alignment = { wrapText: true, vertical: 'middle' };
   });
   ws.getRow(H).height = 32;
-  const widths = [14, 26, 46, 12, 8, 11, 11, 12, 24, 9, 12, 18, 24, 9, 12, 18, 24, 9, 12, 18, 11];
+  const widths = [14, 26, 46, 12, 10, 11, 11, 12, 24, 9, 12, 18, 24, 9, 12, 18, 24, 9, 12, 18, 11];
   widths.forEach((w, i) => (ws.getColumn(i + 1).width = w));
 
   // Helper columns (hidden), named.
@@ -176,7 +178,6 @@ export function writeDashboard(ws: ExcelJS.Worksheet, ctx: DashCtx): DashCase[] 
   }
 
   const S = (k: keyof typeof DASH) => `$${DASH[k].replace(/(\d+)/, '$$$1')}`;
-  const YRS = `'Time series'!$D$1:$${TSLAST}$1`;
   const counts = new Map(SYSTEMS.map((s) => [s.id, ind.filter((d) => d.system === s.id).length]));
 
   let r = H + 1;
@@ -194,8 +195,8 @@ export function writeDashboard(ws: ExcelJS.Worksheet, ctx: DashCtx): DashCase[] 
     for (let k = 1; k <= capacity; k++, r++) {
       const h = (n: string) => `$${hc[n]}${r}`;
       const id = `$B${r}`;
-      const ROWX = `INDEX('Time series'!$D$1:$${TSLAST}$${MAXI},${h('m')},0)`;
-      const MASK = `(${YRS}>=${S('from')})*(${YRS}<=${S('to')})*ISNUMBER(${ROWX})`;
+      // Row statistics come from the hidden sheet Series calc (same row as Time series).
+      const sv = (c: string) => `INDEX('Series calc'!$${c}$1:$${c}$${MAXI},${h('m')})`;
       const reg = `${S('method')}="Linear regression"`;
       const f: Record<string, string> = {};
       f.B = `IFERROR(INDEX(Indicators!$B$1:$B$${MAXI},MATCH("${sys.name}|${k}",Indicators!$W$1:$W$${MAXI},0)),"")`;
@@ -204,18 +205,18 @@ export function writeDashboard(ws: ExcelJS.Worksheet, ctx: DashCtx): DashCase[] 
       f[hc.m] = `IF(${id}="","",IFERROR(MATCH(${id},'Time series'!$A$1:$A$${MAXI},0),""))`;
       f[hc.share] = `IF(${id}="","",INDEX(Indicators!$H$1:$H$${MAXI},${h('mi')}))`;
       f[hc.sgn] = `IF(${id}="","",IF(INDEX(Indicators!$G$1:$G$${MAXI},${h('mi')})="down",-1,1))`;
-      f[hc.n] = `IF(${h('m')}="",0,SUMPRODUCT(${MASK}))`;
-      f[hc.y0] = `IF(${h('n')}<2,"",3000-SUMPRODUCT(MAX(${MASK}*(3000-${YRS}))))`;
-      f[hc.y1] = `IF(${h('n')}<2,"",SUMPRODUCT(MAX(${MASK}*${YRS})))`;
-      f[hc.v0] = `IF(${h('n')}<2,"",INDEX(${ROWX},1,${h('y0')}-${Y0}+1))`;
-      f[hc.v1] = `IF(${h('n')}<2,"",INDEX(${ROWX},1,${h('y1')}-${Y0}+1))`;
-      f[hc.slope] = `IF(${h('n')}<2,"",(${h('n')}*SUMPRODUCT(${MASK},${YRS},${ROWX})-SUMPRODUCT(${MASK},${YRS})*SUMPRODUCT(${MASK},${ROWX}))/(${h('n')}*SUMPRODUCT(${MASK},${YRS},${YRS})-SUMPRODUCT(${MASK},${YRS})^2))`;
-      f[hc.icpt] = `IF(${h('n')}<2,"",(SUMPRODUCT(${MASK},${ROWX})-${h('slope')}*SUMPRODUCT(${MASK},${YRS}))/${h('n')})`;
+      f[hc.n] = `IF(${h('m')}="",0,${sv(SC.n)})`;
+      f[hc.y0] = `IF(${h('n')}<2,"",${sv(SC.y0)})`;
+      f[hc.y1] = `IF(${h('n')}<2,"",${sv(SC.y1)})`;
+      f[hc.v0] = `IF(${h('n')}<2,"",${sv(SC.v0)})`;
+      f[hc.v1] = `IF(${h('n')}<2,"",${sv(SC.v1)})`;
+      f[hc.slope] = `IF(${h('n')}<2,"",(${h('n')}*${sv(SC.sxy)}-${sv(SC.sx)}*${sv(SC.sy)})/(${h('n')}*${sv(SC.sxx)}-${sv(SC.sx)}^2))`;
+      f[hc.icpt] = `IF(${h('n')}<2,"",(${sv(SC.sy)}-${h('slope')}*${sv(SC.sx)})/${h('n')})`;
       f[hc.hAbs] = `IF(${h('n')}<2,"",IF(${reg},${h('slope')},(${h('v1')}-${h('v0')})/(${h('y1')}-${h('y0')})))`;
       f[hc.hPct] = `IF(${h('n')}<2,"",IF(${reg},IF(${h('icpt')}+${h('slope')}*${h('y0')}=0,"n/a",${h('slope')}/ABS(${h('icpt')}+${h('slope')}*${h('y0')})*100),IF(${S('method')}="Compound growth",IF(AND(${h('v0')}>0,${h('v1')}>0),((${h('v1')}/${h('v0')})^(1/(${h('y1')}-${h('y0')}))-1)*100,IF(AND(${h('v0')}<0,${h('v1')}<0),-((${h('v1')}/${h('v0')})^(1/(${h('y1')}-${h('y0')}))-1)*100,"n/a")),IF(${h('v0')}=0,"n/a",${h('hAbs')}/ABS(${h('v0')})*100))))`;
       f[hc.base] = `IF(${h('n')}<2,"",IF(${reg},${h('icpt')}+${h('slope')}*${h('y0')},${h('v0')}))`;
-      f[hc.lY] = `IF(${h('m')}="","",IF(COUNT(${ROWX})=0,"",SUMPRODUCT(MAX(ISNUMBER(${ROWX})*${YRS}))))`;
-      f[hc.lV] = `IF(${h('lY')}="","",INDEX(${ROWX},1,${h('lY')}-${Y0}+1))`;
+      f[hc.lY] = `IF(${h('m')}="","",${sv(SC.ly)})`;
+      f[hc.lV] = `IF(${h('lY')}="","",${sv(SC.lv)})`;
       f[hc.ok] = `IF(OR(${h('base')}="",${h('lV')}=""),FALSE,AND(${h('base')}<>0,ABS(${h('base')})>=0.05*ABS(${h('lV')})))`;
       const pace = (a: string, p: string) =>
         `IF(${S('show')}="Unit per year",IF(${a}>0,"+","")&ROUND(${a},3)&" /yr",IF(${h('share')}="Yes",IF(${a}>0,"+","")&ROUND(${a},2)&" pp",IF(${h('ok')},IF(ISNUMBER(${p}),IF(${p}>0,"+","")&ROUND(${p},1)&" %","n/a"),"n/m")))`;

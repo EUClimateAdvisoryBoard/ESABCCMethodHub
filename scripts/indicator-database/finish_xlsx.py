@@ -302,6 +302,15 @@ def main(out, src):
     wb.active = 0
     for ws in wb.worksheets:
         ws.sheet_view.tabSelected = ws.title == 'Dashboard'
+    # Cells styled without a font name fall back to an odd font in Excel; name them.
+    from copy import copy
+    for ws in wb.worksheets:
+        for row in ws.iter_rows():
+            for c in row:
+                if c.has_style and not c.font.name:
+                    f = copy(c.font)
+                    f.name = 'Calibri'
+                    c.font = f
     wb.save(out)
     print(f'finish_xlsx.py: {linked} values linked to Derivations, {differ} differ (kept, listed), '
           f'{only_deriv} only in the derivation; {len(bl)} derivation blocks, unmatched: {unmatched or "none"}; charts added.')
