@@ -59,12 +59,55 @@ Where that base is below 5 % of the latest value the per-cent rate is shown as
 | See progress by system | Six small charts of the mitigation systems for the main-report progress overview. |
 | Compare indicators | A compact scoreboard of the underlying indicators per system for the technical report. |
 | Check scenario coverage | Which scenario variables are available for how many pathways in each set — the answer to the disaggregation question. |
+| Add or update data | The team adds indicators, yearly values and benchmarks in the browser — no Excel, no code (below). |
+
+## Adding data from the page (team submissions)
+
+The **Add or update data** view lets any signed-in team member change the
+database without Excel or code. There are four tasks:
+
+| Task | How it works |
+|---|---|
+| Add or update yearly values | Pick the indicator, paste a row or column from Excel (or type), see what changes against the stored values with a live chart, give the source, submit. |
+| Add a benchmark | A 2030/2040/2050 value with its kind, a short label and description, and its source. |
+| Add a new indicator | Five steps: describe → yearly values → benchmarks → source → check and submit. Similar existing names are flagged. |
+| Submissions and review | Everything submitted, filterable by status. Reviewers (admin role) publish or reject with a note; authors withdraw their own pending changes. |
+
+The design follows patterns from data-entry platforms reviewed for this
+module (Our World in Data, Wikidata, DHIS2, OpenStreetMap, Eurostat
+validation, Flatfile/OneSchema importers, GOV.UK form patterns):
+
+- **Every submission is one change set** with a one-line reason and a
+  structured source: who produced the figures, title, link, where in the
+  source (table, page, article, CELEX) and the date consulted.
+- **Errors block, warnings explain.** Errors (not a number, duplicate year,
+  missing source) must be fixed. Warnings — a change of more than 50 % from
+  one year to the next, a share outside 0–100, replacing a stored value, a
+  similar indicator name, a benchmark not after the latest value — can be
+  accepted with an explanation, which the reviewer sees.
+- **Nothing is blanked or deleted silently.** Pasted cells that cannot be
+  read are listed with their text; empty and “n/a” cells are counted.
+  Submissions are append-only: pending → published or rejected, or
+  withdrawn; replaced values stay in the history.
+- **Pending changes show at once**, marked “Pending review”, and can be
+  hidden with one switch. Published changes are part of every view and
+  score. Each indicator page lists its team changes.
+- Drafts save automatically in the browser.
+
+Storage: table `idb_submissions` (migration
+`supabase/migrations/092_indicator_database_submissions.sql`), read and
+written only through `/api/indicator-database/submissions` with the service
+role (no RLS read policy, because the rows sit next to embargoed pathway
+data). The same validators run in the page and in the API
+(`src/lib/indicator-database/submissions.ts`). The Excel workbook and
+`indicators.json` hold the built data only; publishing a submission does not
+change them. A later rebuild can fold published submissions into the build.
 
 ## Excel workbook — the master file
 
 `public/data/indicator-database/Indicator_database_v1.xlsx` is a standalone
-master workbook: it does not read from or write to the MethodHub. The team
-adds indicators in it directly. Sheets, in order:
+master workbook: it does not read from or write to the MethodHub. It holds
+the built data only; team submissions made on the page are not in it. Sheets, in order:
 
 | Sheet | What it is |
 |---|---|
