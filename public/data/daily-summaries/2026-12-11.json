@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T12:00:14.567Z",
+  "title": "EU Climate & Energy Daily Briefing",
+  "subtitle": "Friday, 11 December 2026 — Key developments from the last 24 hours",
+  "highlights": [
+    {
+      "headline": "RECOMMENDATION FOR A DECISION to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central platform, including the fees to cover the costs of the operation and management of the platform - B10-0567/2026",
+      "summary": "RECOMMENDATION FOR A DECISION&lt;br/&gt;pursuant to Rule 114(6) of the Rules of Procedure&lt;br/&gt;to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central plat",
+      "tag": "EU POLICY",
+      "color": "#007B6C"
+    },
+    {
+      "headline": "Ireland has the most expensive household electricity in Europe. Experts blame datacentres",
+      "summary": "&lt;p&gt;Half of Dublin’s electricity and 23% of Ireland’s is swallowed by the power-hungry tech units, and anger is building&lt;/p&gt;&lt;p&gt;Lesley Cowper lives on the craggy Atlantic coastline of County Clare in the west of Ireland. She has a decent job with a good salary, and yet says she can barely afford to make ends meet.&lt;/p&gt;&lt;p&gt;“My energy bills are through the roof,” says Cowper, 57.&lt;/p&gt; &lt;a href=\"https://www.theguardian.com/world/2026/dec/11/ireland-expensive-househo",
+      "tag": "ENERGY",
+      "color": "#E87722"
+    },
+    {
+      "headline": "NextGenerationEU Green Bonds continue to support sustainable investments across Europe",
+      "summary": "European Commission Press release Brussels, 11 Dec 2026 The 2026 edition of the NextGenerationEU (NGEU) Green Bonds Annual Allocation and Impact Report published yesterday shows that funds raised via NGEU Green Bonds are contributing to an estimated 21.8 million tonnes of CO2 equivalent avoided per year, up from 14 million tonnes the previous year. This is roughly equivalent to the annual carbon footprint of 2.4 million Europeans.",
+      "tag": "CLIMATE",
+      "color": "#2E8B57"
+    },
+    {
+      "headline": "EXCLUSIVE: UK weighs cutting drugmakers' repayment bill to spur investment - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxOSi13ek9lMXRaT0d5Q1ZoM0FJanVFNWI4dFhaVnVsLUt3OXpwa2h1LTA4TTJqTllGN19BQ2EtMjJwa3Vpa1ZkbFV0MEhwWF9Ea0tJY0JVVHJ3T3BrWEdYLVQ5R2xyd2JHd3cwZmg4a0hMUVphd3ptamZrZVhfTmVEZDFPLWNkZ0kxTUd2VXlKUEVxMV9VMmx2SnpneGk5M3ZQNDhV?oc=5\" target=\"_blank\"&gt;EXCLUSIVE: UK weighs cutting drugmakers' repayment bill to spur investment&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "tag": "FINANCE",
+      "color": "#7C3AED"
+    }
+  ],
+  "sections": [
+    {
+      "id": "eu_policy",
+      "title": "EU Policy & Legislation",
+      "items": [
+        {
+          "title": "RECOMMENDATION FOR A DECISION to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central platform, including the fees to cover the costs of the operation and management of the platform - B10-0567/2026",
+          "link": "https://www.europarl.europa.eu/doceo/document/B-10-2026-0567_EN.html",
+          "source": "EU Parliament ENVI Committee",
+          "description": "RECOMMENDATION FOR A DECISION&lt;br/&gt;pursuant to Rule 114(6) of the Rules of Procedure&lt;br/&gt;to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central plat",
+          "published": "2026-12-11T10:13:18.000Z",
+          "score": 27
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "title": "Energy Transition",
+      "items": [
+        {
+          "title": "Ireland has the most expensive household electricity in Europe. Experts blame datacentres",
+          "link": "https://www.theguardian.com/world/2026/dec/11/ireland-expensive-household-electricity-europe-datacentres",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;Half of Dublin’s electricity and 23% of Ireland’s is swallowed by the power-hungry tech units, and anger is building&lt;/p&gt;&lt;p&gt;Lesley Cowper lives on the craggy Atlantic coastline of County Clare in the west of Ireland. She has a decent job with a good salary, and yet says she can barely afford to make ends meet.&lt;/p&gt;&lt;p&gt;“My energy bills are through the roof,” says Cowper, 57.&lt;/p&gt; &lt;a href=\"https://www.theguardian.com/world/2026/dec/11/ireland-expensive-househo",
+          "published": "2026-12-11T07:00:50.000Z",
+          "score": 10
+        },
+        {
+          "title": "France to spend €100bn on nuclear power as EDF gives projects green light",
+          "link": "https://www.theguardian.com/world/2026/dec/10/france-spend-100bn-nuclear-power-edf-gives-projects-green-light",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;State-owned utility committed to investing in first phase of six nuclear power plants to operate from 2038&lt;/p&gt;&lt;p&gt;Europe’s biggest nuclear power renaissance of this century is to move ahead as France prepares to spend €100bn (£83bn) on the first phase of its most ambitious atomic programme of the last two decades.&lt;/p&gt;&lt;p&gt;The French state-owned utility EDF committed on Thursday to investing in six nuclear power plants that will start operating from 2038, launching E",
+          "published": "2026-12-10T18:59:41.000Z",
+          "score": 9
+        },
+        {
+          "title": "Heat pump grant scheme in England and Wales may run out of money, industry warns",
+          "link": "https://www.theguardian.com/environment/2026/dec/11/heat-pump-grant-scheme-england-wales-may-run-out-money-industry-warns",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;Surge in applications for grant to help replace gas boilers means households could be turned away unless funding is increased&lt;/p&gt;&lt;p&gt;Record interest in green home upgrades has left the government’s heat pump grant scheme at risk of running short of cash, according to industry analysis.&lt;/p&gt;&lt;p&gt;The number of households applying for a grant to help cover the cost of replacing their gas boiler with an electric heat pump has tripled from earlier this year to an average ",
+          "published": "2026-12-11T10:23:09.000Z",
+          "score": 7
+        },
+        {
+          "title": "Putin wants to convert Arctic coal mines into underground data centres with US - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbHFSd2hyWVlNa202Z0M3clVQN1IySG5adVhiUmZCUWdKTWx6ak5nd0lTTE8yMzJua2ZPOFpGTTd4a1BqZjFlZWhwR25TLTBmWGpwV2loWkZYZjZkZmxFMnNfZjdmOGNzLTlQLXdyclRSLWpJdXg3NFNvUl96dmRfcFFFWkN1VXJ1S3VSeTIxcE1jNWJ5VG0ySFlpcU1LVGE0RVNoS3h5T205MF92V095andveFgxMm1z?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbHFSd2hyWVlNa202Z0M3clVQN1IySG5adVhiUmZCUWdKTWx6ak5nd0lTTE8yMzJua2ZPOFpGTTd4a1BqZjFlZWhwR25TLTBmWGpwV2loWkZYZjZkZmxFMnNfZjdmOGNzLTlQLXdyclRSLWpJdXg3NFNvUl96dmRfcFFFWkN1VXJ1S3VSeTIxcE1jNWJ5VG0ySFlpcU1LVGE0RVNoS3h5T205MF92V095andveFgxMm1z?oc=5\" target=\"_blank\"&gt;Putin wants to convert Arctic coal mines into underground data centres with US&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-10T16:52:46.000Z",
+          "score": 7
+        },
+        {
+          "title": "Cubans' mental health at breaking point as US blockade bites",
+          "link": "https://www.bbc.co.uk/news/articles/c60mdjg9vnv8o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "The Trump administration's policy of \"maximum pressure\" on Cuba has worsened an already dire energy crisis.",
+          "published": "2026-12-11T06:03:06.000Z",
+          "score": 4
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "title": "Climate & Environment",
+      "items": [
+        {
+          "title": "NextGenerationEU Green Bonds continue to support sustainable investments across Europe",
+          "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2810",
+          "source": "European Commission",
+          "description": "European Commission Press release Brussels, 11 Dec 2026 The 2026 edition of the NextGenerationEU (NGEU) Green Bonds Annual Allocation and Impact Report published yesterday shows that funds raised via NGEU Green Bonds are contributing to an estimated 21.8 million tonnes of CO2 equivalent avoided per year, up from 14 million tonnes the previous year. This is roughly equivalent to the annual carbon footprint of 2.4 million Europeans.",
+          "published": "2026-12-11T09:52:35.000Z",
+          "score": 20
+        },
+        {
+          "title": "Questions and answers on the NGEU Green Bond Allocation and Impact Report",
+          "link": "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2811",
+          "source": "European Commission",
+          "description": "European Commission Questions and answers Brussels, 11 Dec 2026 Why is the EU issuing green bonds?\r\nNextGenerationEU (NGEU) Green Bonds give investors the opportunity to support the financing of climate and environmental acti...",
+          "published": "2026-12-11T09:55:41.000Z",
+          "score": 19
+        },
+        {
+          "title": "Commission welcomes political agreement on European Business Wallets",
+          "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2812",
+          "source": "European Commission",
+          "description": "European Commission Press release Brussels, 11 Dec 2026 The European Commission welcomes the political agreement by the European Parliament and the Council on the European Business Wallets",
+          "published": "2026-12-11T10:28:20.000Z",
+          "score": 18
+        },
+        {
+          "title": "Figs and night-time gardening in vogue as climate heats up, says RHS",
+          "link": "https://www.theguardian.com/environment/2026/dec/11/figs-night-time-gardening-climate-heats-royal-horticultural-society",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Annual report by Royal Horticultural Society predicts trend to continue as temperatures rise&lt;/p&gt;&lt;p&gt;Traditional English orchards generally contain apples and pears, but now fig trees are all the rage as the climate heats up, making it easier to grow the jammy fruit.&lt;/p&gt;&lt;p&gt;Gardening for night-time, with flowers whose sweet scent carries better in the evening, is also predicted to become a major trend for 2027, the Royal Horticultural Society (RHS) has said in its a",
+          "published": "2026-12-11T05:01:47.000Z",
+          "score": 7
+        },
+        {
+          "title": "UK suffers worst ever harvest after record heat and drought devastate crops",
+          "link": "https://www.theguardian.com/world/2026/dec/10/uk-worst-ever-harvest-record-heat-drought-devastate-crops",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Extreme heat killed plants and made some farms economically unviable, with total losses of up to £322m according to the ECIU&lt;/p&gt;&lt;p&gt;The UK has suffered its worst harvest since records began, analysis shows, with the summer’s record heat and drought to blame.&lt;/p&gt;&lt;p&gt;Four of the five worst harvests on record have taken place since 2020, according to analysis of government figures by the Energy and Climate Intelligence Unit (ECIU).&lt;/p&gt; &lt;a href=\"https://www.th",
+          "published": "2026-12-10T13:53:57.000Z",
+          "score": 7
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Green Finance & Investment",
+      "items": [
+        {
+          "title": "EXCLUSIVE: UK weighs cutting drugmakers' repayment bill to spur investment - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSi13ek9lMXRaT0d5Q1ZoM0FJanVFNWI4dFhaVnVsLUt3OXpwa2h1LTA4TTJqTllGN19BQ2EtMjJwa3Vpa1ZkbFV0MEhwWF9Ea0tJY0JVVHJ3T3BrWEdYLVQ5R2xyd2JHd3cwZmg4a0hMUVphd3ptamZrZVhfTmVEZDFPLWNkZ0kxTUd2VXlKUEVxMV9VMmx2SnpneGk5M3ZQNDhV?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxOSi13ek9lMXRaT0d5Q1ZoM0FJanVFNWI4dFhaVnVsLUt3OXpwa2h1LTA4TTJqTllGN19BQ2EtMjJwa3Vpa1ZkbFV0MEhwWF9Ea0tJY0JVVHJ3T3BrWEdYLVQ5R2xyd2JHd3cwZmg4a0hMUVphd3ptamZrZVhfTmVEZDFPLWNkZ0kxTUd2VXlKUEVxMV9VMmx2SnpneGk5M3ZQNDhV?oc=5\" target=\"_blank\"&gt;EXCLUSIVE: UK weighs cutting drugmakers' repayment bill to spur investment&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-11T08:21:14.000Z",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "id": "eu_general",
+      "title": "Beyond Climate — Other Major EU News",
+      "items": [
+        {
+          "title": "AMENDMENTS 1 - 138 - Draft opinion Discharge 2025: General budget of the EU - Agencies - PE798.713v01-00",
+          "link": "https://www.europarl.europa.eu/doceo/document/ENVI-AM-798713_EN.pdf",
+          "source": "EU Parliament ENVI Committee",
+          "description": "AMENDMENTS 1 - 138 - Draft opinion Discharge 2025: General budget of the EU - Agencies&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Pierfrancesco Maran&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
+          "published": "2026-12-11T10:13:50.000Z",
+          "score": 22
+        },
+        {
+          "title": "Significant surge in migration thorough Canary Islands: Frontex",
+          "link": "https://www.dw.com/en/significant-surge-in-migration-thorough-canary-islands-frontex/a-80197102?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Irregular border crossing attempts along the Atlantic migration route to Spain&#039;s Canary Islands have increased by 73% compared with last year, despite an overall decline across the European Union.",
+          "published": "2026-12-11T09:41:00.000Z",
+          "score": 4
+        }
+      ]
+    },
+    {
+      "id": "other_world",
+      "title": "Beyond Climate & EU — World News Highlights",
+      "items": [
+        {
+          "title": "Ursula von der Leyen rules out third term as EU chief",
+          "link": "https://www.dw.com/en/ursula-von-der-leyen-rules-out-third-term-as-eu-chief/a-80196001?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Von der Leyen did not say what she plans to do when her current term ends in 2029, but stressed that she wanted to spend more time with family.",
+          "published": "2026-12-11T04:01:00.000Z",
+          "score": 8
+        },
+        {
+          "title": "EU Commission President von der Leyen says she will not seek third term - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTjE5dXY3a0ZIRE1wazYwMktwVUx2STFVcmRuSzR1TVJDY1VHVHcyNjRnT2thLXFXaUdyX3NONWRfYS1kOENYMXlNNjVxOFMxNzJXWEVVUkVmX01uSnNlT2JtV1ZtRERQZzFLSExla0dhOUg5Ry15WVN2QVhQUElhd0JaSXpCd0ZsNjJZU25Oa1RxaHdGUldhWXVzMWVIQXB3bkVzU25SX1dyejBGUk9oUk5idw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxPTjE5dXY3a0ZIRE1wazYwMktwVUx2STFVcmRuSzR1TVJDY1VHVHcyNjRnT2thLXFXaUdyX3NONWRfYS1kOENYMXlNNjVxOFMxNzJXWEVVUkVmX01uSnNlT2JtV1ZtRERQZzFLSExla0dhOUg5Ry15WVN2QVhQUElhd0JaSXpCd0ZsNjJZU25Oa1RxaHdGUldhWXVzMWVIQXB3bkVzU25SX1dyejBGUk9oUk5idw?oc=5\" target=\"_blank\"&gt;EU Commission President von der Leyen says she will not seek third term&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-10T19:25:59.000Z",
+          "score": 8
+        },
+        {
+          "title": "Indonesian parliament picks agriculture minister as new vice president - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZGY0enZpRE9qSmpJTGMzakZCT0RZZDRKeEtkbnhCV0lmZ0FUWnBDWmV2cWV3eXBfTk85SXhmTUo5MDRzcC1obTRKRk5pc0VMTnB3TUVaNUx5TTRoYTVHMFhiVWYxaVdqaWoxNzZ2aVdQY2VydFFtcnZlS04ydng5Z0lxSFVzWTBUWXhTanNxaTdTd1czaEx2eWJjM3duZ0M5WUYwbUp5SWozZlRkOHl6cnBJUzhDc1F6RDJJQWo0NmZFQQ?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZGY0enZpRE9qSmpJTGMzakZCT0RZZDRKeEtkbnhCV0lmZ0FUWnBDWmV2cWV3eXBfTk85SXhmTUo5MDRzcC1obTRKRk5pc0VMTnB3TUVaNUx5TTRoYTVHMFhiVWYxaVdqaWoxNzZ2aVdQY2VydFFtcnZlS04ydng5Z0lxSFVzWTBUWXhTanNxaTdTd1czaEx2eWJjM3duZ0M5WUYwbUp5SWozZlRkOHl6cnBJUzhDc1F6RDJJQWo0NmZFQQ?oc=5\" target=\"_blank\"&gt;Indonesian parliament picks agriculture minister as new vice president&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-11T08:57:43.000Z",
+          "score": 8
+        },
+        {
+          "title": "EU to sanction 3 Iranians, entity over French supermarket cyber attack, diplomats say - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQMVpLaW9pc2ZhbHFPc05ka3N1NUt2VDVmbmRFTFk1R29Ia0F0ZnlJQmxwUEN0bzg1OElhbFJncmZUTkVsSFRvTE5vdEVLVm12S25VUkxjVFdYNURmSWotZHRoVG03cUJkbXRZTGUzbHVhMS15UFhibmRMdlEzTmdxZ3RTRUYzc2NfTmJFMThlQ2w0Xy1oLWFaTlpKcFpPa1NXVVF2Sms0TTRYZmp4bW9wWlZRcGwzdHNzWk5YYTk3RG80MmJoRWNhSzFSY2xXZVE?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMizwFBVV95cUxQMVpLaW9pc2ZhbHFPc05ka3N1NUt2VDVmbmRFTFk1R29Ia0F0ZnlJQmxwUEN0bzg1OElhbFJncmZUTkVsSFRvTE5vdEVLVm12S25VUkxjVFdYNURmSWotZHRoVG03cUJkbXRZTGUzbHVhMS15UFhibmRMdlEzTmdxZ3RTRUYzc2NfTmJFMThlQ2w0Xy1oLWFaTlpKcFpPa1NXVVF2Sms0TTRYZmp4bW9wWlZRcGwzdHNzWk5YYTk3RG80MmJoRWNhSzFSY2xXZVE?oc=5\" target=\"_blank\"&gt;EU to sanction 3 Iranians, entity over French supermarket cyber attack, diplomats say&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt",
+          "published": "2026-12-10T19:54:21.000Z",
+          "score": 8
+        },
+        {
+          "title": "US Senate approves landmark aviation safety legislation - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWDVuRVFsTHoyQk9SZTY5TUREOWNwTm5Yc2d2OWpmS2FhZHBMR3FyR1pNam5rWXNlUzc1QjdYbXV5d25tR3JYcjU2T1MtWndXbUhpcFFmSDl5RE9wSUdTZ0d6YjVPb1pQYkE2bk9jN0hBVjJMdWxCS245d3QzNXhiOV9KLVF6WEtfdlRpWEFnY18xa0k0R0taakpMMnJCZw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMingFBVV95cUxQWDVuRVFsTHoyQk9SZTY5TUREOWNwTm5Yc2d2OWpmS2FhZHBMR3FyR1pNam5rWXNlUzc1QjdYbXV5d25tR3JYcjU2T1MtWndXbUhpcFFmSDl5RE9wSUdTZ0d6YjVPb1pQYkE2bk9jN0hBVjJMdWxCS245d3QzNXhiOV9KLVF6WEtfdlRpWEFnY18xa0k0R0taakpMMnJCZw?oc=5\" target=\"_blank\"&gt;US Senate approves landmark aviation safety legislation&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-11T02:52:27.000Z",
+          "score": 6
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "totalArticlesScanned": 403,
+    "articlesLast24h": 170,
+    "afterDedup": 161,
+    "feedsQueried": 19
+  }
+}
