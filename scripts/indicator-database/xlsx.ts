@@ -581,13 +581,16 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
   const CY = Array.from({ length: 2050 - Y0 + 1 }, (_, i) => Y0 + i);
   calc.getCell(`A${C0 - 1}`).value = 'Chart data (do not edit)';
   calc.getCell(`A${C0 - 1}`).font = { italic: true, color: { argb: 'FF6B6B6B' } };
-  ['Year', 'Value', 'Historic pace continued', 'Selected benchmarks (average if several in a year)'].forEach((l, i) => (calc.getCell(`A${C0 + i}`).value = l));
+  ['Year', 'Value', 'Historic pace continued', 'Selected benchmarks (average if several in a year)', 'WEM projection (where available)', 'WAM projection (where available)'].forEach((l, i) => (calc.getCell(`A${C0 + i}`).value = l));
   const BT = (c: string) => `$${c}$${T0}:$${c}$${T0 + K - 1}`;
   CY.forEach((y, j) => {
     const c = col(2 + j);
     calc.getCell(`${c}${C0}`).value = y;
     calc.getCell(`${c}${C0 + 1}`).value = { formula: `IF(${c}${C0}>${YEND},NA(),IF(ISNUMBER(INDEX(${val},1,${c}${C0}-${Y0}+1)),INDEX(${val},1,${c}${C0}-${Y0}+1),NA()))` };
     calc.getCell(`${c}${C0 + 2}`).value = { formula: `IF(OR($B$20<2,${c}${C0}<N($B$22)),NA(),IF(ISNUMBER(${proj(`${c}${C0}`)}),${proj(`${c}${C0}`)},NA()))` };
+    ['WEM', 'WAM'].forEach((sc, k) => {
+      calc.getCell(`${c}${C0 + 4 + k}`).value = { formula: `IFERROR(INDEX(Projections!$E:$E,MATCH(${ID}&"|${sc}|"&${c}${C0},Projections!$A:$A,0)),NA())` };
+    });
     calc.getCell(`${c}${C0 + 3}`).value = { formula: `IF(COUNTIFS(${BT('D')},${c}${C0},${BT('I')},"Yes")=0,NA(),SUMIFS(${BT('E')},${BT('D')},${c}${C0},${BT('I')},"Yes")/COUNTIFS(${BT('D')},${c}${C0},${BT('I')},"Yes"))` };
   });
 

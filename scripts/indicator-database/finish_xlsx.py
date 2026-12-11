@@ -102,6 +102,97 @@ def blocks(ws_formula, ws_value):
     return out
 
 
+
+# ── Chart styling (Excel draws openpyxl's defaults with a heavy grid, a title
+# over the plot and the axis title over the tick labels) ──────────────────
+def _cp(sz, bold=False, colour='3D5265'):
+    from openpyxl.drawing.text import CharacterProperties
+    return CharacterProperties(sz=sz, b=bold, solidFill=colour)
+
+
+def _title(text, sz=1000):
+    from openpyxl.chart.title import Title
+    from openpyxl.chart.text import RichText, Text
+    from openpyxl.drawing.text import Paragraph, ParagraphProperties, RegularTextRun
+    para = Paragraph(pPr=ParagraphProperties(defRPr=_cp(sz, True, '1F3A52')), r=[RegularTextRun(rPr=_cp(sz, True, '1F3A52'), t=text)])
+    return Title(tx=Text(rich=RichText(p=[para])), overlay=False)
+
+
+def _ticks(sz=800):
+    from openpyxl.chart.text import RichText
+    from openpyxl.drawing.text import Paragraph, ParagraphProperties
+    return RichText(p=[Paragraph(pPr=ParagraphProperties(defRPr=_cp(sz, False, '5F6F7E')), endParaRPr=_cp(sz, False, '5F6F7E'))])
+
+
+def style_chart(ch, title, tick_sz=800, title_sz=1000):
+    from openpyxl.chart.shapes import GraphicalProperties
+    from openpyxl.drawing.line import LineProperties
+    from openpyxl.chart.axis import ChartLines
+    ch.style = None
+    ch.title = _title(title, title_sz)
+    ch.roundedCorners = False
+    ch.graphical_properties = GraphicalProperties(ln=LineProperties(solidFill='D0D7DE', w=9525))
+    ch.display_blanks = 'gap'
+    for ax in (ch.x_axis, ch.y_axis):
+        ax.delete = False
+        ax.title = None
+        ax.txPr = _ticks(tick_sz)
+        ax.spPr = GraphicalProperties(ln=LineProperties(solidFill='BFC7CF', w=6350))
+        ax.majorTickMark = 'out'
+        ax.minorTickMark = 'none'
+        ax.crosses = 'min'  # axes sit at the bottom/left, also for negative series
+    ch.x_axis.scaling.min, ch.x_axis.scaling.max = 2000, 2050
+    ch.x_axis.majorUnit = 10
+    ch.x_axis.number_format = '0'
+    ch.x_axis.majorGridlines = None
+    ch.y_axis.number_format = '#,##0'
+    ch.y_axis.majorGridlines = ChartLines(spPr=GraphicalProperties(ln=LineProperties(solidFill='E6EAEE', w=6350)))
+
+
+def clean_for_excel(wb):
+    """Fix constructs Excel rejects with "We found a problem with some content"."""
+    from openpyxl.worksheet.hyperlink import Hyperlink
+    from openpyxl.worksheet.cell_range import CellRange
+    for ws in wb.worksheets:
+        # 1. A frozen pane without a split is invalid.
+        sv = ws.sheet_view
+        if sv.pane is not None and not (sv.pane.xSplit or sv.pane.ySplit):
+            sv.pane = None
+            sv.selection = [s for s in sv.selection if s.pane in (None, 'topLeft')][:1] or sv.selection[:0]
+        # 2. Overlapping data validations: keep the widest rule per range.
+        dvs = list(ws.data_validations.dataValidation)
+        keep = []
+        for dv in sorted(dvs, key=lambda d: -sum(r.size['rows'] * r.size['columns'] for r in d.sqref.ranges)):
+            ranges = [r for r in dv.sqref.ranges
+                      if not any(any(CellRange(k.coord).issuperset(r) for k in kd.sqref.ranges) for kd in keep)]
+            if not ranges:
+                continue
+            for kd in keep:
+                for k in kd.sqref.ranges:
+                    for r in ranges:
+                        if not CellRange(k.coord).isdisjoint(r):
+                            die(f'{ws.title}: data validations {k.coord} and {r.coord} overlap partially')
+            dv.sqref = openpyxl.worksheet.cell_range.MultiCellRange(' '.join(r.coord for r in ranges))
+            keep.append(dv)
+        ws.data_validations.dataValidation = keep
+        # 3. Hyperlinks: internal ones as locations (not external "#…" targets),
+        #    and every ref re-anchored to its cell (insert_rows leaves refs stale).
+        for row in ws.iter_rows():
+            for c in row:
+                h = c.hyperlink
+                if h is None:
+                    continue
+                tgt = h.target or ''
+                loc = h.location or ''
+                if tgt.startswith('#'):
+                    loc, tgt = tgt[1:], ''
+                elif loc.startswith('#'):
+                    loc = loc[1:]
+                c.hyperlink = Hyperlink(ref=c.coordinate, target=tgt or None, location=loc or None, tooltip=h.tooltip, display=h.display)
+        # 4. Printer resolution 4294967295 (-1) written by exceljs.
+        ws.page_setup.horizontalDpi = None
+        ws.page_setup.verticalDpi = None
+
 def nav_links(ws, row):
     targets = ['Dashboard', 'Indicator dashboard', 'How to add an indicator', 'Indicators', 'Time series']
     for i, s in enumerate(targets):
@@ -138,6 +229,7 @@ def main(out, src):
         if iid and code:
             by_code[str(code).strip()] = (r, iid)
     ts = wb['Time series']
+    pj = wb['Projections']
     ts_row = {ts.cell(r, 1).value: r for r in range(2, ts.max_row + 1) if ts.cell(r, 1).value}
     year_col = {}
     for c in range(4, ts.max_column + 1):
@@ -225,15 +317,11 @@ def main(out, src):
         die('chart data block not found on Indicator dashboard (row 90)')
     x = Reference(ca, min_col=2, max_col=last_col, min_row=C0)
     ch = ScatterChart()
-    ch.title = 'Selected indicator'
-    ch.style = 2
+    style_chart(ch, 'Selected indicator: data, historic pace continued and benchmarks', 900, 1100)
     ch.height, ch.width = 9, 20
-    ch.x_axis.title = 'Year'
-    ch.x_axis.scaling.min, ch.x_axis.scaling.max = 2005, 2050
-    ch.x_axis.delete = False
-    ch.y_axis.delete = False
     ch.legend.position = 'b'
-    specs = [(C0 + 1, '004B7F', 'circle', False), (C0 + 2, 'E0702E', None, True), (C0 + 3, '7A1FA2', 'diamond', None)]
+    ch.legend.txPr = _ticks(900)
+    specs = [(C0 + 1, '004B7F', 'circle', False), (C0 + 2, 'E0702E', None, True), (C0 + 3, '7A1FA2', 'diamond', None), (C0 + 4, '7F8FA6', 'circle', True), (C0 + 5, 'B5651D', 'circle', True)]
     for row, colour, marker, dashed in specs:
         s = Series(Reference(ca, min_col=2, max_col=last_col, min_row=row), x, title=ca.cell(row, 1).value)
         if dashed is None:  # markers only
@@ -269,23 +357,23 @@ def main(out, src):
     for i, (sid, name) in enumerate(systems):
         if sid not in ts_row:
             die(f'{sid} has no row on sheet Time series')
-        rv, rb = base + 1 + 2 * i, base + 2 + 2 * i
+        rv, rb, rwem, rwam = (base + 1 + 4 * i + k for k in range(4))
         da.cell(rv, CC, f'{name} — inventory')
         da.cell(rb, CC, f'{name} — benchmarks')
+        da.cell(rwem, CC, f'{name} — WEM projection')
+        da.cell(rwam, CC, f'{name} — WAM projection')
+        has_proj = {sc_: any(pj.cell(r_, 2).value == sid and pj.cell(r_, 3).value == sc_ for r_ in range(2, pj.max_row + 1)) for sc_ in ('WEM', 'WAM')}
         for j, y in enumerate(years):
             cl = openpyxl.utils.get_column_letter(CC + 1 + j)
             da.cell(rv, CC + 1 + j, f"=IFERROR(IF(ISNUMBER(INDEX('Time series'!$D${ts_row[sid]}:${ts_last}${ts_row[sid]},1,{cl}${base}-{first_year}+1)),INDEX('Time series'!$D${ts_row[sid]}:${ts_last}${ts_row[sid]},1,{cl}${base}-{first_year}+1),NA()),NA())")
+            for rr, sc_ in ((rwem, 'WEM'), (rwam, 'WAM')):
+                da.cell(rr, CC + 1 + j, f'=IFERROR(INDEX(Projections!$E:$E,MATCH("{sid}|{sc_}|"&{cl}${base},Projections!$A:$A,0)),NA())')
             da.cell(rb, CC + 1 + j, f'=IFERROR(INDEX(Benchmarks!$G:$G,IF($C$10="Default benchmarks",MATCH("{sid}|"&{cl}${base}&"|D",Benchmarks!$R:$R,0),MATCH("{sid}|"&{cl}${base}&"|"&$C$10,Benchmarks!$S:$S,0))),NA())')
         xr = Reference(da, min_col=CC + 1, max_col=CC + len(years), min_row=base)
         sc = ScatterChart()
-        sc.title = name
-        sc.style = 2
+        style_chart(sc, f'{name} · GHG, Mt CO₂e')
         sc.height, sc.width = 6.2, 9.0
         sc.legend = None
-        sc.x_axis.scaling.min, sc.x_axis.scaling.max = 2005, 2050
-        sc.x_axis.delete = False
-        sc.y_axis.delete = False
-        sc.y_axis.title = 'Mt CO₂e'
         s1 = Series(Reference(da, min_col=CC + 1, max_col=CC + len(years), min_row=rv), xr, title='Inventory')
         s1.graphicalProperties.line.solidFill = '2C2D2D'
         s1.graphicalProperties.line.width = 19000
@@ -294,7 +382,25 @@ def main(out, src):
         s2.graphicalProperties.line.noFill = True
         s2.marker = Marker(symbol='diamond', size=8)
         s2.marker.graphicalProperties = openpyxl.chart.shapes.GraphicalProperties(solidFill='007B6C')
+        s2.marker.graphicalProperties.line.solidFill = 'FFFFFF'
+        s1.smooth = s2.smooth = False
         sc.series.extend([s1, s2])
+        for rr, sc_, colour in ((rwem, 'WEM', '7F8FA6'), (rwam, 'WAM', 'B5651D')):
+            if not has_proj[sc_]:
+                continue
+            sp = Series(Reference(da, min_col=CC + 1, max_col=CC + len(years), min_row=rr), xr, title=f'{sc_} projection')
+            sp.graphicalProperties.line.solidFill = colour
+            sp.graphicalProperties.line.width = 15875
+            sp.graphicalProperties.line.dashStyle = 'dash'
+            sp.marker = Marker(symbol='circle', size=4)
+            sp.marker.graphicalProperties = openpyxl.chart.shapes.GraphicalProperties(solidFill=colour)
+            sp.marker.graphicalProperties.line.solidFill = colour
+            sp.smooth = False
+            sc.series.append(sp)
+        if any(has_proj.values()):
+            from openpyxl.chart.legend import Legend
+            sc.legend = Legend(legendPos='b')
+            sc.legend.txPr = _ticks(700)
         da.add_chart(sc, anchors[i])
 
     with open(out + '.linked.json', 'w') as fh:
@@ -311,6 +417,7 @@ def main(out, src):
                     f = copy(c.font)
                     f.name = 'Calibri'
                     c.font = f
+    clean_for_excel(wb)
     wb.save(out)
     print(f'finish_xlsx.py: {linked} values linked to Derivations, {differ} differ (kept, listed), '
           f'{only_deriv} only in the derivation; {len(bl)} derivation blocks, unmatched: {unmatched or "none"}; charts added.')

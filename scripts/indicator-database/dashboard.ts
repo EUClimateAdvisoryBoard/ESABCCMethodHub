@@ -314,7 +314,7 @@ export function writeDashboard(ws: ExcelJS.Worksheet, ctx: DashCtx): DashCase[] 
   ws.getCell(`A${H - 2}`).value = 'All indicators, by system';
   ws.getCell(`A${H - 2}`).font = { bold: true, size: 12, color: { argb: 'FF004B7F' } };
 
-  ws.views = [{ state: 'frozen', ySplit: 0 }];
+  ws.views = [{ showGridLines: false }];
   ws.pageSetup = { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0, printArea: `A1:U${lastBody}`, printTitlesRow: `${H}:${H}` };
   ws.properties.outlineProperties = { summaryBelow: false, summaryRight: false };
 
