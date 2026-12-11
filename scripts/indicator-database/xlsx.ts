@@ -1,14 +1,23 @@
 /**
  * Excel version of the Indicator Database (M · 57) — "Indicator database v1".
  * --------------------------------------------------------------------------
- * Written by build.ts. Sheet Calculator holds live formulas that mirror
+ * Written by build.ts, then finished by finish_xlsx.py (which adds the
+ * Derivations and Sources sheets of the combined background workbook, links
+ * the time series to them, and adds the charts). Sheets Dashboard
+ * (dashboard.ts) and Indicator dashboard hold live formulas that mirror
  * src/lib/indicator-database/calc.ts (checked by check_xlsx.py, which
  * recalculates the workbook in LibreOffice and compares every case in
  * parity_cases.json). All other sheets are data.
  *
+ * The workbook is meant to be the team's master copy: indicators,
+ * time series, benchmarks and projections can be added by typing rows on the
+ * data sheets. Every derived cell (pick-list label, keys, benchmark order,
+ * latest value) is a formula filled well below the last built row, so a new
+ * row is picked up by both dashboards without any macro or rebuild.
+ *
  * Formula notes: no dynamic arrays (FILTER, LET) and no array formulas, so
  * the workbook works in Excel 2010+ and LibreOffice; helper rows at the
- * bottom of Calculator and hidden helper columns carry the intermediate steps
+ * bottom of Indicator dashboard and hidden helper columns carry the intermediate steps
  * in plain view.
  *
  * AI-compiled — pending Secretariat verification.
@@ -16,7 +25,8 @@
 import ExcelJS from 'exceljs';
 import type { DbIndicator, IndicatorDatabaseFile } from '../../src/lib/indicator-database/types';
 import { GROUP_LABEL, SYSTEM_BY_ID, SYSTEMS } from '../../src/lib/indicator-database/types';
-import { CATEGORIES, historicRate, pctMeaningful, requiredChanges, type Method, type RequiredMode } from '../../src/lib/indicator-database/calc';
+import { CATEGORIES, historicRate, requiredChanges, type Method, type RequiredMode } from '../../src/lib/indicator-database/calc';
+import { BSETS, benchmarkSet, writeDashboard, DASH, type DashCase } from './dashboard';
 
 const BLUE_FILL: ExcelJS.Fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFDDEBF7' } };
 const ORANGE_FILL: ExcelJS.Fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFCE4CC' } };
@@ -61,7 +71,7 @@ export interface ParityCase {
   required: { year: number; label: string; abs: number; pct: number | null; category: number }[];
 }
 
-export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): Promise<ParityCase[]> {
+export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): Promise<{ cases: ParityCase[]; dashCases: DashCase[] }> {
   const ind = file.indicators;
   const wb = new ExcelJS.Workbook();
   wb.creator = 'ESABCC Secretariat — MethodHub (AI-compiled)';
@@ -69,85 +79,188 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
   const years = [...new Set(ind.flatMap((d) => d.series.map((p) => p.year)))].sort((a, b) => a - b);
   const Y0 = years[0];
   const Y1 = years[years.length - 1];
-  const YRS = Array.from({ length: Y1 - Y0 + 1 }, (_, i) => Y0 + i);
-  const K = Math.max(...ind.map((d) => d.benchmarks.length));
+  // Year columns run past the latest built year so new data can be typed in.
+  const YEND = Math.max(Y1 + 3, 2030);
+  const YRS = Array.from({ length: YEND - Y0 + 1 }, (_, i) => Y0 + i);
   const N = ind.length;
+  // Room for rows added by hand on each data sheet.
+  const MAXI = N + 1 + 500;
+  const NB = ind.reduce((a, d) => a + d.benchmarks.length, 0);
+  const MAXB = NB + 1 + 2000;
+  const NP = ind.reduce((a, d) => a + d.projections.reduce((x, p) => x + p.points.length, 0), 0);
+  const MAXP = NP + 1 + 1000;
+  // Rows of the Calculator benchmark table (largest built indicator has fewer).
+  const K = Math.max(25, ...ind.map((d) => d.benchmarks.length));
+  const TSLAST = col(3 + YRS.length);
+  // Columns of the hidden sheet Series calc (see below).
+  const NY = YRS.length;
+  const pCol = (j: number) => col(4 + j); // year if a value is in the reference period
+  const aCol = (j: number) => col(4 + NY + j); // year if a value exists
+  const st = (k: number) => col(4 + 2 * NY + k);
+  const SC = { n: st(0), y0: st(1), y1: st(2), v0: st(3), v1: st(4), sx: st(5), sy: st(6), sxy: st(7), sxx: st(8), fy: st(9), ly: st(10), lv: st(11) };
+  const dupRule = (ws: ExcelJS.Worksheet, ref: string, formula: string) =>
+    ws.addConditionalFormatting({
+      ref,
+      rules: [{ type: 'expression', priority: 1, formulae: [formula], style: { fill: { type: 'pattern', pattern: 'solid', bgColor: { argb: 'FFF4B6B6' } }, font: { color: { argb: 'FF9C0006' }, bold: true } } }],
+    });
+  // Columns that are formulas get a grey header ("leave these").
+  const formulaHead = (ws: ExcelJS.Worksheet, cols: string[]) => {
+    for (const c of cols) {
+      const cell = ws.getCell(`${c}1`);
+      cell.fill = GREY_FILL;
+      cell.font = { bold: true, italic: true, color: { argb: 'FF5F6F7E' } };
+      cell.note = 'Formula — fills itself. Do not type here.';
+    }
+  };
+  const listRule = (ws: ExcelJS.Worksheet, colLetter: string, last: number, values: string[]) => {
+    for (let r = 2; r <= last; r++) {
+      ws.getCell(`${colLetter}${r}`).dataValidation = ({ type: 'list', allowBlank: true, formulae: [`"${values.join(',')}"`], showErrorMessage: true, errorStyle: 'warning', error: `Use one of: ${values.join(', ')}` } as ExcelJS.DataValidation);
+    }
+  };
 
-  // ── Read me ──────────────────────────────────────────────────────────────
-  const rm = wb.addWorksheet('Read me');
-  rm.getColumn(1).width = 120;
+  // ── Sheet order: Dashboard → Indicator dashboard → How to add → (Derivations,
+  // Sources and Derivation check are added by finish_xlsx.py) → data → About.
+  const dash = wb.addWorksheet('Dashboard', { properties: { tabColor: { argb: 'FF004B7F' } } });
+  const calc = wb.addWorksheet('Indicator dashboard', { properties: { tabColor: { argb: 'FF004B7F' } } });
+  const howto = wb.addWorksheet('How to add an indicator', { properties: { tabColor: { argb: 'FF007B6C' } } });
+
+  // Navigation bar: the same links at the top of every main sheet.
+  const NAV: [string, string][] = [
+    ['Dashboard', 'Dashboard'], ['Indicator dashboard', 'Indicator dashboard'], ['How to add an indicator', 'How to add'],
+    ['Derivations', 'Derivations'], ['Sources', 'Sources'], ['Indicators', 'Indicators'], ['Time series', 'Time series'],
+    ['Benchmarks', 'Benchmarks'], ['Projections', 'Projections'], ['About', 'About'],
+  ];
+  const nav = (ws: ExcelJS.Worksheet, row: number) => {
+    NAV.forEach(([sheet, label], i) => {
+      const c = ws.getCell(row, 1 + i);
+      c.value = { text: `${label} ›`, hyperlink: `#'${sheet}'!A1` } as ExcelJS.CellHyperlinkValue;
+      c.font = { color: { argb: 'FF0563C1' }, underline: true, size: 9 };
+    });
+  };
+
+  // ── About (method, sources, sheet guide) — last tab ──────────────────────
   const lines: [string, 'title' | 'caveat' | 'head' | 'text'][] = [
-    [`Indicator database ${file.version} — ESABCC Secretariat (MethodHub module M · 57)`, 'title'],
+    [`Indicator database ${file.version} — master workbook of the ESABCC Secretariat`, 'title'],
     [`${file.caveat} Built ${file.built}. Internal use only: sheet Scenario points holds pathway values from embargoed Scenario Compass data.`, 'caveat'],
     ['', 'text'],
-    ['How to use', 'head'],
-    ['1. Go to sheet Calculator. Pick an indicator in the blue cell (drop-down list).', 'text'],
-    ['2. Set the reference period (first and last year of the historic series), the method for the historic pace and the way the required change is measured.', 'text'],
-    ['3. In the benchmark table, type Yes or No in column "Use?" to choose which benchmarks are scored. The defaults come back when you pick another indicator only for rows you have not typed over: clear the column (Delete) to restore the formulas.', 'text'],
-    ['4. Results: historic change per year (in the unit, in % and in percentage points for shares), the required change towards each benchmark, the ratio and the score with its colour.', 'text'],
-    ['The same calculations, with charts in several configurations, run in the MethodHub: /indicator-database. Both give the same numbers (checked by scripts/indicator-database/check_xlsx.py).', 'text'],
-    ['', 'text'],
-    ['Sheets', 'head'],
-    ['Calculator — inputs (blue), results and the benchmark table with scores. Helper rows at the bottom show every intermediate step.', 'text'],
-    ['Scoreboard — every indicator with a benchmark, scored with the default settings (static values; use Calculator to change settings).', 'text'],
-    ['Indicators — one row per indicator: description, source, system, framework location(s), latest value, number of benchmarks, WEM/WAM.', 'text'],
-    ['Time series — the historic values, one row per indicator. Bold = added after the 2024 report; grey italic = interpolated between published years.', 'text'],
-    ['Benchmarks — every benchmark for 2030, 2040, 2050 (and stored targets for other years) with its source and description.', 'text'],
-    ['Projections — WEM/WAM projections where available (energy supply, built environment and mobility systems).', 'text'],
-    ['Framework — where each indicator sits in the assessment frameworks (system › goal/outcome/lever/enabling condition › chip).', 'text'],
-    ['Scenario points — every pathway value behind the system benchmarks (embargoed: internal use only).', 'text'],
-    ['Scenario coverage — which screening variables the pathways of the two sets report (the level of disaggregation).', 'text'],
+    ['How the workbook is organised', 'head'],
+    ['Dashboard — start here. Settings at the top (period, method, benchmarks…), a summary per system and every indicator grouped by system with its score. All live formulas.', 'text'],
+    ['Indicator dashboard — one indicator in detail: pick it from the list; chart, historic change, every benchmark with Yes/No, required change and score. Its settings follow the Dashboard unless you type over them.', 'text'],
+    ['How to add an indicator — step by step, with links.', 'text'],
+    ['Derivations — how each indicator of the 2024 report is calculated from its source data, as live formulas (one block per indicator). Time series cells that agree with a derivation are linked to it.', 'text'],
+    ['Sources — the exact source query behind every input column of Derivations.', 'text'],
+    ['Derivation check — the years where Derivations and the database differ (kept unlinked until checked).', 'text'],
+    ['Indicators · Time series · Benchmarks · Projections · Framework — the data. Type new rows here; grey columns are formulas and fill themselves. Red cells flag an unknown or duplicate ID.', 'text'],
+    ['Scenario points · Scenario coverage — the pathway values behind the system benchmarks (embargoed) and what the scenarios report.', 'text'],
     ['Scoring — the five categories and their colours.', 'text'],
     ['', 'text'],
     ['Method (Advisory Board 2024, "Towards EU climate neutrality", Table 1)', 'head'],
     ['Historic pace = change per year over the reference period: end points (last − first) / years, the slope of a least-squares line, or the compound annual growth rate.', 'text'],
     ['Required pace = (benchmark − starting value) / years. Chained: the first scored benchmark is measured from the latest value, each later one from the previous benchmark (as the Advisory Board did). From latest value: every benchmark from the latest value.', 'text'],
     ['Ratio = required pace / historic pace. ≤ 1 on track; 1–1.5 almost on track; 1.5–2 somewhat off track; ≥ 2 considerably off track; history moving away from the benchmark = wrong direction; benchmark already met = on track. A later benchmark cannot score better than the first one (unless wrong direction).', 'text'],
-    ['% per year = pace / |value at the start of the reference period| × 100, for the historic and the required pace alike, so the two percentages compare directly (compound growth replaces the historic % when chosen). Percentage points are shown for indicators measured in %.', 'text'],
+    ['% per year = pace / |value at the start of the reference period| × 100, for the historic and the required pace alike, so the two percentages compare directly (compound growth replaces the historic % when chosen). Percentage points are shown for indicators measured in %; n/m where the starting value is under 5 % of the latest value.', 'text'],
+    ['The same calculations run in the MethodHub module /indicator-database; check_xlsx.py checks that this workbook gives the same numbers. The workbook does not read from or write to the MethodHub.', 'text'],
     ['', 'text'],
     ['Sources', 'head'],
     ['Indicators, series and stored targets: the Policy Gap 2.0 indicator database (src/data/*-indicators.ts), each with its publisher and URL on sheet Indicators.', 'text'],
+    ['Derivations and Sources: "ESABCC Indicators — the combined background workbook" (July 2026), the calc grids of the Policy Gap 2.0 workspace.', 'text'],
     ['System emissions, set medians and ranges, WEM/WAM: pathway screening of 24 Nov 2026 and the sector deck on the new system boundaries (scripts/pathway-screening/deck/rescope/).', 'text'],
     ['Framework locations: the sector assessment frameworks of the 2024 report (src/data/sector-frameworks.ts), report board, beta board and Advanced version 1.', 'text'],
     [`Sets: ${file.sets.g1}; ${file.sets.g2}.`, 'text'],
   ];
-  lines.forEach(([t, kind], i) => {
-    const c = rm.getCell(i + 1, 1);
-    c.value = t;
-    c.alignment = { wrapText: true, vertical: 'top' };
-    if (kind === 'title') c.font = { bold: true, size: 14, color: { argb: 'FF004B7F' } };
-    if (kind === 'head') c.font = { bold: true, color: { argb: 'FF004B7F' } };
-    if (kind === 'caveat') {
-      c.fill = ORANGE_FILL;
-      c.font = { bold: true, color: { argb: 'FF8A4B00' } };
-    }
-  });
+  const writeLines = (ws: ExcelJS.Worksheet, ls: typeof lines, first: number) => {
+    ws.getColumn(1).width = 130;
+    ls.forEach(([t, kind], i) => {
+      const c = ws.getCell(first + i, 1);
+      c.value = t;
+      c.alignment = { wrapText: true, vertical: 'top' };
+      if (kind === 'title') c.font = { bold: true, size: 14, color: { argb: 'FF004B7F' } };
+      if (kind === 'head') c.font = { bold: true, size: 12, color: { argb: 'FF004B7F' } };
+      if (kind === 'caveat') {
+        c.fill = ORANGE_FILL;
+        c.font = { bold: true, color: { argb: 'FF8A4B00' } };
+      }
+    });
+  };
 
-  const calc = wb.addWorksheet('Calculator');
-  const board = wb.addWorksheet('Scoreboard');
+  // ── How to add an indicator ──────────────────────────────────────────────
+  const steps: [string, 'title' | 'caveat' | 'head' | 'text'][] = [
+    ['How to add a new indicator', 'title'],
+    ['No macros and no rebuild: type the rows below and the Dashboard and the Indicator dashboard pick them up. Grey columns are formulas — leave them. A red cell means an ID is unknown or used twice.', 'caveat'],
+    ['', 'text'],
+    ['Step 1 — sheet Indicators (one row)', 'head'],
+    ['In the first empty row type: Indicator id (unique, lower-case, e.g. heat-network-share) · Code (optional) · Name · System (drop-down) · Unit · Direction (down = lower is better, up = higher is better) · Share (Yes if the unit is %) · Description · Source · Source URL · Added by (your initials) · Date added.', 'text'],
+    ['Step 2 — sheet Time series (one row)', 'head'],
+    ['Type the same ID in column A and the values under the year columns (2005 onwards; percentages as 0–100). Name and unit fill themselves. If a value is derived from source data, build it on sheet Derivations (step 3) and type =Derivations!B<row> in the cell instead of the number.', 'text'],
+    ['Step 3 (optional) — sheet Derivations', 'head'],
+    ['Copy the layout of an existing block below the last one: a title row "<code> · <name> (<unit>)", a line "Derivation: …" in words, a header row Year | Value | inputs…, then one row per year with the inputs and a formula in Value. Put the block\'s first row number in column X ("Derivation row") of sheet Indicators to get the "Derivation ↗" link on both dashboards, and list each input on sheet Sources.', 'text'],
+    ['Step 4 (optional) — sheet Benchmarks (one row per benchmark)', 'head'],
+    ['Indicator id · Benchmark (short label) · Kind · Year · Value · Low/High (for ranges) · Description · Source with a locator (article, page, table) · Source URL · Selected by default (Yes/No) · Benchmark set (drop-down). The order of rows does not matter.', 'text'],
+    ['Step 5 (optional) — sheet Projections', 'head'],
+    ['Indicator id · Scenario (WEM or WAM) · Year · Value · Source · Note — one row per year.', 'text'],
+    ['Step 6 (optional) — sheet Framework', 'head'],
+    ['Indicator id · Indicator · System · Layer (goal / outcome / lever / enabling) · Card text · Chip · Board · Figure.', 'text'],
+    ['Step 7 — check', 'head'],
+    ['Dashboard: the indicator appears at the end of its system block. Indicator dashboard: pick it from the list (its label is "Code · Name [id]"). If the Dashboard shows a red warning above the table, a system has more indicators than rows: ask for the workbook to be rebuilt.', 'text'],
+    ['', 'text'],
+    ['Rules', 'head'],
+    ['Every value needs a source with a locator; if you cannot source it, leave it out. Do not change or reuse an existing ID. Keep one row per indicator on sheets Indicators and Time series. Type numbers, not text (no units in the cells).', 'text'],
+  ];
+  nav(howto, 1);
+  writeLines(howto, steps, 3);
+  for (const [i, [sheet]] of [['Indicators'], ['Time series'], ['Derivations'], ['Benchmarks'], ['Projections'], ['Framework'], ['Dashboard']].entries()) {
+    const c = howto.getCell(25 + i, 1);
+    c.value = { text: `→ Go to sheet ${sheet}`, hyperlink: `#'${sheet}'!A1` } as ExcelJS.CellHyperlinkValue;
+    c.font = { color: { argb: 'FF0563C1' }, underline: true };
+  }
 
   // ── Indicators ───────────────────────────────────────────────────────────
   const wi = wb.addWorksheet('Indicators');
-  header(wi, 1, ['Pick-list label', 'Indicator id', 'Code', 'Name', 'System', 'Unit', 'Direction', 'Share (pp shown)', 'Catalogue', 'Provisional', 'Description', 'Source', 'Source URL', 'Framework location(s)', 'First year', 'Latest year', 'Latest value', 'Benchmarks', 'WEM/WAM', 'Storyline'],
-    [48, 30, 10, 48, 16, 14, 10, 9, 26, 10, 70, 40, 40, 70, 8, 8, 12, 10, 10, 60]);
+  header(wi, 1, ['Pick-list label', 'Indicator id', 'Code', 'Name', 'System', 'Unit', 'Direction', 'Share (pp shown)', 'Catalogue', 'Provisional', 'Description', 'Source', 'Source URL', 'Framework location(s)', 'First year', 'Latest year', 'Latest value', 'Benchmarks', 'WEM/WAM', 'Storyline', 'Added by', 'Date added', 'System key (system|n)', 'Derivation row', 'Derivation'],
+    [48, 30, 10, 48, 16, 14, 10, 9, 26, 10, 70, 40, 40, 70, 8, 8, 12, 10, 10, 60, 10, 12, 14, 10, 14]);
   ind.forEach((d, i) => {
-    const last = d.series[d.series.length - 1];
     wi.getRow(i + 2).values = [
-      pickLabel(d), d.id, d.code ?? '', d.name, SYSTEM_BY_ID[d.system].name, d.unit, d.direction, d.isShare ? 'Yes' : 'No',
+      null, d.id, d.code ?? '', d.name, SYSTEM_BY_ID[d.system].name, d.unit, d.direction, d.isShare ? 'Yes' : 'No',
       GROUP_LABEL[d.group] ?? d.group, d.provisional ? 'Yes' : 'No', d.description, d.source, d.sourceUrl, locText(d) || '(not placed in a framework figure; system from its data category)',
-      d.series[0]?.year ?? '', last?.year ?? '', last?.value ?? '', d.benchmarks.length, d.projections.map((p) => p.id).join(', ') || 'No', d.storyline ?? '',
+      null, null, null, null, null, d.storyline ?? '', 'built', file.built,
     ];
     wi.getRow(i + 2).alignment = { vertical: 'top' };
   });
+  // Derived columns are formulas on every row, built or added by hand.
+  for (let r = 2; r <= MAXI; r++) {
+    const tsM = `MATCH($B${r},'Time series'!$A$1:$A$${MAXI},0)`;
+    const scv = (c: string) => `IFERROR(INDEX('Series calc'!$${c}$1:$${c}$${MAXI},${tsM}),"")`;
+    wi.getCell(`A${r}`).value = { formula: `IF($B${r}="","",IF($C${r}<>"",$C${r}&" · ","")&$D${r}&" ["&$B${r}&"]")` };
+    wi.getCell(`O${r}`).value = { formula: `IF($B${r}="","",${scv(SC.fy)})` };
+    wi.getCell(`P${r}`).value = { formula: `IF($B${r}="","",${scv(SC.ly)})` };
+    wi.getCell(`Q${r}`).value = { formula: `IF($B${r}="","",${scv(SC.lv)})` };
+    wi.getCell(`R${r}`).value = { formula: `IF($B${r}="","",COUNTIF(Benchmarks!$B$2:$B$${MAXB},$B${r}))` };
+    wi.getCell(`W${r}`).value = { formula: `IF($B${r}="","",$E${r}&"|"&COUNTIFS($E$2:$E${r},$E${r},$B$2:$B${r},"<>"))` };
+    wi.getCell(`Y${r}`).value = { formula: `IF($X${r}="","",HYPERLINK("#'Derivations'!A"&$X${r},"Derivation ↗"))` };
+    wi.getCell(`S${r}`).value = { formula: `IF($B${r}="","",IF(COUNTIFS(Projections!$B$2:$B$${MAXP},$B${r},Projections!$C$2:$C$${MAXP},"WEM")>0,"WEM","")&IF(COUNTIFS(Projections!$B$2:$B$${MAXP},$B${r},Projections!$C$2:$C$${MAXP},"WAM")>0,IF(COUNTIFS(Projections!$B$2:$B$${MAXP},$B${r},Projections!$C$2:$C$${MAXP},"WEM")>0,", ","")&"WAM",""))` };
+  }
+  listRule(wi, 'E', MAXI, SYSTEMS.map((x) => x.name));
+  listRule(wi, 'G', MAXI, ['down', 'up']);
+  listRule(wi, 'H', MAXI, ['Yes', 'No']);
+  dupRule(wi, `B2:B${MAXI}`, `AND($B2<>"",COUNTIF($B$2:$B$${MAXI},$B2)>1)`);
+  wi.autoFilter = { from: 'A1', to: 'Y1' };
+  formulaHead(wi, ['A', 'O', 'P', 'Q', 'R', 'S', 'W', 'Y']);
+  wi.getColumn('W').hidden = true;
 
   // ── Time series ──────────────────────────────────────────────────────────
   const ts = wb.addWorksheet('Time series');
   header(ts, 1, ['Indicator id', 'Name', 'Unit', ...YRS.map(String)], [30, 48, 14, ...YRS.map(() => 9)]);
+  // Year headers are numbers: the dashboards compare them with the period.
+  YRS.forEach((y, j) => (ts.getCell(1, 4 + j).value = y));
+  formulaHead(ts, ['B', 'C']);
+  for (let r = 2; r <= MAXI; r++) {
+    ts.getCell(`B${r}`).value = { formula: `IF($A${r}="","",IFERROR(INDEX(Indicators!$D$1:$D$${MAXI},MATCH($A${r},Indicators!$B$1:$B$${MAXI},0)),"not on sheet Indicators"))` };
+    ts.getCell(`C${r}`).value = { formula: `IF($A${r}="","",IFERROR(INDEX(Indicators!$F$1:$F$${MAXI},MATCH($A${r},Indicators!$B$1:$B$${MAXI},0)),""))` };
+  }
+  dupRule(ts, `A2:C${MAXI}`, `AND($A2<>"",OR(COUNTIF($A$2:$A$${MAXI},$A2)>1,COUNTIF(Indicators!$B$2:$B$${MAXI},$A2)=0))`);
   ind.forEach((d, i) => {
     const r = ts.getRow(i + 2);
     r.getCell(1).value = d.id;
-    r.getCell(2).value = d.name;
-    r.getCell(3).value = d.unit;
     for (const p of d.series) {
       const c = r.getCell(4 + p.year - Y0);
       c.value = p.value;
@@ -157,26 +270,88 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
   });
   ts.views = [{ state: 'frozen', ySplit: 1, xSplit: 3 }];
 
+  // ── Series calc (hidden) ─────────────────────────────────────────────────
+  // One row per Time series row. Every statistic the dashboards need is a
+  // plain function over a plain row range here, so no formula anywhere feeds
+  // a function-returned row (INDEX(…,r,0)) into array maths. Excel and
+  // LibreOffice evaluate that construct differently; this layout is safe in
+  // every Excel version without array entry.
+  const sc0 = wb.addWorksheet('Series calc', { state: 'hidden' });
+  sc0.getCell('A1').value = 'Helper sheet, do not edit: one row per row of sheet Time series.';
+  YRS.forEach((y, j) => {
+    sc0.getCell(1, 4 + j).value = y;
+    sc0.getCell(1, 4 + NY + j).value = y;
+  });
+  Object.entries(SC).forEach(([k, c]) => (sc0.getCell(`${c}1`).value = k));
+  for (let r = 2; r <= MAXI; r++) {
+    YRS.forEach((_, j) => {
+      const t = `'Time series'!${col(4 + j)}${r}`;
+      sc0.getCell(`${pCol(j)}${r}`).value = { formula: `IF(AND(ISNUMBER(${t}),${pCol(j)}$1>=Dashboard!$C$6,${pCol(j)}$1<=Dashboard!$C$7),${pCol(j)}$1,"")` };
+      sc0.getCell(`${aCol(j)}${r}`).value = { formula: `IF(ISNUMBER(${t}),${aCol(j)}$1,"")` };
+    });
+    const P = `$${pCol(0)}${r}:$${pCol(NY - 1)}${r}`;
+    const A = `$${aCol(0)}${r}:$${aCol(NY - 1)}${r}`;
+    const T = `'Time series'!$D${r}:$${TSLAST}${r}`;
+    const f: Record<string, string> = {
+      n: `COUNT(${P})`,
+      y0: `IF($${SC.n}${r}=0,"",MIN(${P}))`,
+      y1: `IF($${SC.n}${r}=0,"",MAX(${P}))`,
+      v0: `IF($${SC.n}${r}=0,"",INDEX(${T},1,$${SC.y0}${r}-${Y0}+1))`,
+      v1: `IF($${SC.n}${r}=0,"",INDEX(${T},1,$${SC.y1}${r}-${Y0}+1))`,
+      sx: `SUM(${P})`,
+      sy: `SUMPRODUCT(--ISNUMBER(${P}),${T})`,
+      sxy: `SUMPRODUCT(${P},${T})`,
+      sxx: `SUMSQ(${P})`,
+      fy: `IF(COUNT(${A})=0,"",MIN(${A}))`,
+      ly: `IF(COUNT(${A})=0,"",MAX(${A}))`,
+      lv: `IF($${SC.ly}${r}="","",INDEX(${T},1,$${SC.ly}${r}-${Y0}+1))`,
+    };
+    for (const [k, c] of Object.entries(SC)) sc0.getCell(`${c}${r}`).value = { formula: f[k] };
+  }
+
   // ── Benchmarks ───────────────────────────────────────────────────────────
   const bm = wb.addWorksheet('Benchmarks');
-  header(bm, 1, ['Key (id|#)', 'Indicator id', '#', 'Benchmark', 'Kind', 'Year', 'Value', 'Low', 'High', 'n', 'Description', 'Source', 'Source URL', 'Selected by default'],
-    [36, 30, 4, 34, 16, 7, 10, 10, 10, 5, 80, 50, 40, 10]);
+  header(bm, 1, ['Key (id|#)', 'Indicator id', '#', 'Benchmark', 'Kind', 'Year', 'Value', 'Low', 'High', 'n', 'Description', 'Source', 'Source URL', 'Selected by default', 'Added by', 'Order key (year, #)', 'Key by year (id|rank)', 'Key: default', 'Key: set', 'Benchmark set'],
+    [36, 30, 4, 34, 16, 7, 10, 10, 10, 5, 80, 50, 40, 10, 10, 10, 36, 20, 30, 30]);
   let br = 2;
-  for (const d of ind) d.benchmarks.forEach((b, k) => {
-    bm.getRow(br++).values = [`${d.id}|${k + 1}`, d.id, k + 1, b.label, b.kind, b.year, b.value, b.low ?? '', b.high ?? '', b.n ?? '', b.description, b.source, b.sourceUrl ?? '', b.defaultOn ? 'Yes' : 'No'];
+  for (const d of ind) d.benchmarks.forEach((b) => {
+    bm.getRow(br).values = [null, d.id, null, b.label, b.kind, b.year, b.value, b.low ?? '', b.high ?? '', b.n ?? '', b.description, b.source, b.sourceUrl ?? '', b.defaultOn ? 'Yes' : 'No', 'built'];
+    bm.getCell(`T${br++}`).value = benchmarkSet(b);
   });
+  // Keys are formulas, so a benchmark typed at the bottom joins its indicator,
+  // and Calculator reads benchmarks in year order whatever the row order.
+  for (let r = 2; r <= MAXB; r++) {
+    bm.getCell(`C${r}`).value = { formula: `IF($B${r}="","",COUNTIF($B$2:$B${r},$B${r}))` };
+    bm.getCell(`A${r}`).value = { formula: `IF($B${r}="","",$B${r}&"|"&$C${r})` };
+    bm.getCell(`P${r}`).value = { formula: `IF($B${r}="","",N($F${r})*10000+$C${r})` };
+    bm.getCell(`R${r}`).value = { formula: `IF(AND($B${r}<>"",$N${r}="Yes"),$B${r}&"|"&$F${r}&"|D","")` };
+    bm.getCell(`S${r}`).value = { formula: `IF($B${r}="","",$B${r}&"|"&$F${r}&"|"&$T${r})` };
+    bm.getCell(`Q${r}`).value = { formula: `IF($B${r}="","",$B${r}&"|"&(COUNTIFS($B$2:$B$${MAXB},$B${r},$P$2:$P$${MAXB},"<"&$P${r})+1))` };
+  }
+  listRule(bm, 'E', MAXB, ['policy-target', 'report-benchmark', 'advice-scenario', 'industry-estimate', 'scenario-median', 'scenario-pathway']);
+  listRule(bm, 'N', MAXB, ['Yes', 'No']);
+  dupRule(bm, `B2:B${MAXB}`, `AND($B2<>"",COUNTIF(Indicators!$B$2:$B$${MAXI},$B2)=0)`);
+  listRule(bm, 'T', MAXB, [...BSETS.slice(1), 'Other']);
+  bm.autoFilter = { from: 'A1', to: 'T1' };
+  formulaHead(bm, ['A', 'C', 'P', 'Q', 'R', 'S']);
 
   // ── Projections ──────────────────────────────────────────────────────────
   const pj = wb.addWorksheet('Projections');
   header(pj, 1, ['Key (id|scenario|year)', 'Indicator id', 'Scenario', 'Year', 'Value', 'Source', 'Note'], [40, 30, 8, 7, 10, 70, 70]);
   let pr = 2;
-  for (const d of ind) for (const p of d.projections) for (const q of p.points) pj.getRow(pr++).values = [`${d.id}|${p.id}|${q.year}`, d.id, p.id, q.year, q.value, p.source, p.note];
+  for (const d of ind) for (const p of d.projections) for (const q of p.points) pj.getRow(pr++).values = [null, d.id, p.id, q.year, q.value, p.source, p.note];
+  for (let r = 2; r <= MAXP; r++) pj.getCell(`A${r}`).value = { formula: `IF($B${r}="","",$B${r}&"|"&$C${r}&"|"&$D${r})` };
+  listRule(pj, 'C', MAXP, ['WEM', 'WAM']);
+  formulaHead(pj, ['A']);
+  dupRule(pj, `B2:B${MAXP}`, `AND($B2<>"",OR(COUNTIF(Indicators!$B$2:$B$${MAXI},$B2)=0,COUNTIF($A$2:$A$${MAXP},$A2)>1))`);
 
   // ── Framework ────────────────────────────────────────────────────────────
   const fw = wb.addWorksheet('Framework');
   header(fw, 1, ['Indicator id', 'Indicator', 'System', 'Layer', 'Card (goal / outcome / lever / enabling condition)', 'Chip', 'Board', 'Figure'], [30, 48, 16, 10, 60, 50, 34, 22]);
   let fr = 2;
   for (const d of ind) for (const l of d.locations) fw.getRow(fr++).values = [d.id, d.name, SYSTEM_BY_ID[l.system].name, l.layer, l.node, l.chip ?? '', l.board, l.figure];
+  listRule(fw, 'C', fr + 500, SYSTEMS.map((x) => x.name));
+  listRule(fw, 'D', fr + 500, ['goal', 'outcome', 'lever', 'enabling']);
 
   // ── Scenario points / coverage ───────────────────────────────────────────
   const sp = wb.addWorksheet('Scenario points');
@@ -205,9 +380,10 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
   calc.getColumn(1).width = 34;
   calc.getColumn(2).width = 30;
   for (let c = 3; c <= 27; c++) calc.getColumn(c).width = 13;
-  calc.getCell('A1').value = `Indicator database ${file.version} — Calculator`;
+  calc.getCell('A1').value = `Indicator database ${file.version} — Indicator dashboard`;
+  nav(calc, 3);
   calc.getCell('A1').font = { bold: true, size: 14, color: { argb: 'FF004B7F' } };
-  calc.getCell('A2').value = `${file.caveat} Blue cells are inputs. Same method as the MethodHub module /indicator-database.`;
+  calc.getCell('A2').value = `${file.caveat} Pick an indicator in the blue cell. The settings follow the Dashboard; type over a blue cell to change it here only (Delete brings the Dashboard setting back).`;
   calc.getCell('A2').fill = ORANGE_FILL;
   calc.mergeCells('A2:K2');
   calc.getCell('A4').value = 'Indicator (pick from the list)';
@@ -215,7 +391,7 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
   calc.getCell('B4').fill = BLUE_FILL;
   calc.getCell('B4').font = INPUT_FONT;
   calc.mergeCells('B4:H4');
-  calc.getCell('B4').dataValidation = ({ type: 'list', allowBlank: false, formulae: [`Indicators!$A$2:$A$${N + 1}`], showErrorMessage: true, errorTitle: 'Unknown indicator', error: 'Pick an indicator from the list.' } as ExcelJS.DataValidation);
+  calc.getCell('B4').dataValidation = ({ type: 'list', allowBlank: false, formulae: [`Indicators!$A$2:$A$${MAXI}`], showErrorMessage: true, errorTitle: 'Unknown indicator', error: 'Pick an indicator from the list.' } as ExcelJS.DataValidation);
   calc.getCell('I4').value = 'id →';
   calc.getCell('I4').alignment = { horizontal: 'right' };
   // The id sits in J4 (visible, so the chain of lookups can be followed).
@@ -241,11 +417,15 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
   info2(11, 'Description', 'K', true);
   info2(12, 'Framework location(s)', 'N', true);
 
-  const inputs: [number, string, string | number, string, string[] | null][] = [
-    [14, 'Reference period: first year', 2005, 'The first available year on or after this is used.', null],
-    [15, 'Reference period: last year', Y1, 'The last available year on or before this is used.', null],
-    [16, 'Method for the historic pace', 'End points', 'End points · Linear regression · Compound growth', ['End points', 'Linear regression', 'Compound growth']],
-    [17, 'Required change measured', 'Chained', 'Chained (Advisory Board 2024) · From latest value', ['Chained', 'From latest value']],
+  calc.getCell('A13').value = 'How it is derived';
+  calc.getCell('B13').value = { formula: `IFERROR(IF(INDEX(Indicators!$X:$X,${IDXJ})="","No derivation block in this workbook — see Source above",HYPERLINK("#'Derivations'!A"&INDEX(Indicators!$X:$X,${IDXJ}),"Open the derivation ↗")),"")` };
+  calc.getCell('B13').font = { color: { argb: 'FF0563C1' }, underline: true };
+  const dref = (c: string) => ({ formula: `Dashboard!$${c.replace(/(\d+)/, '$$$1')}` });
+  const inputs: [number, string, ExcelJS.CellValue, string, string[] | null][] = [
+    [14, 'Reference period: first year', dref(DASH.from), 'From the Dashboard. The first available year on or after this is used.', null],
+    [15, 'Reference period: last year', dref(DASH.to), 'From the Dashboard. The last available year on or before this is used.', null],
+    [16, 'Method for the historic pace', dref(DASH.method), 'From the Dashboard. End points · Linear regression · Compound growth', ['End points', 'Linear regression', 'Compound growth']],
+    [17, 'Required change measured', dref(DASH.mode), 'From the Dashboard. Chained (Advisory Board 2024) · From latest value', ['Chained', 'From latest value']],
   ];
   for (const [r, label, v, note, list] of inputs) {
     calc.getCell(`A${r}`).value = label;
@@ -329,6 +509,8 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
   const T0 = 41;
   calc.getCell(`A${T0 - 2}`).value = 'Benchmarks: required change and score (type Yes / No in column I)';
   calc.getCell(`A${T0 - 2}`).font = { bold: true, color: { argb: 'FF004B7F' } };
+  calc.getCell(`L${T0 - 2}`).value = { formula: `IF(COUNTIF(Benchmarks!$B:$B,${ID})>${K},"Warning: this indicator has "&COUNTIF(Benchmarks!$B:$B,${ID})&" benchmarks; only the first ${K} by year are shown.","")` };
+  calc.getCell(`L${T0 - 2}`).font = { bold: true, color: { argb: 'FF9C0006' } };
   const th = ['#', 'Benchmark', 'Kind', 'Year', 'Value', 'Low', 'High', 'n', 'Use?', 'Scored', 'Chain leg', 'From year', 'From value', 'Required per year (unit)', 'Required per year (%)', 'Required per year (pp)', 'Ratio required / historic', 'Category (0–4)', 'Score', 'Historic pace reaches', 'Gap: benchmark − pace', 'Description', 'Source', 'h: chain year', 'h: chain value', 'h: cap', 'h: raw category'];
   th.forEach((t, i) => {
     const c = calc.getCell(T0 - 1, i + 1);
@@ -342,14 +524,14 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
   for (let k = 1; k <= K; k++) {
     const r = T0 + k - 1;
     const key = `${ID}&"|"&$A${r}`;
-    const look = (c: string) => `IFERROR(INDEX(Benchmarks!$${c}:$${c},MATCH(${key},Benchmarks!$A:$A,0)),"")`;
+    const look = (c: string) => `IFERROR(INDEX(Benchmarks!$${c}:$${c},MATCH(${key},Benchmarks!$Q:$Q,0)),"")`;
     const pY = k === 1 ? '$B$31' : `X${r - 1}`;
     const pV = k === 1 ? '$B$32' : `Y${r - 1}`;
     const pCap = k === 1 ? '""' : `Z${r - 1}`;
     const f: Record<string, string | number> = {
       A: k,
       B: look('D'), C: look('E'), D: look('F'), E: look('G'), F: look('H'), G: look('I'), H: look('J'),
-      I: `IF(B${r}="","",IF(${look('N')}="Yes","Yes","No"))`,
+      I: `IF(B${r}="","",IF(OR(AND(D${r}=2030,Dashboard!$${DASH.y2030.replace(/(\d+)/, '$$$1')}<>"Yes"),AND(D${r}=2040,Dashboard!$${DASH.y2040.replace(/(\d+)/, '$$$1')}<>"Yes"),AND(D${r}=2050,Dashboard!$${DASH.y2050.replace(/(\d+)/, '$$$1')}<>"Yes")),"No",IF(Dashboard!$${DASH.set.replace(/(\d+)/, '$$$1')}="Default benchmarks",IF(${look('N')}="Yes","Yes","No"),IF(${look('T')}=Dashboard!$${DASH.set.replace(/(\d+)/, '$$$1')},"Yes","No"))))`,
       J: `AND(B${r}<>"",I${r}="Yes",N(D${r})>$B$31,$B$20>=2)`,
       K: `AND(J${r},$B$17="Chained",COUNTIFS($D$${T0 - 1}:D${r - 1},D${r},$J$${T0 - 1}:J${r - 1},TRUE)=0)`,
       L: `IF(J${r},IF(K${r},${pY},$B$31),"")`,
@@ -392,40 +574,46 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
   });
   calc.views = [{ state: 'frozen', ySplit: 4 }];
 
-  // ── Scoreboard (static, default settings) ────────────────────────────────
-  header(board, 1, ['System', 'Indicator id', 'Indicator', 'Unit', 'Reference period', 'Historic pace', 'Benchmark 1', 'Required pace', 'Score', 'Benchmark 2', 'Required pace', 'Score', 'Benchmark 3', 'Required pace', 'Score'],
-    [16, 28, 50, 12, 12, 10, 26, 10, 20, 26, 10, 20, 26, 10, 20]);
-  board.getCell('A2').value = 'Default settings: reference period from 2005 (or the first year) to the latest year, end points, chained, default benchmarks. Pace in % per year of the starting value, in pp per year for indicators measured in %, n/m where the starting value is too small for a %. Static values — change settings on sheet Calculator or in the MethodHub.';
-  board.mergeCells('A2:O2');
-  board.getCell('A2').fill = GREY_FILL;
-  let rr = 3;
+  // Chart data (read by the chart finish_xlsx.py adds): years to 2050,
+  // the series, the historic pace continued and the selected benchmarks.
+  // #N/A leaves a gap in the chart.
+  const C0 = 90;
+  const CY = Array.from({ length: 2050 - Y0 + 1 }, (_, i) => Y0 + i);
+  calc.getCell(`A${C0 - 1}`).value = 'Chart data (do not edit)';
+  calc.getCell(`A${C0 - 1}`).font = { italic: true, color: { argb: 'FF6B6B6B' } };
+  ['Year', 'Value', 'Historic pace continued', 'Selected benchmarks (average if several in a year)', 'WEM projection (where available)', 'WAM projection (where available)'].forEach((l, i) => (calc.getCell(`A${C0 + i}`).value = l));
+  const BT = (c: string) => `$${c}$${T0}:$${c}$${T0 + K - 1}`;
+  CY.forEach((y, j) => {
+    const c = col(2 + j);
+    calc.getCell(`${c}${C0}`).value = y;
+    calc.getCell(`${c}${C0 + 1}`).value = { formula: `IF(${c}${C0}>${YEND},NA(),IF(ISNUMBER(INDEX(${val},1,${c}${C0}-${Y0}+1)),INDEX(${val},1,${c}${C0}-${Y0}+1),NA()))` };
+    calc.getCell(`${c}${C0 + 2}`).value = { formula: `IF(OR($B$20<2,${c}${C0}<N($B$22)),NA(),IF(ISNUMBER(${proj(`${c}${C0}`)}),${proj(`${c}${C0}`)},NA()))` };
+    ['WEM', 'WAM'].forEach((sc, k) => {
+      calc.getCell(`${c}${C0 + 4 + k}`).value = { formula: `IFERROR(INDEX(Projections!$E:$E,MATCH(${ID}&"|${sc}|"&${c}${C0},Projections!$A:$A,0)),NA())` };
+    });
+    calc.getCell(`${c}${C0 + 3}`).value = { formula: `IF(COUNTIFS(${BT('D')},${c}${C0},${BT('I')},"Yes")=0,NA(),SUMIFS(${BT('E')},${BT('D')},${c}${C0},${BT('I')},"Yes")/COUNTIFS(${BT('D')},${c}${C0},${BT('I')},"Yes"))` };
+  });
+
+  // ── Dashboard (live) and About ───────────────────────────────────────────
+  const dashCases = writeDashboard(dash, { file, Y0, YEND, MAXI, MAXB, TSLAST, SC, nav });
+  const about = wb.addWorksheet('About');
+  nav(about, 1);
+  writeLines(about, lines, 3);
+
+  const cases = calculatorCases(file);
+
+  await wb.xlsx.writeFile(out);
+  return { cases, dashCases };
+}
+
+/** Expected Indicator dashboard results (calc.ts) for the cases check_xlsx.py tries. */
+export function calculatorCases(file: IndicatorDatabaseFile): ParityCase[] {
+  const Y1 = Math.max(...file.indicators.flatMap((d) => d.series.map((p) => p.year)));
+  const ind = file.indicators;
   const cases: ParityCase[] = [];
   const order = new Map(SYSTEMS.map((s, i) => [s.id, i]));
   const scored = ind.filter((d) => d.benchmarks.some((b) => b.defaultOn) && d.series.length >= 2).sort((a, b) => (order.get(a.system)! - order.get(b.system)!));
-  for (const d of scored) {
-    const last = d.series[d.series.length - 1].year;
-    const start = Math.max(2005, d.series[0].year);
-    const h = historicRate(d.series, start, last, 'endpoints', d.isShare);
-    if (!h) continue;
-    const req = requiredChanges(d.series, d.benchmarks.filter((b) => b.defaultOn), h, d.direction, d.isShare, 'chained');
-    if (!req.length) continue;
-    const row = board.getRow(rr);
-    const ok = pctMeaningful(h, d.series[d.series.length - 1].value);
-    const rate = (pct: number | null, abs: number) => (d.isShare ? `${(Math.round(abs * 100) / 100).toFixed(2)} pp` : ok && pct != null ? `${(Math.round(pct * 10) / 10).toFixed(1)} %` : 'n/m');
-    row.values = [SYSTEM_BY_ID[d.system].name, d.id, d.name, d.unit, `${h.fromYear}–${h.toYear}`, rate(h.pct, h.abs)];
-    req.slice(0, 3).forEach((q, i) => {
-      const c0 = 7 + i * 3;
-      row.getCell(c0).value = q.benchmark.label;
-      row.getCell(c0 + 1).value = rate(q.pct, q.abs);
-      const cat = CATEGORIES[q.category];
-      row.getCell(c0 + 2).value = cat.label;
-      row.getCell(c0 + 2).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: argb(cat.colour) } };
-      row.getCell(c0 + 2).font = { bold: true, color: { argb: argb(cat.text) } };
-    });
-    rr++;
-  }
 
-  // ── Parity cases for check_xlsx.py ───────────────────────────────────────
   const pick = [
     ...ind.filter((d) => d.group === 'system' && d.series.length),
     ...scored.filter((d) => d.group !== 'system').slice(0, 6),
@@ -443,6 +631,5 @@ export async function writeWorkbook(file: IndicatorDatabaseFile, out: string): P
     });
   }
 
-  await wb.xlsx.writeFile(out);
   return cases;
 }

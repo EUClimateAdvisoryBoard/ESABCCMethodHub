@@ -59,16 +59,78 @@ Where that base is below 5 % of the latest value the per-cent rate is shown as
 | See progress by system | Six small charts of the mitigation systems for the main-report progress overview. |
 | Compare indicators | A compact scoreboard of the underlying indicators per system for the technical report. |
 | Check scenario coverage | Which scenario variables are available for how many pathways in each set — the answer to the disaggregation question. |
+| Add or update data | The team adds indicators, yearly values and benchmarks in the browser — no Excel, no code (below). |
 
-## Excel workbook
+## Adding data from the page (team submissions)
 
-`public/data/indicator-database/Indicator_database_v1.xlsx` has a *Calculator*
-sheet with the same choices (indicator pick list, period, method, mode, a
-*Use?* column per benchmark) and live formulas, a static *Scoreboard*, and the
-data tabs *Indicators*, *Time series*, *Benchmarks*, *Projections*,
-*Framework*, *Scenario points*, *Scenario coverage* and *Scoring*. The
-calculator is checked against the TypeScript implementation by a LibreOffice
-recalculation (`scripts/indicator-database/check_xlsx.py`, 36 of 36 cases).
+The **Add or update data** view lets any signed-in team member change the
+database without Excel or code. There are four tasks:
+
+| Task | How it works |
+|---|---|
+| Add or update yearly values | Pick the indicator, paste a row or column from Excel (or type), see what changes against the stored values with a live chart, give the source, submit. |
+| Add a benchmark | A 2030/2040/2050 value with its kind, a short label and description, and its source. |
+| Add a new indicator | Five steps: describe → yearly values → benchmarks → source → check and submit. Similar existing names are flagged. |
+| Submissions and review | Everything submitted, filterable by status. Reviewers (admin role) publish or reject with a note; authors withdraw their own pending changes. |
+
+The design follows patterns from data-entry platforms reviewed for this
+module (Our World in Data, Wikidata, DHIS2, OpenStreetMap, Eurostat
+validation, Flatfile/OneSchema importers, GOV.UK form patterns):
+
+- **Every submission is one change set** with a one-line reason and a
+  structured source: who produced the figures, title, link, where in the
+  source (table, page, article, CELEX) and the date consulted.
+- **Errors block, warnings explain.** Errors (not a number, duplicate year,
+  missing source) must be fixed. Warnings — a change of more than 50 % from
+  one year to the next, a share outside 0–100, replacing a stored value, a
+  similar indicator name, a benchmark not after the latest value — can be
+  accepted with an explanation, which the reviewer sees.
+- **Nothing is blanked or deleted silently.** Pasted cells that cannot be
+  read are listed with their text; empty and “n/a” cells are counted.
+  Submissions are append-only: pending → published or rejected, or
+  withdrawn; replaced values stay in the history.
+- **Pending changes show at once**, marked “Pending review”, and can be
+  hidden with one switch. Published changes are part of every view and
+  score. Each indicator page lists its team changes.
+- Drafts save automatically in the browser.
+
+Storage: table `idb_submissions` (migration
+`supabase/migrations/092_indicator_database_submissions.sql`), read and
+written only through `/api/indicator-database/submissions` with the service
+role (no RLS read policy, because the rows sit next to embargoed pathway
+data). The same validators run in the page and in the API
+(`src/lib/indicator-database/submissions.ts`). The Excel workbook and
+`indicators.json` hold the built data only; publishing a submission does not
+change them. A later rebuild can fold published submissions into the build.
+
+## Excel workbook — the master file
+
+`public/data/indicator-database/Indicator_database_v1.xlsx` is a standalone
+master workbook: it does not read from or write to the MethodHub. It holds
+the built data only; team submissions made on the page are not in it. Sheets, in order:
+
+| Sheet | What it is |
+|---|---|
+| **Dashboard** | Settings at the top: reference period, method (end points, linear regression, compound growth), chained or from latest value, benchmark set (default, policy targets and report benchmarks, pathway medians 85–90 % / 90–95 %, EC 2040 IA S2/S3/LIFE, 2040 advice), which milestone years to score, pace in % or unit per year. Below that, a summary per system with six small system-emission charts, then every indicator, grouped by system, scored live with colours and a link to its derivation. |
+| **Indicator dashboard** | One indicator in detail: pick it from the list; chart, historic change, every benchmark with a Yes/No switch, required change and score. Its settings follow the Dashboard unless typed over. |
+| **How to add an indicator** | Step-by-step instructions with links. |
+| **Derivations**, **Sources** | Taken from the combined background workbook (July 2026): how each 2024-report indicator is calculated from its source data, as live formulas, and the source query behind every input. |
+| **Derivation check** | Years where the database and the derivation differ by more than 0.5 % (kept unlinked for the fact-check). |
+| Indicators, Time series, Benchmarks, Projections, Framework | The data. Grey headers are formulas; red cells flag an unknown or duplicate ID. |
+| Scenario points, Scenario coverage, Scoring, About | Embargoed pathway values, scenario coverage, the categories, method and sources. |
+
+Time-series values that agree with their derivation are linked to it
+(1,053 of 1,097), so editing an input on Derivations flows through to both
+dashboards. The 41 that differ keep the database value and are listed on
+*Derivation check*.
+
+An indicator typed on sheet *Indicators* appears at the end of its system's
+block on the Dashboard (each block keeps ten spare rows; a red warning shows
+when a block is full). Benchmarks are ranked by year with formulas, so row
+order on sheet *Benchmarks* does not matter.
+
+Both dashboards are checked against the TypeScript implementation by a
+LibreOffice recalculation (`scripts/indicator-database/check_xlsx.py`).
 
 ## Rebuilding
 

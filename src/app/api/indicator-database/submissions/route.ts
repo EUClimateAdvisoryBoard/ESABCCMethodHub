@@ -1,0 +1,164 @@
+/**
+ * /api/indicator-database/submissions — team submissions for M·57.
+ *
+ *   GET    → { submissions, me: { id, name, isAdmin } }   (signed-in users)
+ *   POST   SubmissionInput → { submission }               (signed-in users)
+ *   PATCH  { id, action: 'publish'|'reject'|'withdraw', note? } → { submission }
+ *
+ * Reads and writes use the service role (table idb_submissions has no RLS
+ * policies: the data sit next to embargoed pathway values and the anon key
+ * is public). The route checks the user itself. Failures are loud: a missing
+ * database answers 503 with code "not-configured", never an empty list.
+ *
+ * The same validators as the page (src/lib/indicator-database/submissions.ts)
+ * run here against the built dataset plus the submissions already stored.
+ * AI-compiled — pending Secretariat verification.
+ */
+import { NextRequest, NextResponse } from 'next/server';
+import { promises as fs } from 'fs';
+import path from 'path';
+import { createServerClient, getServerSupabase, hasServiceRole } from '@/lib/supabase-server';
+import { safeDisplayName } from '@/lib/display-name';
+import type { IndicatorDatabaseFile } from '@/lib/indicator-database/types';
+import {
+  applySubmissions, blocking, validateSubmission, warningKey,
+  type Submission, type SubmissionInput, type SubmissionStatus,
+} from '@/lib/indicator-database/submissions';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+const TABLE = 'idb_submissions';
+
+type Me = { id: string; name: string; isAdmin: boolean };
+
+function fail(status: number, error: string, extra: Record<string, unknown> = {}) {
+  return NextResponse.json({ error, ...extra }, { status });
+}
+
+function db() {
+  const sb = getServerSupabase();
+  if (!sb || !hasServiceRole()) return null;
+  return sb;
+}
+
+async function who(req: NextRequest): Promise<Me | null> {
+  const h = req.headers.get('authorization');
+  const token = h?.startsWith('Bearer ') ? h.slice(7) : null;
+  if (!token) return null;
+  const { data } = await createServerClient(token).auth.getUser();
+  if (!data?.user) return null;
+  const sb = db();
+  const { data: prof } = sb ? await sb.from('profiles').select('role, display_name').eq('id', data.user.id).maybeSingle() : { data: null };
+  return { id: data.user.id, name: safeDisplayName(prof?.display_name as string | undefined, 'Team member'), isAdmin: prof?.role === 'admin' };
+}
+
+interface Row {
+  id: string; kind: Submission['kind']; indicator_id: string; payload: unknown; reason: string; source: unknown;
+  warnings: unknown; status: SubmissionStatus; submitted_by: string | null; submitted_by_name: string; created_at: string;
+  reviewed_by_name: string | null; reviewed_at: string | null; review_note: string | null;
+}
+
+const toSub = (r: Row): Submission => ({
+  id: r.id, kind: r.kind, indicatorId: r.indicator_id, payload: r.payload, reason: r.reason, source: r.source,
+  warnings: r.warnings ?? [], status: r.status, submittedBy: r.submitted_by, submittedByName: r.submitted_by_name, createdAt: r.created_at,
+  reviewedByName: r.reviewed_by_name, reviewedAt: r.reviewed_at, reviewNote: r.review_note,
+}) as Submission;
+
+/** The built dataset: from disk (self-hosted), else over HTTP with the caller's site cookie. */
+async function builtFile(req: NextRequest): Promise<IndicatorDatabaseFile> {
+  const rel = 'data/indicator-database/indicators.json';
+  try {
+    return JSON.parse(await fs.readFile(path.join(process.cwd(), 'public', rel), 'utf8'));
+  } catch {
+    const res = await fetch(new URL(`/${rel}`, req.url), { headers: { cookie: req.headers.get('cookie') ?? '' }, cache: 'no-store' });
+    if (!res.ok) throw new Error(`The server could not read ${rel} (HTTP ${res.status}).`);
+    const f = (await res.json()) as IndicatorDatabaseFile;
+    if (!f?.indicators?.length) throw new Error(`${rel} holds no indicators.`);
+    return f;
+  }
+}
+
+async function allRows(sb: NonNullable<ReturnType<typeof db>>) {
+  const { data, error } = await sb.from(TABLE).select('*').order('created_at', { ascending: true });
+  if (error) throw new Error(`Reading the submissions failed: ${error.message}`);
+  return (data as Row[]).map(toSub);
+}
+
+export async function GET(req: NextRequest) {
+  const sb = db();
+  if (!sb) return fail(503, 'The submissions database is not configured on this server (Supabase service role missing).', { code: 'not-configured' });
+  const me = await who(req);
+  if (!me) return fail(401, 'Sign in to see and make team submissions.', { code: 'unauthorised' });
+  try {
+    return NextResponse.json({ submissions: await allRows(sb), me });
+  } catch (e) {
+    return fail(500, (e as Error).message);
+  }
+}
+
+export async function POST(req: NextRequest) {
+  const sb = db();
+  if (!sb) return fail(503, 'The submissions database is not configured on this server (Supabase service role missing).', { code: 'not-configured' });
+  const me = await who(req);
+  if (!me) return fail(401, 'Sign in to submit.', { code: 'unauthorised' });
+  const body = (await req.json().catch(() => null)) as SubmissionInput | null;
+  if (!body || !['indicator', 'values', 'benchmark'].includes(body.kind) || typeof body.indicatorId !== 'string') return fail(400, 'Malformed submission.');
+  try {
+    const subs = await allRows(sb);
+    // Validate against what the page shows: built data plus every non-rejected, non-withdrawn submission.
+    const view = applySubmissions(await builtFile(req), subs, true).indicators;
+    const issues = validateSubmission(body, view);
+    const accepted = Array.isArray(body.warnings) ? body.warnings : [];
+    const { errors, unexplained } = blocking(issues, accepted);
+    if (errors.length || unexplained.length) return fail(422, 'The submission has problems to fix first.', { issues: [...errors, ...unexplained] });
+    const live = new Set(issues.filter((i) => i.level === 'warning').map(warningKey));
+    const row = {
+      kind: body.kind, indicator_id: body.indicatorId, payload: body.payload, reason: body.reason.trim(), source: body.source,
+      warnings: accepted.filter((a) => live.has(warningKey(a))).map((a) => ({ code: a.code, field: a.field, message: a.message, explanation: a.explanation.trim() })),
+      submitted_by: me.id, submitted_by_name: me.name,
+    };
+    const { data, error } = await sb.from(TABLE).insert(row).select('*').single();
+    if (error) return fail(500, `Saving failed: ${error.message}`);
+    return NextResponse.json({ submission: toSub(data as Row) }, { status: 201 });
+  } catch (e) {
+    return fail(500, (e as Error).message);
+  }
+}
+
+export async function PATCH(req: NextRequest) {
+  const sb = db();
+  if (!sb) return fail(503, 'The submissions database is not configured on this server (Supabase service role missing).', { code: 'not-configured' });
+  const me = await who(req);
+  if (!me) return fail(401, 'Sign in first.', { code: 'unauthorised' });
+  const { id, action, note } = ((await req.json().catch(() => ({}))) ?? {}) as { id?: string; action?: string; note?: string };
+  if (!id || !['publish', 'reject', 'withdraw'].includes(action ?? '')) return fail(400, 'Give id and action (publish, reject or withdraw).');
+  const { data: cur, error: e1 } = await sb.from(TABLE).select('*').eq('id', id).maybeSingle();
+  if (e1) return fail(500, `Reading the submission failed: ${e1.message}`);
+  if (!cur) return fail(404, 'No such submission.');
+  const r = cur as Row;
+  const mine = r.submitted_by === me.id;
+  let next: SubmissionStatus;
+  if (action === 'publish' || action === 'reject') {
+    if (!me.isAdmin) return fail(403, 'Only reviewers (admin role) can publish or reject.');
+    if (r.status !== 'pending') return fail(409, `The submission is already ${r.status}.`);
+    if (action === 'reject' && !(note ?? '').trim()) return fail(422, 'Say why the submission is rejected.');
+    next = action === 'publish' ? 'published' : 'rejected';
+  } else {
+    if (r.status === 'pending' && !(mine || me.isAdmin)) return fail(403, 'Only the author or a reviewer can withdraw a pending submission.');
+    if (r.status === 'published' && !me.isAdmin) return fail(403, 'Only a reviewer can withdraw a published submission.');
+    if (r.status === 'published' && !(note ?? '').trim()) return fail(422, 'Say why the published change is withdrawn.');
+    if (r.status !== 'pending' && r.status !== 'published') return fail(409, `The submission is already ${r.status}.`);
+    next = 'withdrawn';
+  }
+  const { data, error } = await sb
+    .from(TABLE)
+    .update({ status: next, reviewed_by: me.id, reviewed_by_name: me.name, reviewed_at: new Date().toISOString(), review_note: (note ?? '').trim() || null })
+    .eq('id', id)
+    .eq('status', r.status) // no lost update if two reviewers act at once
+    .select('*')
+    .maybeSingle();
+  if (error) return fail(500, `Saving failed: ${error.message}`);
+  if (!data) return fail(409, 'Someone else changed this submission meanwhile. Reload and try again.');
+  return NextResponse.json({ submission: toSub(data as Row) });
+}

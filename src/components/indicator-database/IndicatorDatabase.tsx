@@ -14,6 +14,11 @@
  * database v1", public/data/indicator-database/) whose formulas are checked
  * against this page's calculations by scripts/indicator-database/check_xlsx.py.
  *
+ * Team submissions ("Add or update data", ContributeView.tsx): signed-in
+ * users add indicators, yearly values and benchmarks without Excel; they are
+ * stored append-only in Supabase (idb_submissions, migration 092) and laid
+ * over the built data (published always, pending when shown, marked).
+ *
  * Data: public/data/indicator-database/indicators.json, built by
  * scripts/indicator-database/build.ts and fetched at runtime (behind the
  * site-auth middleware: the system indicators carry pathway values from
@@ -43,11 +48,14 @@ import {
   type HistoricRate, type Method, type Required, type RequiredMode,
 } from '@/lib/indicator-database/calc';
 import { IndicatorChart, PALETTE, ScoreChip, Sparkline, SystemTile, type ChartMode } from './charts';
+import ContributeView, { StatusBadge, TeamHistory, type Task } from './ContributeView';
+import { useSubmissions } from './useSubmissions';
+import { applySubmissions, type Submission } from '@/lib/indicator-database/submissions';
 
 const DATA_URL = '/data/indicator-database/indicators.json';
 const XLSX_URL = '/data/indicator-database/Indicator_database_v1.xlsx';
 const XLSX_TITLE =
-  'Indicator database v1 (Excel). Tabs: Read me · Calculator (pick an indicator, period, method and benchmarks; live formulas) · Scoreboard · Indicators · Time series · Benchmarks · Projections · Framework · Scenario points (embargoed) · Scenario coverage · Scoring.';
+  'Indicator database v1 — master Excel workbook. Tabs: Dashboard (settings + every indicator by system, scored live) · Indicator dashboard (one indicator in detail, with chart) · How to add an indicator · Derivations (live formulas from source data) · Sources · Derivation check · Indicators · Time series · Benchmarks · Projections · Framework · Scenario points (embargoed) · Scenario coverage · Scoring · About.';
 
 const SOURCES: { label: string; url: string }[] = [
   { label: 'ESABCC (2024) — Towards EU climate neutrality: progress, policy gaps and opportunities (method: Table 1; indicators and benchmarks)', url: 'https://climate-advisory-board.europa.eu/reports-and-publications/towards-eu-climate-neutrality-progress-policy-gaps-and-opportunities' },
@@ -56,7 +64,7 @@ const SOURCES: { label: string; url: string }[] = [
   { label: 'EEA — EU greenhouse gas inventory', url: 'https://www.eea.europa.eu/en/datahub/datahubitem-view/3b7fe76c-524a-439a-bfd2-a6e4046302a2' },
 ];
 
-const VIEWS = ['find', 'analyse', 'overview', 'compare', 'scenarios'] as const;
+const VIEWS = ['find', 'analyse', 'overview', 'compare', 'scenarios', 'contribute'] as const;
 type View = (typeof VIEWS)[number];
 const SCHEMA = {
   view: codecs.enum(VIEWS, 'find'),
@@ -75,6 +83,11 @@ const SCHEMA = {
   pts: codecs.boolean(true),
   rng: codecs.boolean(true),
   set: codecs.enum(['g1', 'g2'] as const, 'g1'),
+  task: codecs.enum(['home', 'new', 'values', 'benchmark', 'review'] as const, 'home'),
+  /** Show pending (not yet reviewed) team submissions, marked as such. */
+  pend: codecs.boolean(true),
+  /** Indicator preselected in the Contribute tasks. */
+  cid: codecs.string(''),
 };
 
 // ── analysis ─────────────────────────────────────────────────────────────
@@ -215,8 +228,14 @@ function SourcesPanel() {
 type U = ReturnType<typeof useUrlState<typeof SCHEMA>>[0];
 type SetU = ReturnType<typeof useUrlState<typeof SCHEMA>>[1];
 
-function Explorer({ file }: { file: IndicatorDatabaseFile }) {
+function Explorer({ file: built }: { file: IndicatorDatabaseFile }) {
   const [u, setU] = useUrlState(SCHEMA);
+  const subs = useSubmissions();
+  const team: Submission[] = subs.st.state === 'ready' ? subs.st.subs : [];
+  // Team submissions overlay the built file: published always, pending when chosen (marked in the views).
+  const file = useMemo(() => applySubmissions(built, team, u.pend), [built, team, u.pend]);
+  const nPending = team.filter((x) => x.status === 'pending').length;
+  const nPublished = team.filter((x) => x.status === 'published').length;
   const byId = useMemo(() => new Map(file.indicators.map((d) => [d.id, d])), [file]);
   const defaults = useMemo(
     () => new Map(file.indicators.map((d) => [d.id, analyse(d, { method: u.method as Method, mode: u.mode as RequiredMode, bm: null })])),
@@ -248,9 +267,26 @@ function Explorer({ file }: { file: IndicatorDatabaseFile }) {
           Download Excel — Indicator database {file.version}
         </a>
         <span className="text-[12px] text-tertiary dark:text-[var(--mh-muted)]">
-          Built {file.built} · same calculations as this page (live formulas on sheet Calculator)
+          Built {file.built} · the Excel file holds the built data only, not team submissions
         </span>
+        <button type="button" onClick={() => setU({ view: 'contribute', task: 'home' })} className="mh-focus inline-flex items-center gap-2 rounded-md border border-secondary px-3 py-2 text-[13px] font-semibold text-secondary hover:bg-secondary/5">
+          + Add or update data
+        </button>
       </div>
+      {(nPending > 0 || nPublished > 0) && (
+        <div className="mt-3 flex flex-wrap items-center gap-3 rounded-md border border-[#E5B567] bg-[#FFF8EC] px-3 py-2 text-[12.5px] text-[#6B4500] dark:bg-transparent dark:text-[#F0C27A]">
+          <span>
+            Includes {nPublished} published team change{nPublished === 1 ? '' : 's'}
+            {u.pend && nPending > 0 ? ` and ${nPending} pending one${nPending === 1 ? '' : 's'} (marked “Pending review”, not yet checked)` : ''}.
+          </span>
+          {nPending > 0 && (
+            <label className="flex items-center gap-1.5">
+              <input type="checkbox" checked={u.pend} onChange={(e) => setU({ pend: e.target.checked })} /> show pending changes
+            </label>
+          )}
+          <button type="button" className="mh-focus font-semibold underline" onClick={() => setU({ view: 'contribute', task: 'review' })}>Review</button>
+        </div>
+      )}
       <div className="mt-5">
         <ModeSwitcher
           ariaLabel="What do you want to do?"
@@ -262,17 +298,21 @@ function Explorer({ file }: { file: IndicatorDatabaseFile }) {
             { id: 'overview', label: 'See progress by system', subtitle: 'The six systems at a glance' },
             { id: 'compare', label: 'Compare indicators', subtitle: 'Compact scoreboard' },
             { id: 'scenarios', label: 'Check scenario coverage', subtitle: 'What the pathways report' },
+            { id: 'contribute', label: 'Add or update data', subtitle: 'No Excel needed: paste, check, submit' },
           ]}
         />
       </div>
       <div className="mt-5">
         {u.view === 'find' && <FindView file={file} u={u} setU={setU} defaults={defaults} open={open} />}
-        {u.view === 'analyse' && (byId.get(u.id) ? <AnalyseView file={file} ind={byId.get(u.id)!} u={u} setU={setU} /> : (
+        {u.view === 'analyse' && (byId.get(u.id) ? <AnalyseView file={file} ind={byId.get(u.id)!} u={u} setU={setU} team={team} /> : (
           <EmptyState title="Unknown indicator" body={`No indicator with the id "${u.id}".`} primaryAction={{ label: 'Find an indicator', onClick: () => setU({ view: 'find' }) }} />
         ))}
         {u.view === 'overview' && <OverviewView file={file} u={u} setU={setU} />}
         {u.view === 'compare' && <CompareView file={file} defaults={defaults} open={open} u={u} setU={setU} />}
         {u.view === 'scenarios' && <ScenarioView file={file} />}
+        {u.view === 'contribute' && (
+          <ContributeView file={file} subs={subs} task={u.task as Task} setTask={(t) => setU({ task: t, cid: '' })} focusId={u.cid} openIndicator={open} />
+        )}
       </div>
     </>
   );
@@ -379,6 +419,7 @@ function FindView({ file, u, setU, defaults, open }: { file: IndicatorDatabaseFi
                       <div className="text-[11px] text-tertiary dark:text-[var(--mh-muted)]">
                         {GROUP_LABEL[d.group] ?? d.group}
                         {d.provisional ? ' · provisional' : ''} · {d.benchmarks.length} benchmark{d.benchmarks.length === 1 ? '' : 's'}
+                        {d.team && <span className="ml-1.5"><StatusBadge s={d.team.status} /></span>}
                       </div>
                     </td>
                     <td className="px-3 py-2 text-tertiary-dark dark:text-[var(--mh-fg)]">{SYSTEM_BY_ID[d.system].name}</td>
@@ -406,7 +447,7 @@ function FindView({ file, u, setU, defaults, open }: { file: IndicatorDatabaseFi
 
 // ── Analyse ──────────────────────────────────────────────────────────────
 
-function AnalyseView({ file, ind, u, setU }: { file: IndicatorDatabaseFile; ind: DbIndicator; u: U; setU: SetU }) {
+function AnalyseView({ file, ind, u, setU, team }: { file: IndicatorDatabaseFile; ind: DbIndicator; u: U; setU: SetU; team: Submission[] }) {
   const bm = u.bm.length === 1 && u.bm[0] === 'none' ? [] : u.bm;
   const a = useMemo(() => analyse(ind, { from: u.from, to: u.to, method: u.method as Method, mode: u.mode as RequiredMode, bm }), [ind, u.from, u.to, u.method, u.mode, bm]);
   const years = ind.series.map((p) => p.year);
@@ -482,10 +523,24 @@ function AnalyseView({ file, ind, u, setU }: { file: IndicatorDatabaseFile; ind:
           <p className="text-[11px] uppercase tracking-[0.1em] text-tertiary dark:text-[var(--mh-muted)]">
             {SYSTEM_BY_ID[ind.system].name} · {GROUP_LABEL[ind.group] ?? ind.group}{ind.code ? ` · ${ind.code}` : ''}{ind.provisional ? ' · provisional series' : ''}
           </p>
-          <h2 className="mt-1 text-xl font-bold text-tertiary-dark dark:text-[var(--mh-fg)]">{ind.name}</h2>
+          <h2 className="mt-1 text-xl font-bold text-tertiary-dark dark:text-[var(--mh-fg)]">{ind.name} {ind.team && <StatusBadge s={ind.team.status} />}</h2>
           <p className="mt-1 text-[12.5px] text-tertiary dark:text-[var(--mh-muted)]">
             Unit: {ind.unit} · {ind.direction === 'down' ? 'lower is better' : 'higher is better'} · {ind.series.length ? `${ind.series[0].year}–${last.year}, ${ind.series.length} values` : 'no historic series'}
           </p>
+          {(() => {
+            const tp = ind.series.filter((p) => p.team);
+            const tb = ind.benchmarks.filter((b) => b.team);
+            return tp.length || tb.length ? (
+              <p className="mt-1 text-[12px] text-[#6B4500] dark:text-[#F0C27A]">
+                Team additions: {tp.length ? `${tp.length} value${tp.length > 1 ? 's' : ''} (${tp.map((p) => p.year).join(', ')})` : ''}{tp.length && tb.length ? ' · ' : ''}{tb.length ? `${tb.length} benchmark${tb.length > 1 ? 's' : ''}` : ''}
+                {[...tp.map((p) => p.team!), ...tb.map((b) => b.team!)].some((t) => t.status === 'pending') ? ' — some pending review' : ''}.
+              </p>
+            ) : null;
+          })()}
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" onClick={() => setU({ view: 'contribute', task: 'values', cid: ind.id })} className="mh-focus rounded-md border border-secondary px-3 py-1.5 text-[12.5px] font-semibold text-secondary hover:bg-secondary/5">+ Add or update values</button>
+            <button type="button" onClick={() => setU({ view: 'contribute', task: 'benchmark', cid: ind.id })} className="mh-focus rounded-md border border-secondary px-3 py-1.5 text-[12.5px] font-semibold text-secondary hover:bg-secondary/5">+ Add a benchmark</button>
+          </div>
         </header>
 
         {!ind.series.length ? (
@@ -621,6 +676,7 @@ function AnalyseView({ file, ind, u, setU }: { file: IndicatorDatabaseFile; ind:
             Open the Excel version
           </a>
         </div>
+        <TeamHistory list={team} id={ind.id} />
       </div>
     </div>
   );
