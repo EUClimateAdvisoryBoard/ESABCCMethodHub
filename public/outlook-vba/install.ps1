@@ -54,6 +54,19 @@ Copy-Item -Path $HiddenVbSrc -Destination $HiddenVbDst -Force
 Write-Host "Installed sync script:    $SyncDst"
 Write-Host "Installed hidden wrapper: $HiddenVbDst"
 
+# Webhook secret: asked for once and stored in a per-user file (only this
+# Windows user can read %LOCALAPPDATA%). It is never shipped in the scripts.
+$SecretDst = Join-Path $InstallDir 'webhook-secret.txt'
+if (-not (Test-Path $SecretDst) -or -not (Get-Content -Raw -Path $SecretDst).Trim()) {
+    $secure = Read-Host -AsSecureString 'Enter the MethodHub inbound-email webhook secret (ask CCE5)'
+    $plain  = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
+    if (-not $plain.Trim()) { throw 'No webhook secret entered - installation aborted.' }
+    Set-Content -Path $SecretDst -Value $plain.Trim() -NoNewline -Encoding ASCII
+    Write-Host "Saved webhook secret:     $SecretDst"
+} else {
+    Write-Host "Using existing webhook secret in $SecretDst"
+}
+
 # (Re)register the scheduled task. LogonType Interactive + RunLevel Limited
 # = runs as the current user, no admin, no stored credentials.
 # We invoke wscript.exe + run-hidden.vbs instead of powershell.exe directly

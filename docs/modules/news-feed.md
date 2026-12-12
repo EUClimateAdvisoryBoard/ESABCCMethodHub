@@ -190,8 +190,12 @@ explicit guards (commit
    `OnTime`'s budget runs out.
 
 The webhook receiver is
-[`/api/inbound-email`](../reference/api.md), HMAC-gated with
-`INBOUND_EMAIL_SECRET`. Once a row lands in `inbound_emails`, the
+[`/api/inbound-email`](../reference/api.md), protected by the shared
+secret `INBOUND_EMAIL_SECRET`. There is no default value: the webhook
+refuses every request until the secret is set on the server, and the
+macro's `WEBHOOK_SECRET` constant (or, for the scheduled feed sync, the
+value the installer asks for) must match it. See
+[Security model](../infrastructure/security.md#machine-secrets). Once a row lands in `inbound_emails`, the
 news-feed UI surfaces it the same way an RSS-sourced item would.
 
 ## Daily Specials — pinned long-form items

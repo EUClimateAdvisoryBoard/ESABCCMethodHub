@@ -34,7 +34,11 @@ $ErrorActionPreference = 'Stop'
 # sends a 308 Permanent Redirect on non-slashed paths. Windows PowerShell 5.1
 # drops the POST body on that redirect.
 $WebhookUrl     = 'https://methodhub.vercel.app/api/inbound-email/'
-$WebhookSecret  = 'esabcc-feed-7f3a9c2e1b4d1'
+# The webhook secret is NOT stored in this script (it is published in a
+# public repository). install.ps1 asks for it once and saves it in the
+# per-user file below; ask the MethodHub maintainers (CCE5) for the value.
+$SecretPath     = Join-Path $env:LOCALAPPDATA 'ESABCC\webhook-secret.txt'
+$WebhookSecret  = if (Test-Path $SecretPath) { (Get-Content -Raw -Path $SecretPath).Trim() } else { '' }
 $PushedCategory = 'Pushed to MethodHub'
 $FeedFolderName = 'Feed'
 $MaxBodyChars   = 200000
@@ -152,7 +156,14 @@ function Invoke-Push {
         source  = 'outlook-sync'
     } | ConvertTo-Json -Compress -Depth 3
 
-    $url = "$WebhookUrl`?secret=$WebhookSecret"
+    if (-not $WebhookSecret) {
+        Write-Log "No webhook secret found at $SecretPath - re-run install.cmd to set it. Nothing was sent."
+        return
+    }
+    # Send the secret in the Authorization header rather than the query
+    # string, so it does not end up in proxy and server access logs.
+    $url = $WebhookUrl
+    $headers = @{ Authorization = "Bearer $WebhookSecret" }
 
     # POST the payload as explicit UTF-8 bytes. If we pass the string
     # directly, PowerShell 5.1 encodes it using the system default codepage
@@ -162,7 +173,7 @@ function Invoke-Push {
     #     Expected ',' or '}' after property value in JSON at position N
     try {
         $bytes = [System.Text.Encoding]::UTF8.GetBytes($payload)
-        $null = Invoke-RestMethod -Uri $url -Method Post -ContentType 'application/json; charset=utf-8' -Body $bytes -TimeoutSec 30
+        $null = Invoke-RestMethod -Uri $url -Method Post -Headers $headers -ContentType 'application/json; charset=utf-8' -Body $bytes -TimeoutSec 30
     } catch {
         Write-Log "POST failed for '$subj': $($_.Exception.Message)"
         return $false

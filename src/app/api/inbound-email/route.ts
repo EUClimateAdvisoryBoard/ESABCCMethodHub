@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { secretMatches, bearerToken } from '@/lib/security/secrets';
 import {
   addInboundItem,
   findInboundItem,
@@ -89,7 +90,9 @@ async function withTimeout<T>(p: Promise<T>, ms: number, label: string): Promise
 
 // Shared secret for webhook authentication.
 // Set INBOUND_EMAIL_SECRET in Vercel project env vars for production.
-const WEBHOOK_SECRET = process.env.INBOUND_EMAIL_SECRET || 'esabcc-email-webhook-2024';
+// No fallback value: a default secret committed to a public repository is no
+// secret at all. With INBOUND_EMAIL_SECRET unset, the webhook refuses every
+// request (fail closed).
 
 const SOURCE_LABELS: Record<string, string> = {
   european_commission: 'European Commission',
@@ -285,11 +288,10 @@ function parseDate(data: Record<string, unknown>): string {
 
 export async function POST(request: NextRequest) {
   // Verify webhook secret
-  const authHeader = request.headers.get('authorization');
   const querySecret = request.nextUrl.searchParams.get('secret');
-  const secret = authHeader?.replace('Bearer ', '') || querySecret;
+  const secret = bearerToken(request.headers.get('authorization')) || querySecret;
 
-  if (secret !== WEBHOOK_SECRET) {
+  if (!secretMatches(secret, process.env.INBOUND_EMAIL_SECRET)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 

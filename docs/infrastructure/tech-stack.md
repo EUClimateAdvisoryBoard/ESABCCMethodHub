@@ -187,7 +187,8 @@ full.
 
 | File                  | What it pins                                                                                  |
 |-----------------------|-----------------------------------------------------------------------------------------------|
-| `next.config.js`      | `output: 'standalone'`, trailing-slash, global security headers (HSTS, CSP, `X-Frame-Options`), dynamic CORS for the Office hosts, and legacy `/policy` → `/policy-navigator/*` redirects. |
+| `next.config.js`      | `output: 'standalone'`, trailing-slash, global security headers (HSTS, CSP, `X-Frame-Options`), image optimiser switched off (security), and legacy `/policy` → `/policy-navigator/*` redirects. |
+| `src/middleware.ts`   | Site and API access gate (API is default deny, see [Security model](security.md)), dynamic CORS for the Office hosts, and the `/_next/image` block. |
 | `tsconfig.json`       | `strict` TypeScript, path alias `@/*` → `./src/*`.                                            |
 | `tailwind.config.ts`  | ESABCC palette (primary `#004B7F`, secondary `#007B6C`) + responsive max-widths.              |
 | `Dockerfile`          | Three-stage `node:20-alpine` build → ~180 MB non-root image, entrypoint `node server.js`.     |

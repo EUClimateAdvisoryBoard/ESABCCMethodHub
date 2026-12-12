@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { safeNextPath } from '@/lib/security/safe-redirect';
 import LoginForm from './LoginForm';
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export default function SiteLoginPage({
 }: {
   searchParams?: { next?: string; error?: string };
 }) {
-  const next = typeof searchParams?.next === 'string' ? searchParams.next : '/';
+  const next = safeNextPath(searchParams?.next);
   const hasError = searchParams?.error === '1';
   return <LoginForm next={next} hasError={hasError} />;
 }

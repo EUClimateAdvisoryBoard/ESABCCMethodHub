@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { safeFetch, assertPublicUrlSyntax, UnsafeUrlError } from '@/lib/security/safe-fetch';
 
 /**
  * PDF fetcher proxy.
@@ -72,21 +73,21 @@ function extractPdfUrlFromHtml(html: string, baseUrl: string): string | null {
   return null;
 }
 
+// Every hop (HTTP redirects and citation_pdf_url follow-ups alike) goes
+// through safeFetch, which refuses private, loopback and metadata addresses
+// so this endpoint cannot be used to probe the internal network (SSRF).
 async function fetchWithTimeout(url: string, timeoutMs: number): Promise<Response> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, {
+  const { response } = await safeFetch(
+    url,
+    {
       headers: {
         'User-Agent': USER_AGENT,
         Accept: 'application/pdf,text/html;q=0.9,*/*;q=0.8',
       },
-      redirect: 'follow',
-      signal: controller.signal,
-    });
-  } finally {
-    clearTimeout(timeout);
-  }
+    },
+    { timeoutMs, maxRedirects: 3 },
+  );
+  return response;
 }
 
 async function readCappedBody(resp: Response): Promise<Buffer> {
@@ -113,12 +114,9 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const parsed = new URL(initialUrl);
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-      return NextResponse.json({ error: 'Only http(s) URLs are allowed' }, { status: 400 });
-    }
-  } catch {
-    return NextResponse.json({ error: 'Invalid URL' }, { status: 400 });
+    assertPublicUrlSyntax(initialUrl);
+  } catch (e) {
+    return NextResponse.json({ error: (e as Error).message || 'Invalid URL' }, { status: 400 });
   }
 
   // Follow up to MAX_HTML_HOPS HTML landing pages before giving up.  On each
@@ -196,6 +194,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Exhausted redirect hops' }, { status: 502 });
   } catch (e) {
     const err = e as Error;
+    if (err instanceof UnsafeUrlError) {
+      return NextResponse.json({ error: err.message }, { status: 400 });
+    }
     const msg = err.name === 'AbortError' ? 'Upstream timed out' : err.message;
     return NextResponse.json({ error: msg }, { status: 502 });
   }

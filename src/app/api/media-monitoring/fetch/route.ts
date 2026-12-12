@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { secretMatches } from '@/lib/security/secrets';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { authoriseMediaMutation } from '@/lib/media-auth';
 import {
@@ -390,8 +391,8 @@ export async function GET(request: NextRequest) {
   // Allow cron invocation with a shared secret
   const url = new URL(request.url);
   const secret = url.searchParams.get('secret');
-  const expected = process.env.MEDIA_MONITORING_SECRET;
-  if (expected && secret !== expected) {
+  // Fail closed: with MEDIA_MONITORING_SECRET unset, the cron path is refused.
+  if (!secretMatches(secret, process.env.MEDIA_MONITORING_SECRET)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   const force = url.searchParams.get('force') === 'true';

@@ -16,6 +16,7 @@
     "vercel-build": "bash scripts/build-docs.sh && npm run build",
     "start": "next start",
     "lint": "next lint",
+    "check:security": "node scripts/check-security.mjs",
     "build:extension": "node scripts/build-extension-zip.mjs",
     "postinstall": "node -e \"require('fs').copyFileSync('node_modules/pdfjs-dist/build/pdf.worker.min.mjs','public/pdf.worker.min.mjs')\" && node -e \"require('fs').copyFileSync('node_modules/highs/build/highs.wasm','public/highs.wasm')\"",
     "db:smoke": "node scripts/migrate-to-postgres/smoke-test.mjs",

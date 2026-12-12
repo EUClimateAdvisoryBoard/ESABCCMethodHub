@@ -3,6 +3,7 @@
  * Supports POST via admin Bearer token or cron secret header.
  */
 import { NextRequest, NextResponse } from 'next/server';
+import { secretMatches } from '@/lib/security/secrets';
 import { getServerSupabase, hasServiceRole } from '@/lib/supabase-server';
 import { recordAdminAction } from '@/lib/admin-audit';
 
@@ -28,7 +29,7 @@ export async function POST(req: NextRequest) {
 
   const cronSecret = process.env.RETENTION_CRON_SECRET;
   const providedSecret = req.headers.get('x-cron-secret');
-  const secretAuthOk = !!cronSecret && !!providedSecret && providedSecret === cronSecret;
+  const secretAuthOk = secretMatches(providedSecret, cronSecret);
 
   let actorId: string | null = null;
   if (!secretAuthOk) {

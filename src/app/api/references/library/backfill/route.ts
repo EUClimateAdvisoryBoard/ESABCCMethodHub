@@ -20,6 +20,7 @@
  * bibliography in.
  */
 import { NextRequest, NextResponse } from 'next/server';
+import { secretMatches } from '@/lib/security/secrets';
 import { CustomRef, listRefs, upsertRef } from '@/lib/references/custom-store';
 import { normalizeDoi } from '@/lib/references/server/route-helpers';
 
@@ -216,16 +217,13 @@ interface BackfillReport {
 }
 
 export async function POST(request: NextRequest) {
-  // Simple guard: require admin token if configured.  This keeps the endpoint
-  // from being abused since CrossRef calls are expensive.
-  const adminToken = process.env.REFS_ADMIN_TOKEN;
-  if (adminToken) {
-    const provided =
-      request.headers.get('x-admin-token') ||
-      request.nextUrl.searchParams.get('token');
-    if (provided !== adminToken) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+  // Require the admin token; CrossRef calls are expensive. Fails closed:
+  // with REFS_ADMIN_TOKEN unset the endpoint refuses every request.
+  const provided =
+    request.headers.get('x-admin-token') ||
+    request.nextUrl.searchParams.get('token');
+  if (!secretMatches(provided, process.env.REFS_ADMIN_TOKEN)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   const store = await listRefs();
