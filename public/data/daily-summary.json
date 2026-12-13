@@ -1,30 +1,24 @@
 {
-  "date": "2026-12-12",
-  "generatedAt": "2026-12-12T08:37:48.212Z",
+  "date": "2026-12-13",
+  "generatedAt": "2026-12-13T02:35:51.354Z",
   "title": "EU Climate & Energy Daily Briefing",
-  "subtitle": "Saturday, 12 December 2026 — Key developments from the last 24 hours",
+  "subtitle": "Sunday, 13 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "RECOMMENDATION FOR A DECISION to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central platform, including the fees to cover the costs of the operation and management of the platform - B10-0567/2026",
-      "summary": "RECOMMENDATION FOR A DECISION&lt;br/&gt;pursuant to Rule 114(6) of the Rules of Procedure&lt;br/&gt;to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central plat",
-      "tag": "EU POLICY",
-      "color": "#007B6C"
-    },
-    {
-      "headline": "Heat pump grant scheme in England and Wales may run out of money, industry warns",
-      "summary": "&lt;p&gt;Surge in applications for grant to help replace gas boilers means households could be turned away unless funding is increased&lt;/p&gt;&lt;p&gt;Record interest in green home upgrades has left the government’s heat pump grant scheme at risk of running short of cash, according to industry analysis.&lt;/p&gt;&lt;p&gt;The number of households applying for a grant to help cover the cost of replacing their gas boiler with an electric heat pump has tripled from earlier this year to an average ",
+      "headline": "UK’s nuclear agency forced to suspend operations after cybersecurity breach",
+      "summary": "&lt;p&gt;UK Atomic Energy Authority confirmed incident on Friday, but it is yet to disclose cause or potential perpetrator&lt;/p&gt;&lt;p&gt;The UK’s nuclear research agency has confirmed a cybersecurity breach, the latest in a spate of cyber-attacks on government, political and company systems.&lt;/p&gt;&lt;p&gt;The UK Atomic Energy Authority discovered a breach earlier this week, forcing it to suspend a range of its operations. The authority confirmed the incident on Friday through a notice on",
       "tag": "ENERGY",
       "color": "#E87722"
     },
     {
-      "headline": "NextGenerationEU Green Bonds continue to support sustainable investments across Europe",
-      "summary": "European Commission Press release Brussels, 11 Dec 2026 The 2026 edition of the NextGenerationEU (NGEU) Green Bonds Annual Allocation and Impact Report published yesterday shows that funds raised via NGEU Green Bonds are contributing to an estimated 21.8 million tonnes of CO2 equivalent avoided per year, up from 14 million tonnes the previous year. This is roughly equivalent to the annual carbon footprint of 2.4 million Europeans.",
+      "headline": "Female climate activists confirm rise in abuse as Thunberg denounces misogyny",
+      "summary": "&lt;p&gt;Women attest to rape threats and violence as Swedish campaigner calls out societies that want women ‘to be scared to speak up’&lt;/p&gt;&lt;p&gt;Women involved in the climate fight are experiencing a rise in “disgusting” misogyny, campaigners have said, after Greta Thunberg called out “fascistic and patriarchal societies [which] want women to be weak, to be scared to speak up” in an online video.&lt;/p&gt;&lt;p&gt;Women have told of rape threats, sexual comments, physical assaults and o",
       "tag": "CLIMATE",
       "color": "#2E8B57"
     },
     {
-      "headline": "EXCLUSIVE: UK weighs cutting drugmakers' repayment bill to spur investment - Reuters",
-      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxOSi13ek9lMXRaT0d5Q1ZoM0FJanVFNWI4dFhaVnVsLUt3OXpwa2h1LTA4TTJqTllGN19BQ2EtMjJwa3Vpa1ZkbFV0MEhwWF9Ea0tJY0JVVHJ3T3BrWEdYLVQ5R2xyd2JHd3cwZmg4a0hMUVphd3ptamZrZVhfTmVEZDFPLWNkZ0kxTUd2VXlKUEVxMV9VMmx2SnpneGk5M3ZQNDhV?oc=5\" target=\"_blank\"&gt;EXCLUSIVE: UK weighs cutting drugmakers' repayment bill to spur investment&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "headline": "Canada clinches India trade deal with farm tariff concessions, investment pledges - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdVhaWl9oQkpiVzB5VUJlUGtkRzktaV9DdXFYNm5jNXVhX3MtQk5JdXc2Z2ZsblBNaC1nbS0yVFM2Wm5RQUdsLTZXTnFxWktLbWNwRzBDaWxSMEdLZGJ6TlRzek16ald3Q3R1X1lMSjNuVDF1V0VTUGpILVBkcEVrdVZRWmlyT0MzcFY5Q2pOODd6cDN4YThYRHRQQjdsR0gxNTNtbjNCeUlwSTg?oc=5\" target=\"_blank\"&gt;Canada clinches India trade deal with farm tariff concessions, investment pledges&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
       "tag": "FINANCE",
       "color": "#7C3AED"
     }
@@ -33,44 +27,43 @@
     {
       "id": "eu_policy",
       "title": "EU Policy & Legislation",
-      "items": [
-        {
-          "title": "RECOMMENDATION FOR A DECISION to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central platform, including the fees to cover the costs of the operation and management of the platform - B10-0567/2026",
-          "link": "https://www.europarl.europa.eu/doceo/document/B-10-2026-0567_EN.html",
-          "source": "EU Parliament ENVI Committee",
-          "description": "RECOMMENDATION FOR A DECISION&lt;br/&gt;pursuant to Rule 114(6) of the Rules of Procedure&lt;br/&gt;to raise no objections to the Commission delegated regulation of 25 November 2026 supplementing Regulation (EU) 2023/956 of the European Parliament and of the Council by further specifying the timing, administration, structure and level of fees and other aspects related to the management of the sale and repurchase of CBAM certificates, as well as the organisation and use of the common central plat",
-          "published": "2026-12-11T10:13:18.000Z",
-          "score": 27
-        }
-      ]
+      "items": []
     },
     {
       "id": "energy",
       "title": "Energy Transition",
       "items": [
         {
-          "title": "Heat pump grant scheme in England and Wales may run out of money, industry warns",
-          "link": "https://www.theguardian.com/environment/2026/dec/11/heat-pump-grant-scheme-england-wales-may-run-out-money-industry-warns",
+          "title": "UK’s nuclear agency forced to suspend operations after cybersecurity breach",
+          "link": "https://www.theguardian.com/technology/2026/dec/12/uk-nuclear-research-agency-cybersecurity-breach",
           "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Surge in applications for grant to help replace gas boilers means households could be turned away unless funding is increased&lt;/p&gt;&lt;p&gt;Record interest in green home upgrades has left the government’s heat pump grant scheme at risk of running short of cash, according to industry analysis.&lt;/p&gt;&lt;p&gt;The number of households applying for a grant to help cover the cost of replacing their gas boiler with an electric heat pump has tripled from earlier this year to an average ",
-          "published": "2026-12-11T10:23:09.000Z",
+          "description": "&lt;p&gt;UK Atomic Energy Authority confirmed incident on Friday, but it is yet to disclose cause or potential perpetrator&lt;/p&gt;&lt;p&gt;The UK’s nuclear research agency has confirmed a cybersecurity breach, the latest in a spate of cyber-attacks on government, political and company systems.&lt;/p&gt;&lt;p&gt;The UK Atomic Energy Authority discovered a breach earlier this week, forcing it to suspend a range of its operations. The authority confirmed the incident on Friday through a notice on",
+          "published": "2026-12-12T16:29:55.000Z",
           "score": 7
         },
         {
-          "title": "Japan not liable for accidents in US nuclear project it finances, trade minister says - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOUzdlWDJkNEFQX2lLWm43c3Q2NThFVDR1eXBfeE4yRUd0UGZsYjF6YWJfQkg5Y043RmRadTQyWDhlMkQ2TlVYenJuQkVqWDA4M1ZjVnUtNUlrdnpiNmpRRC11dW5jVWtGTEdIZEhsZUQwVEdxRXBiMmI5eUFQclVyNjI4WW1GR01Eay1pdnBsVy1lTTI1NnZ0RVhWMTlRcFFZUXc4QjRQZ183cDBZS1ZGZENyMEVQRi0wUmh3?oc=5",
+          "title": "No final Saudi nuclear power deal until Riyadh recognizes Israel, US says - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOa2dMMmNTcTAwNXlSQUNVaU9Kdk9ZQl85d3NSWGF0dEdNSnUwSzV2eTh0c2RlcXVwcDR1ZEFFNjd5SU5ZQ3lTWnQ2VUVzczUzX3A2a1lvNzh6NTVuMGgtTVR2MVA5S0hyalhTUGNxeHNrYk91WlJwS2RmbEl1Y19zN0FFMUZkVzFPbHVVMVJzdkhCVzk3dG80TFREZ0QtZXVDc2FIVWxRc0dYc3d6MVpBWFlNVjRfYzVrWnRmSWtHZlgwUGJm?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxOUzdlWDJkNEFQX2lLWm43c3Q2NThFVDR1eXBfeE4yRUd0UGZsYjF6YWJfQkg5Y043RmRadTQyWDhlMkQ2TlVYenJuQkVqWDA4M1ZjVnUtNUlrdnpiNmpRRC11dW5jVWtGTEdIZEhsZUQwVEdxRXBiMmI5eUFQclVyNjI4WW1GR01Eay1pdnBsVy1lTTI1NnZ0RVhWMTlRcFFZUXc4QjRQZ183cDBZS1ZGZENyMEVQRi0wUmh3?oc=5\" target=\"_blank\"&gt;Japan not liable for accidents in US nuclear project it finances, trade minister says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-11T10:10:32.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixAFBVV95cUxOa2dMMmNTcTAwNXlSQUNVaU9Kdk9ZQl85d3NSWGF0dEdNSnUwSzV2eTh0c2RlcXVwcDR1ZEFFNjd5SU5ZQ3lTWnQ2VUVzczUzX3A2a1lvNzh6NTVuMGgtTVR2MVA5S0hyalhTUGNxeHNrYk91WlJwS2RmbEl1Y19zN0FFMUZkVzFPbHVVMVJzdkhCVzk3dG80TFREZ0QtZXVDc2FIVWxRc0dYc3d6MVpBWFlNVjRfYzVrWnRmSWtHZlgwUGJm?oc=5\" target=\"_blank\"&gt;No final Saudi nuclear power deal until Riyadh recognizes Israel, US says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-12T16:44:31.000Z",
           "score": 7
         },
         {
-          "title": "Iran announces second shutdown on Saturday to face gas shortages, flu spread - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNR3Y2eDhuNzlja2ItRnFuZ2thS0k4cnJXMmZhX3h6YThjVUdQN1QyN3BTaUR0ZkR4el92MldBeHhYRFRTaGpOMWtiZDZuQlJyWDFfemYyR3c4SnhUd2dwdGt4MDVCMGxtMWVnUUdXTU1MYktKMnYxVnhFYk1Jc21WYWpxdU9yYmc2WG1CLXp0OGlnWGdYN2xjcXVTMTNEVEV0dTktNGljTUkwVWFaaGR6MVZlRnUyd29nYUVhTV9LTXA?oc=5",
+          "title": "Stewards reject McLaren F1 appeal bid, Red Bull stay third in 2026 championship - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQRXVjMWdSbm00VktMVG5tcEtEYWl0bXI4Uy11eHRtT3o2WmRueTZVclg1NVNsQjg3ZnVSNHdDTElEdnRObHNHZmczVGJjVHczMzFFcHFIX0RLanNaY3RBTW85ckVMNElCRlZpZVNoWEdzSDgwWmtVOE40YklzY2dkWkY4Y3E0TFRGaUdMQ2ktLVpubnNQMnB1Wm5XQnc3SjRzQ0tqSDRVNDRqamJpMkZxSTZ2bmVQTzFSTVNTZDZ4V0Y3YXFhN1E?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxNR3Y2eDhuNzlja2ItRnFuZ2thS0k4cnJXMmZhX3h6YThjVUdQN1QyN3BTaUR0ZkR4el92MldBeHhYRFRTaGpOMWtiZDZuQlJyWDFfemYyR3c4SnhUd2dwdGt4MDVCMGxtMWVnUUdXTU1MYktKMnYxVnhFYk1Jc21WYWpxdU9yYmc2WG1CLXp0OGlnWGdYN2xjcXVTMTNEVEV0dTktNGljTUkwVWFaaGR6MVZlRnUyd29nYUVhTV9LTXA?oc=5\" target=\"_blank\"&gt;Iran announces second shutdown on Saturday to face gas shortages, flu spread&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-11T19:50:59.000Z",
-          "score": 2
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixgFBVV95cUxQRXVjMWdSbm00VktMVG5tcEtEYWl0bXI4Uy11eHRtT3o2WmRueTZVclg1NVNsQjg3ZnVSNHdDTElEdnRObHNHZmczVGJjVHczMzFFcHFIX0RLanNaY3RBTW85ckVMNElCRlZpZVNoWEdzSDgwWmtVOE40YklzY2dkWkY4Y3E0TFRGaUdMQ2ktLVpubnNQMnB1Wm5XQnc3SjRzQ0tqSDRVNDRqamJpMkZxSTZ2bmVQTzFSTVNTZDZ4V0Y3YXFhN1E?oc=5\" target=\"_blank\"&gt;Stewards reject McLaren F1 appeal bid, Red Bull stay third in 2026 championship&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&",
+          "published": "2026-12-12T10:01:43.000Z",
+          "score": 7
+        },
+        {
+          "title": "‘Windmills of shame’: what does far-right win mean for green agenda in Germany and beyond?",
+          "link": "https://www.theguardian.com/world/2026/dec/12/what-does-far-right-afd-win-mean-green-agenda-germany",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;The AfD in Saxony-Anhalt says it ‘rejects globalist climate ideology’, but it may not be able to go as far as it wishes&lt;/p&gt;&lt;p&gt;For over a century, the stacks at the Leuna works have belched putrid fumes as engineers forged synthetic fuels from lignite and refined crude oil into chemicals. Now, the coal depot stores wood sourced sustainably from local forests, and a world-first biorefinery makes plastic building blocks from trees instead of fossils.&lt;/p&gt;&lt;p&gt;Opened in",
+          "published": "2026-12-12T13:00:34.000Z",
+          "score": 4
         }
       ]
     },
@@ -79,44 +72,44 @@
       "title": "Climate & Environment",
       "items": [
         {
-          "title": "NextGenerationEU Green Bonds continue to support sustainable investments across Europe",
-          "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2810",
-          "source": "European Commission",
-          "description": "European Commission Press release Brussels, 11 Dec 2026 The 2026 edition of the NextGenerationEU (NGEU) Green Bonds Annual Allocation and Impact Report published yesterday shows that funds raised via NGEU Green Bonds are contributing to an estimated 21.8 million tonnes of CO2 equivalent avoided per year, up from 14 million tonnes the previous year. This is roughly equivalent to the annual carbon footprint of 2.4 million Europeans.",
-          "published": "2026-12-11T09:52:35.000Z",
-          "score": 20
+          "title": "Female climate activists confirm rise in abuse as Thunberg denounces misogyny",
+          "link": "https://www.theguardian.com/environment/2026/dec/12/female-climate-activists-confirm-rise-in-abuse-as-thunberg-denounces-misogyny",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Women attest to rape threats and violence as Swedish campaigner calls out societies that want women ‘to be scared to speak up’&lt;/p&gt;&lt;p&gt;Women involved in the climate fight are experiencing a rise in “disgusting” misogyny, campaigners have said, after Greta Thunberg called out “fascistic and patriarchal societies [which] want women to be weak, to be scared to speak up” in an online video.&lt;/p&gt;&lt;p&gt;Women have told of rape threats, sexual comments, physical assaults and o",
+          "published": "2026-12-12T09:00:31.000Z",
+          "score": 7
         },
         {
-          "title": "Questions and answers on the NGEU Green Bond Allocation and Impact Report",
-          "link": "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2811",
-          "source": "European Commission",
-          "description": "European Commission Questions and answers Brussels, 11 Dec 2026 Why is the EU issuing green bonds?\r\nNextGenerationEU (NGEU) Green Bonds give investors the opportunity to support the financing of climate and environmental acti...",
-          "published": "2026-12-11T09:55:41.000Z",
-          "score": 19
+          "title": "Saudi Arabia 2034 will be the Climate World Cup, and the heat is already rising | Barney Ronay",
+          "link": "https://www.theguardian.com/football/2026/dec/12/saudi-arabia-2034-world-cup-climate-crisis",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;The first of 14 new venues has been completed this week – and it is a telling irony that it is called the Aramco Stadium&lt;/p&gt;&lt;p&gt;Have you noticed the way language becomes more clinical and obscure when things are, for want of a better phrase, turning to crap? Suddenly you’re being called “sir”. My advice is try not to be called “sir” ever, particularly in the US, where this basically means you’re about to be Tasered in the head while someone films you and puts it on YouTube.&l",
+          "published": "2026-12-12T06:00:33.000Z",
+          "score": 7
         },
         {
-          "title": "Commission welcomes political agreement on European Business Wallets",
-          "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2812",
-          "source": "European Commission",
-          "description": "European Commission Press release Brussels, 11 Dec 2026 The European Commission welcomes the political agreement by the European Parliament and the Council on the European Business Wallets",
-          "published": "2026-12-11T10:28:20.000Z",
-          "score": 18
+          "title": "‘It’s a climate war’: the Amazonian fire brigade fighting for the life of the forest and planet",
+          "link": "https://www.theguardian.com/society/2026/dec/12/amazonian-fire-brigade-fighting-rainforest",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;A volunteer firefighter movement is growing throughout the Amazon as Indigenous and riverine communities defend the rainforest &lt;/p&gt;&lt;p&gt;&lt;a href=\"https://guardian.ctdonate.org/\"&gt;• Donate to the 2026 Guardian charity appeal here&lt;/a&gt;&lt;/p&gt;&lt;p&gt;“This is no longer just a climate emergency, now it’s a climate war,” says the Amazonian firefighter Daniel Gutierrez Govino after more than two months on the smoke-choked frontline.&lt;/p&gt;&lt;p&gt;He and other volunt",
+          "published": "2026-12-12T07:00:29.000Z",
+          "score": 7
         },
         {
-          "title": "Chinese firms say EU business climate worsened for seventh year - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdDRzTXJibEttQTVBSURzc2t2UjJJUndBeTl1T0ZhVWI1NGtKZzJ1LWtMU3ROZDlJdnByVFYtLWNGMkdZSUZ5eThIMVNxUXpMRzlUaTdOZ2FGbWE1SVRKaTNEUmhwdnVaTmVQbmktUFZ3RG9UUF9ZZzd5WWNTMnRGTlRjajZ1U2NLaWhHOFlmQ3dHMklCWFhUMmVkSG9vRnRJT0hORlg5VmpkMnM?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdDRzTXJibEttQTVBSURzc2t2UjJJUndBeTl1T0ZhVWI1NGtKZzJ1LWtMU3ROZDlJdnByVFYtLWNGMkdZSUZ5eThIMVNxUXpMRzlUaTdOZ2FGbWE1SVRKaTNEUmhwdnVaTmVQbmktUFZ3RG9UUF9ZZzd5WWNTMnRGTlRjajZ1U2NLaWhHOFlmQ3dHMklCWFhUMmVkSG9vRnRJT0hORlg5VmpkMnM?oc=5\" target=\"_blank\"&gt;Chinese firms say EU business climate worsened for seventh year&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-11T11:01:54.000Z",
-          "score": 13
+          "title": "Back-to-back Australia-wide heatwaves prompt warnings of ‘dangerous and life-threatening’ conditions",
+          "link": "https://www.theguardian.com/australia-news/2026/dec/13/back-to-back-australia-wide-heatwaves-prompt-warnings-of-dangerous-and-life-threatening-conditions",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Severe heat warnings in place for every mainland state and territory as 2026 predicted to be in the top two hottest years on record for the planet&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt; Get our &lt;a href=\"https://www.theguardian.com/email-newsletters?CMP=cvau_sfl\"&gt;breaking news email&lt;/a&gt;, &lt;a href=\"https://app.adjust.com/w4u7jx3\"&gt;free app&lt;/a&gt; or &lt;a href=\"https://www.theguardian.com/australia-news/series/full-story?CMP=cvau_sfl\"&gt;daily news podcast&lt;/a&gt;&lt;",
+          "published": "2026-12-13T01:13:28.000Z",
+          "score": 2
         },
         {
-          "title": "‘Petroleum mafia’: What drove Panama’s contrary positions at COP31 and shipping talks?",
-          "link": "https://www.carbonbrief.org/petroleum-mafia-what-drove-panamas-contrary-positions-at-cop31-and-shipping-talks",
-          "source": "Carbon Brief",
-          "description": "Panamanian environment minister Juan Carlos Navarro earned international praise for calling out the “petroleum mafia” at the COP31 climate summit.&#160;&#8230; The post ‘Petroleum mafia’: What drove Panama’s contrary positions at COP31 and shipping talks? appeared first on Carbon Brief.",
-          "published": "2026-12-11T12:36:10.000Z",
-          "score": 10
+          "title": "The Guardian charity telethon 2026: speak to our journalists and donate",
+          "link": "https://www.theguardian.com/society/2026/dec/12/the-guardian-charity-telethon-2026-speak-to-our-journalists-and-donate",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Call 020 3353 4368 between 10am-6pm to make a donation and talk to some of our best-known journalists&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://guardian.ctdonate.org/\"&gt;Donate to the charity appeal here&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The Guardian’s annual charity telethon takes place on Saturday, with a crack team of writers and editors staffing the phones to raise money for our &lt;a href=\"https://www.theguardian.com/society/series/guardian-charity-",
+          "published": "2026-12-12T08:45:39.000Z",
+          "score": 2
         }
       ]
     },
@@ -125,11 +118,11 @@
       "title": "Green Finance & Investment",
       "items": [
         {
-          "title": "EXCLUSIVE: UK weighs cutting drugmakers' repayment bill to spur investment - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSi13ek9lMXRaT0d5Q1ZoM0FJanVFNWI4dFhaVnVsLUt3OXpwa2h1LTA4TTJqTllGN19BQ2EtMjJwa3Vpa1ZkbFV0MEhwWF9Ea0tJY0JVVHJ3T3BrWEdYLVQ5R2xyd2JHd3cwZmg4a0hMUVphd3ptamZrZVhfTmVEZDFPLWNkZ0kxTUd2VXlKUEVxMV9VMmx2SnpneGk5M3ZQNDhV?oc=5",
+          "title": "Canada clinches India trade deal with farm tariff concessions, investment pledges - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdVhaWl9oQkpiVzB5VUJlUGtkRzktaV9DdXFYNm5jNXVhX3MtQk5JdXc2Z2ZsblBNaC1nbS0yVFM2Wm5RQUdsLTZXTnFxWktLbWNwRzBDaWxSMEdLZGJ6TlRzek16ald3Q3R1X1lMSjNuVDF1V0VTUGpILVBkcEVrdVZRWmlyT0MzcFY5Q2pOODd6cDN4YThYRHRQQjdsR0gxNTNtbjNCeUlwSTg?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxOSi13ek9lMXRaT0d5Q1ZoM0FJanVFNWI4dFhaVnVsLUt3OXpwa2h1LTA4TTJqTllGN19BQ2EtMjJwa3Vpa1ZkbFV0MEhwWF9Ea0tJY0JVVHJ3T3BrWEdYLVQ5R2xyd2JHd3cwZmg4a0hMUVphd3ptamZrZVhfTmVEZDFPLWNkZ0kxTUd2VXlKUEVxMV9VMmx2SnpneGk5M3ZQNDhV?oc=5\" target=\"_blank\"&gt;EXCLUSIVE: UK weighs cutting drugmakers' repayment bill to spur investment&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-11T15:10:01.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdVhaWl9oQkpiVzB5VUJlUGtkRzktaV9DdXFYNm5jNXVhX3MtQk5JdXc2Z2ZsblBNaC1nbS0yVFM2Wm5RQUdsLTZXTnFxWktLbWNwRzBDaWxSMEdLZGJ6TlRzek16ald3Q3R1X1lMSjNuVDF1V0VTUGpILVBkcEVrdVZRWmlyT0MzcFY5Q2pOODd6cDN4YThYRHRQQjdsR0gxNTNtbjNCeUlwSTg?oc=5\" target=\"_blank\"&gt;Canada clinches India trade deal with farm tariff concessions, investment pledges&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-13T01:17:25.000Z",
           "score": 2
         }
       ]
@@ -137,76 +130,59 @@
     {
       "id": "eu_general",
       "title": "Beyond Climate — Other Major EU News",
-      "items": [
-        {
-          "title": "AMENDMENTS 1 - 138 - Draft opinion Discharge 2025: General budget of the EU - Agencies - PE798.713v01-00",
-          "link": "https://www.europarl.europa.eu/doceo/document/ENVI-AM-798713_EN.pdf",
-          "source": "EU Parliament ENVI Committee",
-          "description": "AMENDMENTS 1 - 138 - Draft opinion Discharge 2025: General budget of the EU - Agencies&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Pierfrancesco Maran&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
-          "published": "2026-12-11T10:13:50.000Z",
-          "score": 22
-        },
-        {
-          "title": "EU&#039;s delayed budget showdown puts Ukraine support in &#039;limbo&#039;",
-          "link": "https://www.dw.com/en/eu-s-delayed-budget-showdown-puts-ukraine-support-in-limbo/a-80202489?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "EU leaders had hoped to agree on the bloc&#039;s next budget before the end of the year. Now negotiations have been pushed back again, raising questions over Europe&#039;s spending priorities and future support for Ukraine.",
-          "published": "2026-12-11T16:56:00.000Z",
-          "score": 8
-        }
-      ]
+      "items": []
     },
     {
       "id": "other_world",
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
-          "title": "EU to raise minimum tobacco tax, extend levies to vapes",
-          "link": "https://www.dw.com/en/eu-to-raise-minimum-tobacco-tax-extend-levies-to-vapes/a-80203535?maca=en-rss-en-all-1573-xml-mrss",
+          "title": "Homeless EU citizens in Germany face deportation push",
+          "link": "https://www.dw.com/en/homeless-eu-citizens-in-germany-face-deportation-push/a-80204424?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
-          "description": "The overhaul will more than double the bloc&#039;s minimum tax on cigarettes and expand the excise framework to cover newer nicotine products, including vapes.",
-          "published": "2026-12-11T18:15:00.000Z",
+          "description": "The number of homeless people continues to rise in Germany’s two biggest cities, Hamburg and Berlin. Migrants from EU states are disproportionately represented among those living rough.",
+          "published": "2026-12-12T14:56:00.000Z",
           "score": 8
         },
         {
-          "title": "EU envoys agree new Russia sanctions, banning Russian combatants and athletes - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZkJyNnRVb005U0VaZVc2ZUJvWWtoNGlBSlhRbkVIZnpqYXdzcndqa0Rvd2hQYlB6enJjbXRuQ0F1aERqRmRhb2MzaWdnS2VfNXVJUXhHeHpicFNRaXViVEpHWndfVldqSkhvcnVxcU9nbnZOV3NDd18tMldqdGhISXktdTZsMHlzUi1TRjBueWx0OC1uRm1qSG55T2c5N18xczhnQ0t1S3I2WTZINmtmSEZBLW4?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxPZkJyNnRVb005U0VaZVc2ZUJvWWtoNGlBSlhRbkVIZnpqYXdzcndqa0Rvd2hQYlB6enJjbXRuQ0F1aERqRmRhb2MzaWdnS2VfNXVJUXhHeHpicFNRaXViVEpHWndfVldqSkhvcnVxcU9nbnZOV3NDd18tMldqdGhISXktdTZsMHlzUi1TRjBueWx0OC1uRm1qSG55T2c5N18xczhnQ0t1S3I2WTZINmtmSEZBLW4?oc=5\" target=\"_blank\"&gt;EU envoys agree new Russia sanctions, banning Russian combatants and athletes&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-11T17:07:20.000Z",
-          "score": 8
+          "title": "Can Nigeria's 'Obidient' movement turn their online energy into political power again?",
+          "link": "https://www.bbc.co.uk/news/articles/ck3wg3yd3yp4o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "Peter Obi races for president with a fractured movement and a country under economic strain.",
+          "published": "2026-12-12T03:26:49.000Z",
+          "score": 7
         },
         {
-          "title": "Indonesian parliament picks agriculture minister as new vice president - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZGY0enZpRE9qSmpJTGMzakZCT0RZZDRKeEtkbnhCV0lmZ0FUWnBDWmV2cWV3eXBfTk85SXhmTUo5MDRzcC1obTRKRk5pc0VMTnB3TUVaNUx5TTRoYTVHMFhiVWYxaVdqaWoxNzZ2aVdQY2VydFFtcnZlS04ydng5Z0lxSFVzWTBUWXhTanNxaTdTd1czaEx2eWJjM3duZ0M5WUYwbUp5SWozZlRkOHl6cnBJUzhDc1F6RDJJQWo0NmZFQQ?oc=5",
+          "title": "UK Atomic Energy Authority hit by cyber incident - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQU1ZMR3UxOEUyUFQ1RzJzSDdFODlza2F2TzhxSXFMS3c4YUNYczJnQmZNaERZQmNaSi1hMnlKT1dxS3hEUHZFeEZadW5qLTV0SnZiMFc2dWNEa2RMYjRFU3hlWkhuQzhDTndMbUxBY2Znc296OTg1bkJPOUxYTmwzTHpPTTY3YldNbklGTFh1YVVVWXpveUFmTUY5Qk9tNHk2V2pTcVF0ZHpxbE5zUkxicg?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZGY0enZpRE9qSmpJTGMzakZCT0RZZDRKeEtkbnhCV0lmZ0FUWnBDWmV2cWV3eXBfTk85SXhmTUo5MDRzcC1obTRKRk5pc0VMTnB3TUVaNUx5TTRoYTVHMFhiVWYxaVdqaWoxNzZ2aVdQY2VydFFtcnZlS04ydng5Z0lxSFVzWTBUWXhTanNxaTdTd1czaEx2eWJjM3duZ0M5WUYwbUp5SWozZlRkOHl6cnBJUzhDc1F6RDJJQWo0NmZFQQ?oc=5\" target=\"_blank\"&gt;Indonesian parliament picks agriculture minister as new vice president&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-11T10:02:43.000Z",
-          "score": 8
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxQU1ZMR3UxOEUyUFQ1RzJzSDdFODlza2F2TzhxSXFMS3c4YUNYczJnQmZNaERZQmNaSi1hMnlKT1dxS3hEUHZFeEZadW5qLTV0SnZiMFc2dWNEa2RMYjRFU3hlWkhuQzhDTndMbUxBY2Znc296OTg1bkJPOUxYTmwzTHpPTTY3YldNbklGTFh1YVVVWXpveUFmTUY5Qk9tNHk2V2pTcVF0ZHpxbE5zUkxicg?oc=5\" target=\"_blank\"&gt;UK Atomic Energy Authority hit by cyber incident&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-12T14:03:45.000Z",
+          "score": 7
         },
         {
-          "title": "US dollar set for eighth straight weekly gain against euro - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQXV1Q3Q2R3JNLUpITFdVN05OTFJNcHVkOXdpV2VFNVFQTi1tVzhRVjBMaTgza3RnT3NsT3dKelNwdDBfdGFWbjRSbkZuSV96UExVcEctWnE0YmExOUdQdjBaSDF1ZUo2MmlYQjU4QXN4OGRNWThLTEZ0cy1HNmR5Zzlvb0VoR3dzclUxZFRqeFE?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMikAFBVV95cUxOQXV1Q3Q2R3JNLUpITFdVN05OTFJNcHVkOXdpV2VFNVFQTi1tVzhRVjBMaTgza3RnT3NsT3dKelNwdDBfdGFWbjRSbkZuSV96UExVcEctWnE0YmExOUdQdjBaSDF1ZUo2MmlYQjU4QXN4OGRNWThLTEZ0cy1HNmR5Zzlvb0VoR3dzclUxZFRqeFE?oc=5\" target=\"_blank\"&gt;US dollar set for eighth straight weekly gain against euro&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-11T16:44:32.000Z",
-          "score": 8
+          "title": "Blast at Serbia explosives factory kills 11 and injures more than 1,700",
+          "link": "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "The country's Seismological Survey says it recorded more than 10 detonations within a 15-minute time span in the area.",
+          "published": "2026-12-13T02:09:38.000Z",
+          "score": 2
         },
         {
-          "title": "Swiss parliament postpones UBS capital rules debate until March - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxObGk5UjhSeDRNWGxTekZxVlhEQnlCenUwbXdFWXBUZ0pkUzN0TEVHdzRFbVVVMkJlQVQ3eERORFlOdjBqdUU3UWQ1eHJFdVdLSUJQNHNWbmFTeldWY0Z0d2poV255Mzd2YUdhRDVWdTlFRmZtY1E1SFNfLWVjNVFyR1MzaV9VUlBMYnhFTWZ5dGtxTk5UZVh6RV9DblNyM2QyTTN2dXFRbHBKZ2hPaWc?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxObGk5UjhSeDRNWGxTekZxVlhEQnlCenUwbXdFWXBUZ0pkUzN0TEVHdzRFbVVVMkJlQVQ3eERORFlOdjBqdUU3UWQ1eHJFdVdLSUJQNHNWbmFTeldWY0Z0d2poV255Mzd2YUdhRDVWdTlFRmZtY1E1SFNfLWVjNVFyR1MzaV9VUlBMYnhFTWZ5dGtxTk5UZVh6RV9DblNyM2QyTTN2dXFRbHBKZ2hPaWc?oc=5\" target=\"_blank\"&gt;Swiss parliament postpones UBS capital rules debate until March&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-11T14:05:29.000Z",
-          "score": 8
+          "title": "'It's a catastrophe': Moment blast rips through Serbia explosives factory",
+          "link": "https://www.bbc.co.uk/news/videos/c9772gv4elk3o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "A number of people are dead and hundreds injured, local officials say.",
+          "published": "2026-12-12T11:33:13.000Z",
+          "score": 2
         }
       ]
     }
   ],
   "stats": {
     "totalArticlesScanned": 439,
-    "articlesLast24h": 155,
-    "afterDedup": 151,
+    "articlesLast24h": 145,
+    "afterDedup": 138,
     "feedsQueried": 19
   }
 }

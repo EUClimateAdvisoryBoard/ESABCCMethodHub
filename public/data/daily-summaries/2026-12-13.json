@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-13",
+  "generatedAt": "2026-12-13T02:35:51.354Z",
+  "title": "EU Climate & Energy Daily Briefing",
+  "subtitle": "Sunday, 13 December 2026 — Key developments from the last 24 hours",
+  "highlights": [
+    {
+      "headline": "UK’s nuclear agency forced to suspend operations after cybersecurity breach",
+      "summary": "&lt;p&gt;UK Atomic Energy Authority confirmed incident on Friday, but it is yet to disclose cause or potential perpetrator&lt;/p&gt;&lt;p&gt;The UK’s nuclear research agency has confirmed a cybersecurity breach, the latest in a spate of cyber-attacks on government, political and company systems.&lt;/p&gt;&lt;p&gt;The UK Atomic Energy Authority discovered a breach earlier this week, forcing it to suspend a range of its operations. The authority confirmed the incident on Friday through a notice on",
+      "tag": "ENERGY",
+      "color": "#E87722"
+    },
+    {
+      "headline": "Female climate activists confirm rise in abuse as Thunberg denounces misogyny",
+      "summary": "&lt;p&gt;Women attest to rape threats and violence as Swedish campaigner calls out societies that want women ‘to be scared to speak up’&lt;/p&gt;&lt;p&gt;Women involved in the climate fight are experiencing a rise in “disgusting” misogyny, campaigners have said, after Greta Thunberg called out “fascistic and patriarchal societies [which] want women to be weak, to be scared to speak up” in an online video.&lt;/p&gt;&lt;p&gt;Women have told of rape threats, sexual comments, physical assaults and o",
+      "tag": "CLIMATE",
+      "color": "#2E8B57"
+    },
+    {
+      "headline": "Canada clinches India trade deal with farm tariff concessions, investment pledges - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdVhaWl9oQkpiVzB5VUJlUGtkRzktaV9DdXFYNm5jNXVhX3MtQk5JdXc2Z2ZsblBNaC1nbS0yVFM2Wm5RQUdsLTZXTnFxWktLbWNwRzBDaWxSMEdLZGJ6TlRzek16ald3Q3R1X1lMSjNuVDF1V0VTUGpILVBkcEVrdVZRWmlyT0MzcFY5Q2pOODd6cDN4YThYRHRQQjdsR0gxNTNtbjNCeUlwSTg?oc=5\" target=\"_blank\"&gt;Canada clinches India trade deal with farm tariff concessions, investment pledges&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "tag": "FINANCE",
+      "color": "#7C3AED"
+    }
+  ],
+  "sections": [
+    {
+      "id": "eu_policy",
+      "title": "EU Policy & Legislation",
+      "items": []
+    },
+    {
+      "id": "energy",
+      "title": "Energy Transition",
+      "items": [
+        {
+          "title": "UK’s nuclear agency forced to suspend operations after cybersecurity breach",
+          "link": "https://www.theguardian.com/technology/2026/dec/12/uk-nuclear-research-agency-cybersecurity-breach",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;UK Atomic Energy Authority confirmed incident on Friday, but it is yet to disclose cause or potential perpetrator&lt;/p&gt;&lt;p&gt;The UK’s nuclear research agency has confirmed a cybersecurity breach, the latest in a spate of cyber-attacks on government, political and company systems.&lt;/p&gt;&lt;p&gt;The UK Atomic Energy Authority discovered a breach earlier this week, forcing it to suspend a range of its operations. The authority confirmed the incident on Friday through a notice on",
+          "published": "2026-12-12T16:29:55.000Z",
+          "score": 7
+        },
+        {
+          "title": "No final Saudi nuclear power deal until Riyadh recognizes Israel, US says - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOa2dMMmNTcTAwNXlSQUNVaU9Kdk9ZQl85d3NSWGF0dEdNSnUwSzV2eTh0c2RlcXVwcDR1ZEFFNjd5SU5ZQ3lTWnQ2VUVzczUzX3A2a1lvNzh6NTVuMGgtTVR2MVA5S0hyalhTUGNxeHNrYk91WlJwS2RmbEl1Y19zN0FFMUZkVzFPbHVVMVJzdkhCVzk3dG80TFREZ0QtZXVDc2FIVWxRc0dYc3d6MVpBWFlNVjRfYzVrWnRmSWtHZlgwUGJm?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixAFBVV95cUxOa2dMMmNTcTAwNXlSQUNVaU9Kdk9ZQl85d3NSWGF0dEdNSnUwSzV2eTh0c2RlcXVwcDR1ZEFFNjd5SU5ZQ3lTWnQ2VUVzczUzX3A2a1lvNzh6NTVuMGgtTVR2MVA5S0hyalhTUGNxeHNrYk91WlJwS2RmbEl1Y19zN0FFMUZkVzFPbHVVMVJzdkhCVzk3dG80TFREZ0QtZXVDc2FIVWxRc0dYc3d6MVpBWFlNVjRfYzVrWnRmSWtHZlgwUGJm?oc=5\" target=\"_blank\"&gt;No final Saudi nuclear power deal until Riyadh recognizes Israel, US says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-12T16:44:31.000Z",
+          "score": 7
+        },
+        {
+          "title": "Stewards reject McLaren F1 appeal bid, Red Bull stay third in 2026 championship - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQRXVjMWdSbm00VktMVG5tcEtEYWl0bXI4Uy11eHRtT3o2WmRueTZVclg1NVNsQjg3ZnVSNHdDTElEdnRObHNHZmczVGJjVHczMzFFcHFIX0RLanNaY3RBTW85ckVMNElCRlZpZVNoWEdzSDgwWmtVOE40YklzY2dkWkY4Y3E0TFRGaUdMQ2ktLVpubnNQMnB1Wm5XQnc3SjRzQ0tqSDRVNDRqamJpMkZxSTZ2bmVQTzFSTVNTZDZ4V0Y3YXFhN1E?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixgFBVV95cUxQRXVjMWdSbm00VktMVG5tcEtEYWl0bXI4Uy11eHRtT3o2WmRueTZVclg1NVNsQjg3ZnVSNHdDTElEdnRObHNHZmczVGJjVHczMzFFcHFIX0RLanNaY3RBTW85ckVMNElCRlZpZVNoWEdzSDgwWmtVOE40YklzY2dkWkY4Y3E0TFRGaUdMQ2ktLVpubnNQMnB1Wm5XQnc3SjRzQ0tqSDRVNDRqamJpMkZxSTZ2bmVQTzFSTVNTZDZ4V0Y3YXFhN1E?oc=5\" target=\"_blank\"&gt;Stewards reject McLaren F1 appeal bid, Red Bull stay third in 2026 championship&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&",
+          "published": "2026-12-12T10:01:43.000Z",
+          "score": 7
+        },
+        {
+          "title": "‘Windmills of shame’: what does far-right win mean for green agenda in Germany and beyond?",
+          "link": "https://www.theguardian.com/world/2026/dec/12/what-does-far-right-afd-win-mean-green-agenda-germany",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;The AfD in Saxony-Anhalt says it ‘rejects globalist climate ideology’, but it may not be able to go as far as it wishes&lt;/p&gt;&lt;p&gt;For over a century, the stacks at the Leuna works have belched putrid fumes as engineers forged synthetic fuels from lignite and refined crude oil into chemicals. Now, the coal depot stores wood sourced sustainably from local forests, and a world-first biorefinery makes plastic building blocks from trees instead of fossils.&lt;/p&gt;&lt;p&gt;Opened in",
+          "published": "2026-12-12T13:00:34.000Z",
+          "score": 4
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "title": "Climate & Environment",
+      "items": [
+        {
+          "title": "Female climate activists confirm rise in abuse as Thunberg denounces misogyny",
+          "link": "https://www.theguardian.com/environment/2026/dec/12/female-climate-activists-confirm-rise-in-abuse-as-thunberg-denounces-misogyny",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Women attest to rape threats and violence as Swedish campaigner calls out societies that want women ‘to be scared to speak up’&lt;/p&gt;&lt;p&gt;Women involved in the climate fight are experiencing a rise in “disgusting” misogyny, campaigners have said, after Greta Thunberg called out “fascistic and patriarchal societies [which] want women to be weak, to be scared to speak up” in an online video.&lt;/p&gt;&lt;p&gt;Women have told of rape threats, sexual comments, physical assaults and o",
+          "published": "2026-12-12T09:00:31.000Z",
+          "score": 7
+        },
+        {
+          "title": "Saudi Arabia 2034 will be the Climate World Cup, and the heat is already rising | Barney Ronay",
+          "link": "https://www.theguardian.com/football/2026/dec/12/saudi-arabia-2034-world-cup-climate-crisis",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;The first of 14 new venues has been completed this week – and it is a telling irony that it is called the Aramco Stadium&lt;/p&gt;&lt;p&gt;Have you noticed the way language becomes more clinical and obscure when things are, for want of a better phrase, turning to crap? Suddenly you’re being called “sir”. My advice is try not to be called “sir” ever, particularly in the US, where this basically means you’re about to be Tasered in the head while someone films you and puts it on YouTube.&l",
+          "published": "2026-12-12T06:00:33.000Z",
+          "score": 7
+        },
+        {
+          "title": "‘It’s a climate war’: the Amazonian fire brigade fighting for the life of the forest and planet",
+          "link": "https://www.theguardian.com/society/2026/dec/12/amazonian-fire-brigade-fighting-rainforest",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;A volunteer firefighter movement is growing throughout the Amazon as Indigenous and riverine communities defend the rainforest &lt;/p&gt;&lt;p&gt;&lt;a href=\"https://guardian.ctdonate.org/\"&gt;• Donate to the 2026 Guardian charity appeal here&lt;/a&gt;&lt;/p&gt;&lt;p&gt;“This is no longer just a climate emergency, now it’s a climate war,” says the Amazonian firefighter Daniel Gutierrez Govino after more than two months on the smoke-choked frontline.&lt;/p&gt;&lt;p&gt;He and other volunt",
+          "published": "2026-12-12T07:00:29.000Z",
+          "score": 7
+        },
+        {
+          "title": "Back-to-back Australia-wide heatwaves prompt warnings of ‘dangerous and life-threatening’ conditions",
+          "link": "https://www.theguardian.com/australia-news/2026/dec/13/back-to-back-australia-wide-heatwaves-prompt-warnings-of-dangerous-and-life-threatening-conditions",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Severe heat warnings in place for every mainland state and territory as 2026 predicted to be in the top two hottest years on record for the planet&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt; Get our &lt;a href=\"https://www.theguardian.com/email-newsletters?CMP=cvau_sfl\"&gt;breaking news email&lt;/a&gt;, &lt;a href=\"https://app.adjust.com/w4u7jx3\"&gt;free app&lt;/a&gt; or &lt;a href=\"https://www.theguardian.com/australia-news/series/full-story?CMP=cvau_sfl\"&gt;daily news podcast&lt;/a&gt;&lt;",
+          "published": "2026-12-13T01:13:28.000Z",
+          "score": 2
+        },
+        {
+          "title": "The Guardian charity telethon 2026: speak to our journalists and donate",
+          "link": "https://www.theguardian.com/society/2026/dec/12/the-guardian-charity-telethon-2026-speak-to-our-journalists-and-donate",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Call 020 3353 4368 between 10am-6pm to make a donation and talk to some of our best-known journalists&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://guardian.ctdonate.org/\"&gt;Donate to the charity appeal here&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The Guardian’s annual charity telethon takes place on Saturday, with a crack team of writers and editors staffing the phones to raise money for our &lt;a href=\"https://www.theguardian.com/society/series/guardian-charity-",
+          "published": "2026-12-12T08:45:39.000Z",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Green Finance & Investment",
+      "items": [
+        {
+          "title": "Canada clinches India trade deal with farm tariff concessions, investment pledges - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdVhaWl9oQkpiVzB5VUJlUGtkRzktaV9DdXFYNm5jNXVhX3MtQk5JdXc2Z2ZsblBNaC1nbS0yVFM2Wm5RQUdsLTZXTnFxWktLbWNwRzBDaWxSMEdLZGJ6TlRzek16ald3Q3R1X1lMSjNuVDF1V0VTUGpILVBkcEVrdVZRWmlyT0MzcFY5Q2pOODd6cDN4YThYRHRQQjdsR0gxNTNtbjNCeUlwSTg?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdVhaWl9oQkpiVzB5VUJlUGtkRzktaV9DdXFYNm5jNXVhX3MtQk5JdXc2Z2ZsblBNaC1nbS0yVFM2Wm5RQUdsLTZXTnFxWktLbWNwRzBDaWxSMEdLZGJ6TlRzek16ald3Q3R1X1lMSjNuVDF1V0VTUGpILVBkcEVrdVZRWmlyT0MzcFY5Q2pOODd6cDN4YThYRHRQQjdsR0gxNTNtbjNCeUlwSTg?oc=5\" target=\"_blank\"&gt;Canada clinches India trade deal with farm tariff concessions, investment pledges&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-13T01:17:25.000Z",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "id": "eu_general",
+      "title": "Beyond Climate — Other Major EU News",
+      "items": []
+    },
+    {
+      "id": "other_world",
+      "title": "Beyond Climate & EU — World News Highlights",
+      "items": [
+        {
+          "title": "Homeless EU citizens in Germany face deportation push",
+          "link": "https://www.dw.com/en/homeless-eu-citizens-in-germany-face-deportation-push/a-80204424?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "The number of homeless people continues to rise in Germany’s two biggest cities, Hamburg and Berlin. Migrants from EU states are disproportionately represented among those living rough.",
+          "published": "2026-12-12T14:56:00.000Z",
+          "score": 8
+        },
+        {
+          "title": "Can Nigeria's 'Obidient' movement turn their online energy into political power again?",
+          "link": "https://www.bbc.co.uk/news/articles/ck3wg3yd3yp4o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "Peter Obi races for president with a fractured movement and a country under economic strain.",
+          "published": "2026-12-12T03:26:49.000Z",
+          "score": 7
+        },
+        {
+          "title": "UK Atomic Energy Authority hit by cyber incident - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQU1ZMR3UxOEUyUFQ1RzJzSDdFODlza2F2TzhxSXFMS3c4YUNYczJnQmZNaERZQmNaSi1hMnlKT1dxS3hEUHZFeEZadW5qLTV0SnZiMFc2dWNEa2RMYjRFU3hlWkhuQzhDTndMbUxBY2Znc296OTg1bkJPOUxYTmwzTHpPTTY3YldNbklGTFh1YVVVWXpveUFmTUY5Qk9tNHk2V2pTcVF0ZHpxbE5zUkxicg?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxQU1ZMR3UxOEUyUFQ1RzJzSDdFODlza2F2TzhxSXFMS3c4YUNYczJnQmZNaERZQmNaSi1hMnlKT1dxS3hEUHZFeEZadW5qLTV0SnZiMFc2dWNEa2RMYjRFU3hlWkhuQzhDTndMbUxBY2Znc296OTg1bkJPOUxYTmwzTHpPTTY3YldNbklGTFh1YVVVWXpveUFmTUY5Qk9tNHk2V2pTcVF0ZHpxbE5zUkxicg?oc=5\" target=\"_blank\"&gt;UK Atomic Energy Authority hit by cyber incident&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-12T14:03:45.000Z",
+          "score": 7
+        },
+        {
+          "title": "Blast at Serbia explosives factory kills 11 and injures more than 1,700",
+          "link": "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "The country's Seismological Survey says it recorded more than 10 detonations within a 15-minute time span in the area.",
+          "published": "2026-12-13T02:09:38.000Z",
+          "score": 2
+        },
+        {
+          "title": "'It's a catastrophe': Moment blast rips through Serbia explosives factory",
+          "link": "https://www.bbc.co.uk/news/videos/c9772gv4elk3o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "A number of people are dead and hundreds injured, local officials say.",
+          "published": "2026-12-12T11:33:13.000Z",
+          "score": 2
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "totalArticlesScanned": 439,
+    "articlesLast24h": 145,
+    "afterDedup": 138,
+    "feedsQueried": 19
+  }
+}
