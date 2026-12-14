@@ -35,7 +35,7 @@ EEA-managed infrastructure.
 </div>
 <div class="mh-fact" markdown>
 <p class="mh-fact__k">Beta parking lot</p>
-<p class="mh-fact__v">45</p>
+<p class="mh-fact__v">46</p>
 <p class="mh-fact__sub">intentionally unrouted</p>
 </div>
 <div class="mh-fact" markdown>
@@ -161,9 +161,9 @@ are file-based, so it is not part of the shared corpus.
 
 <li markdown>
 <a class="mh-module mh-module--beta" href="overview/beta/" markdown>
-<div class="mh-module__header"><span>BETA · ×45</span><span class="mh-module__num">β</span></div>
+<div class="mh-module__header"><span>BETA · ×46</span><span class="mh-module__num">β</span></div>
 <div class="mh-module__title">Beta parking lot</div>
-<p class="mh-module__desc">Forty-five experimental modules, intentionally unrouted. Promotion is a single <code>git mv</code>.</p>
+<p class="mh-module__desc">Forty-six experimental modules, intentionally unrouted. Promotion is a single <code>git mv</code>.</p>
 <div class="mh-module__cta">Browse beta →</div>
 </a>
 </li>
