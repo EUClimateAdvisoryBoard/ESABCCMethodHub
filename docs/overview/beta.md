@@ -22,7 +22,7 @@ by the Indicator Database main module, `/indicator-database`, so the next beta
 module is M·58). The
 list grows roughly weekly as new prototypes land; the
 [`beta/README.md`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/beta/README.md)
-table and the home-page module ribbon (`src/app/page.tsx`) are the canonical,
+table and the `/beta` "Other modules" page (`src/app/beta/page.tsx`) are the canonical,
 always-current registry — this page mirrors them.
 
 The modules fall into five loose families:
@@ -126,7 +126,7 @@ git mv beta/modules/energy-system src/app/energy-system
 
 # 2. re-add the link in navigation
 $EDITOR src/components/SiteHeader.tsx      # add MODULES entry
-$EDITOR src/app/page.tsx                   # add to productionModules
+$EDITOR src/app/page.tsx                   # add to the modules list
 
 # 3. re-enable related API routes (if they were disabled)
 ls src/app/api/               # all API routes are already shipped

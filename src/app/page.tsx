@@ -9,11 +9,13 @@
  *   2. What is shipped today?              ← the eight production modules
  *   3. Who runs / maintains it?            ← CCE5 (code) · EEA IT (host)
  *
- * Module hierarchy on the page, top to bottom:
- *   1. The two MAIN modules — Reference Manager and Project Workspace —
- *      featured first (and the only module links in the header top bar).
- *   2. The other six production modules.
- *   3. The beta-module ribbon, routed under `/beta/<slug>`.
+ * The page shows the eight core modules (M·01–M·08) and nothing else, in
+ * module-number order. They are the modules in the scope of the EEA
+ * hosting request, and the same eight make up the header and footer
+ * navigation. Other routed modules (Scenarios M·55, the Indicator Database
+ * M·57 and the beta prototypes) are listed on the `/beta` page instead
+ * (`src/app/beta/page.tsx`, which also holds the `experimentalModules`
+ * registry).
  *
  * All numbers on the page are real: they are read at render time from the
  * bundled data stores (`src/data/*`), the custom-references store, and the
@@ -64,18 +66,6 @@ async function readJson<T>(rel: string, fallback: T): Promise<T> {
     return JSON.parse(raw) as T;
   } catch {
     return fallback;
-  }
-}
-
-async function countFaqItems(): Promise<number> {
-  try {
-    const raw = await fs.readFile(
-      path.join(process.cwd(), 'src/app/faq/page.tsx'),
-      'utf-8'
-    );
-    return (raw.match(/^\s+id: '/gm) ?? []).length;
-  } catch {
-    return 0;
   }
 }
 
@@ -219,9 +209,8 @@ function TopoArrow({ label, vertical }: { label: string; vertical?: boolean }) {
 }
 
 export default async function HomePage() {
-  const [dailySummary, faqCount, liveRefs] = await Promise.all([
+  const [dailySummary, liveRefs] = await Promise.all([
     readJson<DailySummary>('public/data/daily-summary.json', {}),
-    countFaqItems(),
     getLiveReferenceStats(),
   ]);
 
@@ -267,10 +256,11 @@ export default async function HomePage() {
   const domainCount = new Set(policies.map((p) => p.domain)).size;
   const recommendationCount = ALL_ESABCC_RECOMMENDATIONS.length;
 
-  // The four main modules — the pillars of the Hub. They get the featured
-  // section at the top of the page and are the only module links in the
-  // site header's top bar (see SiteHeader.tsx).
-  const mainModules = [
+  // The eight core modules (M·01–M·08), in module-number order. These are
+  // the only modules on this page and in the site header and footer (see
+  // SiteHeader.tsx and SiteFooter.tsx). Scenarios (M·55), the Indicator
+  // Database (M·57) and the beta prototypes are listed on /beta.
+  const modules = [
     {
       code: 'M · 01',
       title: 'Reference Manager',
@@ -282,44 +272,6 @@ export default async function HomePage() {
         { label: 'SYNCED', value: refsSyncedLabel },
       ],
     },
-    {
-      code: 'M · 07',
-      title: 'Project Workspace',
-      description:
-        'A workspace per analytical project. Bundles indicator databases, recommendation trackers, member-state space and policy analysis under Policy Gap 2.0 and other projects.',
-      href: '/project-workspace',
-      stats: [
-        { label: 'PROJECTS', value: '2 seed' },
-        { label: 'MODULES', value: 'User-extensible' },
-      ],
-    },
-    {
-      code: 'M · 55',
-      title: 'Scenarios',
-      description:
-        'EU scenario pathways under the 2040 screening: move the 2050 net-GHG tolerance, the 2040 window, the ESABCC filter and the risk levels, and every sector chart recomputes.',
-      href: '/scenario-pathways',
-      stats: [
-        { label: 'PATHWAYS', value: '1,328' },
-        { label: 'SECTORS', value: '6' },
-      ],
-    },
-    {
-      code: 'M · 57',
-      title: 'Indicator Database',
-      description:
-        'Every progress indicator with its source, series, framework location, 2030/2040/2050 benchmarks and WEM/WAM. Choose benchmarks, period and method; charts, required change and scores follow. Also as Excel.',
-      href: '/indicator-database',
-      stats: [
-        { label: 'INDICATORS', value: '229' },
-        { label: 'SYSTEMS', value: '6' },
-      ],
-    },
-  ];
-
-  // The other six production modules — stable and shipped, but one tier
-  // below the four main modules in the navigation hierarchy.
-  const coreModules = [
     {
       code: 'M · 02',
       title: 'Data & Scenario Explorer',
@@ -376,6 +328,17 @@ export default async function HomePage() {
       ],
     },
     {
+      code: 'M · 07',
+      title: 'Project Workspace',
+      description:
+        'A workspace per analytical project. Bundles indicator databases, recommendation trackers, member-state space and policy analysis under Policy Gap 2.0 and other projects.',
+      href: '/project-workspace',
+      stats: [
+        { label: 'PROJECTS', value: '2 seed' },
+        { label: 'MODULES', value: 'User-extensible' },
+      ],
+    },
+    {
       code: 'M · 08',
       title: 'Recommendations',
       description:
@@ -388,60 +351,7 @@ export default async function HomePage() {
     },
   ];
 
-  const experimentalModules = [
-    { code: 'M · 09', title: 'Energy System Modelling', href: '/beta/energy-system',     tags: ['PyPSA', 'NUTS-2'] },
-    { code: 'M · 10', title: 'Climate Adaptation',      href: '/beta/climate-adaptation', tags: ['CLIMADA', 'CMIP6'] },
-    { code: 'M · 11', title: 'Maritime & Aviation',     href: '/beta/maritime-aviation',  tags: ['SEAMAPS', 'OAG'] },
-    { code: 'M · 12', title: 'Climate Finance',         href: '/beta/climate-finance',    tags: ['NGFS v5', 'EIB'] },
-    { code: 'M · 13', title: 'Media Monitoring',        href: '/beta/media-monitoring',   tags: ['GDELT', 'MEDIAC'] },
-    { code: 'M · 14', title: 'Fact Sheet Builder',      href: '/beta/fact-sheets',        tags: ['Templates', 'LaTeX'] },
-    { code: 'M · 15', title: 'FAQ & Prebunking',        href: '/beta/faq',                tags: [`${faqCount} entries`, 'Prebunking'] },
-    { code: 'M · 16', title: 'Funding Sources',         href: '/beta/funding-sources',    tags: ['Horizon', 'DG DIGIT'] },
-    { code: 'M · 17', title: 'Strategy & Framework',    href: '/beta/strategy-docs',      tags: ['Strategy', 'PIRs'] },
-    { code: 'M · 18', title: 'EU Climate Councils',     href: '/beta/eu-climate-councils', tags: ['67 bodies', 'Leaflet map'] },
-    { code: 'M · 19', title: 'Project Management',      href: '/beta/project-management',  tags: ['5 Phases', 'Gantt', 'Manual v2.1'] },
-    { code: 'M · 20', title: 'National Climate Policies', href: '/beta/national-climate-policies', tags: ['EU-27', 'climate-laws.org'] },
-    { code: 'M · 21', title: 'EU Transition Panorama',  href: '/beta/transition-panorama', tags: ['AR6 pathways', '2040 advice'] },
-    { code: 'M · 22', title: 'Transition Stories',     href: '/beta/transition-stories',  tags: ['Cinematic', 'Real photography'] },
-    { code: 'M · 23', title: 'Policy Coherence',       href: '/beta/policy-coherence',    tags: ['4-step model', 'Coherence lens'] },
-    { code: 'M · 24', title: 'Transition Stories 2',   href: '/beta/transition-stories-2', tags: ['Policy gap report', 'Mind the Gap'] },
-    { code: 'M · 25', title: 'Policy Coherence 2.0',   href: '/beta/policy-coherence-2',  tags: ['Sentence blocks', 'ML layer'] },
-    { code: 'M · 26', title: 'ETS Endgame & CDR Safety Valve', href: '/beta/ets-cdr-price', tags: ['LIMES-EU', 'CDR price valve'] },
-    { code: 'M · 27', title: 'AI Environmental Impact',   href: '/beta/ai-environmental-impact', tags: ['gCO₂e/token', 'Grid demand'] },
-    { code: 'M · 28', title: 'Policy Analysis Cookbook', href: '/beta/policy-analysis-cookbook', tags: ['3-phase method', 'Coherence codebook'] },
-    { code: 'M · 29', title: 'ETS Wishlist — GHG Impact', href: '/beta/ets-wishlist-impact', tags: ['EPP demands', 'Mt CO₂e setback'] },
-    { code: 'M · 30', title: 'Short Formats', href: '/beta/short-formats', tags: ['ETS · LULUCF', 'Energy crisis', 'Intl. flexibilities'] },
-    { code: 'M · 31', title: 'Digital & AI Energy Roadmap — Coherence Check', href: '/beta/digital-energy-roadmap', tags: ['COM(2026) 501', 'ESABCC vs goals'] },
-    { code: 'M · 32', title: 'Ex-Post Policy Assessment', href: '/beta/ex-post-analysis', tags: ['Counterfactual grid', 'Quant vs qual'] },
-    { code: 'M · 33', title: 'Sector Background', href: '/beta/sector-background', tags: ['Industry · Transport', 'Policies · papers'] },
-    // Overview Industry (ex M · 34) and the Policy Gap Tracker (ex M · 36) are
-    // no longer listed as stand-alone modules. Summer Prep (ex M · 35) is
-    // retired too: its pages moved into the Project Workspace projects they
-    // belong to (Policy Gap 2.0 / Industry Project) and /beta/summer-prep
-    // redirects there. /beta/overview-industry and /beta/policy-gaps stay
-    // alive and are reached from the workspace report-page tabs.
-    { code: 'M · 34', title: 'Electricity Prices', href: '/beta/electricity-prices', tags: ['Merit order', 'EU · US · China'] },
-    { code: 'M · 36', title: 'Policy Targets Register', href: '/beta/policy-targets', tags: ['Verbatim targets', 'Excel export', 'Human-confirmed'] },
-    { code: 'M · 37', title: 'ETS Review & Electrification', href: '/beta/ets-review', tags: ['Electrification model', 'ETS reform overview', '17 Jul 2026 package'] },
-    { code: 'M · 38', title: 'Impact Assessment — Modelling Results', href: '/beta/impact-assessment', tags: ['SWD(2026) 616', 'Reference figures', 'Screenshots + numbers'] },
-    { code: 'M · 39', title: 'EU Green Deal Policy Tracker', href: '/beta/eu-green-deal-policies', tags: ['EGDSF Annex 2', 'Adopted vs reopened', 'Omnibus watch'] },
-    { code: 'M · 40', title: 'NECPR 2025 — What Actually Compares', href: '/beta/necpr-targets', tags: ['24 target families', 'EU-27 land sink', 'Data-quality flags'] },
-    { code: 'M · 41', title: 'Wildfires & the Land Sink', href: '/beta/wildfire-sink-risk', tags: ['EFFIS 2021-25', 'Lost sink → 2040 target', 'Sensitivity sliders'] },
-    { code: 'M · 42', title: 'EU Policy Hierarchy', href: '/beta/policy-hierarchy', tags: ['Treaties → SWDs', 'Mandate rings', 'Moving now', 'EUR-Lex linked'] },
-    { code: 'M · 43', title: 'Committed Damages — EU Cost of Climate Change', href: '/beta/committed-damages', tags: ['Kotz et al. (retracted)', '5 damage functions', 'EU-27 sliders'] },
-    { code: 'M · 44', title: 'ETS: Impact Assessment ↔ Proposal Mismatch', href: '/beta/ets-ia-proposal-mismatch', tags: ['COM vs SWD(2026) 616', 'Passage screenshots', 'Ranked divergences'] },
-    { code: 'M · 45', title: 'Climate Security Ledger', href: '/beta/climate-security', tags: ['Avoided fossil imports', 'Frozen baselines', '2030 exposure'] },
-    { code: 'M · 46', title: 'Clean-Tech Manufacturing Scoreboard', href: '/beta/cleantech-manufacturing', tags: ['NZIA 40 %', 'Pace ratios', 'Import HHI'] },
-    { code: 'M · 47', title: 'Competitiveness Claims Register', href: '/beta/competitiveness-claims', tags: ['7 vs 7 claims', 'Verdict bands', 'Steel-manned'] },
-    { code: 'M · 48', title: 'Critical Raw Materials × 2040 Stress Test', href: '/beta/crm-pathway-stress', tags: ['CRMA benchmarks', '8 materials', 'Months-at-risk'] },
-    { code: 'M · 49', title: 'CBAM & Leakage Watch', href: '/beta/cbam-leakage-watch', tags: ['3 indicators', 'Screws & cars gap', 'Event ledger'] },
-    { code: 'M · 50', title: 'Grid & Interconnection Security', href: '/beta/grid-security', tags: ['15 % target', 'Investment gap', 'Incident ledger'] },
-    { code: 'M · 51', title: 'Climate Investment vs Rearmament', href: '/beta/climate-defence-fiscal', tags: ['Crowd-out slider', 'Ranges not averages', 'MFF 2028-34'] },
-    { code: 'M · 52', title: 'Trade Partners & Article 6', href: '/beta/trade-partner-climate', tags: ['8 partners', '260 Mt credit bet', 'Snapshot 2026-08'] },
-    { code: 'M · 53', title: 'Policy Targets → Indicators', href: '/beta/policy-target-flows', tags: ['356 targets assessed', 'Sector flow charts', 'Measurement gaps'] },
-    { code: 'M · 54', title: 'Summer 2026 Damage Ledger', href: '/beta/summer-2026-damages', tags: ['Heat · fire · low rivers', 'Sourced € figures', 'Preparedness gap'] },
-    { code: 'M · 56', title: 'EU Competitiveness Dashboard', href: '/beta/competitiveness', tags: ['DG GROW × DG TRADE', 'Climate clashes', 'Common solutions'] },
-  ];
+
 
   return (
     <div className="min-h-screen bg-white text-[#3D5265]">
@@ -473,10 +383,8 @@ export default async function HomePage() {
           </h1>
           <p className="mt-4 sm:mt-5 text-[14px] sm:text-[15px] lg:text-[17px] text-[#3D5265]/80 max-w-3xl leading-relaxed">
             An integrated, internal research workspace for the European Scientific Advisory Board on Climate Change Secretariat.
-            Three main modules — the <strong className="text-[#3D5265]">Reference Manager</strong>, the{' '}
-            <strong className="text-[#3D5265]">Project Workspace</strong> and{' '}
-            <strong className="text-[#3D5265]">Scenarios</strong> — supported by six further production
-            modules and a ribbon of beta prototypes, packaged as a single self-contained Next.js service. It is <strong className="text-[#3D5265]">hosted on Vercel (EU region) today</strong>{' '}
+            Eight modules — from the <strong className="text-[#3D5265]">Reference Manager</strong> to{' '}
+            <strong className="text-[#3D5265]">Recommendations</strong> — packaged as a single self-contained Next.js service. It is <strong className="text-[#3D5265]">hosted on Vercel (EU region) today</strong>{' '}
             and built to be redeployed onto <strong className="text-[#3D5265]">EEA infrastructure</strong>, with the codebase
             stewarded by <strong className="text-[#3D5265]">CCE5</strong>.
           </p>
@@ -486,7 +394,7 @@ export default async function HomePage() {
               href="#modules"
               className="inline-flex items-center justify-center px-4 sm:px-5 py-3 sm:py-2.5 text-[14px] sm:text-[13px] font-semibold text-white bg-[#00928F] border border-[#00928F] rounded-sm hover:bg-[#007a77] transition-colors touch-target shadow-sm"
             >
-              The four main modules
+              The eight modules
               <svg className="ml-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M12 5v14M5 12h14" />
               </svg>
@@ -511,7 +419,7 @@ export default async function HomePage() {
           {/* Quick facts row */}
           <dl className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#E6E7E8] border border-[#E6E7E8] rounded-sm overflow-hidden max-w-4xl">
             {[
-              { k: 'Production modules', v: '8', sub: '2 main · 6 more' },
+              { k: 'Modules', v: '8', sub: 'M·01 – M·08' },
               { k: 'Policies tracked',   v: fmt(policyCount), sub: `${domainCount} domains` },
               { k: 'Scenarios',          v: fmt(scenarioCount), sub: `${fmt(datapointCount)} datapoints` },
               { k: 'References',         v: fmt(refsTotal), sub: 'DOI-indexed' },
@@ -529,27 +437,25 @@ export default async function HomePage() {
       <div id="modules" className="scroll-mt-20" />
 
       {/* ─────────────────────────────────────────────────────────
-          MAIN MODULES  (Reference Manager · Project Workspace · Scenarios)
-          The three pillars of the Hub. They lead the page and are the only
-          module links in the site header's top bar (see SiteHeader.tsx).
+          THE EIGHT MODULES  (M·01 – M·08)
+          The whole scope of the Hub as presented to users and to EEA IT.
+          No other module appears on this page; beta prototypes and the
+          other routed modules are listed on /beta, linked from the footer.
           ───────────────────────────────────────────────────────── */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 lg:pt-20">
         <div className="flex items-end justify-between gap-4 flex-wrap">
           <div>
             <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#00928F] font-semibold">
               <span className="inline-block w-6 border-t border-[#00928F] align-middle mr-2" />
-              Main modules
+              Modules
             </p>
             <h2 className="mt-3 text-[22px] sm:text-[30px] lg:text-[36px] font-bold text-[#3D5265] leading-[1.15]">
-              The four main modules.
+              The eight modules.
             </h2>
             <p className="mt-3 max-w-2xl text-[13.5px] text-[#3D5265]/75 leading-relaxed">
-              The <strong className="text-[#3D5265]">Reference Manager</strong>, the{' '}
-              <strong className="text-[#3D5265]">Project Workspace</strong>,{' '}
-              <strong className="text-[#3D5265]">Scenarios</strong> and the{' '}
-              <strong className="text-[#3D5265]">Indicator Database</strong> are the daily entry points
-              for Secretariat work — every other module feeds into or supports these four. They are the
-              only modules pinned to the top navigation bar.
+              Everything here is <strong className="text-[#3D5265]">stable</strong> and covered by migrations,
+              RLS policies, retention jobs and IT handoff scripts. These eight modules are the code path
+              EEA IT needs to care about on day one.
             </p>
           </div>
           <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-[#3D5265]/70 inline-flex items-center gap-2 px-2 py-1 bg-white border border-[#00928F]/40 rounded-sm">
@@ -559,96 +465,14 @@ export default async function HomePage() {
         </div>
         <div className="mt-4 border-t border-[#3D5265]" />
 
-        <div className="mt-6 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {mainModules.map((m, i) => (
+        <div className="mt-6 grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {modules.map((m) => (
             <Link
               key={m.href}
               href={m.href}
-              className="group relative bg-white border-2 border-[#00928F]/30 p-5 sm:p-7 rounded-sm hover:border-[#00928F] hover:shadow-lg hover:-translate-y-[2px] transition flex flex-col"
+              className="group relative bg-white border-2 border-[#00928F]/30 p-5 sm:p-6 rounded-sm hover:border-[#00928F] hover:shadow-lg hover:-translate-y-[2px] transition flex flex-col"
             >
-              {/* Always-on accent bar — main modules carry the accent even at rest */}
               <span aria-hidden className="absolute inset-x-0 top-0 h-[4px] bg-gradient-to-r from-[#00928F] to-[#00928F]/10" />
-
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] tracking-[0.14em] text-[#8A95A3]">
-                  {m.code}
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-[#00928F]">
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00928F]" aria-hidden />
-                  Main module
-                </span>
-              </div>
-
-              <div className="mt-4 flex items-baseline gap-3">
-                <span className="font-mono text-[34px] font-bold text-[#00928F]/25 leading-none tabular-nums">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 className="text-[19px] sm:text-[21px] font-bold text-[#3D5265] leading-snug group-hover:text-[#00928F] transition">
-                  {m.title}
-                </h3>
-              </div>
-              <p className="mt-3 text-[13px] text-[#3D5265]/75 leading-relaxed flex-1">
-                {m.description}
-              </p>
-
-              <dl className="mt-5 border-t border-[#E6E7E8] pt-3 font-mono text-[11px] text-[#3D5265]/80 divide-y divide-[#E6E7E8]/80">
-                {m.stats.map((s) => (
-                  <div key={s.label} className="flex justify-between py-1">
-                    <dt className="tracking-[0.1em] text-[#8A95A3]">{s.label}</dt>
-                    <dd className="tabular-nums text-[#3D5265]">{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <span className="mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#E87722] group-hover:gap-2 transition-all">
-                Open module
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────
-          THE OTHER SIX PRODUCTION MODULES
-          Stable and shipped, but one tier below the four main modules.
-          Any beta module under `beta/modules/` must not appear here —
-          that separation is the whole point of the scope lock.
-          ───────────────────────────────────────────────────────── */}
-      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 lg:pt-16">
-        <div className="flex items-end justify-between gap-4 flex-wrap">
-          <div>
-            <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#00928F] font-semibold">
-              <span className="inline-block w-6 border-t border-[#00928F] align-middle mr-2" />
-              Scope · v1.0
-            </p>
-            <h2 className="mt-3 text-[20px] sm:text-[26px] lg:text-[30px] font-bold text-[#3D5265] leading-[1.15]">
-              Six more production modules.
-            </h2>
-            <p className="mt-3 max-w-2xl text-[13.5px] text-[#3D5265]/75 leading-relaxed">
-              Everything in this row is <strong className="text-[#3D5265]">stable</strong>, covered by migrations,
-              RLS policies, retention jobs and IT handoff scripts. Together with the four main modules above,
-              this is the only code path EEA IT needs to care about on day one.
-            </p>
-          </div>
-          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-[#3D5265]/70 inline-flex items-center gap-2 px-2 py-1 bg-white border border-[#00928F]/40 rounded-sm">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00928F]" aria-hidden />
-            Stable · in production
-          </span>
-        </div>
-        <div className="mt-4 border-t border-[#3D5265]" />
-
-        <div className="mt-6 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {coreModules.map((m, i) => (
-            <Link
-              key={m.href}
-              href={m.href}
-              className="group relative bg-white border border-[#E6E7E8] p-4 sm:p-5 rounded-sm hover:border-[#00928F] hover:shadow-md hover:-translate-y-[1px] transition flex flex-col"
-            >
-              {/* Numbered accent bar */}
-              <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#00928F] to-[#00928F]/0 opacity-0 group-hover:opacity-100 transition" />
 
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] tracking-[0.14em] text-[#8A95A3]">
@@ -660,104 +484,35 @@ export default async function HomePage() {
                 </span>
               </div>
 
-              <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-mono text-[24px] font-bold text-[#00928F]/20 leading-none tabular-nums">
-                  {String(i + 1).padStart(2, '0')}
+              <div className="mt-4 flex items-baseline gap-3">
+                <span className="font-mono text-[30px] font-bold text-[#00928F]/25 leading-none tabular-nums">
+                  {m.code.slice(-2)}
                 </span>
-                <h3 className="text-[15.5px] font-bold text-[#3D5265] leading-snug group-hover:text-[#00928F] transition">
+                <h3 className="text-[18px] sm:text-[19px] font-bold text-[#3D5265] leading-snug group-hover:text-[#00928F] transition">
                   {m.title}
                 </h3>
               </div>
-              <p className="mt-2 text-[12px] text-[#3D5265]/75 leading-relaxed flex-1">
+              <p className="mt-3 text-[12.5px] text-[#3D5265]/75 leading-relaxed flex-1">
                 {m.description}
               </p>
 
-              <dl className="mt-4 border-t border-[#E6E7E8] pt-2.5 font-mono text-[10.5px] text-[#3D5265]/80 divide-y divide-[#E6E7E8]/80">
-                {m.stats.map((s) => (
-                  <div key={s.label} className="flex justify-between py-0.5">
-                    <dt className="tracking-[0.1em] text-[#8A95A3]">{s.label}</dt>
-                    <dd className="tabular-nums text-[#3D5265]">{s.value}</dd>
+              <dl className="mt-5 border-t border-[#E6E7E8] pt-3 font-mono text-[11px] text-[#3D5265]/80 divide-y divide-[#E6E7E8]/80">
+                {m.stats.map((st) => (
+                  <div key={st.label} className="flex justify-between py-1">
+                    <dt className="tracking-[0.1em] text-[#8A95A3]">{st.label}</dt>
+                    <dd className="tabular-nums text-[#3D5265]">{st.value}</dd>
                   </div>
                 ))}
               </dl>
 
-              <span className="mt-4 inline-flex items-center gap-1 text-[12px] font-semibold text-[#E87722] group-hover:gap-2 transition-all">
+              <span className="mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#E87722] group-hover:gap-2 transition-all">
                 Open module
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </span>
             </Link>
           ))}
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────
-          BETA MODULES  (M·09 – M·43)
-          Eighteen experimental modules routed under `/beta/<slug>`. Each card
-          links to its own page; the source lives at `beta/modules/<slug>`
-          and is wired into Next.js via a thin re-export under
-          `src/app/beta/<slug>/page.tsx`. The Brussels Bulletin pipeline was
-          promoted into News (`/news-feed/brussels-bulletin`); the Project
-          Workspace and Recommendations modules graduated to core as M·07/M·08.
-          ───────────────────────────────────────────────────────── */}
-      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 lg:pt-20">
-        <div className="flex items-end justify-between gap-4 flex-wrap">
-          <div>
-            <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#E87722] font-semibold">
-              <span className="inline-block w-6 border-t border-[#E87722] align-middle mr-2" />
-              Beta · on the roadmap
-            </p>
-            <h2 className="mt-3 text-[20px] sm:text-[26px] lg:text-[30px] font-bold text-[#3D5265] leading-[1.15]">
-              Out of scope for v1.0 — but on the roadmap.
-            </h2>
-            <p className="mt-3 max-w-3xl text-[13px] text-[#3D5265]/75 leading-relaxed">
-              Eighteen experimental modules live under <code className="font-mono text-[12px] bg-[#FBFBFA] border border-[#E6E7E8] px-1.5 py-0.5 rounded-sm">beta/modules/</code> and are exposed at <code className="font-mono text-[12px] bg-[#FBFBFA] border border-[#E6E7E8] px-1.5 py-0.5 rounded-sm">/beta/&lt;slug&gt;</code>.
-              Click any card to open the prototype.
-            </p>
-          </div>
-          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-[#3D5265]/70 inline-flex items-center gap-2 px-2 py-1 bg-[#FFF7EE] border border-[#E87722]/40 rounded-sm">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E87722]" aria-hidden />
-            Beta · preview
-          </span>
-        </div>
-
-        <div className="mt-5 border border-dashed border-[#B8BCC2] rounded-sm p-4 sm:p-5 bg-[#FBFBFA]">
-          <div className="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {experimentalModules.map((m) => (
-              <Link
-                key={m.code}
-                href={m.href}
-                className="group relative bg-white border border-[#E6E7E8] p-3 rounded-sm hover:border-[#E87722] hover:shadow-md hover:-translate-y-[1px] transition flex flex-col"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] tracking-[0.14em] text-[#8A95A3]">
-                    {m.code}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-[#E87722]">
-                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E87722]" aria-hidden />
-                    Beta
-                  </span>
-                </div>
-                <h3 className="mt-2 text-[13.5px] font-bold text-[#3D5265] leading-snug group-hover:text-[#E87722] transition">
-                  {m.title}
-                </h3>
-                <div className="mt-2 pt-2 border-t border-dashed border-[#D1D5DB] font-mono text-[10px] tracking-[0.1em] uppercase text-[#8A95A3]">
-                  {m.tags.join('  ·  ')}
-                </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-[#E87722] group-hover:gap-2 transition-all">
-                  Open preview
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </span>
-              </Link>
-            ))}
-          </div>
-          <p className="mt-4 text-[11.5px] text-[#3D5265]/70">
-            Source in repo: <code className="font-mono text-[11px] bg-white border border-[#E6E7E8] px-1.5 py-0.5 rounded-sm">beta/modules/&lt;slug&gt;/page.tsx</code>
-            &nbsp;·&nbsp; Routed via <code className="font-mono text-[11px] bg-white border border-[#E6E7E8] px-1.5 py-0.5 rounded-sm">src/app/beta/&lt;slug&gt;/page.tsx</code>.
-          </p>
         </div>
       </section>
 
