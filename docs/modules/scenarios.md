@@ -131,6 +131,29 @@ eurostat_cache         (indicator, region, dim jsonb, series jsonb, fetched_at)
     TTL: 24 h. This is enough to absorb repeated user filters and
     stay well below Eurostat's unpublished but real rate limits.
 
+## Sections of this module
+
+Since December 2026 the module has a section bar under the site header
+(registry: `src/lib/module-sections.ts`, rendered by `SiteHeader` through
+`ModuleSectionNav`). It attaches the scenario work that was added outside
+the eight core modules, so that it is reachable from M·02:
+
+| Section | Route | What it is |
+|---|---|---|
+| Explore data | `/scenarios` | The explorer described on this page. |
+| Screen EU pathways | `/scenario-pathways` | The [Scenarios module (M·55)](scenario-pathways.md): 1,328 pathways of the EEA export, every criterion movable. |
+| Pathway sets | `/scenarios/pathway-sets` | The stored result of the extended three-set screening for the industry report (2,161 pathways screened; ECL 6, ECL +10 % 14, ESABCC 2040 9), where each pathway stops, and the meeting, Board and sector decks. |
+| Indicators | `/indicator-database` | The [Indicator Database (M·57)](indicator-database.md). |
+
+!!! warning "Pathway sets: AI-compiled — pending Secretariat verification"
+    The page lists rows of `scripts/pathway-screening/screen-result-2026-11-24.csv`
+    and computes nothing. Its data file
+    (`public/data/pathway-screening/screening.json`) and the three HTML decks
+    are written by `scripts/pathway-screening/export_module_json.py` and are
+    served only behind the site login (embargoed Scenario Compass rows). The
+    PDF versions of the decks are deliberately not served: the site-auth
+    middleware does not gate `.pdf` files.
+
 ## Known limits
 
 - **ScenarioExplorer is the largest component in the app** (~3 k LoC).

@@ -27,6 +27,20 @@ Their data are file-based (no migrations), so they are listed separately below.
 <figcaption><span class="mh-figure__num">Figure 2.</span> Seven of the eight modules read and write a single Postgres corpus; the Voting Tool keeps an isolated ballot store. Solid edges are reads/writes against the shared schema; dotted edges are explicit peer cross-links (foreign keys, not semantic search).</figcaption>
 </figure>
 
+## Sections inside the core modules
+
+Work added outside the eight core modules is attached to the core module it
+belongs to and appears in a section bar under the header of that module
+(registry: `src/lib/module-sections.ts`). Routes and module numbers do not
+change.
+
+| Core module | Sections |
+|---|---|
+| M·01 Reference Manager | Library · ESABCC publications (`/esabcc-archive`) |
+| M·02 Data & Scenarios | Explore data · Screen EU pathways (M·55) · Pathway sets (`/scenarios/pathway-sets`) · Indicators (M·57) |
+| M·04 EU Policy Navigator | Policy map · Competitiveness × climate policy (M·56, beta) |
+| M·07 Project Workspace | The Scenario database is a tab of the Industry Project (no section bar needed). |
+
 ## How they fit together
 
 The eight modules fall into three bands:

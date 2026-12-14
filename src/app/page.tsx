@@ -33,6 +33,7 @@ import { scenarios } from '@/data/scenarios';
 import { newsFeedItems } from '@/data/newsfeed';
 import { ALL_ESABCC_RECOMMENDATIONS } from '@/data/esabcc-recommendations';
 import { getServerSupabase } from '@/lib/supabase-server';
+import { extraSections } from '@/lib/module-sections';
 
 export const dynamic = 'force-dynamic';
 
@@ -495,6 +496,15 @@ export default async function HomePage() {
               <p className="mt-3 text-[12.5px] text-[#3D5265]/75 leading-relaxed flex-1">
                 {m.description}
               </p>
+
+              {/* Sections attached to this core module (module-sections.ts);
+                  they are reached from the section bar inside the module. */}
+              {extraSections(m.href).length > 0 && (
+                <p className="mt-3 text-[11.5px] text-[#3D5265]/80 leading-relaxed">
+                  <span className="font-semibold text-[#3D5265]">Also in this module: </span>
+                  {extraSections(m.href).map((s) => s.label).join(' · ')}
+                </p>
+              )}
 
               <dl className="mt-5 border-t border-[#E6E7E8] pt-3 font-mono text-[11px] text-[#3D5265]/80 divide-y divide-[#E6E7E8]/80">
                 {m.stats.map((st) => (

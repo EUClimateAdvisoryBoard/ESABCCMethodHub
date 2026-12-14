@@ -34,7 +34,13 @@ sign-in.
   production once the science team signs off.
 
 M·55, M·57 and the beta modules are listed on the `/beta` "Other
-modules" page, linked from the footer.
+modules" page, linked from the footer. Recent work is also attached to
+the core module it belongs to and shown in a section bar under the
+header: Scenarios (M·55), the pathway sets (`/scenarios/pathway-sets`)
+and the Indicator Database (M·57) under Data & Scenarios; the ESABCC
+publication archive under the Reference Manager; the EU Competitiveness
+Dashboard (M·56, beta) under the EU Policy Navigator. The registry is
+[`src/lib/module-sections.ts`](src/lib/module-sections.ts).
 [`beta/README.md`](beta/README.md) is the canonical beta registry.
 
 Read more:

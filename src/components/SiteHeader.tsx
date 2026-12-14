@@ -7,6 +7,8 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useAuth } from '@/lib/auth-context';
+import ModuleSectionNav from '@/components/ModuleSectionNav';
+import { resolveModuleSection } from '@/lib/module-sections';
 
 /**
  * Site-wide header for MethodHub.
@@ -122,8 +124,13 @@ export default function SiteHeader() {
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
+  // A route attached to a core module as a section (for example
+  // /scenario-pathways under Data & Scenarios) keeps that module highlighted.
+  const sectionParent = resolveModuleSection(pathname)?.module.core;
   const isActive = (href: string) =>
-    pathname === href || (href !== '/' && pathname?.startsWith(href + '/'));
+    sectionParent
+      ? sectionParent === href
+      : pathname === href || (href !== '/' && !!pathname?.startsWith(href + '/'));
 
   const header = (
     <header className="sticky top-0 z-40 border-b border-[#E6E7E8] dark:border-[var(--mh-border)] bg-white/95 dark:bg-[var(--mh-card)]/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/80 supports-[backdrop-filter]:dark:bg-[var(--mh-card)]/80 pt-[env(safe-area-inset-top)]">
@@ -323,6 +330,7 @@ export default function SiteHeader() {
   return (
     <>
       {header}
+      <ModuleSectionNav />
       {mounted && drawer ? createPortal(drawer, document.body) : null}
     </>
   );
