@@ -107,9 +107,10 @@ or `docs-internal/`), following the pattern of
 
 ## Beta modules
 
-`beta/README.md` is the canonical prose registry; `src/app/page.tsx`
-(`experimentalModules`) is canonical for the M·NN number and home-page
-tile; `docs/overview/beta.md` mirrors both. Numbers continue from M·09
+`beta/README.md` is the canonical prose registry; `src/app/beta/page.tsx`
+(`experimentalModules`, the `/beta` "Other modules" page) is canonical for
+the M·NN number and tile — the home page, header and footer show only the
+eight core modules M·01–M·08; `docs/overview/beta.md` mirrors both. Numbers continue from M·09
 upwards (check the registry for the next free number); they are a stable
 presentation index, not a routing identifier, and promotion renumbers
 nothing.
@@ -141,8 +142,8 @@ Adding a module — the canonical minimal set (see M·43, five files):
    `docs/modules/<slug>.md` plus an `mkdocs.yml` nav line
    `"M·NN Title (beta)"`.
 
-Beta modules never appear in `SiteHeader` navigation — home-page ribbon
-only. Promotion to production is a `git mv` into `src/app/` plus nav
+Beta modules never appear in `SiteHeader` navigation or on the home
+page — the `/beta` page only (linked from the footer). Promotion to production is a `git mv` into `src/app/` plus nav
 edits, gated on science-team sign-off; keep shared components, API
 routes and pipelines in their production locations so promotion stays a
 move, not a refactor. Downloadable masterfiles live at

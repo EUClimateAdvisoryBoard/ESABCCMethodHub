@@ -73,7 +73,7 @@ Each corpus module reads and writes the same Postgres corpus — a reference
 created in M·01 shows up in M·05, a policy annotated in M·04 is reachable
 from M·05. No module is master; the corpus modules are peers, the project
 layer (M·07–M·08) hangs off them, and the Voting Tool keeps an isolated store.
-The Scenarios main module (M·55) sits beside them in the top bar; its data
+The Scenarios module (M·55), listed on the `/beta` "Other modules" page, is file-based; its data
 are file-based, so it is not part of the shared corpus.
 
 <ul class="mh-modules" markdown>

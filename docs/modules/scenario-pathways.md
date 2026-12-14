@@ -1,7 +1,7 @@
 # M·55 Scenarios — EU pathways under the 2040 screening
 
-Main module, pinned to the top bar next to the
-[Reference Manager](references.md) and the [Project Workspace](project-workspace.md).
+Listed on the `/beta` "Other modules" page next to the
+[Indicator Database](indicator-database.md); the header shows only M·01–M·08.
 Route: `/scenario-pathways`.
 
 !!! warning "Internal — embargoed data · AI-compiled — pending Secretariat verification"

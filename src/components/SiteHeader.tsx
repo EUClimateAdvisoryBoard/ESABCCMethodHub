@@ -11,56 +11,42 @@ import { useAuth } from '@/lib/auth-context';
 /**
  * Site-wide header for MethodHub.
  *
- * Navigation hierarchy (top to bottom):
- * 1. The **four main modules** — Reference Manager, Project Workspace,
- *    Scenarios and Indicator Database — are the only module links in the
- *    always-visible top bar.
- * 2. The **other six production modules** sit one level below: they are
- *    reachable from the mobile drawer, the home page grid and the footer,
- *    but not from the top bar.
- * 3. **Beta modules** rank below those again: they are surfaced only on the
- *    home page ribbon (`/beta/<slug>`), never in header navigation.
+ * Navigation shows the eight core modules (M·01–M·08) and nothing else, in
+ * module-number order. These are the modules in the scope of the EEA
+ * hosting request. Other routed modules (Scenarios M·55, the Indicator
+ * Database M·57 and the beta modules under `/beta/<slug>`) stay reachable
+ * by URL and are listed on the `/beta` page, which is linked only from the
+ * footer, never from this header.
  *
  * Responsive layout:
- * - Desktop/tablet (md+): the four main-module links on the right.
- * - Mobile (<md): compact brand + hamburger opening a full-screen drawer
- *   with grouped sections and large tap targets.
+ * - Wide screens (xl+): all eight module links in the top bar.
+ * - Narrower screens (<xl): compact brand + hamburger opening a
+ *   full-screen drawer with large tap targets.
  */
 
 interface Module {
   /** Absolute route path, must resolve to a `src/app/…/page.tsx`. */
   href: string;
+  /** Module number, shown in the drawer. */
+  code: string;
   /** Full label used in the mobile drawer. */
   label: string;
-  /** Shortened label used in the space-constrained desktop/tablet strip. */
-  short?: string;
-  /** Grouping bucket used only in the mobile drawer accordion. */
-  group?: 'main' | 'core';
-  /** Whether the module also renders in the always-visible top bar. */
-  topBar?: boolean;
+  /** Shortened label used in the top bar. */
+  short: string;
 }
 
+// The eight core modules, in module-number order. Keep in step with the
+// home page (`src/app/page.tsx`) and the footer (`SiteFooter.tsx`).
 const MODULES: Module[] = [
-  // The four main modules — the only entries with topBar: true.
-  { href: '/references',        label: 'Reference Manager', short: 'Reference Manager', group: 'main', topBar: true },
-  { href: '/project-workspace', label: 'Project Workspace', short: 'Project Workspace', group: 'main', topBar: true },
-  { href: '/scenario-pathways', label: 'Scenarios',         short: 'Scenarios',         group: 'main', topBar: true },
-  { href: '/indicator-database', label: 'Indicator Database', short: 'Indicators',       group: 'main', topBar: true },
-  // The other six production modules — drawer / home page / footer only.
-  { href: '/scenarios',         label: 'Data & Scenarios',  short: 'Data',              group: 'core' },
-  { href: '/news-feed',         label: 'News',              short: 'News',              group: 'core' },
-  { href: '/policy-navigator',  label: 'Policy Navigator',  short: 'Policy Navigator',  group: 'core' },
-  { href: '/content-analysis',  label: 'Content Analysis',  short: 'Content',           group: 'core' },
-  { href: '/voting',            label: 'Voting',            short: 'Voting',            group: 'core' },
-  { href: '/recommendations',   label: 'Recommendations',   short: 'Recommendations',   group: 'core' },
+  { href: '/references',        code: 'M·01', label: 'Reference Manager',        short: 'References' },
+  { href: '/scenarios',         code: 'M·02', label: 'Data & Scenario Explorer', short: 'Data' },
+  { href: '/news-feed',         code: 'M·03', label: 'Secretariat News',         short: 'News' },
+  { href: '/policy-navigator',  code: 'M·04', label: 'EU Policy Navigator',      short: 'Policy' },
+  { href: '/content-analysis',  code: 'M·05', label: 'Content Analysis',         short: 'Content' },
+  { href: '/voting',            code: 'M·06', label: 'Voting Tool',              short: 'Voting' },
+  { href: '/project-workspace', code: 'M·07', label: 'Project Workspace',        short: 'Workspace' },
+  { href: '/recommendations',   code: 'M·08', label: 'Recommendations',          short: 'Recommendations' },
 ];
-
-const TOP_BAR_MODULES = MODULES.filter(m => m.topBar);
-
-const GROUP_LABELS: Record<NonNullable<Module['group']>, string> = {
-  main: 'Main modules',
-  core: 'More modules',
-};
 
 /**
  * Charcoal-sketch suitcase-of-tools mark. Unchanged from previous version.
@@ -155,27 +141,29 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        {/* Top-bar module nav — only the four main modules live here.
-            With just three links there is no need for a separate condensed
-            tablet variant; one strip fits from md upwards. */}
-        <nav className="hidden md:flex items-center gap-1 ml-auto text-[13px] text-[#3D5265] whitespace-nowrap">
-          {TOP_BAR_MODULES.map(m => (
+        {/* Top-bar module nav — the eight core modules. Eight links need
+            the full width, so the strip appears from xl upwards and the
+            drawer covers everything narrower. */}
+        <nav aria-label="Modules" className="hidden xl:flex items-center gap-0.5 ml-auto text-[13px] text-[#3D5265] whitespace-nowrap">
+          {MODULES.map(m => (
             <Link
               key={m.href}
               href={m.href}
-              className={`px-3 py-2 rounded font-medium transition-colors ${
+              title={`${m.code} ${m.label}`}
+              aria-current={isActive(m.href) ? 'page' : undefined}
+              className={`px-2.5 py-2 rounded font-medium transition-colors ${
                 isActive(m.href)
                   ? 'bg-[#EEF1F2] text-[#00928F] font-semibold'
                   : 'hover:bg-[#EEF1F2] hover:text-[#00928F]'
               }`}
             >
-              {m.short || m.label}
+              {m.short}
             </Link>
           ))}
         </nav>
 
         {/* Sign in / Profile (desktop/tablet) */}
-        <div className="hidden md:flex items-center pl-2 border-l border-[#E6E7E8] gap-2">
+        <div className="hidden xl:flex items-center pl-2 border-l border-[#E6E7E8] gap-2">
           {user ? (
             <>
               <Link
@@ -209,7 +197,7 @@ export default function SiteHeader() {
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden ml-auto -mr-1 p-3 rounded-lg active:bg-grey-100 dark:active:bg-[var(--mh-border)] transition touch-target text-[#3D5265] dark:text-[var(--mh-fg)]"
+          className="xl:hidden ml-auto -mr-1 p-3 rounded-lg active:bg-grey-100 dark:active:bg-[var(--mh-border)] transition touch-target text-[#3D5265] dark:text-[var(--mh-fg)]"
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
           aria-expanded={menuOpen}
@@ -228,7 +216,7 @@ export default function SiteHeader() {
   );
 
   const drawer = menuOpen && (
-    <div id="method-hub-drawer" className="fixed inset-0 z-[100] md:hidden" role="dialog" aria-modal="true">
+    <div id="method-hub-drawer" className="fixed inset-0 z-[100] xl:hidden" role="dialog" aria-modal="true">
       <div
         className="drawer-backdrop absolute inset-0 bg-black/40"
         onClick={() => setMenuOpen(false)}
@@ -257,38 +245,35 @@ export default function SiteHeader() {
 
             {/* Drawer links */}
             <div className="flex-1 overflow-y-auto">
-              {(['main', 'core'] as const).map(group => {
-                const items = MODULES.filter(m => m.group === group);
-                if (items.length === 0) return null;
-                return (
-                  <div key={group} className="py-2">
-                    <p className="px-5 pt-3 pb-1 text-[10px] uppercase tracking-[0.1em] text-tertiary/70 font-semibold">
-                      {GROUP_LABELS[group]}
-                    </p>
-                    {items.map(m => {
-                      const active = isActive(m.href);
-                      return (
-                        <Link
-                          key={m.href}
-                          href={m.href}
-                          onClick={() => setMenuOpen(false)}
-                          aria-current={active ? 'page' : undefined}
-                          className={`flex items-center justify-between px-5 py-4 text-[15px] min-h-[52px] ${
-                            active
-                              ? 'text-primary dark:text-secondary-lighter font-semibold bg-primary/5 dark:bg-secondary/15 border-l-[3px] border-primary dark:border-secondary'
-                              : 'text-[#3D5265] dark:text-[var(--mh-fg)] active:bg-grey-100 dark:active:bg-[var(--mh-border)] border-l-[3px] border-transparent'
-                          }`}
-                        >
-                          <span>{m.label}</span>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                            <path d="M9 18l6-6-6-6" />
-                          </svg>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                );
-              })}
+              <div className="py-2">
+                <p className="px-5 pt-3 pb-1 text-[10px] uppercase tracking-[0.1em] text-tertiary/70 font-semibold">
+                  Modules
+                </p>
+                {MODULES.map(m => {
+                  const active = isActive(m.href);
+                  return (
+                    <Link
+                      key={m.href}
+                      href={m.href}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={active ? 'page' : undefined}
+                      className={`flex items-center justify-between px-5 py-4 text-[15px] min-h-[52px] ${
+                        active
+                          ? 'text-primary dark:text-secondary-lighter font-semibold bg-primary/5 dark:bg-secondary/15 border-l-[3px] border-primary dark:border-secondary'
+                          : 'text-[#3D5265] dark:text-[var(--mh-fg)] active:bg-grey-100 dark:active:bg-[var(--mh-border)] border-l-[3px] border-transparent'
+                      }`}
+                    >
+                      <span>
+                        <span className="font-mono text-[11px] tabular-nums text-[#8A95A3] mr-2">{m.code}</span>
+                        {m.label}
+                      </span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M9 18l6-6-6-6" />
+                      </svg>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Drawer footer with auth */}

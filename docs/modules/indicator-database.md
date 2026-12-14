@@ -1,7 +1,8 @@
 # M·57 Indicator Database — indicators, benchmarks and progress scores
 
-Main module, in the top bar next to the [Scenarios](scenario-pathways.md)
-module. Route: `/indicator-database`. The same content ships as an Excel
+Listed on the `/beta` "Other modules" page next to the
+[Scenarios](scenario-pathways.md) module (not in the header, which shows
+only M·01–M·08). Route: `/indicator-database`. The same content ships as an Excel
 workbook, `Indicator database v1`, downloadable from the module header.
 
 !!! warning "Internal · AI-compiled — pending Secretariat verification"
