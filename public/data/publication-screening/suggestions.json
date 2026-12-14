@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T19:20:06.470Z",
+  "generatedAt": "2026-12-14T21:20:23.137Z",
   "windowDays": 60,
   "journals": [
     "Nature Climate Change",
@@ -227,25 +227,6 @@
           "score": 4,
           "matched": [
             "paris agreement"
-          ]
-        }
-      ]
-    },
-    {
-      "doi": "10.1016/j.enpol.2026.115663",
-      "title": "The geopoliticization of Europe's energy transition: Geopolitical risk and selective transition adjustment across EU member states",
-      "journal": "Energy Policy",
-      "authors": "Shufeng Cong, Lee Chin, Ilhom Alimardonov, Hayot Berk Saydaliev",
-      "published": "2027-01",
-      "url": "https://doi.org/10.1016/j.enpol.2026.115663",
-      "abstract": "",
-      "suggestedOn": "2026-10-14",
-      "projects": [
-        {
-          "projectId": "policy-gap-2-0",
-          "score": 4,
-          "matched": [
-            "energy transition"
           ]
         }
       ]
