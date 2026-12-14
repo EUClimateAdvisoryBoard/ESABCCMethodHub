@@ -113,7 +113,7 @@ Every production module now sits inside a shared **User Space** — see
 
 ## Beta modules with deep-dives
 
-Most of the forty-five parked modules are documented only in the
+Most of the forty-six parked modules are documented only in the
 [beta parking lot](../overview/beta.md) registry, but eight have grown their
 own deep-dive pages here:
 
