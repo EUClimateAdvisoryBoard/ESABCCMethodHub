@@ -143,7 +143,10 @@ Adding a module — the canonical minimal set (see M·43, five files):
    `"M·NN Title (beta)"`.
 
 Beta modules never appear in `SiteHeader` navigation or on the home
-page — the `/beta` page only (linked from the footer). Promotion to production is a `git mv` into `src/app/` plus nav
+page — the `/beta` page only (linked from the footer). A module outside the core eight can be attached to the core module it
+belongs to as a *section*: one entry in `src/lib/module-sections.ts`, which
+feeds the section bar under the header (`ModuleSectionNav`) and the "Also in
+this module" line on the home tile. Beta sections carry `beta: true`. Promotion to production is a `git mv` into `src/app/` plus nav
 edits, gated on science-team sign-off; keep shared components, API
 routes and pipelines in their production locations so promotion stays a
 move, not a refactor. Downloadable masterfiles live at
