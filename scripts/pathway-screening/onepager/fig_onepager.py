@@ -21,5 +21,5 @@ ONEPAGER_COL = {'ecl': '#004B7F', 'esabcc': '#00928F'}
 g['SETS'] = [(k, ONEPAGER_COL.get(k, c), lab, sel) for k, c, lab, sel in g['SETS']]
 g['draw']('dsets', rsets=('ecl', 'esabcc'), size=(6.3, 3.9), out=os.path.join(HERE, 'fig_sets_dots.png'))
 # Economy-wide variant (EU net GHG emissions), the main figure of the one-pager since v7.
-g['draw']('dsets', sk='total', rsets=('ecl', 'esabcc'), size=(6.3, 3.9), out=os.path.join(HERE, 'fig_sets_dots_total.png'))
+g['draw']('dsets', sk='total', rsets=('ecl', 'esabcc'), size=(6.3, 5.2), out=os.path.join(HERE, 'fig_sets_dots_total.png'))
 print('written fig_sets_dots.png and fig_sets_dots_total.png')
