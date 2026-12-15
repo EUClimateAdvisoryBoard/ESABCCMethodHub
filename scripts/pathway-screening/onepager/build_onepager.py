@@ -4,7 +4,8 @@ AI-compiled — pending Secretariat verification.
 
 Builds Pathway_sets_one_pager.html at the repository root from
 scripts/pathway-screening/screen-result-2026-11-24.csv. The headline rows of the
-comparison table are copied from slide 1 of Board_two_sets.html (same sets).
+comparison table are copied from slide 1 of Board_two_sets.html (same sets), and
+the figure is deck/f3_industry_v2_dots_ecl_esabcc.png (fig_industry_v2.py).
 The 10 % tolerance is not used: the 85-90 % set keeps only pathways with
 in_ecl == True, and the 90-95 % set only pathways with in_esabcc2040 == True
 (EC IA S3, which passes only with the tolerance, is therefore left out).
@@ -16,103 +17,142 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 rows = list(csv.DictReader(open(ROOT / 'scripts/pathway-screening/screen-result-2026-11-24.csv')))
 
 SOURCE = {
-    'ESABCC': 'ESABCC (2023), 2040 advice runs',
-    'Schreyer': 'Schreyer et al. (2025), REMIND-EU',
-    'Agora2023': 'Agora Energiewende (2023), EU gas exit',
-    'JRC_CETO2024': 'JRC (2024), Clean Energy Technology Observatory',
-    'Rodrigues2026': 'Rodrigues et al. (2026), Nat. Commun., reference run',
-    'EC_IA2040': 'EC (2024), 2040 impact assessment, SWD(2024) 63',
+    'ESABCC': 'ESABCC (2023)',
+    'Schreyer': 'Schreyer (2025)',
+    'Agora2023': 'Agora (2023)',
+    'JRC_CETO2024': 'JRC (2024), CETO',
+    'Rodrigues2026': 'Rodrigues (2026)',
+    'EC_IA2040': 'EC IA (2024)',
 }
+MODEL = {'Agora (Artelys METIS, TEP, Wuppertal)': 'METIS/TEP/WI', 'PRIMES-GAINS-GLOBIOM': 'PRIMES'}
+SCEN = {'EU Gas Exit Pathway (Central Scenario)': 'EU Gas Exit (central)', 'CETO 2024 scenario': 'CETO 2024'}
+FIG = 'scripts/pathway-screening/deck/f3_industry_v2_dots_ecl_esabcc.png'
+
+def num(r, k, d=0):
+    return f"{float(r[k]):,.{d}f}".replace(',', '\u202f').replace('-', '\u2212') if r[k] else '–'
 
 def tbl(sel):
     out = []
     for r in sorted(sel, key=lambda r: float(r['cut2040'])):
-        f = lambda k, d=0: f"{float(r[k]):,.{d}f}".replace(',', '\u202f').replace('-', '\u2212') if r[k] else '–'
         out.append(
-            f"<tr><td class=n>{r['ID']}</td><td>{html.escape(r['model'].replace('PRIMES-GAINS-GLOBIOM','PRIMES'))}</td>"
-            f"<td><code>{html.escape(r['scenario'])}</code></td><td>{SOURCE[r['src']]}</td>"
-            f"<td class=n>{f('cut2040',1)}</td><td class=n>{f('net2050')}</td>"
-            f"<td class=n>{f('capture')}</td><td class=n>{f('bioenergy',1)}</td></tr>")
+            f"<tr><td class=n>{r['ID']}</td><td>{html.escape(MODEL.get(r['model'], r['model']))}</td>"
+            f"<td><code>{html.escape(SCEN.get(r['scenario'], r['scenario']))}</code></td><td>{SOURCE[r['src']]}</td>"
+            f"<td class=n>{num(r,'cut2040',1)}</td><td class=n>{num(r,'net2050')}</td></tr>")
     return '\n'.join(out)
 
+T = lambda r, k: r[k] == 'True'
+ind = [r for r in rows if T(r, 'industry_reported')]
+r30 = [r for r in ind if T(r, 'rule_2030')]
+def chain(win, net):
+    a = [r for r in r30 if T(r, win)]; b = [r for r in a if T(r, net)]
+    c = [r for r in b if T(r, 'filters_ok')]; d = [r for r in c if T(r, 'risk_ok')]
+    return [len(a), len(b), len(c), len(d)]
+F_ECL = chain('window_85_90', 'net_ecl')
+F_ADV = chain('window_90_95', 'net_esabcc2040')
 ecl = [r for r in rows if r['in_ecl'] == 'True']
 adv = [r for r in rows if r['in_esabcc2040'] == 'True']
 assert len(ecl) == 6 and len(adv) == 9, (len(ecl), len(adv))
+assert F_ECL[-1] == len(ecl) and F_ADV[-1] == sum(T(r, 'esabcc2040_passes') for r in rows), (F_ECL, F_ADV)
 
-HEAD = ("<colgroup><col style='width:4%'><col style='width:15%'><col style='width:21%'><col style='width:32%'>"
-        "<col style='width:7%'><col style='width:7%'><col style='width:7%'><col style='width:7%'></colgroup><tr><th>ID</th><th>Model</th><th>Scenario</th><th>Source</th><th class=n>2040 cut, % vs 1990</th>"
-        "<th class=n>Net GHG 2050, Mt</th><th class=n>CO₂ capture 2050, Mt</th><th class=n>Bioenergy 2050, EJ</th></tr>")
+def fx(n): return f"{n:,}".replace(',', '\u202f')
+def frow(cls, vals, final, flab):
+    cells = ''.join(f"<div class='fb {cls}'><b>{fx(v)}</b></div>" for v in vals)
+    return cells + f"<div class='fb {cls} fin'><b>{fx(final)}</b><span>{flab}</span></div>"
+FUNNEL = f"""<div class=funnel>
+<div class=fh>All pathways</div><div class=fh>EU industry reported</div><div class=fh>2030 cut ≥ 55&nbsp;%</div>
+<div class=fh>2040 cut in window</div><div class=fh>Net GHG 2050 ≤ 0</div><div class=fh>Within feasibility filters</div>
+<div class=fh>Within risk levels</div><div class=fh>Set</div>
+<div class='fb c span'><b>{fx(len(rows))}</b></div><div class='fb c span'><b>{fx(len(ind))}</b></div><div class='fb c span'><b>{fx(len(r30))}</b></div>
+{frow('s1', F_ECL[:1], 0, '')[:0]}<div class='fb s1'><b>{fx(F_ECL[0])}</b><span>85–90&nbsp;%</span></div><div class='fb s1'><b>{fx(F_ECL[1])}</b></div><div class='fb s1'><b>{fx(F_ECL[2])}</b></div><div class='fb s1'><b>{fx(F_ECL[3])}</b></div><div class='fb s1 fin'><b>{len(ecl)}</b><span>pathways</span></div>
+<div class='fb s2'><b>{fx(F_ADV[0])}</b><span>90–95&nbsp;%</span></div><div class='fb s2'><b>{fx(F_ADV[1])}</b></div><div class='fb s2'><b>{fx(F_ADV[2])}</b></div><div class='fb s2'><b>{fx(F_ADV[3])}</b></div><div class='fb s2 fin'><b>{len(adv)}</b><span>main runs</span></div>
+</div>"""
+assert (ROOT / FIG).exists(), FIG
+
+HEAD = ("<colgroup><col style='width:6%'><col style='width:17%'><col style='width:38%'><col style='width:19%'>"
+        "<col style='width:10%'><col style='width:10%'></colgroup>"
+        "<tr><th class=n>ID</th><th>Model</th><th>Scenario</th><th>Source</th>"
+        "<th class=n>2040 cut %</th><th class=n>Net 2050 Mt</th></tr>")
 
 page = f"""<!doctype html><html lang=en-GB><head><meta charset=utf-8><title>Pathway sets one-pager</title>
 <style>
-@page {{ size: A4 landscape; margin: 7mm 11mm; }}
+@page {{ size: A4 landscape; margin: 7mm 10mm; }}
 * {{ box-sizing: border-box; }}
-body {{ font-family: 'Segoe UI', 'Selawik', Arial, sans-serif; color:#3D5265; font-size:7.6pt; margin:0; line-height:1.22; }}
-.kicker {{ font-size:7.4pt; letter-spacing:.14em; text-transform:uppercase; color:#00928F; font-weight:700; }}
-h1 {{ font-size:14pt; margin:2px 0 4px; color:#1F3346; }}
-h2 {{ font-size:9.4pt; margin:6px 0 2px; color:#1F3346; }}
-p {{ margin:2px 0 4px; }}
-.q {{ border-left:4px solid #00928F; background:#F2F8F8; padding:4px 9px; margin:4px 0 4px; font-size:8.5pt; }}
-table {{ border-collapse:collapse; width:100%; table-layout:fixed; }} .cmp {{ table-layout:auto; }}
-th, td {{ border-bottom:1px solid #E1E4E8; padding:1.2px 5px; text-align:left; vertical-align:top; }}
-th {{ background:#F4F5F7; font-weight:600; font-size:7.6pt; }}
-td.n, th.n {{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }} th.n {{ white-space:normal; }}
-code {{ font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size:7.6pt; }}
-.cols {{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }}
-.cmp td:first-child {{ color:#5B6B7B; width:34%; }}
-.cmp th:nth-child(2), .cmp td:nth-child(2) {{ border-left:3px solid #00928F; }}
-.cmp th:nth-child(3), .cmp td:nth-child(3) {{ border-left:3px solid #E87722; }}
-.caveat {{ border:1px solid #E87722; background:#FFF7EE; padding:3px 8px; font-size:7.4pt; margin-top:6px; }}
-.small {{ font-size:7.3pt; color:#5B6B7B; }}
-.tag1 {{ color:#00928F; font-weight:700; }} .tag2 {{ color:#C25E12; font-weight:700; }}
+body {{ font-family: 'Segoe UI', 'Selawik', Arial, sans-serif; color:#2B3A48; font-size:7.8pt; margin:0; line-height:1.25; }}
+h1 {{ font-size:13.5pt; margin:0 0 3px; color:#1F3346; font-weight:700; }}
+.lede {{ font-size:8.6pt; margin:0 0 6px; color:#3D5265; }}
+.top {{ display:grid; grid-template-columns: 49% 1fr; gap:14px; align-items:start; }}
+figure {{ margin:0; }}
+figure img {{ width:100%; display:block; }}
+.cap, caption {{ font-size:7.2pt; color:#4A5866; text-align:left; caption-side:top; padding:0 0 3px; }}
+.cap b, caption b {{ color:#1F3346; }}
+table {{ border-collapse:collapse; width:100%; table-layout:fixed; border-top:1.2px solid #1F3346; border-bottom:1.2px solid #1F3346; }}
+th {{ font-weight:600; font-size:7.2pt; border-bottom:0.8px solid #1F3346; padding:2px 4px; text-align:left; vertical-align:bottom; }}
+td {{ padding:1.3px 4px; vertical-align:top; }}
+.n {{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }}
+th.n {{ white-space:normal; }}
+code {{ font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size:7pt; }}
+.cmp {{ table-layout:auto; }} .pt {{ margin-bottom:8px; }} td code {{ white-space:nowrap; }}
+.cmp td:first-child {{ color:#4A5866; }}
+.sw {{ display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:4px; vertical-align:middle; }}
+.bottom {{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:4px; }}
+.funnel {{ display:grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: auto 15px 15px; column-gap:12px; row-gap:3px; margin:3px 0 2px; }}
+.fh {{ font-size:6.6pt; font-weight:600; color:#1F3346; border-bottom:0.8px solid #1F3346; padding-bottom:1px; }}
+.fb {{ position:relative; border-left:3px solid; padding:0 4px; font-size:8.2pt; display:flex; align-items:center; gap:5px; font-variant-numeric:tabular-nums; }}
+.fb span {{ font-size:6.6pt; color:#4A5866; }}
+.fb:not(.fin)::after {{ content:'›'; position:absolute; right:-10px; color:#8A95A3; font-size:10pt; }}
+.fb.c {{ border-color:#5B6B7B; }} .fb.span {{ grid-row: 2 / span 2; }}
+.fb.s1 {{ border-color:#608c95; background:#EEF4F5; }} .fb.s2 {{ border-color:#2F4535; background:#E9EDE9; }}
+.fin b {{ font-size:9.5pt; }}
+.note {{ font-size:6.6pt; color:#6B7785; margin-top:5px; }}
 </style></head><body>
-<div class=kicker>Industry report · Chapter I · scenario basis · for decision</div>
-<h1>Two sets of 2040 pathways: which one do we use?</h1>
-<div class=q><b>Open question:</b> does the chapter show industry pathways for the legislated
-<span class=tag1>85–90 %</span> 2040 cut only, or for the <span class=tag2>90–95 %</span> range the Advisory Board recommended in 2023 (alone or next to it)?
-Both sets reach net zero by 2050 within the same feasibility limits; they differ in how much is done by 2040.
-The 10 % tolerance set is no longer considered: only pathways that pass every rule without tolerance are listed.</div>
+<h1>Two sets of EU 2040 pathways: 85–90&nbsp;% or 90–95&nbsp;%?</h1>
+<p class=lede>Open question for Chapter I: show industry pathways for the legislated 85–90&nbsp;% net cut in 2040 only, or also for
+the 90–95&nbsp;% range recommended by the Advisory Board in 2023. Both sets reach net zero by 2050 within the same feasibility limits.
+No tolerance is applied: only pathways that pass every rule are included.</p>
 
-<div class=cols>
+<div class=cap><b>Figure 1.</b> Screening of published EU27 pathways: pathways left after each rule, applied left to right.</div>
+{FUNNEL}
+<p class=note style='margin:1px 0 5px'>Feasibility filters (ESABCC 2023), exclude if above: EU CO₂ capture 2050 500&nbsp;Mt; EU primary bioenergy 2050 20&nbsp;EJ; world CO₂ storage 2050 8,600&nbsp;Mt; world bioenergy 2050 240&nbsp;EJ; EU hydrogen 2030 1.89&nbsp;EJ; final-energy decline 2020–30 20&nbsp;%.
+Risk levels: EU CO₂ capture 2050 425&nbsp;Mt; EU primary bioenergy 2050 9&nbsp;EJ; EU land sink 2050 400&nbsp;Mt. A limit removes only pathways that report the variable.
+The 90–95&nbsp;% set keeps the main runs of the 2023 advice selection.</p>
+<div class=top>
 <div>
-<h2>The two sets at a glance</h2>
-<table class=cmp>
-<tr><th></th><th><span class=tag1>85–90 % set</span> (European Climate Law)</th><th><span class=tag2>90–95 % set</span> (Advisory Board 2040)</th></tr>
-<tr><td>2040 cut against 1990</td><td>86.8–90.2 %</td><td>90.9–94.7 %</td></tr>
-<tr><td>EU net GHG 2050 (rule ≤ 0)</td><td>−110 to 1 Mt</td><td>−224 to −21 Mt</td></tr>
-<tr><td>Pathways · model families</td><td>6 · 3 (REMIND 4, POTEnCIA 1, Agora 1)</td><td>9 · 2 (REMIND 8, PRIMES 1)</td></tr>
-<tr><td>Industry 2040 · 2050, Mt CO₂e</td><td>98–260 · 30–91</td><td>77–110 · 8–41</td></tr>
-<tr><td>Industry cut per year 2030–2040 (median)</td><td>26 Mt</td><td>29 Mt</td></tr>
-<tr><td>CO₂ capture 2050 · bioenergy 2050</td><td>106–419 Mt · 2.2–7.7 EJ</td><td>300–366 Mt · 7.0–7.5 EJ</td></tr>
+<figure>
+<div class=cap><b>Figure 2.</b> EU industry emissions (Mt CO₂e): inventory 2005–2024, trend, Member States' WEM/WAM projections,
+and the pathways of both sets in 2030, 2040 and 2050.</div>
+<img src="{FIG}" alt="Industry emissions with the pathways of the 85–90 % and 90–95 % sets as dots">
+</figure>
+<div style='margin-top:6px'><table class=cmp>
+<caption><b>Table 1.</b> The two sets compared (ranges lowest–highest).</caption>
+<tr><th></th><th><span class=sw style="background:#608c95"></span>85–90&nbsp;%</th><th><span class=sw style="background:#2F4535"></span>90–95&nbsp;%</th></tr>
+<tr><td>2040 net cut vs 1990</td><td>86.8–90.2&nbsp;%</td><td>90.9–94.7&nbsp;%</td></tr>
+<tr><td>Net GHG 2050</td><td>−110 to 1&nbsp;Mt</td><td>−224 to −21&nbsp;Mt</td></tr>
+<tr><td>Pathways · model families</td><td>6 · 3</td><td>9 · 2</td></tr>
+<tr><td>Model families</td><td>REMIND 4, POTEnCIA 1, Agora 1</td><td>REMIND 8, PRIMES 1</td></tr>
+<tr><td>Industry 2040 · 2050</td><td>98–260 · 30–91&nbsp;Mt</td><td>77–110 · 8–41&nbsp;Mt</td></tr>
+<tr><td>Industry cut 2030–2040, median</td><td>26&nbsp;Mt/yr</td><td>29&nbsp;Mt/yr</td></tr>
+<tr><td>CO₂ capture 2050</td><td>106–419&nbsp;Mt</td><td>300–366&nbsp;Mt</td></tr>
+<tr><td>Bioenergy 2050</td><td>2.2–7.7&nbsp;EJ</td><td>7.0–7.5&nbsp;EJ</td></tr>
 </table>
-<p class=small>Industry harmonised to the EU inventory; REMIND-EU on a gross basis. Ranges lowest–highest.</p>
+<p class=note>Industry harmonised to the EU inventory; REMIND-EU on a gross basis.</p>
+</div>
 </div>
 <div>
-<h2>For and against using the 90–95 % set</h2>
-<p><b>For:</b> 15 pathways and 4 model families instead of 6 and 3; findings that hold in both sets do not depend on the exact
-2040 level; with 6 pathways a single run shapes the range (Rodrigues 2026 alone sets the 2040 industry top at 260 Mt);
-continuity with the Board's 2023 advice.</p>
-<p><b>Against:</b> more ambitious than the legislated 2040 target, so readers may take it as the benchmark; may look as if the
-Board sticks to its 2023 recommendation; 8 of 9 pathways are REMIND and 6 come from the runs behind the 2023 advice;
-most runs date from 2023, while the 85–90 % set includes 2024–2026 studies; heavier on removals.</p>
-<p><b>Either way:</b> the 85–90 % set is thin (6 pathways, 3 families). Further published pathways from modelling teams
-would strengthen it; they must be published before the report (summer 2027).</p>
-</div>
-</div>
-
-<h2><span class=tag1>85–90 % set</span>: the 6 pathways behind it</h2>
-<table>{HEAD}
+<table class=pt>
+<caption><b>Table 2.</b> <span class=sw style="background:#608c95"></span>85–90&nbsp;% set: 6 pathways.</caption>
+{HEAD}
 {tbl(ecl)}
 </table>
-
-<h2><span class=tag2>90–95 % set</span>: the 9 pathways behind it</h2>
-<table>{HEAD}
+<table class=pt>
+<caption><b>Table 3.</b> <span class=sw style="background:#2F4535"></span>90–95&nbsp;% set: 9 pathways.</caption>
+{HEAD}
 {tbl(adv)}
 </table>
+</div>
+</div>
 
-<div class=caveat>AI-compiled — pending Secretariat verification. Sets and per-pathway values from the screening result
-<code>scripts/pathway-screening/screen-result-2026-11-24.csv</code> (flags <code>in_ecl</code>, <code>in_esabcc2040</code>);
-the comparison table and the arguments from the Board slides <code>Board_two_sets.html</code>. Internal working document.</div>
+<p class=note>Sources: screening of published EU27 pathways (<code>screen-result-2026-11-24.csv</code>); Table 1 as in the Board slides of December 2026.
+ESABCC (2023): REMIND 3.2 runs behind the 2040 advice. Schreyer et al. (2025); Rodrigues et al. (2026), reference run only; EC IA (2024): 2040 impact assessment, SWD(2024) 63. AI-compiled — pending Secretariat verification.</p>
 </body></html>"""
 (ROOT / 'Pathway_sets_one_pager.html').write_text(page, encoding='utf-8')
 print('written', len(ecl), len(adv))
