@@ -5,7 +5,8 @@ AI-compiled — pending Secretariat verification.
 Builds Pathway_sets_one_pager.html at the repository root from
 scripts/pathway-screening/screen-result-2026-11-24.csv. The headline rows of the
 comparison table are copied from slide 1 of Board_two_sets.html (same sets), and
-the figure is deck/f3_industry_v2_dots_ecl_esabcc.png (fig_industry_v2.py).
+the figure is onepager/fig_sets_dots.png (fig_onepager.py, which reuses
+deck/fig_industry_v2.py with more distinct set colours).
 The 10 % tolerance is not used: the 85-90 % set keeps only pathways with
 in_ecl == True, and the 90-95 % set only pathways with in_esabcc2040 == True
 (EC IA S3, which passes only with the tolerance, is therefore left out).
@@ -26,7 +27,7 @@ SOURCE = {
 }
 MODEL = {'Agora (Artelys METIS, TEP, Wuppertal)': 'METIS/TEP/WI', 'PRIMES-GAINS-GLOBIOM': 'PRIMES'}
 SCEN = {'EU Gas Exit Pathway (Central Scenario)': 'EU Gas Exit (central)', 'CETO 2024 scenario': 'CETO 2024'}
-FIG = 'scripts/pathway-screening/deck/f3_industry_v2_dots_ecl_esabcc.png'
+FIG = 'scripts/pathway-screening/onepager/fig_sets_dots.png'  # fig_onepager.py
 
 def num(r, k, d=0):
     return f"{float(r[k]):,.{d}f}".replace(',', '\u202f').replace('-', '\u2212') if r[k] else '–'
@@ -79,7 +80,7 @@ page = f"""<!doctype html><html lang=en-GB><head><meta charset=utf-8><title>Path
 @page {{ size: A4 landscape; margin: 7mm 10mm; }}
 * {{ box-sizing: border-box; }}
 body {{ font-family: 'Segoe UI', 'Selawik', Arial, sans-serif; color:#2B3A48; font-size:7.8pt; margin:0; line-height:1.25; }}
-h1 {{ font-size:13.5pt; margin:0 0 3px; color:#1F3346; font-weight:700; }}
+h1 {{ font-size:13.5pt; margin:0 0 6px; color:#1F3346; font-weight:700; }}
 .lede {{ font-size:8.6pt; margin:0 0 6px; color:#3D5265; }}
 .top {{ display:grid; grid-template-columns: 53% 1fr; gap:14px; align-items:start; }}
 figure {{ margin:0; }}
@@ -105,12 +106,11 @@ tr.adv td {{ background:#FDF1E6; }} tr.adv td.src {{ color:#B85410; font-weight:
 .fb span {{ font-size:6.6pt; color:#4A5866; }}
 .fb:not(.fin)::after {{ content:'›'; position:absolute; right:-10px; color:#8A95A3; font-size:10pt; }}
 .fb.c {{ border-color:#5B6B7B; }} .fb.span {{ grid-row: 2 / span 2; }}
-.fb.s1 {{ border-color:#608c95; background:#EEF4F5; }} .fb.s2 {{ border-color:#2F4535; background:#E9EDE9; }}
+.fb.s1 {{ border-color:#0072B2; background:#E6F0F7; }} .fb.s2 {{ border-color:#B5357A; background:#F7E8F0; }}
 .fin b {{ font-size:9.5pt; }}
 .note {{ font-size:6.6pt; color:#6B7785; margin-top:5px; }}
 </style></head><body>
 <h1>Two sets of EU 2040 pathways: 85–90&nbsp;% or 90–95&nbsp;%?</h1>
-<p class=lede>Both sets reach net zero by 2050 within the same feasibility limits. No tolerance is applied: only pathways that pass every rule are included.</p>
 
 <div class=cap><b>Figure 1.</b> Screening of published EU27 pathways: pathways left after each rule, applied left to right.</div>
 {FUNNEL}
@@ -126,7 +126,7 @@ and the pathways of both sets in 2030, 2040 and 2050.</div>
 </figure>
 <div style='margin-top:6px'><table class=cmp>
 <caption><b>Table 1.</b> The two sets compared (ranges lowest–highest).</caption>
-<tr><th></th><th><span class=sw style="background:#608c95"></span>85–90&nbsp;%</th><th><span class=sw style="background:#2F4535"></span>90–95&nbsp;%</th></tr>
+<tr><th></th><th><span class=sw style="background:#0072B2"></span>85–90&nbsp;%</th><th><span class=sw style="background:#B5357A"></span>90–95&nbsp;%</th></tr>
 <tr><td>2040 net cut vs 1990</td><td>86.8–90.2&nbsp;%</td><td>90.9–94.7&nbsp;%</td></tr>
 <tr><td>Net GHG 2050</td><td>−110 to 1&nbsp;Mt</td><td>−224 to −21&nbsp;Mt</td></tr>
 <tr><td>Pathways · model families</td><td>6 · 3</td><td>9 · 2</td></tr>
@@ -141,12 +141,12 @@ and the pathways of both sets in 2030, 2040 and 2050.</div>
 </div>
 <div>
 <table class=pt>
-<caption class=big><b>Table 2.</b> <span class=sw style="background:#608c95"></span><span style='color:#3F6A73'>85–90&nbsp;% set</span>: 6 pathways</caption>
+<caption class=big><b>Table 2.</b> <span class=sw style="background:#0072B2"></span><span style='color:#0072B2'>85–90&nbsp;% set</span>: 6 pathways</caption>
 {HEAD}
 {tbl(ecl)}
 </table>
 <table class=pt>
-<caption class=big><b>Table 3.</b> <span class=sw style="background:#2F4535"></span><span style='color:#2F4535'>90–95&nbsp;% set</span>: 9 pathways</caption>
+<caption class=big><b>Table 3.</b> <span class=sw style="background:#B5357A"></span><span style='color:#B5357A'>90–95&nbsp;% set</span>: 9 pathways</caption>
 {HEAD}
 {tbl(adv)}
 </table>
