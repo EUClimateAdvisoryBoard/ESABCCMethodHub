@@ -70,6 +70,25 @@ FUNNEL = f"""<div class=funnel>
 </div>"""
 assert (ROOT / FIG).exists(), FIG
 
+# Table 1: the six sectors on the new system boundaries (sector deck, deck/rescope/), per set.
+import json, statistics
+VAL = json.load(open(ROOT / 'scripts/pathway-screening/deck/rescope/values.json'))
+STA = json.load(open(ROOT / 'scripts/pathway-screening/deck/rescope/stats.json'))
+SECTORS = [('supply', 'Energy supply', 'CO₂'), ('industry', 'Industry', 'CO₂e'), ('buildings', 'Built environment', 'CO₂'),
+           ('mobility', 'Mobility', 'CO₂'), ('agri', 'Agrifood', 'CO₂e'), ('eco', 'Ecosystems', 'CO₂')]
+def mt(x): return f"{x:,.0f}".replace(',', '\u202f').replace('-', '\u2212')
+def cell(ids, sk, y):
+    xs = [VAL[i][f'{sk}_{y}'] for i in ids if VAL[i].get(f'{sk}_{y}') is not None]
+    if not xs: return '<td class=n>–</td>'
+    sup = '' if len(xs) == len(ids) else f"<sup>{len(xs)}</sup>"
+    return (f"<td class=n><b>{mt(statistics.median(xs))}</b>{sup} <span class=rng>({mt(min(xs))} to {mt(max(xs))})</span></td>")
+ID_E = [r['ID'] for r in ecl]; ID_A = [r['ID'] for r in adv]
+assert all(i in VAL for i in ID_E + ID_A)
+SECROWS = '\n'.join(
+    f"<tr><td style='white-space:nowrap'>{nm}{'*' if u == 'CO₂e' else ''}</td><td class=n>{mt(STA[sk]['inv2024_new'])}</td>"
+    + cell(ID_E, sk, 2040) + cell(ID_E, sk, 2050) + cell(ID_A, sk, 2040) + cell(ID_A, sk, 2050) + "</tr>"
+    for sk, nm, u in SECTORS)
+
 HEAD = ("<colgroup><col style='width:17%'><col style='width:43%'><col style='width:20%'>"
         "<col style='width:10%'><col style='width:10%'></colgroup>"
         "<tr><th>Model</th><th>Scenario</th><th>Source</th>"
@@ -93,7 +112,7 @@ td {{ padding:1.3px 4px; vertical-align:top; }}
 .n {{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }}
 th.n {{ white-space:normal; }}
 code {{ font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size:6.7pt; }}
-.cmp {{ table-layout:auto; }} caption.big {{ font-size:10pt; font-weight:700; color:#1F3346; padding-bottom:4px; }}
+.cmp {{ table-layout:auto; }} .cmp td {{ padding:1.6px 5px; }} .sec {{ table-layout:fixed; }} .sec td, .sec th {{ padding:1.6px 3px; }} .rng {{ font-size:6.2pt; color:#6B7785; }} .u {{ font-size:6.6pt; color:#6B7785; }} sup {{ font-size:5.5pt; color:#6B7785; }} caption.big {{ font-size:10pt; font-weight:700; color:#1F3346; padding-bottom:4px; }}
 caption.big .sw {{ width:9px; height:9px; }}
 tr.adv td {{ background:#FDF1E6; }} tr.adv td.src {{ color:#B85410; font-weight:600; }}
 .advkey {{ display:inline-block; background:#FDF1E6; color:#B85410; font-weight:600; padding:0 4px; }} .pt {{ margin-bottom:8px; }} td code {{ white-space:nowrap; }}
@@ -124,19 +143,16 @@ Risk levels: EU CO₂ capture 2050 425&nbsp;Mt; EU primary bioenergy 2050 9&nbsp
 and the pathways of both sets in 2030, 2040 and 2050.</div>
 <img src="{FIG}" alt="Industry emissions with the pathways of the 85–90 % and 90–95 % sets as dots">
 </figure>
-<div style='margin-top:6px'><table class=cmp>
-<caption><b>Table 1.</b> The two sets compared (ranges lowest–highest).</caption>
-<tr><th></th><th><span class=sw style="background:#004B7F"></span>85–90&nbsp;%</th><th><span class=sw style="background:#00928F"></span>90–95&nbsp;%</th></tr>
-<tr><td>2040 net cut vs 1990</td><td>86.8–90.2&nbsp;%</td><td>90.9–94.7&nbsp;%</td></tr>
-<tr><td>Net GHG 2050</td><td>−110 to 1&nbsp;Mt</td><td>−224 to −21&nbsp;Mt</td></tr>
-<tr><td>Pathways · model families</td><td>6 · 3</td><td>9 · 2</td></tr>
-<tr><td>Model families</td><td>REMIND 4, POTEnCIA 1, Agora 1</td><td>REMIND 8, PRIMES 1</td></tr>
-<tr><td>Industry 2040 · 2050</td><td>98–260 · 30–91&nbsp;Mt</td><td>77–110 · 8–41&nbsp;Mt</td></tr>
-<tr><td>Industry cut 2030–2040, median</td><td>26&nbsp;Mt/yr</td><td>29&nbsp;Mt/yr</td></tr>
-<tr><td>CO₂ capture 2050</td><td>106–419&nbsp;Mt</td><td>300–366&nbsp;Mt</td></tr>
-<tr><td>Bioenergy 2050</td><td>2.2–7.7&nbsp;EJ</td><td>7.0–7.5&nbsp;EJ</td></tr>
+<div style='margin-top:6px'><table class='cmp sec'>
+<caption><b>Table 1.</b> The six sectors, Mt CO₂ (*Mt CO₂e): median of each set (lowest to highest).</caption>
+<colgroup><col style='width:18%'><col style='width:10%'><col style='width:18%'><col style='width:18%'><col style='width:18%'><col style='width:18%'></colgroup>
+<tr><th rowspan=2>Sector</th><th class=n rowspan=2>Inventory 2024</th><th class=n colspan=2 style='border-bottom:2px solid #004B7F'><span class=sw style="background:#004B7F"></span>85–90&nbsp;% set</th><th class=n colspan=2 style='border-bottom:2px solid #00928F'><span class=sw style="background:#00928F"></span>90–95&nbsp;% set</th></tr>
+<tr><th class=n>2040</th><th class=n>2050</th><th class=n>2040</th><th class=n>2050</th></tr>
+{SECROWS}
 </table>
-<p class=note>Industry harmonised to the EU inventory; REMIND-EU on a gross basis.</p>
+<p class=note>Sector boundaries of the sector deck (new system boundaries): supply gross of BECCS; industry incl. waste and gross of stored carbon
+(so higher than in Figure 2); agrifood incl. cropland and grassland CO₂ and agricultural energy; removals not shown. Harmonised to the
+inventory in each pathway's base year. Superscript: number of pathways reporting the sector, where fewer than all.</p>
 </div>
 </div>
 <div>
@@ -151,11 +167,12 @@ and the pathways of both sets in 2030, 2040 and 2050.</div>
 {tbl(adv)}
 </table>
 <p class=note style='font-size:7.4pt'><span class=advkey>ESABCC (2023)</span> = the REMIND 3.2 runs behind the Advisory Board's initial 2040 advice (2023).</p>
+<p class=note style='margin-top:10px'>Sources: screening of published EU27 pathways (<code>screen-result-2026-11-24.csv</code>); Table 1 from the sector deck values (<code>deck/rescope/values.json</code>).
+Schreyer et al. (2025); Rodrigues et al. (2026), reference run only; EC IA (2024): 2040 impact assessment, SWD(2024) 63. AI-compiled — pending Secretariat verification.</p>
 </div>
 </div>
 
-<p class=note>Sources: screening of published EU27 pathways (<code>screen-result-2026-11-24.csv</code>); Table 1 as in the Board slides of December 2026.
-Schreyer et al. (2025); Rodrigues et al. (2026), reference run only; EC IA (2024): 2040 impact assessment, SWD(2024) 63. AI-compiled — pending Secretariat verification.</p>
+
 </body></html>"""
 (ROOT / 'Pathway_sets_one_pager.html').write_text(page, encoding='utf-8')
 print('written', len(ecl), len(adv))
