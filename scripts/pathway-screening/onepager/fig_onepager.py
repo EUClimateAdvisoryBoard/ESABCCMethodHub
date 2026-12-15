@@ -14,10 +14,10 @@ src = open(os.path.join(DECK, 'fig_industry_v2.py'), encoding='utf-8').read()
 cut = src.index("for m in ('lines', 'dots'): draw(m)")
 g = {'__file__': os.path.join(DECK, 'fig_industry_v2.py'), '__name__': 'fig_industry_v2'}
 exec(compile(src[:cut], 'fig_industry_v2.py', 'exec'), g)
-# Set colours for the one-pager (Okabe-Ito blue and reddish purple, darkened for contrast on white).
-# They differ in hue and lightness, so they stay distinct for the common colour-vision deficiencies,
-# and neither is close to the orange trend line or the grey WEM/WAM lines.
-ONEPAGER_COL = {'ecl': '#0072B2', 'esabcc': '#B5357A'}
+# Set colours for the one-pager, from the ESABCC palette (tailwind.config.ts): primary blue #004B7F and
+# teal #00928F. They differ clearly in lightness as well as hue, so they stay distinct for the common
+# colour-vision deficiencies, and neither is close to the orange trend line or the grey WEM/WAM lines.
+ONEPAGER_COL = {'ecl': '#004B7F', 'esabcc': '#00928F'}
 g['SETS'] = [(k, ONEPAGER_COL.get(k, c), lab, sel) for k, c, lab, sel in g['SETS']]
 g['draw']('dsets', rsets=('ecl', 'esabcc'), size=(6.3, 3.9), out=os.path.join(HERE, 'fig_sets_dots.png'))
 print('written', os.path.join(HERE, 'fig_sets_dots.png'))

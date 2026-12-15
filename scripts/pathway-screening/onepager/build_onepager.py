@@ -106,7 +106,7 @@ tr.adv td {{ background:#FDF1E6; }} tr.adv td.src {{ color:#B85410; font-weight:
 .fb span {{ font-size:6.6pt; color:#4A5866; }}
 .fb:not(.fin)::after {{ content:'›'; position:absolute; right:-10px; color:#8A95A3; font-size:10pt; }}
 .fb.c {{ border-color:#5B6B7B; }} .fb.span {{ grid-row: 2 / span 2; }}
-.fb.s1 {{ border-color:#0072B2; background:#E6F0F7; }} .fb.s2 {{ border-color:#B5357A; background:#F7E8F0; }}
+.fb.s1 {{ border-color:#004B7F; background:#E6EEF5; }} .fb.s2 {{ border-color:#00928F; background:#E1F2F1; }}
 .fin b {{ font-size:9.5pt; }}
 .note {{ font-size:6.6pt; color:#6B7785; margin-top:5px; }}
 </style></head><body>
@@ -126,7 +126,7 @@ and the pathways of both sets in 2030, 2040 and 2050.</div>
 </figure>
 <div style='margin-top:6px'><table class=cmp>
 <caption><b>Table 1.</b> The two sets compared (ranges lowest–highest).</caption>
-<tr><th></th><th><span class=sw style="background:#0072B2"></span>85–90&nbsp;%</th><th><span class=sw style="background:#B5357A"></span>90–95&nbsp;%</th></tr>
+<tr><th></th><th><span class=sw style="background:#004B7F"></span>85–90&nbsp;%</th><th><span class=sw style="background:#00928F"></span>90–95&nbsp;%</th></tr>
 <tr><td>2040 net cut vs 1990</td><td>86.8–90.2&nbsp;%</td><td>90.9–94.7&nbsp;%</td></tr>
 <tr><td>Net GHG 2050</td><td>−110 to 1&nbsp;Mt</td><td>−224 to −21&nbsp;Mt</td></tr>
 <tr><td>Pathways · model families</td><td>6 · 3</td><td>9 · 2</td></tr>
@@ -141,12 +141,12 @@ and the pathways of both sets in 2030, 2040 and 2050.</div>
 </div>
 <div>
 <table class=pt>
-<caption class=big><b>Table 2.</b> <span class=sw style="background:#0072B2"></span><span style='color:#0072B2'>85–90&nbsp;% set</span>: 6 pathways</caption>
+<caption class=big><b>Table 2.</b> <span class=sw style="background:#004B7F"></span><span style='color:#004B7F'>85–90&nbsp;% set</span>: 6 pathways</caption>
 {HEAD}
 {tbl(ecl)}
 </table>
 <table class=pt>
-<caption class=big><b>Table 3.</b> <span class=sw style="background:#B5357A"></span><span style='color:#B5357A'>90–95&nbsp;% set</span>: 9 pathways</caption>
+<caption class=big><b>Table 3.</b> <span class=sw style="background:#00928F"></span><span style='color:#00928F'>90–95&nbsp;% set</span>: 9 pathways</caption>
 {HEAD}
 {tbl(adv)}
 </table>
