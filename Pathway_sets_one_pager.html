@@ -5,7 +5,7 @@
 body { font-family: 'Segoe UI', 'Selawik', Arial, sans-serif; color:#2B3A48; font-size:7.8pt; margin:0; line-height:1.25; }
 h1 { font-size:13.5pt; margin:0 0 3px; color:#1F3346; font-weight:700; }
 .lede { font-size:8.6pt; margin:0 0 6px; color:#3D5265; }
-.top { display:grid; grid-template-columns: 49% 1fr; gap:14px; align-items:start; }
+.top { display:grid; grid-template-columns: 53% 1fr; gap:14px; align-items:start; }
 figure { margin:0; }
 figure img { width:100%; display:block; }
 .cap, caption { font-size:7.2pt; color:#4A5866; text-align:left; caption-side:top; padding:0 0 3px; }
@@ -15,12 +15,15 @@ th { font-weight:600; font-size:7.2pt; border-bottom:0.8px solid #1F3346; paddin
 td { padding:1.3px 4px; vertical-align:top; }
 .n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
 th.n { white-space:normal; }
-code { font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size:7pt; }
-.cmp { table-layout:auto; } .pt { margin-bottom:8px; } td code { white-space:nowrap; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size:6.7pt; }
+.cmp { table-layout:auto; } caption.big { font-size:10pt; font-weight:700; color:#1F3346; padding-bottom:4px; }
+caption.big .sw { width:9px; height:9px; }
+tr.adv td { background:#FDF1E6; } tr.adv td.src { color:#B85410; font-weight:600; }
+.advkey { display:inline-block; background:#FDF1E6; color:#B85410; font-weight:600; padding:0 4px; } .pt { margin-bottom:8px; } td code { white-space:nowrap; }
 .cmp td:first-child { color:#4A5866; }
 .sw { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:4px; vertical-align:middle; }
 .bottom { display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:4px; }
-.funnel { display:grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: auto 15px 15px; column-gap:12px; row-gap:3px; margin:3px 0 2px; }
+.funnel { display:grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: auto 15px 15px; column-gap:12px; row-gap:3px; margin:3px 0 2px; }
 .fh { font-size:6.6pt; font-weight:600; color:#1F3346; border-bottom:0.8px solid #1F3346; padding-bottom:1px; }
 .fb { position:relative; border-left:3px solid; padding:0 4px; font-size:8.2pt; display:flex; align-items:center; gap:5px; font-variant-numeric:tabular-nums; }
 .fb span { font-size:6.6pt; color:#4A5866; }
@@ -31,22 +34,20 @@ code { font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size:7pt; }
 .note { font-size:6.6pt; color:#6B7785; margin-top:5px; }
 </style></head><body>
 <h1>Two sets of EU 2040 pathways: 85–90&nbsp;% or 90–95&nbsp;%?</h1>
-<p class=lede>Open question for Chapter I: show industry pathways for the legislated 85–90&nbsp;% net cut in 2040 only, or also for
-the 90–95&nbsp;% range recommended by the Advisory Board in 2023. Both sets reach net zero by 2050 within the same feasibility limits.
-No tolerance is applied: only pathways that pass every rule are included.</p>
+<p class=lede>Both sets reach net zero by 2050 within the same feasibility limits. No tolerance is applied: only pathways that pass every rule are included.</p>
 
 <div class=cap><b>Figure 1.</b> Screening of published EU27 pathways: pathways left after each rule, applied left to right.</div>
 <div class=funnel>
 <div class=fh>All pathways</div><div class=fh>EU industry reported</div><div class=fh>2030 cut ≥ 55&nbsp;%</div>
 <div class=fh>2040 cut in window</div><div class=fh>Net GHG 2050 ≤ 0</div><div class=fh>Within feasibility filters</div>
-<div class=fh>Within risk levels</div><div class=fh>Set</div>
+<div class=fh>Within risk levels → set</div>
 <div class='fb c span'><b>2 161</b></div><div class='fb c span'><b>1 997</b></div><div class='fb c span'><b>811</b></div>
-<div class='fb s1'><b>112</b><span>85–90&nbsp;%</span></div><div class='fb s1'><b>17</b></div><div class='fb s1'><b>14</b></div><div class='fb s1'><b>6</b></div><div class='fb s1 fin'><b>6</b><span>pathways</span></div>
-<div class='fb s2'><b>111</b><span>90–95&nbsp;%</span></div><div class='fb s2'><b>70</b></div><div class='fb s2'><b>43</b></div><div class='fb s2'><b>24</b></div><div class='fb s2 fin'><b>9</b><span>main runs</span></div>
+<div class='fb s1'><b>112</b><span>85–90&nbsp;%</span></div><div class='fb s1'><b>17</b></div><div class='fb s1'><b>14</b></div><div class='fb s1 fin'><b>6</b><span>pathways</span></div>
+<div class='fb s2'><b>111</b><span>90–95&nbsp;%</span></div><div class='fb s2'><b>70</b></div><div class='fb s2'><b>43</b></div><div class='fb s2 fin'><b>9</b><span>pathways*</span></div>
 </div>
 <p class=note style='margin:1px 0 5px'>Feasibility filters (ESABCC 2023), exclude if above: EU CO₂ capture 2050 500&nbsp;Mt; EU primary bioenergy 2050 20&nbsp;EJ; world CO₂ storage 2050 8,600&nbsp;Mt; world bioenergy 2050 240&nbsp;EJ; EU hydrogen 2030 1.89&nbsp;EJ; final-energy decline 2020–30 20&nbsp;%.
 Risk levels: EU CO₂ capture 2050 425&nbsp;Mt; EU primary bioenergy 2050 9&nbsp;EJ; EU land sink 2050 400&nbsp;Mt. A limit removes only pathways that report the variable.
-The 90–95&nbsp;% set keeps the main runs of the 2023 advice selection.</p>
+*The 90–95&nbsp;% set keeps the main runs selected for the 2023 advice.</p>
 <div class=top>
 <div>
 <figure>
@@ -71,31 +72,32 @@ and the pathways of both sets in 2030, 2040 and 2050.</div>
 </div>
 <div>
 <table class=pt>
-<caption><b>Table 2.</b> <span class=sw style="background:#608c95"></span>85–90&nbsp;% set: 6 pathways.</caption>
-<colgroup><col style='width:6%'><col style='width:17%'><col style='width:38%'><col style='width:19%'><col style='width:10%'><col style='width:10%'></colgroup><tr><th class=n>ID</th><th>Model</th><th>Scenario</th><th>Source</th><th class=n>2040 cut %</th><th class=n>Net 2050 Mt</th></tr>
-<tr><td class=n>3162</td><td>REMIND</td><td><code>14_Nzero_57_bio7p5</code></td><td>Rodrigues (2026)</td><td class=n>86.8</td><td class=n>−100</td></tr>
-<tr><td class=n>779</td><td>REMIND 3.2</td><td><code>rigid_bioLim7p5_300_withICEPhOP</code></td><td>ESABCC (2023)</td><td class=n>88.0</td><td class=n>−110</td></tr>
-<tr><td class=n>2000</td><td>METIS/TEP/WI</td><td><code>EU Gas Exit (central)</code></td><td>Agora (2023)</td><td class=n>88.2</td><td class=n>−39</td></tr>
-<tr><td class=n>1266</td><td>REMIND-EU</td><td><code>07_NZ_CCS180_highImp</code></td><td>Schreyer (2025)</td><td class=n>89.8</td><td class=n>0</td></tr>
-<tr><td class=n>1275</td><td>REMIND-EU</td><td><code>07_NZ_CCS350_highImp</code></td><td>Schreyer (2025)</td><td class=n>90.2</td><td class=n>−42</td></tr>
-<tr><td class=n>2400</td><td>POTEnCIA</td><td><code>CETO 2024</code></td><td>JRC (2024), CETO</td><td class=n>90.2</td><td class=n>1</td></tr>
+<caption class=big><b>Table 2.</b> <span class=sw style="background:#608c95"></span><span style='color:#3F6A73'>85–90&nbsp;% set</span>: 6 pathways</caption>
+<colgroup><col style='width:17%'><col style='width:43%'><col style='width:20%'><col style='width:10%'><col style='width:10%'></colgroup><tr><th>Model</th><th>Scenario</th><th>Source</th><th class=n>2040 cut, %</th><th class=n>Net 2050, Mt</th></tr>
+<tr><td>REMIND</td><td><code>14_Nzero_57_bio7p5</code></td><td class=src>Rodrigues (2026)</td><td class=n>86.8</td><td class=n>−100</td></tr>
+<tr class=adv><td>REMIND 3.2</td><td><code>rigid_bioLim7p5_300_withICEPhOP</code></td><td class=src>ESABCC (2023)</td><td class=n>88.0</td><td class=n>−110</td></tr>
+<tr><td>METIS/TEP/WI</td><td><code>EU Gas Exit (central)</code></td><td class=src>Agora (2023)</td><td class=n>88.2</td><td class=n>−39</td></tr>
+<tr><td>REMIND-EU</td><td><code>07_NZ_CCS180_highImp</code></td><td class=src>Schreyer (2025)</td><td class=n>89.8</td><td class=n>0</td></tr>
+<tr><td>REMIND-EU</td><td><code>07_NZ_CCS350_highImp</code></td><td class=src>Schreyer (2025)</td><td class=n>90.2</td><td class=n>−42</td></tr>
+<tr><td>POTEnCIA</td><td><code>CETO 2024</code></td><td class=src>JRC CETO (2024)</td><td class=n>90.2</td><td class=n>1</td></tr>
 </table>
 <table class=pt>
-<caption><b>Table 3.</b> <span class=sw style="background:#2F4535"></span>90–95&nbsp;% set: 9 pathways.</caption>
-<colgroup><col style='width:6%'><col style='width:17%'><col style='width:38%'><col style='width:19%'><col style='width:10%'><col style='width:10%'></colgroup><tr><th class=n>ID</th><th>Model</th><th>Scenario</th><th>Source</th><th class=n>2040 cut %</th><th class=n>Net 2050 Mt</th></tr>
-<tr><td class=n>767</td><td>REMIND 3.2</td><td><code>NZero_bioLim7p5_withICEPhOP</code></td><td>ESABCC (2023)</td><td class=n>90.9</td><td class=n>−155</td></tr>
-<tr><td class=n>771</td><td>REMIND 3.2</td><td><code>def_bioLim7p5_300_withICEPhOP</code></td><td>ESABCC (2023)</td><td class=n>91.2</td><td class=n>−159</td></tr>
-<tr><td class=n>775</td><td>REMIND 3.2</td><td><code>flex_bioLim7p5_300_withICEPhOP</code></td><td>ESABCC (2023)</td><td class=n>91.7</td><td class=n>−162</td></tr>
-<tr><td class=n>780</td><td>REMIND 3.2</td><td><code>rigid_bioLim7p5_500_withICEPhOP</code></td><td>ESABCC (2023)</td><td class=n>92.1</td><td class=n>−207</td></tr>
-<tr><td class=n>1260</td><td>REMIND-EU</td><td><code>07_NZ_CCS180</code></td><td>Schreyer (2025)</td><td class=n>92.4</td><td class=n>−21</td></tr>
-<tr><td class=n>1268</td><td>REMIND-EU</td><td><code>07_NZ_CCS350</code></td><td>Schreyer (2025)</td><td class=n>92.6</td><td class=n>−75</td></tr>
-<tr><td class=n>2423</td><td>PRIMES</td><td><code>LIFE</code></td><td>EC IA (2024)</td><td class=n>92.7</td><td class=n>−77</td></tr>
-<tr><td class=n>772</td><td>REMIND 3.2</td><td><code>def_bioLim7p5_500_withICEPhOP</code></td><td>ESABCC (2023)</td><td class=n>94.0</td><td class=n>−216</td></tr>
-<tr><td class=n>776</td><td>REMIND 3.2</td><td><code>flex_bioLim7p5_500_withICEPhOP</code></td><td>ESABCC (2023)</td><td class=n>94.7</td><td class=n>−224</td></tr>
+<caption class=big><b>Table 3.</b> <span class=sw style="background:#2F4535"></span><span style='color:#2F4535'>90–95&nbsp;% set</span>: 9 pathways</caption>
+<colgroup><col style='width:17%'><col style='width:43%'><col style='width:20%'><col style='width:10%'><col style='width:10%'></colgroup><tr><th>Model</th><th>Scenario</th><th>Source</th><th class=n>2040 cut, %</th><th class=n>Net 2050, Mt</th></tr>
+<tr class=adv><td>REMIND 3.2</td><td><code>NZero_bioLim7p5_withICEPhOP</code></td><td class=src>ESABCC (2023)</td><td class=n>90.9</td><td class=n>−155</td></tr>
+<tr class=adv><td>REMIND 3.2</td><td><code>def_bioLim7p5_300_withICEPhOP</code></td><td class=src>ESABCC (2023)</td><td class=n>91.2</td><td class=n>−159</td></tr>
+<tr class=adv><td>REMIND 3.2</td><td><code>flex_bioLim7p5_300_withICEPhOP</code></td><td class=src>ESABCC (2023)</td><td class=n>91.7</td><td class=n>−162</td></tr>
+<tr class=adv><td>REMIND 3.2</td><td><code>rigid_bioLim7p5_500_withICEPhOP</code></td><td class=src>ESABCC (2023)</td><td class=n>92.1</td><td class=n>−207</td></tr>
+<tr><td>REMIND-EU</td><td><code>07_NZ_CCS180</code></td><td class=src>Schreyer (2025)</td><td class=n>92.4</td><td class=n>−21</td></tr>
+<tr><td>REMIND-EU</td><td><code>07_NZ_CCS350</code></td><td class=src>Schreyer (2025)</td><td class=n>92.6</td><td class=n>−75</td></tr>
+<tr><td>PRIMES</td><td><code>LIFE</code></td><td class=src>EC IA (2024)</td><td class=n>92.7</td><td class=n>−77</td></tr>
+<tr class=adv><td>REMIND 3.2</td><td><code>def_bioLim7p5_500_withICEPhOP</code></td><td class=src>ESABCC (2023)</td><td class=n>94.0</td><td class=n>−216</td></tr>
+<tr class=adv><td>REMIND 3.2</td><td><code>flex_bioLim7p5_500_withICEPhOP</code></td><td class=src>ESABCC (2023)</td><td class=n>94.7</td><td class=n>−224</td></tr>
 </table>
+<p class=note style='font-size:7.4pt'><span class=advkey>ESABCC (2023)</span> = the REMIND 3.2 runs behind the Advisory Board's initial 2040 advice (2023).</p>
 </div>
 </div>
 
 <p class=note>Sources: screening of published EU27 pathways (<code>screen-result-2026-11-24.csv</code>); Table 1 as in the Board slides of December 2026.
-ESABCC (2023): REMIND 3.2 runs behind the 2040 advice. Schreyer et al. (2025); Rodrigues et al. (2026), reference run only; EC IA (2024): 2040 impact assessment, SWD(2024) 63. AI-compiled — pending Secretariat verification.</p>
+Schreyer et al. (2025); Rodrigues et al. (2026), reference run only; EC IA (2024): 2040 impact assessment, SWD(2024) 63. AI-compiled — pending Secretariat verification.</p>
 </body></html>

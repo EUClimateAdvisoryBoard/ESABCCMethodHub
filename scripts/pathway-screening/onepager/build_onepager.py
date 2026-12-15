@@ -20,7 +20,7 @@ SOURCE = {
     'ESABCC': 'ESABCC (2023)',
     'Schreyer': 'Schreyer (2025)',
     'Agora2023': 'Agora (2023)',
-    'JRC_CETO2024': 'JRC (2024), CETO',
+    'JRC_CETO2024': 'JRC CETO (2024)',
     'Rodrigues2026': 'Rodrigues (2026)',
     'EC_IA2040': 'EC IA (2024)',
 }
@@ -34,9 +34,10 @@ def num(r, k, d=0):
 def tbl(sel):
     out = []
     for r in sorted(sel, key=lambda r: float(r['cut2040'])):
+        cls = ' class=adv' if r['src'] == 'ESABCC' else ''
         out.append(
-            f"<tr><td class=n>{r['ID']}</td><td>{html.escape(MODEL.get(r['model'], r['model']))}</td>"
-            f"<td><code>{html.escape(SCEN.get(r['scenario'], r['scenario']))}</code></td><td>{SOURCE[r['src']]}</td>"
+            f"<tr{cls}><td>{html.escape(MODEL.get(r['model'], r['model']))}</td>"
+            f"<td><code>{html.escape(SCEN.get(r['scenario'], r['scenario']))}</code></td><td class=src>{SOURCE[r['src']]}</td>"
             f"<td class=n>{num(r,'cut2040',1)}</td><td class=n>{num(r,'net2050')}</td></tr>")
     return '\n'.join(out)
 
@@ -61,17 +62,17 @@ def frow(cls, vals, final, flab):
 FUNNEL = f"""<div class=funnel>
 <div class=fh>All pathways</div><div class=fh>EU industry reported</div><div class=fh>2030 cut ≥ 55&nbsp;%</div>
 <div class=fh>2040 cut in window</div><div class=fh>Net GHG 2050 ≤ 0</div><div class=fh>Within feasibility filters</div>
-<div class=fh>Within risk levels</div><div class=fh>Set</div>
+<div class=fh>Within risk levels → set</div>
 <div class='fb c span'><b>{fx(len(rows))}</b></div><div class='fb c span'><b>{fx(len(ind))}</b></div><div class='fb c span'><b>{fx(len(r30))}</b></div>
-{frow('s1', F_ECL[:1], 0, '')[:0]}<div class='fb s1'><b>{fx(F_ECL[0])}</b><span>85–90&nbsp;%</span></div><div class='fb s1'><b>{fx(F_ECL[1])}</b></div><div class='fb s1'><b>{fx(F_ECL[2])}</b></div><div class='fb s1'><b>{fx(F_ECL[3])}</b></div><div class='fb s1 fin'><b>{len(ecl)}</b><span>pathways</span></div>
-<div class='fb s2'><b>{fx(F_ADV[0])}</b><span>90–95&nbsp;%</span></div><div class='fb s2'><b>{fx(F_ADV[1])}</b></div><div class='fb s2'><b>{fx(F_ADV[2])}</b></div><div class='fb s2'><b>{fx(F_ADV[3])}</b></div><div class='fb s2 fin'><b>{len(adv)}</b><span>main runs</span></div>
+{frow('s1', F_ECL[:1], 0, '')[:0]}<div class='fb s1'><b>{fx(F_ECL[0])}</b><span>85–90&nbsp;%</span></div><div class='fb s1'><b>{fx(F_ECL[1])}</b></div><div class='fb s1'><b>{fx(F_ECL[2])}</b></div><div class='fb s1 fin'><b>{len(ecl)}</b><span>pathways</span></div>
+<div class='fb s2'><b>{fx(F_ADV[0])}</b><span>90–95&nbsp;%</span></div><div class='fb s2'><b>{fx(F_ADV[1])}</b></div><div class='fb s2'><b>{fx(F_ADV[2])}</b></div><div class='fb s2 fin'><b>{len(adv)}</b><span>pathways*</span></div>
 </div>"""
 assert (ROOT / FIG).exists(), FIG
 
-HEAD = ("<colgroup><col style='width:6%'><col style='width:17%'><col style='width:38%'><col style='width:19%'>"
+HEAD = ("<colgroup><col style='width:17%'><col style='width:43%'><col style='width:20%'>"
         "<col style='width:10%'><col style='width:10%'></colgroup>"
-        "<tr><th class=n>ID</th><th>Model</th><th>Scenario</th><th>Source</th>"
-        "<th class=n>2040 cut %</th><th class=n>Net 2050 Mt</th></tr>")
+        "<tr><th>Model</th><th>Scenario</th><th>Source</th>"
+        "<th class=n>2040 cut, %</th><th class=n>Net 2050, Mt</th></tr>")
 
 page = f"""<!doctype html><html lang=en-GB><head><meta charset=utf-8><title>Pathway sets one-pager</title>
 <style>
@@ -80,7 +81,7 @@ page = f"""<!doctype html><html lang=en-GB><head><meta charset=utf-8><title>Path
 body {{ font-family: 'Segoe UI', 'Selawik', Arial, sans-serif; color:#2B3A48; font-size:7.8pt; margin:0; line-height:1.25; }}
 h1 {{ font-size:13.5pt; margin:0 0 3px; color:#1F3346; font-weight:700; }}
 .lede {{ font-size:8.6pt; margin:0 0 6px; color:#3D5265; }}
-.top {{ display:grid; grid-template-columns: 49% 1fr; gap:14px; align-items:start; }}
+.top {{ display:grid; grid-template-columns: 53% 1fr; gap:14px; align-items:start; }}
 figure {{ margin:0; }}
 figure img {{ width:100%; display:block; }}
 .cap, caption {{ font-size:7.2pt; color:#4A5866; text-align:left; caption-side:top; padding:0 0 3px; }}
@@ -90,12 +91,15 @@ th {{ font-weight:600; font-size:7.2pt; border-bottom:0.8px solid #1F3346; paddi
 td {{ padding:1.3px 4px; vertical-align:top; }}
 .n {{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }}
 th.n {{ white-space:normal; }}
-code {{ font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size:7pt; }}
-.cmp {{ table-layout:auto; }} .pt {{ margin-bottom:8px; }} td code {{ white-space:nowrap; }}
+code {{ font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size:6.7pt; }}
+.cmp {{ table-layout:auto; }} caption.big {{ font-size:10pt; font-weight:700; color:#1F3346; padding-bottom:4px; }}
+caption.big .sw {{ width:9px; height:9px; }}
+tr.adv td {{ background:#FDF1E6; }} tr.adv td.src {{ color:#B85410; font-weight:600; }}
+.advkey {{ display:inline-block; background:#FDF1E6; color:#B85410; font-weight:600; padding:0 4px; }} .pt {{ margin-bottom:8px; }} td code {{ white-space:nowrap; }}
 .cmp td:first-child {{ color:#4A5866; }}
 .sw {{ display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:4px; vertical-align:middle; }}
 .bottom {{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:4px; }}
-.funnel {{ display:grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: auto 15px 15px; column-gap:12px; row-gap:3px; margin:3px 0 2px; }}
+.funnel {{ display:grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: auto 15px 15px; column-gap:12px; row-gap:3px; margin:3px 0 2px; }}
 .fh {{ font-size:6.6pt; font-weight:600; color:#1F3346; border-bottom:0.8px solid #1F3346; padding-bottom:1px; }}
 .fb {{ position:relative; border-left:3px solid; padding:0 4px; font-size:8.2pt; display:flex; align-items:center; gap:5px; font-variant-numeric:tabular-nums; }}
 .fb span {{ font-size:6.6pt; color:#4A5866; }}
@@ -106,15 +110,13 @@ code {{ font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size:7pt; }}
 .note {{ font-size:6.6pt; color:#6B7785; margin-top:5px; }}
 </style></head><body>
 <h1>Two sets of EU 2040 pathways: 85–90&nbsp;% or 90–95&nbsp;%?</h1>
-<p class=lede>Open question for Chapter I: show industry pathways for the legislated 85–90&nbsp;% net cut in 2040 only, or also for
-the 90–95&nbsp;% range recommended by the Advisory Board in 2023. Both sets reach net zero by 2050 within the same feasibility limits.
-No tolerance is applied: only pathways that pass every rule are included.</p>
+<p class=lede>Both sets reach net zero by 2050 within the same feasibility limits. No tolerance is applied: only pathways that pass every rule are included.</p>
 
 <div class=cap><b>Figure 1.</b> Screening of published EU27 pathways: pathways left after each rule, applied left to right.</div>
 {FUNNEL}
 <p class=note style='margin:1px 0 5px'>Feasibility filters (ESABCC 2023), exclude if above: EU CO₂ capture 2050 500&nbsp;Mt; EU primary bioenergy 2050 20&nbsp;EJ; world CO₂ storage 2050 8,600&nbsp;Mt; world bioenergy 2050 240&nbsp;EJ; EU hydrogen 2030 1.89&nbsp;EJ; final-energy decline 2020–30 20&nbsp;%.
 Risk levels: EU CO₂ capture 2050 425&nbsp;Mt; EU primary bioenergy 2050 9&nbsp;EJ; EU land sink 2050 400&nbsp;Mt. A limit removes only pathways that report the variable.
-The 90–95&nbsp;% set keeps the main runs of the 2023 advice selection.</p>
+*The 90–95&nbsp;% set keeps the main runs selected for the 2023 advice.</p>
 <div class=top>
 <div>
 <figure>
@@ -139,20 +141,21 @@ and the pathways of both sets in 2030, 2040 and 2050.</div>
 </div>
 <div>
 <table class=pt>
-<caption><b>Table 2.</b> <span class=sw style="background:#608c95"></span>85–90&nbsp;% set: 6 pathways.</caption>
+<caption class=big><b>Table 2.</b> <span class=sw style="background:#608c95"></span><span style='color:#3F6A73'>85–90&nbsp;% set</span>: 6 pathways</caption>
 {HEAD}
 {tbl(ecl)}
 </table>
 <table class=pt>
-<caption><b>Table 3.</b> <span class=sw style="background:#2F4535"></span>90–95&nbsp;% set: 9 pathways.</caption>
+<caption class=big><b>Table 3.</b> <span class=sw style="background:#2F4535"></span><span style='color:#2F4535'>90–95&nbsp;% set</span>: 9 pathways</caption>
 {HEAD}
 {tbl(adv)}
 </table>
+<p class=note style='font-size:7.4pt'><span class=advkey>ESABCC (2023)</span> = the REMIND 3.2 runs behind the Advisory Board's initial 2040 advice (2023).</p>
 </div>
 </div>
 
 <p class=note>Sources: screening of published EU27 pathways (<code>screen-result-2026-11-24.csv</code>); Table 1 as in the Board slides of December 2026.
-ESABCC (2023): REMIND 3.2 runs behind the 2040 advice. Schreyer et al. (2025); Rodrigues et al. (2026), reference run only; EC IA (2024): 2040 impact assessment, SWD(2024) 63. AI-compiled — pending Secretariat verification.</p>
+Schreyer et al. (2025); Rodrigues et al. (2026), reference run only; EC IA (2024): 2040 impact assessment, SWD(2024) 63. AI-compiled — pending Secretariat verification.</p>
 </body></html>"""
 (ROOT / 'Pathway_sets_one_pager.html').write_text(page, encoding='utf-8')
 print('written', len(ecl), len(adv))
