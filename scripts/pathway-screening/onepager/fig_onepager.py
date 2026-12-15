@@ -12,8 +12,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DECK = os.path.join(HERE, '..', 'deck')
 src = open(os.path.join(DECK, 'fig_industry_v2.py'), encoding='utf-8').read()
 cut = src.index("for m in ('lines', 'dots'): draw(m)")
+# One-pager styling only: larger dots and a larger legend. Each patch must match exactly once, so a change
+# in fig_industry_v2.py fails loudly here instead of silently dropping the styling.
+PATCHES = [("ax.scatter(y + o + dx, v, s=14, facecolor=DCOL[key], edgecolor='white', lw=0.4,",
+            "ax.scatter(y + o + dx, v, s=26, facecolor=DCOL[key], edgecolor='white', lw=0.5,"),
+           ("h = [Line2D([], [], marker='o', ls='', ms=5, mfc=DCOL[k], mec='white', label=RLAB[k]) for k in rsets]",
+            "h = [Line2D([], [], marker='o', ls='', ms=7.5, mfc=DCOL[k], mec='white', label=RLAB[k]) for k in rsets]"),
+           ("ncol=1, frameon=False, fontsize=7.2, handlelength=1.6)", "ncol=1, frameon=False, fontsize=9, handlelength=1.6)")]
+head = src[:cut]
+for old, new in PATCHES:
+    assert head.count(old) == 1, old
+    head = head.replace(old, new)
 g = {'__file__': os.path.join(DECK, 'fig_industry_v2.py'), '__name__': 'fig_industry_v2'}
-exec(compile(src[:cut], 'fig_industry_v2.py', 'exec'), g)
+exec(compile(head, 'fig_industry_v2.py', 'exec'), g)
 # Set colours for the one-pager, from the ESABCC palette (tailwind.config.ts): primary blue #004B7F and
 # teal #00928F. They differ clearly in lightness as well as hue, so they stay distinct for the common
 # colour-vision deficiencies, and neither is close to the orange trend line or the grey WEM/WAM lines.
