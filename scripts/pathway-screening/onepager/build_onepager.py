@@ -101,7 +101,7 @@ page = f"""<!doctype html><html lang=en-GB><head><meta charset=utf-8><title>Path
 body {{ font-family: 'Segoe UI', 'Selawik', Arial, sans-serif; color:#2B3A48; font-size:7.8pt; margin:0; line-height:1.25; }}
 h1 {{ font-size:13.5pt; margin:0 0 6px; color:#1F3346; font-weight:700; }}
 .lede {{ font-size:8.6pt; margin:0 0 6px; color:#3D5265; }}
-.top {{ display:grid; grid-template-columns: 53% 1fr; gap:14px; align-items:start; }}
+.top {{ display:grid; grid-template-columns: 50% 1fr; gap:14px; align-items:start; }}
 figure {{ margin:0; }}
 figure img {{ width:100%; display:block; }}
 .cap, caption {{ font-size:7.2pt; color:#4A5866; text-align:left; caption-side:top; padding:0 0 3px; }}
@@ -143,36 +143,34 @@ Risk levels: EU CO₂ capture 2050 425&nbsp;Mt; EU primary bioenergy 2050 9&nbsp
 and the pathways of both sets in 2030, 2040 and 2050.</div>
 <img src="{FIG}" alt="Industry emissions with the pathways of the 85–90 % and 90–95 % sets as dots">
 </figure>
-<div style='margin-top:6px'><table class='cmp sec'>
-<caption><b>Table 1.</b> The six sectors, Mt CO₂ (*Mt CO₂e): median of each set (lowest to highest).</caption>
-<colgroup><col style='width:18%'><col style='width:10%'><col style='width:18%'><col style='width:18%'><col style='width:18%'><col style='width:18%'></colgroup>
-<tr><th rowspan=2>Sector</th><th class=n rowspan=2>Inventory 2024</th><th class=n colspan=2 style='border-bottom:2px solid #004B7F'><span class=sw style="background:#004B7F"></span>85–90&nbsp;% set</th><th class=n colspan=2 style='border-bottom:2px solid #00928F'><span class=sw style="background:#00928F"></span>90–95&nbsp;% set</th></tr>
-<tr><th class=n>2040</th><th class=n>2050</th><th class=n>2040</th><th class=n>2050</th></tr>
-{SECROWS}
-</table>
-<p class=note>Sector boundaries of the sector deck (new system boundaries): supply gross of BECCS; industry incl. waste and gross of stored carbon
-(so higher than in Figure 2); agrifood incl. cropland and grassland CO₂ and agricultural energy; removals not shown. Harmonised to the
-inventory in each pathway's base year. Superscript: number of pathways reporting the sector, where fewer than all.</p>
+<div style='margin-top:6px'>
+
 </div>
 </div>
 <div>
 <table class=pt>
-<caption class=big><b>Table 2.</b> <span class=sw style="background:#004B7F"></span><span style='color:#004B7F'>85–90&nbsp;% set</span>: 6 pathways</caption>
+<caption class=big><b>Table 1.</b> <span class=sw style="background:#004B7F"></span><span style='color:#004B7F'>85–90&nbsp;% set</span>: 6 pathways</caption>
 {HEAD}
 {tbl(ecl)}
 </table>
 <table class=pt>
-<caption class=big><b>Table 3.</b> <span class=sw style="background:#00928F"></span><span style='color:#00928F'>90–95&nbsp;% set</span>: 9 pathways</caption>
+<caption class=big><b>Table 2.</b> <span class=sw style="background:#00928F"></span><span style='color:#00928F'>90–95&nbsp;% set</span>: 9 pathways</caption>
 {HEAD}
 {tbl(adv)}
 </table>
 <p class=note style='font-size:7.4pt'><span class=advkey>ESABCC (2023)</span> = the REMIND 3.2 runs behind the Advisory Board's initial 2040 advice (2023).</p>
-<p class=note style='margin-top:10px'>Sources: screening of published EU27 pathways (<code>screen-result-2026-11-24.csv</code>); Table 1 from the sector deck values (<code>deck/rescope/values.json</code>).
+
+</div>
+</div>
+
+
+<div style='margin-top:4px'><div class=cap><b>Figure 3.</b> The six sectors: EU inventory 2024 and each pathway of both sets in 2040 and 2050, with the median of each set.</div>
+<img src="scripts/pathway-screening/onepager/fig_sectors_mini.png" style="width:100%;display:block" alt="Six small charts, one per sector, with the pathways of both sets in 2040 and 2050">
+<p class=note style='margin-top:1px'>Sector boundaries of the sector deck (new system boundaries): supply gross of BECCS; industry incl. waste and gross of stored carbon
+(so higher than in Figure 2); agrifood incl. cropland and grassland CO₂ and agricultural energy; removals not shown. Harmonised to the
+inventory in each pathway's base year. Not every pathway reports every sector (85–90&nbsp;% set: 4–6 of 6).</p></div>
+<p class=note style='margin-top:2px'>Sources: screening of published EU27 pathways (<code>screen-result-2026-11-24.csv</code>); Figure 3 from the sector deck values (<code>deck/rescope/values.json</code>).
 Schreyer et al. (2025); Rodrigues et al. (2026), reference run only; EC IA (2024): 2040 impact assessment, SWD(2024) 63. AI-compiled — pending Secretariat verification.</p>
-</div>
-</div>
-
-
 </body></html>"""
 (ROOT / 'Pathway_sets_one_pager.html').write_text(page, encoding='utf-8')
 print('written', len(ecl), len(adv))
