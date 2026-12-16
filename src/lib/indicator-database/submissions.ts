@@ -14,8 +14,9 @@
  * origins, Wikidata references), error/warning severities where a warning
  * can be accepted with an explanation (Eurostat validation, DHIS2), approval
  * states (DHIS2), deprecate-not-delete (Wikidata), change sets with a reason
- * (OpenStreetMap), and a paste-then-preview import that never blanks an
- * unreadable cell silently (Flatfile/OneSchema; the anti-pattern is Baserow).
+ * (OpenStreetMap), and a paste import that never blanks an unreadable cell
+ * silently (Flatfile/OneSchema; the anti-pattern is Baserow). Reading the
+ * pasted block itself is in ./paste.
  *
  * The same validators run in the browser (instant feedback) and in the API
  * route (the authority), so a submission cannot bypass them.
@@ -24,6 +25,9 @@ import {
   SYSTEMS, type Benchmark, type BenchmarkKind, type DbIndicator, type IndicatorDatabaseFile,
   type SeriesPoint, type SystemId, type TeamMark,
 } from './types';
+import { YEAR_MAX, YEAR_MIN } from './paste';
+
+export { YEAR_MAX, YEAR_MIN };
 
 // ── records ──────────────────────────────────────────────────────────────
 
@@ -126,8 +130,6 @@ export const KIND_TEXT: Record<SubmissionKind, string> = {
 
 export const UNIT_SUGGESTIONS = ['Mt CO₂e', '%', 'TWh', 'PJ', 'GW', 'GW/yr', 'g CO₂/kWh', 'g CO₂/km', 'million', 'thousand', 'kha', 'EUR billion', 'index (2005 = 100)'];
 
-export const YEAR_MIN = 1950;
-export const YEAR_MAX = 2100;
 const MAX_POINTS = 200;
 const MAX_TEXT = 4000;
 
@@ -170,102 +172,10 @@ export function similarIndicators(name: string, all: DbIndicator[], limit = 3): 
   return scored.slice(0, limit).map((x) => x.d);
 }
 
-// ── paste from Excel ─────────────────────────────────────────────────────
+// ── reading pasted and typed numbers ─────────────────────────────────────
+// Lives in ./paste (shared with the entry table); re-exported for callers of this module.
 
-const MISSING = new Set(['', '-', '–', '—', ':', '..', '...', 'n/a', 'na', 'n.a.', 'nan', '#n/a', 'null']);
-
-export type CellRead = { ok: true; value: number; stripped?: string } | { ok: false; missing: true } | { ok: false; missing: false; text: string };
-
-/** Read one pasted cell: decimal comma or point, thousands separators, %, € and units stripped. */
-export function readCell(raw: string): CellRead {
-  const t = raw.replace(/ | /g, ' ').trim();
-  if (MISSING.has(t.toLowerCase())) return { ok: false, missing: true };
-  const symbols = t.match(/[%€$£]|[a-zA-Z][a-zA-Z₂/ ]*$/)?.[0];
-  let s = t.replace(/[%€$£]/g, '').replace(/\s*[a-zA-Z][a-zA-Z₂/ ]*$/, '').replace(/[\s']/g, '');
-  if (/^\(.*\)$/.test(s)) s = `-${s.slice(1, -1)}`;
-  s = s.replace(/^−/, '-');
-  const hasDot = s.includes('.'), hasComma = s.includes(',');
-  if (hasDot && hasComma) {
-    // The separator that comes last is the decimal one.
-    s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
-  } else if (hasComma) {
-    s = /^-?\d{1,3}(,\d{3})+$/.test(s) && s.split(',').length > 2 ? s.replace(/,/g, '') : s.replace(',', '.');
-  }
-  if (!/^-?(\d+\.?\d*|\.\d+)(e-?\d+)?$/i.test(s)) return { ok: false, missing: false, text: t };
-  const v = Number(s);
-  if (!Number.isFinite(v)) return { ok: false, missing: false, text: t };
-  return symbols ? { ok: true, value: v, stripped: symbols.trim() } : { ok: true, value: v };
-}
-
-export interface PasteResult {
-  points: YearValue[];
-  /** Cells that could not be read; never dropped silently. */
-  problems: { year: number | null; text: string; message: string }[];
-  /** Plain-language notes on what was done (shown to the user). */
-  notes: string[];
-  /** True when the block had no year row/column and `firstYear` was used. */
-  usedFirstYear: boolean;
-  needsFirstYear: boolean;
-}
-
-const isYear = (c: CellRead) => c.ok && Number.isInteger(c.value) && c.value >= YEAR_MIN && c.value <= YEAR_MAX;
-
-/**
- * Parse a block pasted from Excel. Accepts two rows (years, values), two
- * columns (year, value), or a single row/column of values (then `firstYear`
- * says which year the first value belongs to).
- */
-export function parsePaste(text: string, firstYear?: number): PasteResult {
-  const rows = text
-    .replace(/\r/g, '')
-    .split('\n')
-    .map((l) => (l.includes('\t') ? l.split('\t') : l.split(/;|\s{2,}/)))
-    .filter((r) => r.some((c) => c.trim()));
-  const out: PasteResult = { points: [], problems: [], notes: [], usedFirstYear: false, needsFirstYear: false };
-  if (!rows.length) return out;
-  let pairs: { year: number | null; cell: string }[] = [];
-  const nCols = Math.max(...rows.map((r) => r.length));
-  const allYears = (cells: string[]) => cells.filter((c) => c.trim()).every((c) => isYear(readCell(c))) && cells.filter((c) => c.trim()).length >= 1;
-  if (rows.length === 2 && nCols > 2 && allYears(rows[0])) {
-    pairs = rows[0].map((y, i) => ({ year: y.trim() ? (readCell(y) as { value: number }).value : null, cell: rows[1][i] ?? '' })).filter((p) => p.year != null);
-  } else if (nCols === 2 && rows.length >= 1 && allYears(rows.map((r) => r[0] ?? ''))) {
-    pairs = rows.map((r) => ({ year: (readCell(r[0]) as { value: number }).value, cell: r[1] ?? '' }));
-  } else if (rows.length === 1 && nCols === 1 && rows[0][0].trim().split(/\s+/).length > 1) {
-    // A single line separated by single spaces.
-    return parsePaste(rows[0][0].trim().split(/\s+/).join('\t'), firstYear);
-  } else {
-    const cells = rows.length === 1 ? rows[0] : rows.map((r) => r[0] ?? '');
-    if (!firstYear) {
-      out.needsFirstYear = true;
-      return out;
-    }
-    out.usedFirstYear = true;
-    pairs = cells.map((c, i) => ({ year: firstYear + i, cell: c }));
-  }
-  const stripped = new Map<string, number>();
-  let missing = 0;
-  const seen = new Set<number>();
-  for (const p of pairs) {
-    const r = readCell(p.cell);
-    if (r.ok) {
-      if (p.year != null && seen.has(p.year)) {
-        out.problems.push({ year: p.year, text: p.cell, message: `${p.year} appears twice in the pasted block.` });
-        continue;
-      }
-      if (p.year != null) seen.add(p.year);
-      out.points.push({ year: p.year!, value: r.value });
-      if (r.stripped) stripped.set(r.stripped, (stripped.get(r.stripped) ?? 0) + 1);
-    } else if (r.missing) {
-      missing++;
-    } else {
-      out.problems.push({ year: p.year, text: r.text, message: `“${r.text}” is not a number. Leave the cell empty or type a number.` });
-    }
-  }
-  for (const [sym, n] of stripped) out.notes.push(`Removed “${sym}” from ${n} cell${n > 1 ? 's' : ''}.`);
-  if (missing) out.notes.push(`${missing} empty or “not available” cell${missing > 1 ? 's were' : ' was'} skipped (no value is stored for those years).`);
-  out.points.sort((a, b) => a.year - b.year);
-  return out;
-}
+export { readCell, type CellRead } from './paste';
 
 // ── validation ───────────────────────────────────────────────────────────
 

@@ -2,9 +2,12 @@
  * M · 57 — "Add or update data": team submissions without Excel or code.
  *
  * Three guided tasks and a review queue:
- *   1. New indicator — a wizard (Describe → Values → Benchmarks → Source → Check and submit).
- *   2. Yearly values — pick an indicator, paste a row or column from Excel
- *      (or type), preview what changes, give the source, submit.
+ *   1. New indicator — data first: paste the yearly values into the entry
+ *      table (DataGrid.tsx), then describe it, add benchmarks in a table,
+ *      give the source, check and submit.
+ *   2. Yearly values — pick an indicator, paste into the same table (or
+ *      type), see row by row what is new and what replaces a stored value,
+ *      give the source, submit.
  *   3. Benchmark — one form for a 2030/2040/2050 value with its source.
  *   4. Review — pending changes; reviewers publish or reject, authors withdraw.
  *
@@ -12,23 +15,30 @@
  * every submission has a reason and a structured source; errors block,
  * warnings can be accepted with an explanation that is stored; nothing is
  * ever blanked or deleted silently; drafts autosave in this browser.
+ *
+ * The forms can be filled in without being signed in (the draft stays in
+ * the browser); only "Submit for review" needs the sign-in, and says so.
  * AI-compiled — pending Secretariat verification.
  */
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ClipboardEvent, type ReactNode } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import { showToast } from '@/components/ui/ToastHost';
 import { FilterPill } from '@/components/ui/FilterPill';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/StateView';
 import { KIND_LABEL, SYSTEMS, SYSTEM_BY_ID, type BenchmarkKind, type DbIndicator, type IndicatorDatabaseFile, type SeriesPoint } from '@/lib/indicator-database/types';
 import {
-  KIND_TEXT, STATUS_LABEL, UNIT_SUGGESTIONS, blocking, parsePaste, readCell, similarIndicators, slugId, today,
-  validateSubmission, warningKey,
+  KIND_TEXT, STATUS_LABEL, UNIT_SUGGESTIONS, blocking, readCell, similarIndicators, slugId, today,
+  validateBenchmark, validateSubmission, warningKey,
   type AcceptedWarning, type BenchmarkInput, type IndicatorMeta, type Issue, type SourceRef, type Submission,
   type SubmissionInput, type SubmissionStatus, type YearValue,
 } from '@/lib/indicator-database/submissions';
+import { canonical, splitBlock } from '@/lib/indicator-database/paste';
+import DataGrid, { PasteLayouts, rowsToPoints, type PasteInfo, type Row } from './DataGrid';
 import { SubmitError, type useSubmissions } from './useSubmissions';
+
+export type { Row };
 
 export type Task = 'home' | 'new' | 'values' | 'benchmark' | 'review';
 type Subs = ReturnType<typeof useSubmissions>;
@@ -44,6 +54,23 @@ const btnSecondary = `${btn} border border-grey-300 bg-white text-tertiary-dark 
 const card = 'rounded-lg border border-grey-200 bg-white p-4 dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)] sm:p-5';
 const h2 = 'text-[15px] font-bold text-tertiary-dark dark:text-[var(--mh-fg)]';
 const muted = 'text-[12.5px] text-tertiary dark:text-[var(--mh-muted)]';
+
+// ── may this visitor submit right now? ───────────────────────────────────
+// The forms stay usable in every state; only the submit button is gated, and
+// it always says why. A failure never looks like "nothing to do".
+
+type Gate =
+  | null
+  | { kind: 'loading' }
+  | { kind: 'signed-out'; signIn: () => void }
+  | { kind: 'unavailable'; title: string; message: string; hint?: string; retry?: () => void };
+const GateContext = createContext<Gate>(null);
+
+/** One line in "Still to fix": the message and, where known, the way to the field. */
+interface ToFix {
+  message: string;
+  go?: () => void;
+}
 
 // ── drafts (per-browser convenience; never the store of record) ──────────
 
@@ -98,8 +125,8 @@ function Field({ label, help, error, warn, children, optional, group }: { label:
       </span>
       {help && <span className="mb-1 block text-[12px] text-tertiary dark:text-[var(--mh-muted)]">{help}</span>}
       <div className="mt-1">{children}</div>
-      {showError && <span role="alert" className="mt-1 block text-[12.5px] font-medium text-[#B3261E]">⚠ {error}</span>}
-      {!showError && warn && <span className="mt-1 block text-[12.5px] text-[#8A5A00]">△ {warn}</span>}
+      {showError && <span role="alert" className="mt-1 block text-[12.5px] font-medium text-[var(--mh-status-danger)]">⚠ {error}</span>}
+      {!showError && warn && <span className="mt-1 block text-[12.5px] text-tertiary-dark dark:text-[var(--mh-fg)]"><span className="text-[var(--mh-status-warning)]" aria-hidden="true">△</span> {warn}</span>}
     </Tag>
   );
 }
@@ -171,151 +198,7 @@ function IndicatorPicker({ all, value, onChange }: { all: DbIndicator[]; value: 
   );
 }
 
-// ── values: paste, preview, edit ─────────────────────────────────────────
-
-export interface Row {
-  year: string;
-  value: string;
-}
-
-function rowsToPoints(rows: Row[]): { points: YearValue[]; cell: Map<number, string> } {
-  const points: YearValue[] = [];
-  const cell = new Map<number, string>();
-  rows.forEach((r, i) => {
-    if (!r.year.trim() && !r.value.trim()) return;
-    const y = Number(r.year.trim());
-    if (!Number.isInteger(y)) {
-      cell.set(i, `“${r.year}” is not a year.`);
-      return;
-    }
-    const c = readCell(r.value);
-    if (c.ok) points.push({ year: y, value: c.value });
-    else if (c.missing) cell.set(i, 'No value: type a number or remove the row.');
-    else cell.set(i, `“${c.text}” is not a number. Type a number or remove the row.`);
-  });
-  return { points, cell };
-}
-
-function PasteBox({ onApply, existing }: { onApply: (pts: YearValue[]) => void; existing: SeriesPoint[] }) {
-  const [text, setText] = useState('');
-  const [first, setFirst] = useState('');
-  const res = useMemo(() => (text.trim() ? parsePaste(text, Number(first) || undefined) : null), [text, first]);
-  const stored = new Map(existing.map((p) => [p.year, p.value]));
-  const changed = res?.points.filter((p) => stored.has(p.year) && stored.get(p.year) !== p.value).length ?? 0;
-  const added = res?.points.filter((p) => !stored.has(p.year)).length ?? 0;
-  return (
-    <div className="rounded-lg border-2 border-dashed border-primary/40 bg-primary/[0.03] p-4">
-      <Field
-        label="Paste from Excel"
-        help={<>Copy a row or a column in Excel and paste it here. Two rows (years above values) or two columns (year, value) work best. Decimal commas, thousand separators, % and € are handled.</>}
-      >
-        <textarea
-          className={`${input} h-24 font-mono text-[12.5px]`}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder={'2019\t2020\t2021\t2022\t2023\n412,5\t398,1\t405,0\t371,2\t352,9'}
-          aria-label="Paste values"
-        />
-      </Field>
-      {res?.needsFirstYear && (
-        <div className="mt-3 max-w-xs">
-          <Field label="Which year is the first value?" help="The pasted block has no years, so the values are taken as consecutive years.">
-            <input className={input} inputMode="numeric" value={first} onChange={(e) => setFirst(e.target.value.replace(/[^0-9]/g, ''))} placeholder="e.g. 2015" />
-          </Field>
-        </div>
-      )}
-      {res && !res.needsFirstYear && (
-        <div className="mt-3 space-y-1 text-[12.5px]" aria-live="polite">
-          <p className="font-semibold text-tertiary-dark dark:text-[var(--mh-fg)]">
-            Read {res.points.length} value{res.points.length === 1 ? '' : 's'}
-            {res.points.length > 0 && ` (${res.points[0].year}–${res.points.at(-1)!.year})`}: {added} new year{added === 1 ? '' : 's'}, {changed} change{changed === 1 ? '' : 's'} to stored values
-            {res.problems.length > 0 && <span className="text-[#B3261E]">, {res.problems.length} problem{res.problems.length > 1 ? 's' : ''}</span>}.
-          </p>
-          {res.notes.map((n) => <p key={n} className={muted}>• {n}</p>)}
-          {res.problems.map((p, i) => <p key={i} className="text-[#B3261E]">⚠ {p.year ? `${p.year}: ` : ''}{p.message}</p>)}
-          <div className="flex flex-wrap gap-2 pt-2">
-            <button type="button" className={btnPrimary} disabled={!res.points.length} onClick={() => { onApply(res.points); setText(''); setFirst(''); }}>
-              Use these {res.points.length} values
-            </button>
-            <button type="button" className={btnSecondary} onClick={() => { setText(''); setFirst(''); }}>Clear</button>
-          </div>
-          {res.problems.length > 0 && <p className={muted}>Cells with problems are not used. Fix them in Excel and paste again, or type them in the table below.</p>}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function ValuesEditor({ rows, setRows, existing, issues }: { rows: Row[]; setRows: (r: Row[]) => void; existing: SeriesPoint[]; issues: Issue[] }) {
-  const stored = new Map(existing.map((p) => [p.year, p.value]));
-  const { cell } = rowsToPoints(rows);
-  const apply = (pts: YearValue[]) => {
-    const m = new Map(rows.filter((r) => r.year.trim()).map((r) => [r.year.trim(), r]));
-    for (const p of pts) m.set(String(p.year), { year: String(p.year), value: String(p.value) });
-    setRows([...m.values()].sort((a, b) => Number(a.year) - Number(b.year)));
-    showToast({ tone: 'success', message: `${pts.length} values added to the list`, description: 'Check them in the table, then continue.' });
-  };
-  const nextYear = () => {
-    const ys = [...rows.map((r) => Number(r.year)).filter(Number.isFinite), ...existing.map((p) => p.year)];
-    return String(ys.length ? Math.max(...ys) + 1 : new Date().getFullYear() - 1);
-  };
-  return (
-    <div className="space-y-4">
-      <PasteBox onApply={apply} existing={existing} />
-      <div>
-        <div className="mb-2 flex items-baseline justify-between gap-2">
-          <h3 className="text-[13.5px] font-semibold text-tertiary-dark dark:text-[var(--mh-fg)]">Values in this submission ({rows.filter((r) => r.year.trim()).length})</h3>
-          <button type="button" className="mh-focus text-[12.5px] font-semibold text-primary underline" onClick={() => setRows([...rows, { year: nextYear(), value: '' }])}>+ Add a year</button>
-        </div>
-        {rows.length === 0 ? (
-          <p className={`rounded-md border border-dashed border-grey-300 px-3 py-4 text-center ${muted}`}>No values yet. Paste them above, or add a year and type the value.</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[420px] text-[13px]">
-              <thead>
-                <tr className="text-left text-[11.5px] uppercase tracking-wide text-tertiary">
-                  <th className="py-1 pr-2 font-semibold">Year</th>
-                  <th className="py-1 pr-2 font-semibold">Stored now</th>
-                  <th className="py-1 pr-2 font-semibold">New value</th>
-                  <th className="py-1 font-semibold"><span className="sr-only">Remove</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((r, i) => {
-                  const y = Number(r.year);
-                  const old = stored.get(y);
-                  const c = readCell(r.value);
-                  const isChange = old != null && c.ok && c.value !== old;
-                  const err = cell.get(i) ?? issues.find((x) => x.field === r.year && x.level === 'error')?.message;
-                  const warn = issues.find((x) => x.field === r.year && x.level === 'warning')?.message;
-                  return (
-                    <tr key={i} className={`border-t border-grey-100 dark:border-[var(--mh-border)] ${isChange ? 'bg-[#FFF4E5] dark:bg-transparent' : ''}`}>
-                      <td className="py-1 pr-2 align-top">
-                        <input className={`${input} w-24 font-mono tabular-nums`} inputMode="numeric" value={r.year} aria-label={`Year, row ${i + 1}`}
-                          onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, year: e.target.value } : x)))} />
-                      </td>
-                      <td className="py-1 pr-2 align-top font-mono tabular-nums text-tertiary">{old != null ? old.toLocaleString('en-GB') : <span className="text-grey-400">—</span>}</td>
-                      <td className="py-1 pr-2 align-top">
-                        <input className={`${input} w-36 font-mono tabular-nums ${err ? 'border-[#B3261E]' : ''}`} inputMode="decimal" value={r.value} aria-label={`Value for ${r.year}`}
-                          aria-invalid={!!err} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))} />
-                        {isChange && <span className="mt-0.5 block text-[11.5px] text-[#8A5A00]">replaces {old!.toLocaleString('en-GB')}</span>}
-                        {err && <span role="alert" className="mt-0.5 block text-[11.5px] font-medium text-[#B3261E]">⚠ {err}</span>}
-                        {!err && warn && <span className="mt-0.5 block text-[11.5px] text-[#8A5A00]">△ {warn}</span>}
-                      </td>
-                      <td className="py-1 align-top">
-                        <button type="button" className="mh-focus rounded px-2 py-2 text-tertiary hover:text-[#B3261E]" aria-label={`Remove ${r.year}`} onClick={() => setRows(rows.filter((_, j) => j !== i))}>✕</button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
+// ── preview of the values being entered ─────────────────────────────────
 
 function PreviewChart({ existing, points, benchmarks, unit }: { existing: SeriesPoint[]; points: YearValue[]; benchmarks: { year: number; value: number }[]; unit: string }) {
   const all = [...existing, ...points, ...benchmarks];
@@ -325,16 +208,22 @@ function PreviewChart({ existing, points, benchmarks, unit }: { existing: Series
   const x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 1);
   let lo = Math.min(...vs), hi = Math.max(...vs);
   if (lo > 0 && lo < hi * 0.5) lo = 0;
-  const pad = (hi - lo || Math.abs(hi) || 1) * 0.08;
-  lo -= pad;
-  hi += pad;
+  // Round axis: the step is 1, 2, 2.5 or 5 times a power of ten, and the axis runs between multiples of it.
+  const raw = (hi - lo || Math.abs(hi) || 1) / 4;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const tick = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((t) => t >= raw)!;
+  lo = Math.floor(lo / tick) * tick;
+  hi = Math.ceil(hi / tick) * tick;
+  if (hi === lo) hi = lo + tick;
   const X = (y: number) => M.l + ((y - x0) / (x1 - x0)) * (W - M.l - M.r);
   const Y = (v: number) => M.t + (1 - (v - lo) / (hi - lo)) * (H - M.t - M.b);
   const merged = new Map(existing.map((p) => [p.year, p.value]));
   for (const p of points) merged.set(p.year, p.value);
   const line = (pts: { year: number; value: number }[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.year).toFixed(1)},${Y(p.value).toFixed(1)}`).join('');
-  const ticks = Array.from({ length: 5 }, (_, i) => lo + ((hi - lo) * i) / 4);
-  const step = Math.max(1, Math.ceil((x1 - x0) / 8 / 5) * 5);
+  const ticks = Array.from({ length: Math.round((hi - lo) / tick) + 1 }, (_, i) => lo + i * tick);
+  // Short series get a label for every year (or every second one); long ones every 5, 10, … years.
+  const span = x1 - x0;
+  const step = span <= 6 ? 1 : span <= 14 ? 2 : Math.ceil(span / 8 / 5) * 5;
   const years: number[] = [];
   for (let y = Math.ceil(x0 / step) * step; y <= x1; y += step) years.push(y);
   return (
@@ -343,13 +232,13 @@ function PreviewChart({ existing, points, benchmarks, unit }: { existing: Series
         {ticks.map((t) => (
           <g key={t}>
             <line x1={M.l} x2={W - M.r} y1={Y(t)} y2={Y(t)} stroke={C.grid} />
-            <text x={M.l - 6} y={Y(t) + 4} textAnchor="end" fontSize="10.5" fill="#5F6F7E">{Math.abs(hi - lo) < 10 ? t.toFixed(1) : Math.round(t).toLocaleString('en-GB')}</text>
+            <text x={M.l - 6} y={Y(t) + 4} textAnchor="end" fontSize="10.5" fill="#5F6F7E">{Number(t.toPrecision(10)).toLocaleString('en-GB', { maximumFractionDigits: 6 })}</text>
           </g>
         ))}
         {years.map((y) => <text key={y} x={X(y)} y={H - 8} textAnchor="middle" fontSize="10.5" fill="#5F6F7E">{y}</text>)}
         {existing.length > 1 && <path d={line(existing)} fill="none" stroke={C.stored} strokeWidth={1.6} />}
         {points.length > 0 && <path d={line([...merged].map(([year, value]) => ({ year, value })).sort((a, b) => a.year - b.year))} fill="none" stroke={C.added} strokeWidth={1.4} strokeDasharray="4 3" />}
-        {points.map((p) => <circle key={p.year} cx={X(p.year)} cy={Y(p.value)} r={3.6} fill={C.added} />)}
+        {points.map((p, i) => <circle key={i} cx={X(p.year)} cy={Y(p.value)} r={3.6} fill={C.added} />)}
         {benchmarks.map((b, i) => <path key={i} d={`M${X(b.year)},${Y(b.value) - 6}l6,6l-6,6l-6,-6z`} fill={C.bench} stroke="#fff" />)}
       </svg>
       <figcaption className={`mt-1 flex flex-wrap gap-x-4 gap-y-1 ${muted}`}>
@@ -406,9 +295,9 @@ function WarningsPanel({ issues, explain, setExplain }: { issues: Issue[]; expla
   const warns = issues.filter((i) => i.level === 'warning');
   if (!warns.length) return null;
   return (
-    <div className="rounded-lg border border-[#E5B567] bg-[#FFF8EC] p-4 dark:bg-transparent">
-      <h3 className="text-[13.5px] font-bold text-[#6B4500] dark:text-[#F0C27A]">Please check {warns.length === 1 ? 'this' : `these ${warns.length} points`}</h3>
-      <p className="mt-0.5 text-[12.5px] text-[#6B4500] dark:text-[#F0C27A]">If it is correct, say briefly why. The reviewer sees your explanation.</p>
+    <div className="rounded-lg border border-[var(--mh-status-warning)] bg-[var(--mh-status-warning-bg)] p-4" data-guide="warnings">
+      <h3 className="text-[13.5px] font-bold text-tertiary-dark dark:text-[var(--mh-fg)]">Please check {warns.length === 1 ? 'this' : `these ${warns.length} points`}</h3>
+      <p className="mt-0.5 text-[12.5px] text-tertiary-dark dark:text-[var(--mh-fg)]">If it is correct, say briefly why. The reviewer sees your explanation.</p>
       <ul className="mt-3 space-y-3">
         {warns.map((w) => {
           const k = warningKey(w);
@@ -428,12 +317,16 @@ function WarningsPanel({ issues, explain, setExplain }: { issues: Issue[]; expla
 const accepted = (issues: Issue[], explain: Record<string, string>): AcceptedWarning[] =>
   issues.filter((i) => i.level === 'warning' && (explain[warningKey(i)] ?? '').trim()).map((i) => ({ code: i.code, field: i.field, message: i.message, explanation: explain[warningKey(i)].trim() }));
 
-function SubmitPanel({ issues, explain, setExplain, reason, setReason, onSubmit, busy, summary }: {
+function SubmitPanel({ issues, explain, setExplain, reason, setReason, onSubmit, busy, summary, toFix }: {
   issues: Issue[]; explain: Record<string, string>; setExplain: (e: Record<string, string>) => void;
   reason: string; setReason: (s: string) => void; onSubmit: () => void; busy: boolean; summary: ReactNode;
+  /** What is left, with a way to each field. Without it the list is built from the errors. */
+  toFix?: ToFix[];
 }) {
+  const gate = useContext(GateContext);
   const { errors, unexplained } = blocking(issues, accepted(issues, explain));
-  const left = errors.filter((e) => e.field !== 'reason');
+  const left: ToFix[] = toFix ?? [...new Set(errors.filter((e) => e.field !== 'reason').map((e) => e.message))].map((message) => ({ message }));
+  const ready = errors.length === 0 && unexplained.length === 0;
   return (
     <div className="space-y-4">
       <div className={card}>
@@ -441,23 +334,44 @@ function SubmitPanel({ issues, explain, setExplain, reason, setReason, onSubmit,
         <div className="mt-3">{summary}</div>
       </div>
       <Field label="Why are you making this change?" help="One line for the reviewer and the history, e.g. “Eurostat published the 2024 values on 3 December 2026”." error={issueFor(issues, 'reason')}>
-        <input className={input} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason for the change" />
+        <input className={input} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason for the change" data-guide="reason" />
       </Field>
       <WarningsPanel issues={issues} explain={explain} setExplain={setExplain} />
       {left.length > 0 && (
-        <div role="alert" className="rounded-lg border border-[#E8A39E] bg-[#FDECEA] p-4 text-[13px] text-[#7A1C16] dark:bg-transparent dark:text-[#F2B8B5]">
+        <div role="alert" className="rounded-lg border border-[var(--mh-status-danger)] bg-[var(--mh-status-danger-bg)] p-4 text-[13px] text-tertiary-dark dark:text-[var(--mh-fg)]" data-guide="to-fix">
           <b>Still to fix ({left.length}):</b>
-          <ul className="mt-1 list-disc pl-5">{left.slice(0, 8).map((e, i) => <li key={i}>{e.message}</li>)}</ul>
+          <ul className="mt-1 list-disc space-y-0.5 pl-5">
+            {left.slice(0, 10).map((e, i) => (
+              <li key={i}>
+                {e.go ? <button type="button" className="mh-focus text-left underline decoration-dotted underline-offset-2 hover:decoration-solid" onClick={e.go}>{e.message} <span aria-hidden="true">→</span></button> : e.message}
+              </li>
+            ))}
+            {left.length > 10 && <li>… and {left.length - 10} more.</li>}
+          </ul>
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-3">
-        <button type="button" className={btnPrimary} onClick={onSubmit} disabled={busy || errors.length > 0 || unexplained.length > 0}>
-          {busy ? 'Submitting…' : 'Submit for review'}
-        </button>
-        <span className={muted}>
-          {errors.length ? `${errors.length} thing${errors.length > 1 ? 's' : ''} to fix` : unexplained.length ? `Explain ${unexplained.length} point${unexplained.length > 1 ? 's' : ''} above` : 'Ready. A reviewer publishes it; until then it shows as “Pending review”.'}
-        </span>
-      </div>
+      {gate?.kind === 'signed-out' ? (
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border-2 border-primary bg-surface-blue p-4 dark:bg-[var(--mh-card)]">
+          <button type="button" className={btnPrimary} onClick={gate.signIn}>Sign in to submit</button>
+          <span className="max-w-xl text-[13px] text-tertiary-dark dark:text-[var(--mh-fg)]">
+            Submissions are saved with your name, so the reviewer knows whom to ask. What you entered stays in this browser while you sign in.
+          </span>
+        </div>
+      ) : gate?.kind === 'unavailable' ? (
+        <div role="alert" className="rounded-lg border-2 border-[var(--mh-status-danger)] bg-[var(--mh-status-danger-bg)] p-4 text-[13px] text-tertiary-dark dark:text-[var(--mh-fg)]">
+          <b>Nothing can be submitted right now.</b> {gate.title}: {gate.message} What you entered stays in this browser.
+          {gate.retry && <button type="button" className="mh-focus ml-2 font-semibold text-primary underline" onClick={gate.retry}>Try again</button>}
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="button" className={btnPrimary} onClick={onSubmit} disabled={busy || !ready || gate?.kind === 'loading'} data-guide="submit">
+            {busy ? 'Submitting…' : 'Submit for review'}
+          </button>
+          <span className={muted}>
+            {gate?.kind === 'loading' ? 'Checking your sign-in…' : errors.length ? `${errors.length} thing${errors.length > 1 ? 's' : ''} to fix` : unexplained.length ? `Explain ${unexplained.length} point${unexplained.length > 1 ? 's' : ''} above` : 'Ready. A reviewer publishes it; until then it shows as “Pending review”.'}
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -544,6 +458,8 @@ interface NewDraft {
   reason: string;
   explain: Record<string, string>;
   step: number;
+  /** What the paste revealed (heading of the series, % signs); offered on "Describe it". */
+  hint: PasteInfo | null;
 }
 interface BmDraft {
   year: string;
@@ -555,21 +471,46 @@ interface BmDraft {
 }
 const EMPTY_META: IndicatorMeta = { name: '', code: '', unit: '', system: '', direction: '', isShare: false, description: '' };
 const EMPTY_BM: BmDraft = { year: '2030', value: '', label: '', kind: '', description: '', defaultOn: true };
+/** The benchmark table starts with one empty row for each of the three target years. */
+const SEED_BMS: BmDraft[] = ['2030', '2040', '2050'].map((year) => ({ ...EMPTY_BM, year }));
+/** A benchmark row counts once something besides the year is filled in; empty rows are ignored. */
+const bmStarted = (b: BmDraft) => !!(b.value.trim() || b.label.trim() || b.description.trim() || b.kind);
 const bmOut = (b: BmDraft): BenchmarkInput => {
   const c = readCell(b.value);
   return { year: Number(b.year), value: c.ok ? c.value : NaN, label: b.label.trim(), kind: b.kind as BenchmarkKind, description: b.description.trim(), defaultOn: b.defaultOn };
 };
+const BM_KINDS = (Object.keys(KIND_LABEL) as BenchmarkKind[]).filter((k) => k !== 'scenario-pathway');
 
-function MetaFields({ meta, set, issues, all }: { meta: IndicatorMeta; set: (m: IndicatorMeta) => void; issues: Issue[]; all: DbIndicator[] }) {
+function MetaFields({ meta, set, issues, all, hint }: { meta: IndicatorMeta; set: (m: IndicatorMeta) => void; issues: Issue[]; all: DbIndicator[]; hint: PasteInfo | null }) {
   const f = (k: keyof IndicatorMeta) => (e: { target: { value: string } }) => set({ ...meta, [k]: e.target.value });
   const sim = useMemo(() => (meta.name.trim().length > 6 ? similarIndicators(meta.name, all) : []), [meta.name, all]);
+  const offer = 'mh-focus rounded-md border border-secondary bg-white px-2.5 py-1 text-[12.5px] font-semibold text-secondary hover:bg-secondary/5 dark:bg-transparent';
+  const offerName = hint?.label && !meta.name.trim();
+  const offerShare = hint?.percent && !meta.isShare;
   return (
     <div className="space-y-4">
+      {(offerName || offerShare) && (
+        <div className="space-y-2 rounded-lg border border-secondary/50 bg-surface-teal p-3 text-[13px] text-tertiary-dark dark:bg-[var(--mh-card)] dark:text-[var(--mh-fg)]">
+          <p className="font-bold">From your paste</p>
+          {offerName && (
+            <p className="flex flex-wrap items-center gap-2">
+              The series was headed “{hint!.label}”.
+              <button type="button" className={offer} onClick={() => set({ ...meta, name: hint!.label! })}>Use it as the name</button>
+            </p>
+          )}
+          {offerShare && (
+            <p className="flex flex-wrap items-center gap-2">
+              The cells carried a % sign.
+              <button type="button" className={offer} onClick={() => set({ ...meta, isShare: true, unit: meta.unit || '%' })}>It is a share in %</button>
+            </p>
+          )}
+        </div>
+      )}
       <Field label="Name" help="What the indicator measures, as a reader would say it." error={issueFor(issues, 'meta.name')}>
-        <input className={input} value={meta.name} onChange={f('name')} placeholder="e.g. Share of heat pumps in heating sales" />
+        <input className={input} value={meta.name} onChange={f('name')} placeholder="e.g. Share of heat pumps in heating sales" data-guide="name" />
       </Field>
       {sim.length > 0 && (
-        <div className="rounded-md border border-[#E5B567] bg-[#FFF8EC] px-3 py-2 text-[12.5px] text-[#6B4500] dark:bg-transparent dark:text-[#F0C27A]">
+        <div className="rounded-md border border-[var(--mh-status-warning)] bg-[var(--mh-status-warning-bg)] px-3 py-2 text-[12.5px] text-tertiary-dark dark:text-[var(--mh-fg)]">
           Similar indicators already exist: {sim.map((d) => <b key={d.id} className="mr-2">“{d.name}”</b>)}— if one of them is the same, add values to it instead.
         </div>
       )}
@@ -599,7 +540,7 @@ function MetaFields({ meta, set, issues, all }: { meta: IndicatorMeta; set: (m: 
         </Field>
       </div>
       <label className="flex items-start gap-2 text-[13px] text-tertiary-dark dark:text-[var(--mh-fg)]">
-        <input type="checkbox" className="mt-1" checked={meta.isShare} onChange={(e) => set({ ...meta, isShare: e.target.checked, unit: e.target.checked && !meta.unit ? '%' : meta.unit })} />
+        <input type="checkbox" className="mh-focus mt-1" checked={meta.isShare} onChange={(e) => set({ ...meta, isShare: e.target.checked, unit: e.target.checked && !meta.unit ? '%' : meta.unit })} />
         <span>It is a share in % <span className={muted}>(changes are then also shown in percentage points; store 25 % as 25)</span></span>
       </label>
       <Field label="Description" help="One or two sentences: what is measured, the geography (EU-27?) and any definition a reader needs." error={issueFor(issues, 'meta.description')}>
@@ -630,7 +571,7 @@ function BenchmarkFields({ b, set, issues, unit, prefix = 'bm' }: { b: BmDraft; 
         <Field label="Kind" error={e('kind')}>
           <select className={input} value={b.kind} onChange={f('kind')}>
             <option value="">Choose…</option>
-            {(Object.keys(KIND_LABEL) as BenchmarkKind[]).filter((k) => k !== 'scenario-pathway').map((k) => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
+            {BM_KINDS.map((k) => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
           </select>
         </Field>
       </div>
@@ -641,78 +582,239 @@ function BenchmarkFields({ b, set, issues, unit, prefix = 'bm' }: { b: BmDraft; 
         <textarea className={`${input} h-20`} value={b.description} onChange={f('description')} placeholder="e.g. Binding EU-level target for renewables in gross final energy consumption, Art. 3(1) of Directive (EU) 2023/2413." />
       </Field>
       <label className="flex items-center gap-2 text-[13px] text-tertiary-dark dark:text-[var(--mh-fg)]">
-        <input type="checkbox" checked={b.defaultOn} onChange={(e) => set({ ...b, defaultOn: e.target.checked })} />
+        <input type="checkbox" className="mh-focus" checked={b.defaultOn} onChange={(e) => set({ ...b, defaultOn: e.target.checked })} />
         Selected by default when the indicator is opened (and used for the default score)
       </label>
     </div>
   );
 }
 
+/** The columns of the benchmark table that take pasted text, left to right. */
+const BM_COLS = ['year', 'value', 'label', 'description'] as const;
+type BmCol = (typeof BM_COLS)[number];
+const BM_NEED: Record<string, string> = { year: 'the target year', value: 'the value as a number', label: 'a short label', kind: 'the kind', description: 'a sentence on what it is and where it comes from' };
+
+/**
+ * Benchmarks as a table: one row per target value. Empty rows are ignored, so
+ * the three seeded years cost nothing when an indicator has no benchmark.
+ * A block copied from Excel can be pasted into it (Year, Value, Label, What it is).
+ */
+function BenchmarkTable({ rows, setRows, unit, isShare, lastYear }: { rows: BmDraft[]; setRows: (r: BmDraft[]) => void; unit: string; isShare: boolean; lastYear: number | null }) {
+  const patch = (i: number, p: Partial<BmDraft>) => setRows(rows.map((x, j) => (j === i ? { ...x, ...p } : x)));
+  const onPaste = (e: ClipboardEvent<HTMLInputElement | HTMLTextAreaElement>, i: number, col: BmCol) => {
+    let m = splitBlock(e.clipboardData.getData('text/plain'));
+    if (!m.length || (m.length === 1 && m[0].length === 1)) return; // one cell: the browser pastes it into the field
+    e.preventDefault();
+    const c0 = BM_COLS.indexOf(col);
+    // A heading row ("Year  Value  Label") holds no number at all: leave it out, and say so.
+    const heading = m.length > 1 && m[0].every((c) => !readCell(c).ok);
+    if (heading) m = m.slice(1);
+    const width = Math.max(...m.map((l) => l.length));
+    const next = rows.map((r) => ({ ...r }));
+    m.forEach((line, k) => {
+      while (next.length <= i + k) next.push({ ...EMPTY_BM, year: '' });
+      line.forEach((cell, j) => {
+        const key = BM_COLS[c0 + j];
+        if (!key || !cell.trim()) return;
+        if (key === 'value') {
+          const c = readCell(cell);
+          next[i + k].value = c.ok ? canonical(c.value) : cell.trim();
+        } else next[i + k][key] = cell.trim();
+      });
+    });
+    setRows(next);
+    const unused = Math.max(0, c0 + width - BM_COLS.length);
+    showToast({
+      tone: unused ? 'warning' : 'success',
+      message: `${m.length} benchmark row${m.length === 1 ? '' : 's'} pasted`,
+      description: [
+        heading ? 'The heading row was left out.' : '',
+        unused ? `${unused} column${unused > 1 ? 's' : ''} on the right ${unused > 1 ? 'were' : 'was'} not used: the table takes Year, Value, Short label and What it is, in that order.` : '',
+        'Choose the kind of each benchmark in the table.',
+      ].filter(Boolean).join(' '),
+      timeoutMs: unused ? 14000 : undefined,
+    });
+  };
+  const cellCls = 'mh-focus block w-full bg-transparent px-2.5 py-[7px] text-[13px] text-tertiary-dark placeholder:text-grey-400 dark:text-[var(--mh-fg)]';
+  const th = 'border-b border-grey-300 bg-grey-100 px-2.5 py-1.5 text-left text-[11px] font-bold uppercase tracking-[0.06em] text-tertiary-dark dark:border-[var(--mh-border)] dark:bg-[var(--mh-bg)] dark:text-[var(--mh-fg)]';
+  const td = 'border-b border-l border-grey-200 p-0 align-top dark:border-[var(--mh-border)]';
+  const started = rows.filter(bmStarted).length;
+  return (
+    <div className="space-y-3" data-guide="bm-table">
+      <div className="overflow-x-auto rounded-lg border border-grey-300 bg-white [--mh-focus-ring-offset:-3px] dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)]">
+        <table className="w-full min-w-[860px] border-collapse">
+          <caption className="sr-only">Benchmarks of the indicator, one row per target value. Empty rows are ignored.</caption>
+          <thead>
+            <tr>
+              <th scope="col" className={`${th} w-[76px]`}>Year</th>
+              <th scope="col" className={`${th} w-[120px] border-l`}>Value{unit ? <span className="ml-1 font-normal normal-case tracking-normal text-tertiary"> in {unit}</span> : null}</th>
+              <th scope="col" className={`${th} w-[200px] border-l`}>Short label</th>
+              <th scope="col" className={`${th} w-[190px] border-l`}>Kind</th>
+              <th scope="col" className={`${th} border-l`}>What it is and where it comes from</th>
+              <th scope="col" className={`${th} w-[70px] border-l text-center`} title="Selected when the indicator is opened, and used for the default score">Default</th>
+              <th scope="col" className={`${th} w-9 border-l`}><span className="sr-only">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((b, i) => {
+              const on = bmStarted(b);
+              const v = on ? validateBenchmark(bmOut(b), { isShare, lastYear }) : [];
+              const errs = v.filter((x) => x.level === 'error');
+              const warns = v.filter((x) => x.level === 'warning');
+              const bad = (k: string) => errs.some((x) => x.field === `bm.${k}`);
+              const mark = (k: string) => (bad(k) ? 'bg-[var(--mh-status-danger-bg)]' : '');
+              const name = `benchmark ${b.year || `row ${i + 1}`}`;
+              return (
+                <tr key={i} className="group">
+                  <td className={`${td} border-l-0 ${mark('year')}`}>
+                    <input className={`${cellCls} font-mono tabular-nums`} inputMode="numeric" value={b.year} aria-label={`Year, ${name}`} aria-invalid={bad('year')}
+                      onChange={(e) => patch(i, { year: e.target.value.replace(/[^0-9]/g, '').slice(0, 4) })} onPaste={(e) => onPaste(e, i, 'year')} />
+                  </td>
+                  <td className={`${td} ${mark('value')}`}>
+                    <input className={`${cellCls} font-mono tabular-nums`} inputMode="decimal" value={b.value} aria-label={`Value, ${name}`} aria-invalid={bad('value')} placeholder={i === 0 && !started ? 'e.g. 42.5' : undefined}
+                      onChange={(e) => patch(i, { value: e.target.value })} onPaste={(e) => onPaste(e, i, 'value')}
+                      onBlur={() => { const c = readCell(b.value); if (c.ok && canonical(c.value) !== b.value) patch(i, { value: canonical(c.value) }); }} />
+                  </td>
+                  <td className={`${td} ${mark('label')}`}>
+                    <input className={cellCls} value={b.label} aria-label={`Short label, ${name}`} aria-invalid={bad('label')} placeholder={i === 0 && !started ? 'e.g. RED III target 2030' : undefined}
+                      onChange={(e) => patch(i, { label: e.target.value })} onPaste={(e) => onPaste(e, i, 'label')} />
+                  </td>
+                  <td className={`${td} ${mark('kind')}`}>
+                    <select className={`${cellCls} cursor-pointer`} value={b.kind} aria-label={`Kind, ${name}`} aria-invalid={bad('kind')} onChange={(e) => patch(i, { kind: e.target.value as BenchmarkKind | '' })}>
+                      <option value="">Choose…</option>
+                      {BM_KINDS.map((k) => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
+                    </select>
+                  </td>
+                  <td className={`${td} ${mark('description')}`}>
+                    <textarea className={`${cellCls} resize-none leading-snug`} rows={2} value={b.description} aria-label={`What it is, ${name}`} aria-invalid={bad('description')} placeholder={i === 0 && !started ? 'e.g. Binding EU target, Art. 3(1) of Directive (EU) 2023/2413' : undefined}
+                      onChange={(e) => patch(i, { description: e.target.value })} onPaste={(e) => onPaste(e, i, 'description')} />
+                    {on && (errs.length > 0 || warns.length > 0) && (
+                      <p className="px-2.5 pb-1.5 text-[11.5px] leading-snug">
+                        {errs.length > 0 && <span className="font-semibold text-[var(--mh-status-danger)]">⚠ Still needed: {errs.map((x) => BM_NEED[x.field!.slice(3)] ?? x.message).join(' · ')}. </span>}
+                        {warns.map((w) => <span key={w.code} className="text-tertiary-dark dark:text-[var(--mh-fg)]"><span className="text-[var(--mh-status-warning)]" aria-hidden="true">△</span> {w.message} </span>)}
+                      </p>
+                    )}
+                  </td>
+                  <td className={`${td} text-center`}>
+                    <input type="checkbox" className="mh-focus mt-2.5" checked={b.defaultOn} aria-label={`Selected by default, ${name}`} onChange={(e) => patch(i, { defaultOn: e.target.checked })} />
+                  </td>
+                  <td className={`${td} text-center`}>
+                    <button type="button" tabIndex={-1} className="mh-focus mt-1 rounded px-2 py-1 text-[12px] text-tertiary hover:text-[var(--mh-status-danger)]" aria-label={`Remove ${name}`} onClick={() => setRows(rows.filter((_, j) => j !== i))}>✕</button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <button type="button" className={btnSecondary} onClick={() => setRows([...rows, { ...EMPTY_BM, year: '' }])}>+ Add a row</button>
+        <span className={muted}>
+          {started ? `${started} benchmark${started === 1 ? '' : 's'} entered.` : 'No benchmark entered — that is fine, the indicator is then shown without a score.'} Rows left empty are ignored.
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function NewIndicator({ file, subs, done }: { file: IndicatorDatabaseFile; subs: Subs; done: (s: Submission) => void }) {
-  const [d, setD, clear, saved] = useDraft<NewDraft>('new', { meta: EMPTY_META, rows: [], benchmarks: [], source: EMPTY_SOURCE, reason: '', explain: {}, step: 0 });
+  const [d, setD, clear, saved] = useDraft<NewDraft>('new2', { meta: EMPTY_META, rows: [], benchmarks: SEED_BMS, source: EMPTY_SOURCE, reason: '', explain: {}, step: 0, hint: null });
   const { busy, serverIssues, run } = useSubmitter(subs);
   const { points, cell } = rowsToPoints(d.rows);
   const id = slugId(d.meta.name);
+  const bms = d.benchmarks.filter(bmStarted);
+  const lastYear = points.length ? Math.max(...points.map((p) => p.year)) : null;
   const input_: SubmissionInput = {
     kind: 'indicator', indicatorId: id, reason: d.reason, source: d.source,
-    payload: { meta: d.meta, points, benchmarks: d.benchmarks.map(bmOut) },
+    payload: { meta: d.meta, points, benchmarks: bms.map(bmOut) },
     warnings: [],
   };
   const issues = useMemo(() => {
     const v = validateSubmission(input_, file.indicators);
     if (points.length < 2) v.push({ code: 'few-values', level: 'error', field: 'points', message: 'Add at least two yearly values, so a historic pace can be computed.' });
-    if (cell.size) v.push({ code: 'cells', level: 'error', field: 'points', message: `${cell.size} row${cell.size > 1 ? 's' : ''} in the values table cannot be read.` });
+    if (cell.size) v.push({ code: 'cells', level: 'error', field: 'points', message: `${cell.size} row${cell.size > 1 ? 's' : ''} in the values table cannot be read (marked red).` });
     return [...v, ...serverIssues.filter((s) => !v.some((x) => x.code === s.code))];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(input_), file, serverIssues, points.length, cell.size]);
-  const steps = ['Describe', 'Yearly values', 'Benchmarks', 'Source', 'Check and submit'];
-  const stepIssues = [
-    issues.filter((i) => i.field?.startsWith('meta.')),
-    issues.filter((i) => i.field === 'points' || /^\d{4}$/.test(i.field ?? '')),
-    issues.filter((i) => i.field?.startsWith('bm.')),
-    issues.filter((i) => i.field?.startsWith('source.')),
-  ];
-  const stepOk = (i: number) => i < 4 && !stepIssues[i].some((x) => x.level === 'error') && (i !== 1 || points.length >= 2) && (i !== 0 || !!d.meta.name);
-  const go = (s: number) => setD({ ...d, step: s });
-  const set = <K extends keyof NewDraft>(k: K, v: NewDraft[K]) => setD({ ...d, [k]: v });
+  const steps = ['Paste your data', 'Describe it', 'Benchmarks', 'Source', 'Check and submit'];
+  const stepOf = (i: Issue): number | null =>
+    i.field === 'points' || /^\d{4}$/.test(i.field ?? '') ? 0 : i.field?.startsWith('meta.') ? 1 : i.field?.startsWith('bm.') ? 2 : i.field?.startsWith('source.') ? 3 : null;
+  // A step shows its tick once it holds something and nothing in it is wrong; the optional benchmark step stays a number while empty.
+  const stepOk = (i: number) =>
+    i < 4 && !issues.some((x) => x.level === 'error' && stepOf(x) === i) && (i !== 0 || points.length >= 2) && (i !== 1 || !!d.meta.name.trim()) && (i !== 2 || bms.length > 0) && (i !== 3 || !!d.source.producer.trim());
+  const stepOpen = (i: number) => issues.some((x) => x.level === 'error' && stepOf(x) === i);
+  const top = useRef<HTMLElement>(null);
+  const go = (s: number) => {
+    setD((p) => ({ ...p, step: s }));
+    top.current?.scrollIntoView({ block: 'start' });
+  };
+  const set = <K extends keyof NewDraft>(k: K, v: NewDraft[K]) => setD((p) => ({ ...p, [k]: v }));
+  // "Still to fix", each line leading to its step. Benchmark lines name their row.
+  const toFix: ToFix[] = [];
+  const seen = new Set<string>();
+  const addStep = (step: number | null) => {
+    for (const e of issues) {
+      if (e.level !== 'error' || e.field === 'reason' || e.field?.startsWith('bm.') || stepOf(e) !== step || seen.has(e.message)) continue;
+      seen.add(e.message);
+      toFix.push({ message: e.message, go: step == null ? undefined : () => go(step) });
+    }
+  };
+  addStep(0);
+  addStep(1);
+  for (const b of bms) {
+    const need = validateBenchmark(bmOut(b), { isShare: d.meta.isShare, lastYear }).filter((x) => x.level === 'error').map((x) => BM_NEED[x.field!.slice(3)] ?? x.message);
+    if (need.length) toFix.push({ message: `Benchmark ${b.year || '(no year)'}: still needs ${need.join(', ')}.`, go: () => go(2) });
+  }
+  addStep(3);
+  addStep(null);
+  const bmChart = bms.map(bmOut).filter((b) => Number.isFinite(b.value) && Number.isInteger(b.year));
   const nav = (
     <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-grey-100 pt-4 dark:border-[var(--mh-border)]">
       {d.step > 0 && <button type="button" className={btnSecondary} onClick={() => go(d.step - 1)}>← Back</button>}
-      {d.step < 4 && <button type="button" className={btnPrimary} onClick={() => go(d.step + 1)}>Continue →</button>}
-      {d.step < 4 && !stepOk(d.step) && <span className={muted}>You can continue and come back; the last step lists what is missing.</span>}
+      {d.step < 4 && <button type="button" className={btnPrimary} onClick={() => go(d.step + 1)} data-guide="continue">Continue: {steps[d.step + 1].toLowerCase()} →</button>}
+      {d.step < 4 && stepOpen(d.step) && <span className={muted}>You can continue and come back; the last step lists what is missing.</span>}
       <span className={`ml-auto ${muted}`}>{saved ? `Draft saved in this browser · ${saved}` : 'Drafts save automatically in this browser'}</span>
-      <button type="button" className="mh-focus text-[12.5px] text-tertiary underline" onClick={() => { if (window.confirm('Discard this draft?')) clear(); }}>Discard draft</button>
+      <button type="button" className="mh-focus text-[12.5px] text-tertiary underline" onClick={() => { if (window.confirm('Discard this draft? Everything you entered for this new indicator is removed.')) clear(); }}>Discard draft</button>
     </div>
   );
-  const bmCards = d.benchmarks.map((b, i) => {
-    const v = validateSubmission({ ...input_, payload: { ...input_.payload, benchmarks: [bmOut(b)] } }, file.indicators).filter((x) => x.field?.startsWith('bm.'));
-    return (
-      <div key={i} className={card}>
-        <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-[13.5px] font-semibold text-tertiary-dark dark:text-[var(--mh-fg)]">Benchmark {i + 1}</h3>
-          <button type="button" className="mh-focus text-[12.5px] text-tertiary underline hover:text-[#B3261E]" onClick={() => set('benchmarks', d.benchmarks.filter((_, j) => j !== i))}>Remove</button>
-        </div>
-        <BenchmarkFields b={b} set={(nb) => set('benchmarks', d.benchmarks.map((x, j) => (j === i ? nb : x)))} issues={v} unit={d.meta.unit} />
-      </div>
-    );
-  });
   return (
-    <section className={card} aria-label="Add a new indicator">
+    <section ref={top} className={`${card} scroll-mt-28`} aria-label="Add a new indicator">
       <h2 className="mb-1 text-[18px] font-bold text-tertiary-dark dark:text-[var(--mh-fg)]">Add a new indicator</h2>
-      <p className={`mb-4 ${muted}`}>Five short steps. Nothing is published until a reviewer checks it.</p>
+      <p className={`mb-4 ${muted}`}>Start with the numbers: paste them from Excel. Then four short steps. Nothing is published until a reviewer has checked it.</p>
       <Stepper steps={steps} at={d.step} go={go} done={stepOk} />
-      {d.step === 0 && <MetaFields meta={d.meta} set={(m) => set('meta', m)} issues={issues} all={file.indicators} />}
-      {d.step === 1 && (
-        <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
-          <ValuesEditor rows={d.rows} setRows={(r) => set('rows', r)} existing={[]} issues={issues} />
-          <div><h3 className="mb-2 text-[13.5px] font-semibold text-tertiary-dark dark:text-[var(--mh-fg)]">Preview</h3><PreviewChart existing={[]} points={points} benchmarks={d.benchmarks.map(bmOut).filter((b) => Number.isFinite(b.value))} unit={d.meta.unit} /></div>
+      {d.step === 0 && (
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+          <div>
+            <p className="mb-3 text-[13.5px] text-tertiary-dark dark:text-[var(--mh-fg)]">
+              <b>Copy the years and values in Excel, click the table, press Ctrl+V.</b> One row per year. You can also type, or correct any cell afterwards.
+            </p>
+            <DataGrid
+              rows={d.rows} setRows={(r) => setD((p) => ({ ...p, rows: r }))} existing={[]} issues={issues} unit={d.meta.unit}
+              onPasteInfo={(info) => setD((p) => ({ ...p, hint: { label: info.label ?? p.hint?.label ?? null, percent: info.percent || !!p.hint?.percent } }))}
+            />
+          </div>
+          <div>
+            {points.length === 0 ? <PasteLayouts /> : (
+              <>
+                <h3 className="mb-2 text-[13.5px] font-semibold text-tertiary-dark dark:text-[var(--mh-fg)]">Preview — does the line look right?</h3>
+                <PreviewChart existing={[]} points={points} benchmarks={bmChart} unit={d.meta.unit} />
+                <details className="mt-4 text-[12.5px]">
+                  <summary className="mh-focus cursor-pointer font-semibold text-primary dark:text-[#74CBC8]">Which Excel layouts can be pasted?</summary>
+                  <div className="mt-3"><PasteLayouts /></div>
+                </details>
+              </>
+            )}
+          </div>
         </div>
       )}
+      {d.step === 1 && <MetaFields meta={d.meta} set={(m) => set('meta', m)} issues={issues} all={file.indicators} hint={d.hint} />}
       {d.step === 2 && (
         <div className="space-y-4">
-          <p className={muted}>Optional. Add the 2030, 2040 or 2050 values the indicator is scored against. Each needs a source (next step) and a short explanation.</p>
-          {bmCards}
-          <button type="button" className={btnSecondary} onClick={() => set('benchmarks', [...d.benchmarks, { ...EMPTY_BM, year: ['2030', '2040', '2050'][Math.min(d.benchmarks.length, 2)] }])}>+ Add a benchmark</button>
+          <p className="text-[13.5px] text-tertiary-dark dark:text-[var(--mh-fg)]">
+            <b>Optional.</b> The 2030, 2040 or 2050 values the indicator is scored against: a policy target, a report benchmark or a scenario value. Fill in the rows you have and leave the others empty.
+          </p>
+          <BenchmarkTable rows={d.benchmarks} setRows={(r) => set('benchmarks', r)} unit={d.meta.unit} isShare={d.meta.isShare} lastYear={lastYear} />
+          {bmChart.length > 0 && <PreviewChart existing={[]} points={points} benchmarks={bmChart} unit={d.meta.unit} />}
         </div>
       )}
       {d.step === 3 && (
@@ -723,18 +825,18 @@ function NewIndicator({ file, subs, done }: { file: IndicatorDatabaseFile; subs:
       )}
       {d.step === 4 && (
         <SubmitPanel
-          issues={issues} explain={d.explain} setExplain={(e) => set('explain', e)} reason={d.reason} setReason={(r) => set('reason', r)} busy={busy}
+          issues={issues} explain={d.explain} setExplain={(e) => set('explain', e)} reason={d.reason} setReason={(r) => set('reason', r)} busy={busy} toFix={toFix}
           summary={
             <div className="space-y-4">
               <SummaryList items={[
                 ['Name', d.meta.name], ['System', d.meta.system ? SYSTEM_BY_ID[d.meta.system].name : ''], ['Unit', d.meta.unit],
                 ['Progress', d.meta.direction === 'down' ? 'Lower is better' : d.meta.direction === 'up' ? 'Higher is better' : ''],
                 ['Description', d.meta.description], ['Yearly values', pointsLine(points)],
-                ['Benchmarks', d.benchmarks.map((b) => `${b.year}: ${b.value} (${b.label || 'no label'})`).join(' · ')],
+                ['Benchmarks', bms.length ? bms.map((b) => `${b.year}: ${b.value} (${b.label || 'no label'})`).join(' · ') : 'None'],
                 ['Source', d.source.producer ? sourceLine(d.source) : ''],
               ]} />
-              <PreviewChart existing={[]} points={points} benchmarks={d.benchmarks.map(bmOut).filter((b) => Number.isFinite(b.value))} unit={d.meta.unit} />
-              <div className="flex flex-wrap gap-2">{steps.slice(0, 4).map((s, i) => <button key={s} type="button" className="mh-focus text-[12.5px] font-semibold text-primary underline" onClick={() => go(i)}>Change {s.toLowerCase()}</button>)}</div>
+              <PreviewChart existing={[]} points={points} benchmarks={bmChart} unit={d.meta.unit} />
+              <div className="flex flex-wrap gap-x-4 gap-y-1">{steps.slice(0, 4).map((s, i) => <button key={s} type="button" className="mh-focus text-[12.5px] font-semibold text-primary underline dark:text-[#74CBC8]" onClick={() => go(i)}>Change: {s.toLowerCase()}</button>)}</div>
             </div>
           }
           onSubmit={() => run({ ...input_, warnings: accepted(issues, d.explain) }, (x) => { clear(); done(x); })}
@@ -764,16 +866,28 @@ function AddValues({ file, subs, done, initialId }: { file: IndicatorDatabaseFil
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialId]);
   const ind = file.indicators.find((x) => x.id === d.id);
-  const { points, cell } = rowsToPoints(d.rows);
+  const { points: entered, cell } = rowsToPoints(d.rows);
+  // A value that is already stored is not submitted again: only new and different values go to review.
+  // (With a year entered twice everything is passed on, so that the validator reports the duplicate.)
+  const storedNow = new Map((ind?.series ?? []).map((p) => [p.year, p.value]));
+  const twice = entered.some((p, i) => entered.findIndex((q) => q.year === p.year) !== i);
+  const points = twice ? entered : entered.filter((p) => storedNow.get(p.year) !== p.value);
+  const unchanged = entered.length - points.length;
   const input_: SubmissionInput = { kind: 'values', indicatorId: d.id, reason: d.reason, source: d.source, payload: { points }, warnings: [] };
   const issues = useMemo(() => {
     if (!ind) return [];
-    const v = validateSubmission(input_, file.indicators);
-    if (cell.size) v.push({ code: 'cells', level: 'error', field: 'points', message: `${cell.size} row${cell.size > 1 ? 's' : ''} in the values table cannot be read.` });
+    const v = validateSubmission(input_, file.indicators).map((x) =>
+      x.code === 'no-values' && unchanged > 0 ? { ...x, message: 'All the values you entered are the same as the stored ones, so there is nothing to submit.' } : x);
+    if (cell.size) v.push({ code: 'cells', level: 'error', field: 'points', message: `${cell.size} row${cell.size > 1 ? 's' : ''} in the values table cannot be read (marked red).` });
     return [...v, ...serverIssues.filter((s) => !v.some((x) => x.code === s.code))];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [JSON.stringify(input_), file, serverIssues, cell.size]);
-  const set = <K extends keyof ValDraft>(k: K, v: ValDraft[K]) => setD({ ...d, [k]: v });
+  }, [JSON.stringify(input_), file, serverIssues, cell.size, unchanged]);
+  const set = <K extends keyof ValDraft>(k: K, v: ValDraft[K]) => setD((p) => ({ ...p, [k]: v }));
+  const jump = (id: string) => () => document.getElementById(id)?.scrollIntoView({ block: 'start' });
+  const toFix: ToFix[] = [...new Set(issues.filter((e) => e.level === 'error' && e.field !== 'reason').map((e) => e.message))].map((message) => {
+    const e = issues.find((x) => x.message === message)!;
+    return { message, go: e.field?.startsWith('source.') ? jump('idb-values-source') : e.field === 'points' || /^\d{4}$/.test(e.field ?? '') ? jump('idb-values-table') : undefined };
+  });
   const useStoredSource = () => ind && set('source', { producer: ind.source.split(/[—–-]/)[0].trim(), title: ind.source, url: ind.sourceUrl ?? '', locator: '', accessed: today() });
   return (
     <section className="space-y-5" aria-label="Add or update yearly values">
@@ -785,17 +899,24 @@ function AddValues({ file, subs, done, initialId }: { file: IndicatorDatabaseFil
       </div>
       {ind && (
         <>
-          <div className={card}>
-            <h3 className="mb-3 text-[13.5px] font-semibold text-tertiary-dark dark:text-[var(--mh-fg)]">2 · The values <span className="font-normal text-tertiary">(in {ind.unit})</span></h3>
-            <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
-              <ValuesEditor rows={d.rows} setRows={(r) => set('rows', r)} existing={ind.series} issues={issues} />
+          <div className={`${card} scroll-mt-28`} id="idb-values-table">
+            <h3 className="mb-1 text-[13.5px] font-semibold text-tertiary-dark dark:text-[var(--mh-fg)]">2 · The values <span className="font-normal text-tertiary">(in {ind.unit})</span></h3>
+            <p className={`mb-3 ${muted}`}>
+              Copy the years and values in Excel, click the table, press Ctrl+V. You can paste the whole series: years that are unchanged are recognised and not submitted again as changes.
+            </p>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+              <DataGrid rows={d.rows} setRows={(r) => setD((p) => ({ ...p, rows: r }))} existing={ind.series} issues={issues} unit={ind.unit} />
               <div>
                 <h3 className="mb-2 text-[13.5px] font-semibold text-tertiary-dark dark:text-[var(--mh-fg)]">Preview</h3>
                 <PreviewChart existing={ind.series} points={points} benchmarks={ind.benchmarks.filter((b) => b.defaultOn)} unit={ind.unit} />
+                <details className="mt-4 text-[12.5px]">
+                  <summary className="mh-focus cursor-pointer font-semibold text-primary dark:text-[#74CBC8]">Which Excel layouts can be pasted?</summary>
+                  <div className="mt-3"><PasteLayouts /></div>
+                </details>
               </div>
             </div>
           </div>
-          <div className={card}>
+          <div className={`${card} scroll-mt-28`} id="idb-values-source">
             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="text-[13.5px] font-semibold text-tertiary-dark dark:text-[var(--mh-fg)]">3 · Source of these values</h3>
               <button type="button" className="mh-focus text-[12.5px] font-semibold text-primary underline" onClick={useStoredSource}>Start from the indicator&apos;s stored source</button>
@@ -804,7 +925,8 @@ function AddValues({ file, subs, done, initialId }: { file: IndicatorDatabaseFil
           </div>
           <SubmitPanel
             issues={issues} explain={d.explain} setExplain={(e) => set('explain', e)} reason={d.reason} setReason={(r) => set('reason', r)} busy={busy}
-            summary={<SummaryList items={[['Indicator', `${ind.code ? `${ind.code} · ` : ''}${ind.name}`], ['Values', pointsLine(points)], ['Source', d.source.producer ? sourceLine(d.source) : '']]} />}
+            toFix={toFix}
+            summary={<SummaryList items={[['Indicator', `${ind.code ? `${ind.code} · ` : ''}${ind.name}`], ['Values', `${pointsLine(points) || 'None'}${unchanged ? ` — ${unchanged} value${unchanged > 1 ? 's' : ''} already stored ${unchanged > 1 ? 'are' : 'is'} left out` : ''}`], ['Source', d.source.producer ? sourceLine(d.source) : '']]} />}
             onSubmit={() => run({ ...input_, warnings: accepted(issues, d.explain) }, (x) => { clear(); done(x); })}
           />
           <p className={`text-right ${muted}`}>{saved ? `Draft saved in this browser · ${saved}` : 'Drafts save automatically in this browser'} · <button type="button" className="mh-focus underline" onClick={() => { if (window.confirm('Discard this draft?')) clear(); }}>Discard draft</button></p>
@@ -1003,68 +1125,140 @@ export function TeamHistory({ list, id }: { list: Submission[]; id: string }) {
 
 // ── the view ─────────────────────────────────────────────────────────────
 
+/** Where the step-by-step guide is served from (built by scripts/indicator-database/guide/). */
+export const GUIDE_URL = '/data/indicator-database/Adding_an_indicator_step_by_step.pdf';
+
+function GuideLink({ className = '' }: { className?: string }) {
+  return (
+    <a href={GUIDE_URL} target="_blank" rel="noreferrer" className={`mh-focus font-semibold text-primary underline dark:text-[#74CBC8] ${className}`}>
+      Step-by-step guide with screenshots (PDF) ↗
+    </a>
+  );
+}
+
 export default function ContributeView({ file, subs, task, setTask, focusId, openIndicator }: {
   file: IndicatorDatabaseFile; subs: Subs; task: Task; setTask: (t: Task) => void; focusId: string; openIndicator: (id: string) => void;
 }) {
   const { requireAuth } = useAuth();
   const [done, setDone] = useState<Submission | null>(null);
   const st = subs.st;
-  useEffect(() => setDone(null), [task]);
+  const top = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setDone(null);
+    // Arriving on a task (from the button above the tabs, or from an indicator page): bring the form into view.
+    if (task !== 'home') top.current?.scrollIntoView({ block: 'start' });
+  }, [task]);
 
-  if (st.state === 'loading') return <LoadingState label="Checking your sign-in and loading the team submissions…" />;
-  if (st.state === 'signed-out')
-    return (
-      <EmptyState
-        title="Sign in to add or update data"
-        body="Your additions are saved with your name, so a reviewer can check them and the history shows who changed what. No Excel and no code needed."
-        primaryAction={{ label: 'Sign in', onClick: () => void requireAuth('Sign in to add data to the Indicator Database.') }}
-      />
-    );
-  if (st.state === 'not-configured')
-    return <ErrorState title="Team submissions are not available on this server" body={st.message} hint="An administrator has to apply migration 092 and set SUPABASE_SERVICE_ROLE_KEY. The database itself still works read-only." />;
-  if (st.state === 'error') return <ErrorState title="The team submissions could not be loaded" body={st.message} primaryAction={{ label: 'Retry', onClick: subs.reload }} />;
+  const signIn = () => void requireAuth('Sign in to submit your data to the Indicator Database.');
+  const gate: Gate =
+    st.state === 'ready' ? null
+    : st.state === 'loading' ? { kind: 'loading' }
+    : st.state === 'signed-out' ? { kind: 'signed-out', signIn }
+    : st.state === 'not-configured'
+      ? { kind: 'unavailable', title: 'This server cannot store team submissions yet', message: st.message, hint: 'An administrator has to apply migration 092 and set SUPABASE_SERVICE_ROLE_KEY. The database itself still works read-only.' }
+      : { kind: 'unavailable', title: 'The team submissions could not be loaded', message: st.message, retry: subs.reload };
 
-  const pending = st.subs.filter((s) => s.status === 'pending').length;
-  const mine = st.subs.filter((s) => s.submittedBy === st.me.id).length;
-  if (done) return <Done sub={done} file={file} onAnother={() => { setDone(null); setTask('home'); }} openIndicator={openIndicator} toReview={() => { setDone(null); setTask('review'); }} />;
+  const ready = st.state === 'ready' ? st : null;
+  const pending = ready ? ready.subs.filter((s) => s.status === 'pending').length : 0;
+  const mine = ready ? ready.subs.filter((s) => s.submittedBy === ready.me.id).length : 0;
+
+  // The banner says, before anything is typed, whether a submission will be possible.
+  const banner =
+    gate?.kind === 'signed-out' ? (
+      <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-primary/40 bg-surface-blue px-4 py-3 text-[13px] text-tertiary-dark dark:bg-[var(--mh-card)] dark:text-[var(--mh-fg)]">
+        <span><b>You are not signed in.</b> You can fill everything in now — it is kept in this browser — and sign in when you submit.</span>
+        <button type="button" className={`${btnSecondary} ml-auto`} onClick={signIn}>Sign in</button>
+      </div>
+    ) : gate?.kind === 'unavailable' ? (
+      <div role="alert" className="mb-4 rounded-lg border-2 border-[var(--mh-status-danger)] bg-[var(--mh-status-danger-bg)] px-4 py-3 text-[13px] text-tertiary-dark dark:text-[var(--mh-fg)]">
+        <b>{gate.title}.</b> {gate.message}
+        {gate.hint && <span className="mt-1 block">{gate.hint}</span>}
+        <span className="mt-1 block">You can try the forms, but nothing can be submitted until this is solved.</span>
+        {gate.retry && <button type="button" className={`${btnSecondary} mt-2`} onClick={gate.retry}>Try again</button>}
+      </div>
+    ) : null;
 
   const back = task !== 'home' && (
-    <button type="button" className="mh-focus mb-3 text-[13px] font-semibold text-primary underline" onClick={() => setTask('home')}>← All tasks</button>
+    <button type="button" className="mh-focus mb-3 text-[13px] font-semibold text-primary underline dark:text-[#74CBC8]" onClick={() => setTask('home')}>← All tasks</button>
   );
-  if (task === 'new') return <>{back}<NewIndicator file={file} subs={subs} done={setDone} /></>;
-  if (task === 'values') return <>{back}<AddValues file={file} subs={subs} done={setDone} initialId={focusId} /></>;
-  if (task === 'benchmark') return <>{back}<AddBenchmark file={file} subs={subs} done={setDone} initialId={focusId} /></>;
-  if (task === 'review') return <>{back}<ReviewList file={file} list={st.subs} me={st.me} act={subs.act} openIndicator={openIndicator} /></>;
 
-  const tiles: { t: Task; icon: string; title: string; body: string }[] = [
-    { t: 'values', icon: '📈', title: 'Add or update yearly values', body: 'New years or corrections for an existing indicator. Paste a row from Excel or type.' },
-    { t: 'benchmark', icon: '🎯', title: 'Add a benchmark', body: 'A 2030, 2040 or 2050 value to compare an indicator with, with its source.' },
-    { t: 'new', icon: '➕', title: 'Add a new indicator', body: 'Describe it, add its values and benchmarks, give the source — five short steps.' },
-    { t: 'review', icon: '✅', title: `Submissions and review${pending ? ` (${pending} pending)` : ''}`, body: st.me.isAdmin ? 'Check and publish what the team submitted.' : `See what is pending and published. You have made ${mine}.` },
-  ];
-  return (
-    <section aria-label="Add or update data" className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-2">
-        {tiles.map((x) => (
-          <button key={x.t} type="button" onClick={() => setTask(x.t)}
-            className="mh-focus group flex items-start gap-3 rounded-lg border border-grey-200 bg-white p-4 text-left transition hover:border-primary hover:shadow-sm motion-reduce:transition-none dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)]">
-            <span className="text-[26px] leading-none" aria-hidden="true">{x.icon}</span>
-            <span>
-              <span className="block text-[15px] font-bold text-tertiary-dark group-hover:text-primary dark:text-[var(--mh-fg)]">{x.title}</span>
-              <span className={`mt-1 block ${muted}`}>{x.body}</span>
+  let body: ReactNode;
+  if (done) {
+    body = <Done sub={done} file={file} onAnother={() => { setDone(null); setTask('home'); }} openIndicator={openIndicator} toReview={() => { setDone(null); setTask('review'); }} />;
+  } else if (task === 'new') {
+    body = <>{back}{banner}<NewIndicator file={file} subs={subs} done={setDone} /></>;
+  } else if (task === 'values') {
+    body = <>{back}{banner}<AddValues file={file} subs={subs} done={setDone} initialId={focusId} /></>;
+  } else if (task === 'benchmark') {
+    body = <>{back}{banner}<AddBenchmark file={file} subs={subs} done={setDone} initialId={focusId} /></>;
+  } else if (task === 'review') {
+    // The review list is the stored submissions themselves: without them there is nothing to show, and the reason is stated.
+    body = (
+      <>
+        {back}
+        {st.state === 'loading' && <LoadingState label="Checking your sign-in and loading the team submissions…" />}
+        {st.state === 'signed-out' && (
+          <EmptyState title="Sign in to see the submissions" body="The review list shows who submitted what, so it is only shown to signed-in members of the team." primaryAction={{ label: 'Sign in', onClick: signIn }} />
+        )}
+        {st.state === 'not-configured' && <ErrorState title="Team submissions are not available on this server" body={st.message} hint="An administrator has to apply migration 092 and set SUPABASE_SERVICE_ROLE_KEY. The database itself still works read-only." />}
+        {st.state === 'error' && <ErrorState title="The team submissions could not be loaded" body={st.message} primaryAction={{ label: 'Retry', onClick: subs.reload }} />}
+        {ready && <ReviewList file={file} list={ready.subs} me={ready.me} act={subs.act} openIndicator={openIndicator} />}
+      </>
+    );
+  } else {
+    const tiles: { t: Task; icon: string; title: string; body: string }[] = [
+      { t: 'values', icon: '📈', title: 'Add or update yearly values', body: 'New years or corrections for an indicator that is already in the database. Paste from Excel or type.' },
+      { t: 'benchmark', icon: '🎯', title: 'Add a benchmark', body: 'A 2030, 2040 or 2050 value to compare an existing indicator with, with its source.' },
+      {
+        t: 'review', icon: '✅', title: `Submissions and review${pending ? ` (${pending} pending)` : ''}`,
+        body: !ready ? 'See what is pending and what has been published.' : ready.me.isAdmin ? 'Check and publish what the team submitted.' : `See what is pending and published. You have made ${mine}.`,
+      },
+    ];
+    body = (
+      <section aria-label="Add or update data" className="space-y-4">
+        {banner}
+        <button type="button" onClick={() => setTask('new')} data-guide="tile-new"
+          className="mh-focus group flex w-full flex-wrap items-center gap-4 rounded-lg border-2 border-primary bg-surface-blue p-5 text-left transition hover:shadow-md motion-reduce:transition-none dark:bg-[var(--mh-card)]">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary text-[26px] font-bold leading-none text-white" aria-hidden="true">+</span>
+          <span className="min-w-[240px] flex-1">
+            <span className="block text-[18px] font-bold text-tertiary-dark dark:text-[var(--mh-fg)]">Add a new indicator</span>
+            <span className="mt-1 block text-[13.5px] text-tertiary-dark dark:text-[var(--mh-fg)]">
+              Copy the years and values in Excel and paste them into a table on this page. Then name it, add its benchmarks and say where the numbers come from. About five minutes.
             </span>
-          </button>
-        ))}
-      </div>
-      <div className="rounded-lg border border-grey-200 bg-grey-50 p-4 dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)]">
-        <h3 className="text-[13px] font-bold uppercase tracking-[0.08em] text-tertiary-dark dark:text-[var(--mh-fg)]">How it works</h3>
-        <ol className={`mt-2 grid gap-2 sm:grid-cols-4 ${muted}`}>
-          <li><b>1. Enter.</b> Type or paste from Excel; the page checks every number as you go.</li>
-          <li><b>2. Source.</b> Say who produced the figures and where in the source they are.</li>
-          <li><b>3. Submit.</b> It shows at once on the page, marked “Pending review”.</li>
-          <li><b>4. Review.</b> A reviewer publishes or rejects it. Nothing is ever deleted.</li>
-        </ol>
-      </div>
-    </section>
+          </span>
+          <span className={`${btnPrimary} shrink-0`}>Start with your numbers →</span>
+        </button>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {tiles.map((x) => (
+            <button key={x.t} type="button" onClick={() => setTask(x.t)}
+              className="mh-focus group flex items-start gap-3 rounded-lg border border-grey-200 bg-white p-4 text-left transition hover:border-primary hover:shadow-sm motion-reduce:transition-none dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)]">
+              <span className="text-[24px] leading-none" aria-hidden="true">{x.icon}</span>
+              <span>
+                <span className="block text-[14.5px] font-bold text-tertiary-dark group-hover:text-primary dark:text-[var(--mh-fg)]">{x.title}</span>
+                <span className={`mt-1 block ${muted}`}>{x.body}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+        <div className="rounded-lg border border-grey-200 bg-grey-50 p-4 dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)]">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="text-[13px] font-bold uppercase tracking-[0.08em] text-tertiary-dark dark:text-[var(--mh-fg)]">How it works</h3>
+            <GuideLink className="text-[12.5px]" />
+          </div>
+          <ol className={`mt-2 grid gap-2 sm:grid-cols-4 ${muted}`}>
+            <li><b>1. Paste.</b> Copy from Excel and paste into the table; the page checks every number and shows what it understood.</li>
+            <li><b>2. Source.</b> Say who produced the figures and where in the source they are.</li>
+            <li><b>3. Submit.</b> It shows at once on the page, marked “Pending review”.</li>
+            <li><b>4. Review.</b> A reviewer publishes or rejects it. Nothing is ever deleted.</li>
+          </ol>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <GateContext.Provider value={gate}>
+      <div ref={top} className="scroll-mt-28">{body}</div>
+    </GateContext.Provider>
   );
 }

@@ -15,9 +15,10 @@
  * against this page's calculations by scripts/indicator-database/check_xlsx.py.
  *
  * Team submissions ("Add or update data", ContributeView.tsx): signed-in
- * users add indicators, yearly values and benchmarks without Excel; they are
- * stored append-only in Supabase (idb_submissions, migration 092) and laid
- * over the built data (published always, pending when shown, marked).
+ * users add indicators, yearly values and benchmarks by pasting from Excel
+ * into an entry table on the page (DataGrid.tsx); they are stored
+ * append-only in Supabase (idb_submissions, migration 092) and laid over
+ * the built data (published always, pending when shown, marked).
  *
  * Data: public/data/indicator-database/indicators.json, built by
  * scripts/indicator-database/build.ts and fetched at runtime (behind the
@@ -263,15 +264,18 @@ function Explorer({ file: built }: { file: IndicatorDatabaseFile }) {
         <Stat value={stats.points.toLocaleString('en-GB')} label="data points" />
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-3">
+        <button type="button" data-guide="add-button" onClick={() => setU({ view: 'contribute', task: 'new', cid: '' })} className="mh-focus inline-flex items-center gap-2 rounded-md bg-secondary px-4 py-2 text-[14px] font-bold text-white shadow-sm hover:opacity-90">
+          <span aria-hidden="true" className="text-[18px] leading-none">+</span> Add an indicator
+        </button>
+        <button type="button" onClick={() => setU({ view: 'contribute', task: 'home' })} className="mh-focus inline-flex items-center gap-2 rounded-md border border-secondary px-3 py-2 text-[13px] font-semibold text-secondary hover:bg-secondary/5">
+          Update values or benchmarks
+        </button>
         <a href={XLSX_URL} title={XLSX_TITLE} className="mh-focus inline-flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-[13px] font-semibold text-white hover:opacity-90">
           Download Excel — Indicator database {file.version}
         </a>
         <span className="text-[12px] text-tertiary dark:text-[var(--mh-muted)]">
           Built {file.built} · the Excel file holds the built data only, not team submissions
         </span>
-        <button type="button" onClick={() => setU({ view: 'contribute', task: 'home' })} className="mh-focus inline-flex items-center gap-2 rounded-md border border-secondary px-3 py-2 text-[13px] font-semibold text-secondary hover:bg-secondary/5">
-          + Add or update data
-        </button>
       </div>
       {(nPending > 0 || nPublished > 0) && (
         <div className="mt-3 flex flex-wrap items-center gap-3 rounded-md border border-[#E5B567] bg-[#FFF8EC] px-3 py-2 text-[12.5px] text-[#6B4500] dark:bg-transparent dark:text-[#F0C27A]">
@@ -298,7 +302,7 @@ function Explorer({ file: built }: { file: IndicatorDatabaseFile }) {
             { id: 'overview', label: 'See progress by system', subtitle: 'The six systems at a glance' },
             { id: 'compare', label: 'Compare indicators', subtitle: 'Compact scoreboard' },
             { id: 'scenarios', label: 'Check scenario coverage', subtitle: 'What the pathways report' },
-            { id: 'contribute', label: 'Add or update data', subtitle: 'No Excel needed: paste, check, submit' },
+            { id: 'contribute', label: 'Add or update data', subtitle: 'Paste from Excel into a table, check, submit' },
           ]}
         />
       </div>
@@ -386,7 +390,12 @@ function FindView({ file, u, setU, defaults, open }: { file: IndicatorDatabaseFi
       </div>
       {rows.length === 0 ? (
         <div className="mt-4">
-          <EmptyState title="No indicator matches" body="Clear the search or choose another system." primaryAction={{ label: 'Clear filters', onClick: () => setU({ q: '', sys: 'all', bmOnly: false }) }} />
+          <EmptyState
+            title="No indicator matches"
+            body="Clear the search or choose another system. If the indicator is not in the database yet, you can add it."
+            primaryAction={{ label: 'Clear filters', onClick: () => setU({ q: '', sys: 'all', bmOnly: false }) }}
+            secondaryActions={[{ label: '+ Add it as a new indicator', onClick: () => setU({ view: 'contribute', task: 'new', cid: '' }) }]}
+          />
         </div>
       ) : (
         <div className="mt-4 overflow-x-auto rounded-lg border border-grey-200 dark:border-[var(--mh-border)]">
