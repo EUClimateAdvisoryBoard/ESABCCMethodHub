@@ -291,7 +291,8 @@ function Explorer({ file: built }: { file: IndicatorDatabaseFile }) {
           <button type="button" className="mh-focus font-semibold underline" onClick={() => setU({ view: 'contribute', task: 'review' })}>Review</button>
         </div>
       )}
-      <div className="mt-5">
+      {/* Six modes do not fit on a phone: the strip scrolls sideways instead of widening the page. */}
+      <div className="-mx-1 mt-4 overflow-x-auto px-1 py-1">
         <ModeSwitcher
           ariaLabel="What do you want to do?"
           value={u.view as View}
@@ -528,7 +529,7 @@ function AnalyseView({ file, ind, u, setU, team }: { file: IndicatorDatabaseFile
       </aside>
 
       <div className="min-w-0 space-y-5">
-        <header className="rounded-lg border border-grey-200 p-4 dark:border-[var(--mh-border)]">
+        <header data-guide="analyse-head" className="rounded-lg border border-grey-200 p-4 dark:border-[var(--mh-border)]">
           <p className="text-[11px] uppercase tracking-[0.1em] text-tertiary dark:text-[var(--mh-muted)]">
             {SYSTEM_BY_ID[ind.system].name} · {GROUP_LABEL[ind.group] ?? ind.group}{ind.code ? ` · ${ind.code}` : ''}{ind.provisional ? ' · provisional series' : ''}
           </p>
@@ -555,7 +556,7 @@ function AnalyseView({ file, ind, u, setU, team }: { file: IndicatorDatabaseFile
         {!ind.series.length ? (
           <PartialState title="No historic series" summary="This indicator has benchmarks from the pathway sets but no inventory series (the inventory does not report this category). Historic change and scores cannot be formed." />
         ) : (
-          <section className="rounded-lg border border-grey-200 p-4 dark:border-[var(--mh-border)]">
+          <section data-guide="analyse-chart" className="rounded-lg border border-grey-200 p-4 dark:border-[var(--mh-border)]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <ModeSwitcher
                 size="compact"

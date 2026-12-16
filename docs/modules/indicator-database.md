@@ -60,19 +60,60 @@ Where that base is below 5 % of the latest value the per-cent rate is shown as
 | See progress by system | Six small charts of the mitigation systems for the main-report progress overview. |
 | Compare indicators | A compact scoreboard of the underlying indicators per system for the technical report. |
 | Check scenario coverage | Which scenario variables are available for how many pathways in each set — the answer to the disaggregation question. |
-| Add or update data | The team adds indicators, yearly values and benchmarks in the browser — no Excel, no code (below). |
+| Add or update data | The team adds indicators, yearly values and benchmarks in the browser by pasting from Excel into a table — no code (below). |
 
 ## Adding data from the page (team submissions)
 
 The **Add or update data** view lets any signed-in team member change the
-database without Excel or code. There are four tasks:
+database without code. The **+ Add an indicator** button at the top of the
+module opens it directly. There are four tasks:
 
 | Task | How it works |
 |---|---|
-| Add or update yearly values | Pick the indicator, paste a row or column from Excel (or type), see what changes against the stored values with a live chart, give the source, submit. |
+| Add a new indicator | Five steps, data first: paste your data → describe it → benchmarks (optional) → source → check and submit. Similar existing names are flagged. The last step lists what is still missing, and each line leads to its step. |
+| Add or update yearly values | Pick the indicator and paste into the same table. Each row shows the stored value and what the row does: a new year, a replacement, or the same as stored and therefore left out. Give the source, submit. |
 | Add a benchmark | A 2030/2040/2050 value with its kind, a short label and description, and its source. |
-| Add a new indicator | Five steps: describe → yearly values → benchmarks → source → check and submit. Similar existing names are flagged. |
 | Submissions and review | Everything submitted, filterable by status. Reviewers (admin role) publish or reject with a note; authors withdraw their own pending changes. |
+
+A slide deck for teaching colleagues, made of screenshots of the page with a
+worked example, is linked from the view ("Step-by-step guide with
+screenshots (PDF)"): `public/data/indicator-database/Adding_an_indicator_step_by_step.pdf`.
+It is rebuilt from the page itself by
+`scripts/indicator-database/guide/build-guide.mjs`. PDF files are served
+without the site login, so the guide contains no embargoed data: only the
+add-data screens and a worked example from public Eurostat figures.
+
+### The paste table
+
+Values are entered in a spreadsheet-style table
+(`src/components/indicator-database/DataGrid.tsx`). Copy the cells in Excel,
+click the table and press Ctrl+V, or use the **Paste from Excel** button. The
+clipboard is read by `src/lib/indicator-database/paste.ts`:
+
+- **Layouts.** Years down with values beside them, years across with values
+  below (as in most Eurostat tables), the values alone (the page then asks
+  for the first year), or a whole table with several series (the page asks
+  which series is meant; one indicator holds one series). A heading row is
+  recognised and reported, not stored.
+- **Numbers.** Decimal commas, thousands separators, % and currency signs
+  and Eurostat status flags are understood. Where a block can be read both
+  ways (is "1,234" a thousand or a decimal?), the page says which reading it
+  chose and offers the other one with one click.
+- **Nothing is guessed or dropped.** A cell that cannot be read stays in the
+  table, marked red with its text, and blocks the submission until it is
+  corrected or removed. Empty cells and ":" are skipped and counted.
+- **The page says what it did** in a box under the table ("What the page did
+  with your paste"), and each row carries a status in the Check column.
+- Rows can also be typed (Tab and Enter move between cells). **Undo** takes
+  a paste or an edit back; the table can be sorted by year and cleared.
+
+The benchmark table of a new indicator takes a pasted block in the same way
+(year, value, label, description).
+
+Everything can be filled in without being signed in; only the last step
+asks for the sign-in, and the draft is kept in the browser meanwhile. If
+submissions cannot be stored (database not configured or not reachable), the
+view says so before anything is typed.
 
 The design follows patterns from data-entry platforms reviewed for this
 module (Our World in Data, Wikidata, DHIS2, OpenStreetMap, Eurostat
@@ -87,7 +128,7 @@ validation, Flatfile/OneSchema importers, GOV.UK form patterns):
   similar indicator name, a benchmark not after the latest value — can be
   accepted with an explanation, which the reviewer sees.
 - **Nothing is blanked or deleted silently.** Pasted cells that cannot be
-  read are listed with their text; empty and “n/a” cells are counted.
+  read stay in the table, marked red; empty and “n/a” cells are counted.
   Submissions are append-only: pending → published or rejected, or
   withdrawn; replaced values stay in the history.
 - **Pending changes show at once**, marked “Pending review”, and can be

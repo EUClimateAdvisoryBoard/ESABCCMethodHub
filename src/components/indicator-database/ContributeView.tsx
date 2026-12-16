@@ -327,6 +327,15 @@ function SubmitPanel({ issues, explain, setExplain, reason, setReason, onSubmit,
   const { errors, unexplained } = blocking(issues, accepted(issues, explain));
   const left: ToFix[] = toFix ?? [...new Set(errors.filter((e) => e.field !== 'reason').map((e) => e.message))].map((message) => ({ message }));
   const ready = errors.length === 0 && unexplained.length === 0;
+  // The note beside the button counts the same lines as the red list. The missing reason is not in
+  // that list (its field, directly above, says so itself), so it is named separately.
+  const noReason = errors.some((e) => e.field === 'reason');
+  const things = (n: number) => `${n} thing${n > 1 ? 's' : ''}`;
+  const note = left.length ? `${things(left.length)} still to fix, listed above${noReason ? ', and the reason is missing' : ''}.`
+    : noReason ? 'Say why you are making this change, in the field above.'
+    : errors.length ? `${things(errors.length)} to fix.`
+    : unexplained.length ? `Explain ${unexplained.length} point${unexplained.length > 1 ? 's' : ''} above.`
+    : 'Ready. A reviewer publishes it; until then it shows as “Pending review”.';
   return (
     <div className="space-y-4">
       <div className={card}>
@@ -368,7 +377,7 @@ function SubmitPanel({ issues, explain, setExplain, reason, setReason, onSubmit,
             {busy ? 'Submitting…' : 'Submit for review'}
           </button>
           <span className={muted}>
-            {gate?.kind === 'loading' ? 'Checking your sign-in…' : errors.length ? `${errors.length} thing${errors.length > 1 ? 's' : ''} to fix` : unexplained.length ? `Explain ${unexplained.length} point${unexplained.length > 1 ? 's' : ''} above` : 'Ready. A reviewer publishes it; until then it shows as “Pending review”.'}
+            {gate?.kind === 'loading' ? 'Checking your sign-in…' : note}
           </span>
         </div>
       )}
@@ -423,7 +432,7 @@ function useSubmitter(subs: Subs) {
 function Done({ sub, file, onAnother, openIndicator, toReview }: { sub: Submission; file: IndicatorDatabaseFile; onAnother: () => void; openIndicator: (id: string) => void; toReview: () => void }) {
   const ind = file.indicators.find((d) => d.id === sub.indicatorId);
   return (
-    <div className={`${card} border-secondary/50`}>
+    <div className={`${card} border-secondary/50`} data-guide="done">
       <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-secondary">Submitted</p>
       <h2 className="mt-1 text-[18px] font-bold text-tertiary-dark dark:text-[var(--mh-fg)]">Thank you — your change is waiting for review</h2>
       <p className={`mt-2 ${muted}`}>
@@ -589,6 +598,7 @@ function BenchmarkFields({ b, set, issues, unit, prefix = 'bm' }: { b: BmDraft; 
   );
 }
 
+// The description cell grows with its text (about 48 characters to a line), so that what is checked is all visible.
 /** The columns of the benchmark table that take pasted text, left to right. */
 const BM_COLS = ['year', 'value', 'label', 'description'] as const;
 type BmCol = (typeof BM_COLS)[number];
@@ -648,8 +658,8 @@ function BenchmarkTable({ rows, setRows, unit, isShare, lastYear }: { rows: BmDr
             <tr>
               <th scope="col" className={`${th} w-[76px]`}>Year</th>
               <th scope="col" className={`${th} w-[120px] border-l`}>Value{unit ? <span className="ml-1 font-normal normal-case tracking-normal text-tertiary"> in {unit}</span> : null}</th>
-              <th scope="col" className={`${th} w-[200px] border-l`}>Short label</th>
-              <th scope="col" className={`${th} w-[190px] border-l`}>Kind</th>
+              <th scope="col" className={`${th} w-[210px] border-l`}>Short label</th>
+              <th scope="col" className={`${th} w-[170px] border-l`}>Kind</th>
               <th scope="col" className={`${th} border-l`}>What it is and where it comes from</th>
               <th scope="col" className={`${th} w-[70px] border-l text-center`} title="Selected when the indicator is opened, and used for the default score">Default</th>
               <th scope="col" className={`${th} w-9 border-l`}><span className="sr-only">Remove</span></th>
@@ -686,7 +696,7 @@ function BenchmarkTable({ rows, setRows, unit, isShare, lastYear }: { rows: BmDr
                     </select>
                   </td>
                   <td className={`${td} ${mark('description')}`}>
-                    <textarea className={`${cellCls} resize-none leading-snug`} rows={2} value={b.description} aria-label={`What it is, ${name}`} aria-invalid={bad('description')} placeholder={i === 0 && !started ? 'e.g. Binding EU target, Art. 3(1) of Directive (EU) 2023/2413' : undefined}
+                    <textarea className={`${cellCls} resize-none leading-snug`} rows={Math.min(6, Math.max(2, Math.ceil(b.description.length / 48)))} value={b.description} aria-label={`What it is, ${name}`} aria-invalid={bad('description')} placeholder={i === 0 && !started ? 'e.g. Binding EU target, Art. 3(1) of Directive (EU) 2023/2413' : undefined}
                       onChange={(e) => patch(i, { description: e.target.value })} onPaste={(e) => onPaste(e, i, 'description')} />
                     {on && (errs.length > 0 || warns.length > 0) && (
                       <p className="px-2.5 pb-1.5 text-[11.5px] leading-snug">

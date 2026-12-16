@@ -45,3 +45,24 @@ report benchmark's scale factor against the stored series is inconsistent.
 
 Scenario medians derive from embargoed Scenario Compass data: keep the outputs
 under `public/data/` (behind site auth) and nowhere else.
+
+## The page's paste table
+
+The table that team members paste into on the page reads the clipboard with
+`src/lib/indicator-database/paste.ts` (layouts, decimal separators, heading
+rows, several series). Its cases are checked by:
+
+```bash
+npx tsx scripts/indicator-database/check_paste.ts
+```
+
+Run it after any change to `paste.ts`. A cell that cannot be read must come
+back as unreadable with its text, never as a number and never dropped.
+
+## Teaching guide
+
+[`guide/`](guide/README.md) builds the slide deck "Adding an indicator — step
+by step" (`public/data/indicator-database/Adding_an_indicator_step_by_step.pdf`)
+from screenshots of the page. PDF files under `public/` are served without the
+site login, so the guide must not show embargoed data; the rules are in its
+README.
