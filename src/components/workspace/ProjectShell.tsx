@@ -29,6 +29,7 @@ import RecommendationsModule from './RecommendationsModule';
 import MemberStatesModule from './MemberStatesModule';
 import ContentAnalysisModule from './ContentAnalysisModule';
 import ScenarioDatabaseModule from './ScenarioDatabaseModule';
+import DecisionMapModule from './DecisionMapModule';
 import LiteratureWatchModule from './LiteratureWatchModule';
 import CustomNotesModule from './CustomNotesModule';
 import ReportPageModule from './ReportPageModule';
@@ -260,6 +261,7 @@ export default function ProjectShell({
             />
           )}
           {current.kind === 'scenario-database' && <ScenarioDatabaseModule />}
+          {current.kind === 'decision-map' && <DecisionMapModule />}
           {current.kind === 'report-page' && (
             <ReportPageModule
               moduleId={current.id}
