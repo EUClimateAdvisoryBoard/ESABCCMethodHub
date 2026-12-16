@@ -1,26 +1,32 @@
 {
   "date": "2026-12-16",
-  "generatedAt": "2026-12-16T15:56:11.084Z",
+  "generatedAt": "2026-12-16T23:21:56.747Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Wednesday, 16 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Study - Climate change and cultural heritage: A technological approach to preservation - PE 788.171 - Committee on the Environment, Public Health and Food Safety - Committee on Industry, Research and Energy - Committee on Culture and Education",
-      "summary": "&lt;div&gt;This STOA study presents, for the first time, a consolidated overview of a broad range of technologies and examines how traditional, established and modern technologies can support the climate adaptation of tangible cultural heritage in Europe. Based on a review of scientific literature, research projects, policy documents, expert consultations, and case studies from Portugal, Italy, Greece, and Germany, it assesses technological solutions for risk assessment, monitoring, preparedness",
+      "headline": "Press release - Corporate cars and vans: increasing the share of clean vehicles",
+      "summary": "On Tuesday, MEPs adopted their position on new measures to accelerate the uptake of zero- and low-emission vehicles in corporate fleets.&lt;br/&gt;Committee on the Environment, Public Health and Food Safety&lt;br/&gt;Committee on Transport and Tourism&lt;br /&gt; &lt;br /&gt;Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
       "tag": "EU POLICY",
       "color": "#007B6C"
     },
     {
-      "headline": "BP predicts fossil fuel demand will not start to fall until 2035 as it refocuses on production",
-      "summary": "&lt;p&gt;Strategy from new CEO Meg O’Neill seeks ‘almost double’ returns of existing investment to drive debt reduction plan&lt;/p&gt;&lt;p&gt;BP has pushed back its forecast for the global decline in oil and gas demand to 2035 as it set out plans to make bigger returns from fossil fuels even at low market prices.&lt;/p&gt;&lt;p&gt;The company previously predicted that global demand would peak in 2030, so its revised forecast suggests a longer period of climbing fossil fuel consumption that woul",
+      "headline": "New gas-powered US datacenters could add equivalent emissions to Germany’s annual amount, study finds",
+      "summary": "&lt;p&gt;At least 130 gas-fired power plants planned to meet AI datacenters’ rising energy needs, potentially releasing 864m tons of greenhouse gas emissions a year&lt;/p&gt;&lt;p&gt;The galloping pace of new datacenter construction in the US will add at least 130 new gas-fired power plants that will emit as much planet-heating pollution as Canada or Germany, a new analysis has found.&lt;/p&gt;&lt;p&gt;The surging growth of datacenters to service the artificial intelligence industry will require",
       "tag": "ENERGY",
       "color": "#E87722"
     },
     {
-      "headline": "Why Europe’s protected areas are increasingly at risk of wildfire",
-      "summary": "&lt;p&gt;Guardian analysis of fire maps and satellite imagery reveals how protected ecosystems across the continent are under threat from larger, more intense wildfires&lt;/p&gt;&lt;p&gt;Areas protected for wildlife and biodiversity across Europe are more than twice as likely to burn as they were two decades ago, with nature-rich ecosystems disproportionately affected by wildfires in recent years.&lt;/p&gt;&lt;p&gt;Nearly a third of the area that burned between 2020 and 2025 was inside Europe’s ",
+      "headline": "Climate change will drive ‘catastrophic’ mass coral bleaching over next six months",
+      "summary": "The world’s coral reefs will face a mass bleaching event over the next six months, resulting in “catastrophic” damage, including&#8230; The post Climate change will drive ‘catastrophic’ mass coral bleaching over next six months appeared first on Carbon Brief.",
       "tag": "CLIMATE",
       "color": "#2E8B57"
+    },
+    {
+      "headline": "FIFA slams door on independent review of abandoned investment plan - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMizAFBVV95cUxOa2ZwVm5KNTY4S0hHUndiM3I2cU9GLWF6STg2UFJickdjUWRYYXpfRHIxZERtM0FLZEstcW9DbzVOUzZ5TmNISmhqX21jY0g3YmdhemppdmVKX2I0SmNHOTVmV0Y2R2dLZmJrSDdiUFV3SXhpcTdXejlKSzZ6Yng5b0o1WVZFN3JpcEYxMERIb0ZxUGpHZXNTTnkxUzE4MDZtQlFHdzBQeXZsaHM4NkRJd2Q2M1M2MFdyM3NYdUtpLVFZc2RVek51eXRXVkg?oc=5\" target=\"_blank\"&gt;FIFA slams door on independent review of abandoned investment plan&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "tag": "FINANCE",
+      "color": "#7C3AED"
     }
   ],
   "sections": [
@@ -28,14 +34,6 @@
       "id": "eu_policy",
       "title": "EU Policy & Legislation",
       "items": [
-        {
-          "title": "Study - Climate change and cultural heritage: A technological approach to preservation - PE 788.171 - Committee on the Environment, Public Health and Food Safety - Committee on Industry, Research and Energy - Committee on Culture and Education",
-          "link": "https://www.europarl.europa.eu/RegData/etudes/STUD/2026/788171/EPRS_STU(2026)788171_EN.pdf",
-          "source": "EU Parliament ENVI Committee",
-          "description": "&lt;div&gt;This STOA study presents, for the first time, a consolidated overview of a broad range of technologies and examines how traditional, established and modern technologies can support the climate adaptation of tangible cultural heritage in Europe. Based on a review of scientific literature, research projects, policy documents, expert consultations, and case studies from Portugal, Italy, Greece, and Germany, it assesses technological solutions for risk assessment, monitoring, preparedness",
-          "published": "2026-12-15T23:00:00.000Z",
-          "score": 23
-        },
         {
           "title": "Press release - Corporate cars and vans: increasing the share of clean vehicles",
           "link": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49329/",
@@ -51,14 +49,6 @@
       "title": "Energy Transition",
       "items": [
         {
-          "title": "BP predicts fossil fuel demand will not start to fall until 2035 as it refocuses on production",
-          "link": "https://www.theguardian.com/business/2026/dec/15/bp-refocus-fossil-fuel-production-predicts-demand-will-rise",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Strategy from new CEO Meg O’Neill seeks ‘almost double’ returns of existing investment to drive debt reduction plan&lt;/p&gt;&lt;p&gt;BP has pushed back its forecast for the global decline in oil and gas demand to 2035 as it set out plans to make bigger returns from fossil fuels even at low market prices.&lt;/p&gt;&lt;p&gt;The company previously predicted that global demand would peak in 2030, so its revised forecast suggests a longer period of climbing fossil fuel consumption that woul",
-          "published": "2026-12-15T19:02:17.000Z",
-          "score": 7
-        },
-        {
           "title": "New gas-powered US datacenters could add equivalent emissions to Germany’s annual amount, study finds",
           "link": "https://www.theguardian.com/environment/2026/dec/16/us-datacenters-emissions-canada-germany",
           "source": "The Guardian - Energy",
@@ -67,11 +57,19 @@
           "score": 4
         },
         {
-          "title": "India: Death toll in Asansol coal mine blast at 18, many still trapped",
-          "link": "https://www.dw.com/en/india-death-toll-in-asansol-coal-mine-blast-at-18-many-still-trapped/live-80235556?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "The remains of 10 miners have been located inside the blast-struck mine in West Bengal. Seven &quot;severely decomposed&quot; bodies were recovered earlier in the morning. DW has the latest.",
-          "published": "2026-12-16T05:22:00.000Z",
+          "title": "Israel PM condemns 'racist' attacks on Arabs at anti-government protest",
+          "link": "https://www.bbc.co.uk/news/articles/ckj05l606jggo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "Gadi Eisenkot says demonstrators in Jerusalem crossed a \"red line\" by attacking passers-by and motorists.",
+          "published": "2026-12-16T16:02:12.000Z",
+          "score": 4
+        },
+        {
+          "title": "Galaxy discovery casts light on how stars form",
+          "link": "https://www.bbc.co.uk/news/articles/c8p3v0l3v1zko?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "Researchers say the discovery means we can view gas with evidence of the universe's first explosions.",
+          "published": "2026-12-16T16:10:04.000Z",
           "score": 2
         },
         {
@@ -83,11 +81,11 @@
           "score": 2
         },
         {
-          "title": "Bodies of four miners found from at least 50 trapped in Indian coal mine - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOOXVBZnVaRXBhNzFlWHlhc01GQy15LVdRX2tEdDhEZERBM0w2Vm5ENlFNNTY4OHlTWlFEWXhXOTcwSm93WlRNZWhnUVIxTU1hT2hzUXNfSkR2WEhuZzUzYTEteWJTaVVUZmNrRlNqU2sxdURqcjUwOFRYdkFBWDhGanVOSE1oWkxwMVJBYXlBdWRHMTFvaFRENkxQUDNWRmQ4XzAyeG85YlhSZW9rOVB1SA?oc=5",
+          "title": "India coal mine blast toll rises to 18, hopes of survivors fade - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOSUx6LUFhb0FBZGJQbzhsbWRINkQ4VEhCYmlaM05RaEd6UVd6WFBILVRwQW1GYWpkN29DVGQySnBzeVpLelFfSzFTWl9vSUVxRTVZcWZ0YXFsaEsxNFBRVTBqekVZVnB0ZDJrb1J0a2VJb1I3QjNBNF9ncjBISVhSNFpxNGVaaEhRV1kzclhXM0M4bHIyRFVGSDBoVlUyRDR6a0luVmRrSGRUQmNnV1dSR0l0NnpZdEc4UXBDdw?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxOOXVBZnVaRXBhNzFlWHlhc01GQy15LVdRX2tEdDhEZERBM0w2Vm5ENlFNNTY4OHlTWlFEWXhXOTcwSm93WlRNZWhnUVIxTU1hT2hzUXNfSkR2WEhuZzUzYTEteWJTaVVUZmNrRlNqU2sxdURqcjUwOFRYdkFBWDhGanVOSE1oWkxwMVJBYXlBdWRHMTFvaFRENkxQUDNWRmQ4XzAyeG85YlhSZW9rOVB1SA?oc=5\" target=\"_blank\"&gt;Bodies of four miners found from at least 50 trapped in Indian coal mine&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-15T19:05:28.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxOSUx6LUFhb0FBZGJQbzhsbWRINkQ4VEhCYmlaM05RaEd6UVd6WFBILVRwQW1GYWpkN29DVGQySnBzeVpLelFfSzFTWl9vSUVxRTVZcWZ0YXFsaEsxNFBRVTBqekVZVnB0ZDJrb1J0a2VJb1I3QjNBNF9ncjBISVhSNFpxNGVaaEhRV1kzclhXM0M4bHIyRFVGSDBoVlUyRDR6a0luVmRrSGRUQmNnV1dSR0l0NnpZdEc4UXBDdw?oc=5\" target=\"_blank\"&gt;India coal mine blast toll rises to 18, hopes of survivors fade&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-16T19:43:43.000Z",
           "score": 2
         }
       ]
@@ -97,6 +95,14 @@
       "title": "Climate & Environment",
       "items": [
         {
+          "title": "Climate change will drive ‘catastrophic’ mass coral bleaching over next six months",
+          "link": "https://www.carbonbrief.org/climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months",
+          "source": "Carbon Brief",
+          "description": "The world’s coral reefs will face a mass bleaching event over the next six months, resulting in “catastrophic” damage, including&#8230; The post Climate change will drive ‘catastrophic’ mass coral bleaching over next six months appeared first on Carbon Brief.",
+          "published": "2026-12-16T23:01:00.000Z",
+          "score": 13
+        },
+        {
           "title": "Why Europe’s protected areas are increasingly at risk of wildfire",
           "link": "https://www.theguardian.com/world/2026/dec/16/europe-conservation-protected-areas-wildfire-risk",
           "source": "The Guardian - Climate",
@@ -105,54 +111,71 @@
           "score": 13
         },
         {
-          "title": "Q&#038;A: Why China is joining ‘Corsia’ – and what it means for aviation emissions",
-          "link": "https://www.carbonbrief.org/qa-why-china-is-joining-corsia-and-what-it-means-for-aviation-emissions",
-          "source": "Carbon Brief",
-          "description": "China’s aviation regulator has announced that the country will participate in global efforts to offset international flight emissions in 2027-2029.&#8230; The post Q&amp;A: Why China is joining ‘Corsia’ – and what it means for aviation emissions appeared first on Carbon Brief.",
-          "published": "2026-12-15T17:10:28.000Z",
-          "score": 10
-        },
-        {
-          "title": "Europe votes to develop independent astronaut programme",
-          "link": "https://www.bbc.co.uk/news/articles/cv0l3dzx1y0go?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "European ministers have voted to develop plans for a regional space programme without the help of Nasa and SpaceX.",
-          "published": "2026-12-15T16:49:01.000Z",
-          "score": 8
-        },
-        {
-          "title": "SNP stands in way of Burnham’s plan to water down UK electric vehicle target",
-          "link": "https://www.theguardian.com/environment/2026/dec/15/scotland-oppose-burnham-plans-cut-uk-electric-vehicle-targets",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Exclusive: Proposals hang in the balance as they need approval from all UK legislatures to take effect&lt;/p&gt;&lt;p&gt;Andy Burnham’s plans to cut the UK’s electric vehicle targets have been left in the balance after the Scottish government decided to oppose them, putting Downing Street on a collision course with Holyrood. &lt;br&gt; &lt;br&gt; Scotland’s economy and transport secretary, Stephen Flynn, said proposals from the UK government to cut the proportion of EVs that car compani",
-          "published": "2026-12-15T18:40:27.000Z",
+          "title": "Thyssenkrupp imports Amazon tin to Germany amid mining pollution probe",
+          "link": "https://www.dw.com/en/thyssenkrupp-imports-amazon-tin-to-germany-amid-mining-pollution-probe/a-80231242?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Indigenous communities in Brazil&#039;s Amazon fear their lands are being polluted by a nearby tin mine. DW found Thyssenkrupp continued importing tin from its operator even as authorities investigated suspected pollution.",
+          "published": "2026-12-16T08:44:00.000Z",
           "score": 7
         },
         {
-          "title": "US environment agency shutting down key tool to fight climate crisis and pollution",
-          "link": "https://www.theguardian.com/us-news/ng-interactive/2026/dec/15/epa-shutting-down-web-archive",
+          "title": "Great Barrier Reef faces severe coral bleaching amid fifth global heat stress event",
+          "link": "https://www.theguardian.com/environment/2026/dec/17/great-barrier-reef-faces-severe-coral-bleaching-amid-fifth-global-heat-stress-event",
           "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Researchers, historians and activists are calling on EPA to reverse its decision to ‘retire’ huge public archive of records&lt;/p&gt;&lt;p&gt;The US Environmental Protection Agency (EPA) is planning to shut down a huge public archive of records that chronicles decades of the agency’s policies and responses to environmental disasters. The &lt;a href=\"https://archive.epa.gov/\"&gt;searchable database&lt;/a&gt; of more than 116,000 documents published from the 1990s through the 2010s will b",
-          "published": "2026-12-15T16:00:01.000Z",
-          "score": 7
+          "description": "&lt;p&gt;Corals around the world are at risk as well, a new report says, with 30% of Australia’s world heritage site under threat&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;Get our &lt;a href=\"https://www.theguardian.com/email-newsletters?CMP=cvau_sfl\"&gt;breaking news email&lt;/a&gt;, &lt;a href=\"https://app.adjust.com/w4u7jx3\"&gt;free app&lt;/a&gt; or &lt;a href=\"https://www.theguardian.com/australia-news/series/full-story?CMP=cvau_sfl\"&gt;daily news podcast&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt",
+          "published": "2026-12-16T23:09:10.000Z",
+          "score": 2
+        },
+        {
+          "title": "Warning about men’s fertility found in zebrafish study, say scientists",
+          "link": "https://www.theguardian.com/environment/2026/dec/16/zebrafish-study-is-warning-about-mens-fertility-in-climate-crisis-say-scientists",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Male fish that share key DNA with humans can become sterile in heatwaves, researchers find&lt;/p&gt;&lt;p&gt;Heatwaves can render male zebrafish sterile, according to researchers who say their findings are a warning about the fertility of humans in a rapidly heating world.&lt;/p&gt;&lt;p&gt;Recent decades have seen a precipitous global drop in fertility, including a crash in &lt;a href=\"https://www.theguardian.com/society/ng-interactive/2026/jul/11/spermageddon-world-facing-male-reprodu",
+          "published": "2026-12-16T05:00:29.000Z",
+          "score": 2
         }
       ]
     },
     {
       "id": "finance",
       "title": "Green Finance & Investment",
-      "items": []
+      "items": [
+        {
+          "title": "FIFA slams door on independent review of abandoned investment plan - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOa2ZwVm5KNTY4S0hHUndiM3I2cU9GLWF6STg2UFJickdjUWRYYXpfRHIxZERtM0FLZEstcW9DbzVOUzZ5TmNISmhqX21jY0g3YmdhemppdmVKX2I0SmNHOTVmV0Y2R2dLZmJrSDdiUFV3SXhpcTdXejlKSzZ6Yng5b0o1WVZFN3JpcEYxMERIb0ZxUGpHZXNTTnkxUzE4MDZtQlFHdzBQeXZsaHM4NkRJd2Q2M1M2MFdyM3NYdUtpLVFZc2RVek51eXRXVkg?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMizAFBVV95cUxOa2ZwVm5KNTY4S0hHUndiM3I2cU9GLWF6STg2UFJickdjUWRYYXpfRHIxZERtM0FLZEstcW9DbzVOUzZ5TmNISmhqX21jY0g3YmdhemppdmVKX2I0SmNHOTVmV0Y2R2dLZmJrSDdiUFV3SXhpcTdXejlKSzZ6Yng5b0o1WVZFN3JpcEYxMERIb0ZxUGpHZXNTTnkxUzE4MDZtQlFHdzBQeXZsaHM4NkRJd2Q2M1M2MFdyM3NYdUtpLVFZc2RVek51eXRXVkg?oc=5\" target=\"_blank\"&gt;FIFA slams door on independent review of abandoned investment plan&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-16T12:55:45.000Z",
+          "score": 2
+        },
+        {
+          "title": "Saudi wealth fund PIF combines EA, Savvy to create video game giant - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSURiUTh2d1JmQUNnZnVwaEstUGV5dDRtVEM1UGlJeDRZd3Y1N09MdHEyUFRXUTZmT1hIS3JaMDlBLUtkV1o1QmFLMVcxSE10OWp4ZWdDajFzX0lkaUItWUt3azJSTWlqV3F3ME92VGIxSUxCR284bm05dzlGSkJmM2tXRzhRTXliYzJiYmhMMFFfRFV6MTBSa3FfakxKODhKenpXRHJ0cF80QzlBd2dWbjZpVnFIV2dU?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSURiUTh2d1JmQUNnZnVwaEstUGV5dDRtVEM1UGlJeDRZd3Y1N09MdHEyUFRXUTZmT1hIS3JaMDlBLUtkV1o1QmFLMVcxSE10OWp4ZWdDajFzX0lkaUItWUt3azJSTWlqV3F3ME92VGIxSUxCR284bm05dzlGSkJmM2tXRzhRTXliYzJiYmhMMFFfRFV6MTBSa3FfakxKODhKenpXRHJ0cF80QzlBd2dWbjZpVnFIV2dU?oc=5\" target=\"_blank\"&gt;Saudi wealth fund PIF combines EA, Savvy to create video game giant&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-16T15:33:11.000Z",
+          "score": 2
+        }
+      ]
     },
     {
       "id": "eu_general",
       "title": "Beyond Climate — Other Major EU News",
       "items": [
         {
-          "title": "Kremlin rejects Europe's criticism of Putin at G20 over Ukraine - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOM1BucHhqV0RXVGhiZERPN0tiWkJxWFFTVXk2NGx2N0lQVXY3aTMxNUZzZ2hpZEdkbHVKazJQaV9scTNfNXBYZ3dEMjZzcmZHcm1veWVPV2o3RURuOEt6SmpIOGJYVS1XOUVyd1Rjenp4V1VXNk9RNl96d09MZzRnb09jSi0yUzR2NGt6dnZUZ3AzSm1CREhrYktGWGlwVFNwRHRISElqTkFCeE1qT1kxV1ZuczFFLXprRE1POGxFZzhjdw?oc=5",
+          "title": "European Union and India sign &#039;landmark&#039; trade deal",
+          "link": "https://www.dw.com/en/european-union-and-india-sign-landmark-trade-deal/live-80235556?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "The agreement signed between India and the EU will regulate free trade among approximately 2 billion people, accounting for about 25% of the global GDP.",
+          "published": "2026-12-16T16:12:00.000Z",
+          "score": 8
+        },
+        {
+          "title": "EU clears ferrous scrap exports to India ahead of trade deal - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNa1VZTlNxenZFSlRLT29aREFZY0lfU3duc3VVd3ZGWmstQVBTM3lWaVVXQzg5MmtmUzVQSmVSSnJmYW9BOWp4RU1LcjZIX1JndENkVzVwMDdjNWlYampQNjA4Qy1pem15WjFpYklYLTVEWlNwTHdiNDItaFNqbEJYYWRaN0xSZHJ3WVdJZ3VWMW4wSzB1MXBhaTM2TjR3eXFUY0d6aQ?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwgFBVV95cUxOM1BucHhqV0RXVGhiZERPN0tiWkJxWFFTVXk2NGx2N0lQVXY3aTMxNUZzZ2hpZEdkbHVKazJQaV9scTNfNXBYZ3dEMjZzcmZHcm1veWVPV2o3RURuOEt6SmpIOGJYVS1XOUVyd1Rjenp4V1VXNk9RNl96d09MZzRnb09jSi0yUzR2NGt6dnZUZ3AzSm1CREhrYktGWGlwVFNwRHRISElqTkFCeE1qT1kxV1ZuczFFLXprRE1POGxFZzhjdw?oc=5\" target=\"_blank\"&gt;Kremlin rejects Europe's criticism of Putin at G20 over Ukraine&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-15T16:06:10.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMipAFBVV95cUxNa1VZTlNxenZFSlRLT29aREFZY0lfU3duc3VVd3ZGWmstQVBTM3lWaVVXQzg5MmtmUzVQSmVSSnJmYW9BOWp4RU1LcjZIX1JndENkVzVwMDdjNWlYampQNjA4Qy1pem15WjFpYklYLTVEWlNwTHdiNDItaFNqbEJYYWRaN0xSZHJ3WVdJZ3VWMW4wSzB1MXBhaTM2TjR3eXFUY0d6aQ?oc=5\" target=\"_blank\"&gt;EU clears ferrous scrap exports to India ahead of trade deal&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-16T17:04:22.000Z",
           "score": 8
         }
       ]
@@ -178,16 +201,16 @@
           "score": 8
         },
         {
-          "title": "Germany news: AfD, Saxony-Anhalt votes to scrap public broadcast deal",
-          "link": "https://www.dw.com/en/germany-news-afd-saxony-anhalt-votes-to-scrap-public-broadcast-deal/live-80235752?maca=en-rss-en-all-1573-xml-mrss",
+          "title": "Germany news: Saxony-Anhalt votes to scrap public broadcast deal",
+          "link": "https://www.dw.com/en/germany-news-saxony-anhalt-votes-to-scrap-public-broadcast-deal/live-80235752?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
           "description": "The new AfD government in Saxony-Anhalt has got its first vote through the state parliament. It plans to scrap the state&#039;s contracts with the public broadcast system when they expire at the end of 2029. DW has more.",
           "published": "2026-12-16T07:45:00.000Z",
           "score": 8
         },
         {
-          "title": "Europe, US and Australia increasingly buy cocaine from Latin America",
-          "link": "https://www.dw.com/en/europe-us-and-australia-increasingly-buy-cocaine-from-latin-america/a-80231650?maca=en-rss-en-all-1573-xml-mrss",
+          "title": "Cocaine consumption on the rise in Europe, US, Australia",
+          "link": "https://www.dw.com/en/cocaine-consumption-on-the-rise-in-europe-us-australia/a-80231650?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
           "description": "Never before has so much cocaine been produced, consumed and seized worldwide. Europe&#039;s major cities face rising trafficking and drug abuse on the streets. Policymakers are struggling to find solutions.",
           "published": "2026-12-16T07:08:00.000Z",
@@ -205,9 +228,9 @@
     }
   ],
   "stats": {
-    "totalArticlesScanned": 392,
-    "articlesLast24h": 154,
-    "afterDedup": 151,
+    "totalArticlesScanned": 390,
+    "articlesLast24h": 155,
+    "afterDedup": 148,
     "feedsQueried": 19
   }
 }
