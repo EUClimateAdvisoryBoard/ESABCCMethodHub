@@ -9,13 +9,14 @@
  *   2. What is shipped today?              ← the eight production modules
  *   3. Who runs / maintains it?            ← CCE5 (code) · EEA IT (host)
  *
- * The page shows the eight core modules (M·01–M·08) and nothing else, in
- * module-number order. They are the modules in the scope of the EEA
- * hosting request, and the same eight make up the header and footer
- * navigation. Other routed modules (Scenarios M·55, the Indicator Database
- * M·57 and the beta prototypes) are listed on the `/beta` page instead
- * (`src/app/beta/page.tsx`, which also holds the `experimentalModules`
- * registry).
+ * Module hierarchy on the page, top to bottom:
+ *   1. The eight core modules (M·01–M·08), in module-number order. They are
+ *      the modules in the scope of the EEA hosting request, and the same
+ *      eight make up the header and footer navigation.
+ *   2. The beta ribbon: every beta prototype (M·09 upwards), read from the
+ *      registry in `src/lib/beta-modules.ts` and clearly set apart from the
+ *      core as experimental. The same list, together with Scenarios (M·55)
+ *      and the Indicator Database (M·57), is on the `/beta` page.
  *
  * All numbers on the page are real: they are read at render time from the
  * bundled data stores (`src/data/*`), the custom-references store, and the
@@ -34,6 +35,8 @@ import { newsFeedItems } from '@/data/newsfeed';
 import { ALL_ESABCC_RECOMMENDATIONS } from '@/data/esabcc-recommendations';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { extraSections } from '@/lib/module-sections';
+import { listBetaModules } from '@/lib/beta-modules';
+import BetaModuleGrid from '@/components/BetaModuleGrid';
 
 export const dynamic = 'force-dynamic';
 
@@ -210,9 +213,10 @@ function TopoArrow({ label, vertical }: { label: string; vertical?: boolean }) {
 }
 
 export default async function HomePage() {
-  const [dailySummary, liveRefs] = await Promise.all([
+  const [dailySummary, liveRefs, betaModules] = await Promise.all([
     readJson<DailySummary>('public/data/daily-summary.json', {}),
     getLiveReferenceStats(),
+    listBetaModules(),
   ]);
 
   // ── Reference Manager ────────────────────────────────────────────────
@@ -258,9 +262,10 @@ export default async function HomePage() {
   const recommendationCount = ALL_ESABCC_RECOMMENDATIONS.length;
 
   // The eight core modules (M·01–M·08), in module-number order. These are
-  // the only modules on this page and in the site header and footer (see
-  // SiteHeader.tsx and SiteFooter.tsx). Scenarios (M·55), the Indicator
-  // Database (M·57) and the beta prototypes are listed on /beta.
+  // the only modules in the site header and footer (see SiteHeader.tsx and
+  // SiteFooter.tsx). The beta prototypes follow in their own ribbon further
+  // down this page; Scenarios (M·55) and the Indicator Database (M·57) are
+  // sections of M·02 and are also listed on /beta.
   const modules = [
     {
       code: 'M · 01',
@@ -384,8 +389,8 @@ export default async function HomePage() {
           </h1>
           <p className="mt-4 sm:mt-5 text-[14px] sm:text-[15px] lg:text-[17px] text-[#3D5265]/80 max-w-3xl leading-relaxed">
             An integrated, internal research workspace for the European Scientific Advisory Board on Climate Change Secretariat.
-            Eight modules — from the <strong className="text-[#3D5265]">Reference Manager</strong> to{' '}
-            <strong className="text-[#3D5265]">Recommendations</strong> — packaged as a single self-contained Next.js service. It is <strong className="text-[#3D5265]">hosted on Vercel (EU region) today</strong>{' '}
+            Eight core modules — from the <strong className="text-[#3D5265]">Reference Manager</strong> to{' '}
+            <strong className="text-[#3D5265]">Recommendations</strong> — and a ribbon of beta prototypes, packaged as a single self-contained Next.js service. It is <strong className="text-[#3D5265]">hosted on Vercel (EU region) today</strong>{' '}
             and built to be redeployed onto <strong className="text-[#3D5265]">EEA infrastructure</strong>, with the codebase
             stewarded by <strong className="text-[#3D5265]">CCE5</strong>.
           </p>
@@ -399,6 +404,12 @@ export default async function HomePage() {
               <svg className="ml-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M12 5v14M5 12h14" />
               </svg>
+            </Link>
+            <Link
+              href="#beta"
+              className="inline-flex items-center justify-center px-4 sm:px-5 py-3 sm:py-2.5 text-[14px] sm:text-[13px] font-medium text-[#3D5265] bg-white border border-[#E87722]/50 rounded-sm hover:border-[#E87722] transition-colors touch-target"
+            >
+              Beta modules
             </Link>
             <Link
               href="#infrastructure"
@@ -420,7 +431,7 @@ export default async function HomePage() {
           {/* Quick facts row */}
           <dl className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#E6E7E8] border border-[#E6E7E8] rounded-sm overflow-hidden max-w-4xl">
             {[
-              { k: 'Modules', v: '8', sub: 'M·01 – M·08' },
+              { k: 'Modules', v: '8', sub: `M·01 – M·08 · plus ${betaModules.length} beta` },
               { k: 'Policies tracked',   v: fmt(policyCount), sub: `${domainCount} domains` },
               { k: 'Scenarios',          v: fmt(scenarioCount), sub: `${fmt(datapointCount)} datapoints` },
               { k: 'References',         v: fmt(refsTotal), sub: 'DOI-indexed' },
@@ -439,9 +450,8 @@ export default async function HomePage() {
 
       {/* ─────────────────────────────────────────────────────────
           THE EIGHT MODULES  (M·01 – M·08)
-          The whole scope of the Hub as presented to users and to EEA IT.
-          No other module appears on this page; beta prototypes and the
-          other routed modules are listed on /beta, linked from the footer.
+          The scope of the Hub as presented to EEA IT. The beta prototypes
+          follow in their own ribbon below, visibly set apart from these.
           ───────────────────────────────────────────────────────── */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 lg:pt-20">
         <div className="flex items-end justify-between gap-4 flex-wrap">
@@ -524,6 +534,55 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────
+          BETA MODULES  (M·09 upwards)
+          Every beta prototype, from the registry in
+          `src/lib/beta-modules.ts`. Source lives at `beta/modules/<slug>`
+          and is wired into Next.js through a one-line re-export under
+          `src/app/beta/<slug>/page.tsx`. The ribbon sits under the eight
+          core modules and is styled apart from them (dashed panel, orange
+          accent), because nothing in it carries the production guarantees.
+          The counts in the text are computed from the registry, never typed.
+          ───────────────────────────────────────────────────────── */}
+      <section id="beta" className="scroll-mt-20 max-w-[1280px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 lg:pt-20">
+        <div className="flex items-end justify-between gap-4 flex-wrap">
+          <div>
+            <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#E87722] font-semibold">
+              <span className="inline-block w-6 border-t border-[#E87722] align-middle mr-2" />
+              Beta · prototypes
+            </p>
+            <h2 className="mt-3 text-[20px] sm:text-[26px] lg:text-[30px] font-bold text-[#3D5265] leading-[1.15]">
+              Beta modules.
+            </h2>
+            <p className="mt-3 max-w-3xl text-[13px] text-[#3D5265]/75 leading-relaxed">
+              <strong className="text-[#3D5265] tabular-nums">{betaModules.length}</strong> experimental modules,
+              numbered {betaModules[0]?.code.replace(/\s/g, '')} to {betaModules[betaModules.length - 1]?.code.replace(/\s/g, '')}.
+              They sit outside the eight-module scope above and are not covered by its production guarantees.
+              Select a tile to open the prototype.
+            </p>
+          </div>
+          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-[#3D5265]/70 inline-flex items-center gap-2 px-2 py-1 bg-[#FFF7EE] border border-[#E87722]/40 rounded-sm">
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E87722]" aria-hidden />
+            Beta · preview
+          </span>
+        </div>
+        <div className="mt-4 max-w-3xl border border-[#E87722]/40 bg-[#FFF7EE] px-4 py-3 rounded-sm text-[12.5px] text-[#3D5265]">
+          Beta modules are prototypes. Many contain AI-compiled content that is pending Secretariat verification;
+          each module page states its own status and caveats.
+        </div>
+
+        <div className="mt-5">
+          <BetaModuleGrid modules={betaModules} />
+        </div>
+        <p className="mt-3 text-[12px] text-[#3D5265]/75">
+          Scenarios (M·55) and the Indicator Database (M·57) are not beta; they are listed with these on the{' '}
+          <Link href="/beta" className="font-semibold text-[#00928F] underline underline-offset-2 hover:text-[#007a77] mh-focus">
+            Other modules
+          </Link>{' '}
+          page.
+        </p>
       </section>
 
       {/* ─────────────────────────────────────────────────────────

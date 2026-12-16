@@ -23,8 +23,8 @@ monitoring, EU policy tracking, content analysis, anonymous voting,
 per-project workspaces and recommendation tracking) behind a single
 sign-in.
 
-- **Eight core modules (M·01–M·08)** ship in `src/` and are the only
-  modules on the home page and in the header and footer navigation.
+- **Eight core modules (M·01–M·08)** ship in `src/`. They lead the home
+  page and are the only modules in the header and footer navigation.
 - **Two further routed modules** sit outside the core: Scenarios
   (M·55, `/scenario-pathways`) and the Indicator Database (M·57,
   `/indicator-database`).
@@ -33,8 +33,10 @@ sign-in.
   through one-line route stubs in `src/app/beta/`. They are promoted to
   production once the science team signs off.
 
-M·55, M·57 and the beta modules are listed on the `/beta` "Other
-modules" page, linked from the footer. Recent work is also attached to
+The beta modules are listed on the home page, in a beta ribbon below
+the eight core modules, and again with M·55 and M·57 on the `/beta`
+"Other modules" page, linked from the footer; both read the registry in
+`src/lib/beta-modules.ts`. Recent work is also attached to
 the core module it belongs to and shown in a section bar under the
 header: Scenarios (M·55), the pathway sets (`/scenarios/pathway-sets`)
 and the Indicator Database (M·57) under Data & Scenarios; the ESABCC
