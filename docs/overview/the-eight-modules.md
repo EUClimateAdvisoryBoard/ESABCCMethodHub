@@ -7,6 +7,8 @@ launched with six; the workspace layer (M·07) and the recommendations tracker
 core to **eight**. Two further routed modules sit outside the core eight and
 are listed on the `/beta` "Other modules" page: Scenarios (M·55, added in
 November 2026) and the Indicator Database (M·57, added in December 2026).
+The beta prototypes are listed there too, and in the beta ribbon on the home
+page.
 Their data are file-based (no migrations), so they are listed separately below.
 
 | #     | Module               | Route                  | What it does                                                      | Deep-dive                                        |

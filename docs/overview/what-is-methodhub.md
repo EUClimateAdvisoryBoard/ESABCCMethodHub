@@ -49,12 +49,14 @@ Every design decision is downstream of two constraints:
 
 The core ships **eight modules** — the original six plus the Project
 Workspace (M·07) and Recommendations (M·08), both promoted from beta once
-the science team signed off. These eight are the only modules on the home
-page and in the header and footer navigation. Two further routed modules,
-Scenarios (M·55, `/scenario-pathways`) and the Indicator Database (M·57,
-`/indicator-database`), and the forty-six experimental modules under
+the science team signed off. These eight are the only modules in the header
+and footer navigation, and they lead the home page. The forty-six
+experimental modules under
 [`beta/modules/`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/tree/main/beta/modules)
-are listed on the `/beta` "Other modules" page, linked from the footer only.
+follow on the home page in a separate beta ribbon. They are also listed on
+the `/beta` "Other modules" page, together with the two further routed
+modules, Scenarios (M·55, `/scenario-pathways`) and the Indicator Database
+(M·57, `/indicator-database`).
 Beta source lives outside `src/app/` and is reached through one-line route
 stubs; promoting a beta module is a single `git mv` into `src/app/`.
 

@@ -36,7 +36,7 @@ developer — the workspace is **user-extensible**.
 ## Modules a project can bundle
 
 Each project owns a list of **modules** (`pw_modules`), each with a `kind`.
-Nine kinds are defined:
+Eleven kinds are defined:
 
 | Kind                | What the tab is                                                            | Backing component                    |
 |---------------------|----------------------------------------------------------------------------|--------------------------------------|
@@ -50,13 +50,14 @@ Nine kinds are defined:
 | `literature-watch`  | The morning journal screening, matched to the project.                      | `LiteratureWatchModule`             |
 | `report-page`       | A pointer to one page of the project's report — never stored, merged in on read. | `ReportPageModule`             |
 | `scenario-database` | Industry Project only: the 1,008 EU industry pathways and the REMIND-EU ensemble screened against the ESABCC criteria — never stored, merged in on read. | `ScenarioDatabaseModule`       |
+| `decision-map`      | Policy Gap 2.0 only: the decisions that shape the report, by level, drawn as a tree with the details of each decision — never stored, merged in on read. | `DecisionMapModule`            |
 
 Two projects ship seeded by the migration:
 
 - **Policy Gap 2.0** (`policy-gap-2-0`) — `indicators`,
-  `content-analysis` and `literature-watch`, then the four report pages,
-  then the two standing reference spaces (`member-states`,
-  `recommendations`). Migration
+  `content-analysis` and `literature-watch`, then the *Report decisions*
+  tab (`decision-map`), then the four report pages, then the two standing
+  reference spaces (`member-states`, `recommendations`). Migration
   [`091_pw_policy_gap_module_order.sql`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/supabase/migrations/091_pw_policy_gap_module_order.sql)
   holds the stored positions.
 - **Industry Project** (`industry-project`) — an industry-tagged
@@ -84,10 +85,46 @@ read the reference sheets. All of them keep their state in the URL (`sd_*`
 parameters). The tab is AI-compiled and pending Secretariat verification, and
 the workbook marks Scenario Compass data as internal use only.
 
+**Report decisions (Policy Gap 2.0).** The tab draws the working document
+*PGR 2.0 decisions by level* (16 December 2026): 41 decisions on five levels
+— foundations, architecture, building blocks, methods & rules, details —
+each one building on the decision above it. From the `xl` breakpoint the
+levels are columns and the tree reads left to right; below it the tree is an
+indented outline. A decision is a card that opens in place and shows
+
+- what was decided (the document's *Details* cell, unchanged) and its status
+  (agreed, proposed or open — open decisions are dashed and in italics, as in
+  the document);
+- the decisions it builds on, nearest first;
+- the decisions under it, which are the ones affected if it is reopened.
+
+The controls highlight one status (the other cards are dimmed, not removed,
+so the tree keeps its shape), limit the drawing to the first *n* levels, open
+or close every card, and highlight one decision's line of dependence. All of
+it is in the URL (`dm_open`, `dm_status`, `dm_depth`, `dm_trace`), so a link
+reopens the same view.
+
+The data are transcribed, not written. The document lives at
+[`project-documents/policy-gap-2-0/PGR2_decisions_by_level.md`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/project-documents/policy-gap-2-0/PGR2_decisions_by_level.md);
+[`scripts/build-pgr2-decisions.mjs`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/scripts/build-pgr2-decisions.mjs)
+(`npm run build:pgr2-decisions`) copies each cell of its decision table into
+[`src/data/pgr2-decisions.generated.ts`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/src/data/pgr2-decisions.generated.ts).
+The document states the tree twice, as an indented outline and as a *Parent*
+column, and the script stops without writing if the two disagree on a parent,
+a title, a level or an open status. To record a change — a status moving from
+open to agreed, a new decision — edit the document and rebuild; the tab itself
+is read-only. The view is
+[`src/components/workspace/DecisionMapModule.tsx`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/src/components/workspace/DecisionMapModule.tsx),
+with the tree helpers in
+[`src/lib/decision-map.ts`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/src/lib/decision-map.ts).
+The "builds on" and "affects" lists give a decision's position in the tree;
+they do not assess how strongly it would be affected.
+
 Anything users create lives in the same tables alongside the seeds.
 
 **Tab order.** Stored modules sort on `pw_modules.position`, which the
-*Reorder / remove* dialog rewrites. Report pages hold no row and so no
+*Reorder / remove* dialog rewrites. Report pages and the other code-defined
+tabs (the scenario database, the decision map) hold no row and so no
 position: `withReportPageModules()` in `db.ts` inserts each one directly after
 the nearest module that precedes it in the seed catalogue, so they follow the
 tool they are built on even after the team reorders the bar. The bar itself
@@ -129,7 +166,7 @@ sequenceDiagram
 | [`src/app/project-workspace/[projectId]/page.tsx`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/src/app/project-workspace/%5BprojectId%5D/page.tsx) | Project detail — server-fetches the active module's data and renders the tabbed shell. |
 | [`src/lib/project-workspace/db.ts`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/src/lib/project-workspace/db.ts) | Data access: `listProjects`, `getProject`, `listIndicators`, `listIndicatorSheets`, `listRecommendations`, `listMemberStateCells`, `listPolicyAnnotations`, `getPolicyOverrides`, `listPolicyCodes`, `getCustomModuleContent`, `reseedFor`. |
 | [`src/lib/project-workspace/`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/tree/main/src/lib/project-workspace) | Supporting: `indicator-sheet.ts`, `indicator-revisions.ts`, `indicator-excel.ts`, `phases.ts`, `collaboration.ts`, `meetings.ts`, `meeting-ai.ts`. |
-| [`src/components/workspace/`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/tree/main/src/components/workspace) | `ProjectShell` + per-kind modules (`IndicatorModule`, `RecommendationsModule`, `MemberStatesModule`, `ContentAnalysisModule`, `MeetingsModule`, `CustomNotesModule`) plus `IndicatorDataEditor`, `IndicatorHistory`, `DownloadMenu`, `WorkspaceComments`. |
+| [`src/components/workspace/`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/tree/main/src/components/workspace) | `ProjectShell` + per-kind modules (`IndicatorModule`, `RecommendationsModule`, `MemberStatesModule`, `ContentAnalysisModule`, `MeetingsModule`, `CustomNotesModule`, `DecisionMapModule`) plus `IndicatorDataEditor`, `IndicatorHistory`, `DownloadMenu`, `WorkspaceComments`. |
 | [`src/data/project-workspace.ts`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/src/data/project-workspace.ts) | Seed projects + module lists, used when the DB is disabled. |
 | [`src/data/workspace-indicator-seed.ts`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/src/data/workspace-indicator-seed.ts) | The Policy Gap 2.0 indicator catalogue (`POLICY_GAP_SEED_INDICATORS`), the `isSeededIndicator()` test other modules use before deep-linking, and `workspaceIndicatorHref()`. |
 

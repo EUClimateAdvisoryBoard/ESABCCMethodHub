@@ -22,8 +22,10 @@ by the Indicator Database main module, `/indicator-database`, so the next beta
 module is M·58). The
 list grows roughly weekly as new prototypes land; the
 [`beta/README.md`](https://github.com/EUClimateAdvisoryBoard/ESABCCMethodHub/blob/main/beta/README.md)
-table and the `/beta` "Other modules" page (`src/app/beta/page.tsx`) are the canonical,
-always-current registry — this page mirrors them.
+table and the registry in `src/lib/beta-modules.ts` are the canonical,
+always-current list — this page mirrors them. The registry feeds the beta
+ribbon on the home page (below the eight core modules) and the `/beta`
+"Other modules" page.
 
 The modules fall into five loose families:
 

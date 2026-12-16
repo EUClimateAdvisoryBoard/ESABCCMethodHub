@@ -8,8 +8,9 @@ import { useState } from 'react';
 /**
  * The eight core modules (M·01–M·08), in module-number order, mirroring the
  * site header. Other modules (Scenarios, the Indicator Database and the beta
- * prototypes) are not listed one by one; the single "Other modules (beta)"
- * link under Utilities leads to the `/beta` index page.
+ * prototypes) are not listed one by one here; the single "Other modules
+ * (beta)" link under Utilities leads to the `/beta` index page. The beta
+ * prototypes are also listed in the home-page beta ribbon.
  */
 const SECTION_MODULES = [
   { href: '/references',        label: 'Reference Manager' },

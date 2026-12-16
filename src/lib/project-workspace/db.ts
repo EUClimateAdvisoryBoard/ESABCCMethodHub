@@ -118,11 +118,16 @@ type Supa = NonNullable<ReturnType<typeof getServerSupabase>>;
 
 /**
  * Module kinds defined entirely in code (SEED_PROJECTS) and merged into a
- * project on read, never written to `pw_modules`: report pages, and the
- * Industry Project's scenario database, whose data ship with the app. Keeping
- * them out of the table means no migration widening `pw_modules_kind_check`.
+ * project on read, never written to `pw_modules`: report pages, the Industry
+ * Project's scenario database and the Policy Gap 2.0 decision map, whose data
+ * ship with the app. Keeping them out of the table means no migration
+ * widening `pw_modules_kind_check`.
  */
-const CODE_DEFINED_KINDS = new Set<WorkspaceModuleKind>(['report-page', 'scenario-database']);
+const CODE_DEFINED_KINDS = new Set<WorkspaceModuleKind>([
+  'report-page',
+  'scenario-database',
+  'decision-map',
+]);
 
 /**
  * Idempotently insert a seed project's modules. Mirrors the migration so the

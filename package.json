@@ -11,6 +11,8 @@
     "build:target-indicators": "node scripts/build-target-indicators.mjs",
     "check:target-indicators": "node scripts/build-target-indicators.mjs --check",
     "check:policies": "node scripts/check-policy-registries.mjs",
+    "build:pgr2-decisions": "node scripts/build-pgr2-decisions.mjs",
+    "check:pgr2-decisions": "node scripts/build-pgr2-decisions.mjs --check",
     "build": "next build",
     "build:docs": "bash scripts/build-docs.sh",
     "vercel-build": "bash scripts/build-docs.sh && npm run build",

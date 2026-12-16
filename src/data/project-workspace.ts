@@ -42,6 +42,11 @@ export type WorkspaceModuleKind =
   // stored in `pw_modules` (see CODE_DEFINED_KINDS in
   // lib/project-workspace/db.ts), so it needs no migration.
   | 'scenario-database'
+  // The Policy Gap 2.0 decision map: the working document "PGR 2.0 decisions
+  // by level" drawn as a tree. Code-defined and merged in on read like the two
+  // kinds above; its data are generated from the document by
+  // `scripts/build-pgr2-decisions.mjs`.
+  | 'decision-map'
   | 'custom';
 
 export interface WorkspaceModule {
@@ -121,6 +126,19 @@ export const SEED_PROJECTS: WorkspaceProject[] = [
           'New peer-reviewed publications from the relevant journals, ' +
           'screened every morning and matched to this project. Read the ' +
           'daily screening report and pick the papers worth a closer look.',
+      },
+      // ── How the report is being designed ────────────────────────────────
+      // Sits between the tools and the report pages: it is about the report,
+      // but it is a tab with its own view, not a pointer to a page elsewhere.
+      {
+        id: 'report-decisions',
+        kind: 'decision-map',
+        name: 'Report decisions',
+        description:
+          'The decisions that shape the Policy Gap 2.0 report, by level — ' +
+          'foundations, architecture, building blocks, methods & rules, ' +
+          'details — drawn as one tree. Open a decision to read what it says, ' +
+          'whether it is agreed, proposed or open, and what depends on it.',
       },
       // ── The Policy Gap 2.0 Report’s own pages ───────────────────────────
       // The tools above hold the data; these are the report surfaces built on

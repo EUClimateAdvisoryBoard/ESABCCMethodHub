@@ -102,6 +102,15 @@ const ScenarioDatabaseIcon = ({ className }: { className?: string }) => (
   </IconBase>
 );
 
+const DecisionMapIcon = ({ className }: { className?: string }) => (
+  <IconBase className={className}>
+    <rect x="3" y="9" width="6" height="6" rx="1" />
+    <rect x="15" y="3" width="6" height="5" rx="1" />
+    <rect x="15" y="16" width="6" height="5" rx="1" />
+    <path d="M9 12h3M12 5.5v13M12 5.5h3M12 18.5h3" />
+  </IconBase>
+);
+
 const NotesIcon = ({ className }: { className?: string }) => (
   <IconBase className={className}>
     <path d="M12 20h9" />
@@ -181,6 +190,13 @@ export const MODULE_META: Record<WorkspaceModuleKind, ModuleMeta> = {
     accent: '#608C95',
     accentBg: '#EEF3F4',
     Icon: ScenarioDatabaseIcon,
+  },
+  'decision-map': {
+    label: 'Report decisions',
+    blurb: 'See every decision that shapes the report as one tree — what is agreed, proposed or still open, and what depends on what.',
+    accent: '#004B7F',
+    accentBg: '#F2F6F8',
+    Icon: DecisionMapIcon,
   },
   custom: {
     label: 'Notes',

@@ -107,10 +107,11 @@ or `docs-internal/`), following the pattern of
 
 ## Beta modules
 
-`beta/README.md` is the canonical prose registry; `src/app/beta/page.tsx`
-(`experimentalModules`, the `/beta` "Other modules" page) is canonical for
-the M·NN number and tile — the home page, header and footer show only the
-eight core modules M·01–M·08; `docs/overview/beta.md` mirrors both. Numbers continue from M·09
+`beta/README.md` is the canonical prose registry; `src/lib/beta-modules.ts`
+(`listBetaModules`) is canonical for the M·NN number and tile, and feeds both
+the beta ribbon on the home page and the `/beta` "Other modules" page — the
+header and footer show only the eight core modules M·01–M·08;
+`docs/overview/beta.md` mirrors both. Numbers continue from M·09
 upwards (check the registry for the next free number); they are a stable
 presentation index, not a routing identifier, and promotion renumbers
 nothing.
@@ -130,7 +131,7 @@ Adding a module — the canonical minimal set (see M·43, five files):
    Without it the module is unreachable.
 4. One new row in `beta/README.md`: `| <slug>/ | Title | **M · NN**. …
    Why beta: … |`.
-5. An `experimentalModules` entry (`code: 'M · NN'`, `title`, `href`,
+5. An entry in `src/lib/beta-modules.ts` (`code: 'M · NN'`, `title`, `href`,
    2–3 `tags`) — unless the module is a sub-page of an existing hub, in
    which case link it from the parent module page instead.
 6. Assets to `public/data/<slug>/…` (screenshots named
@@ -142,8 +143,10 @@ Adding a module — the canonical minimal set (see M·43, five files):
    `docs/modules/<slug>.md` plus an `mkdocs.yml` nav line
    `"M·NN Title (beta)"`.
 
-Beta modules never appear in `SiteHeader` navigation or on the home
-page — the `/beta` page only (linked from the footer). A module outside the core eight can be attached to the core module it
+Beta modules never appear in `SiteHeader` navigation or in the footer's
+module list. They are listed in the home-page beta ribbon, below the eight
+core modules and visibly set apart from them, and on the `/beta` page (linked
+from the footer). A module outside the core eight can be attached to the core module it
 belongs to as a *section*: one entry in `src/lib/module-sections.ts`, which
 feeds the section bar under the header (`ModuleSectionNav`) and the "Also in
 this module" line on the home tile. Beta sections carry `beta: true`. Promotion to production is a `git mv` into `src/app/` plus nav

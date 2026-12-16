@@ -1,12 +1,13 @@
 /**
  * Sections of the eight core modules
  * ----------------------------------
- * The header, the home page and the footer show only the eight core modules
- * (M·01–M·08). Work that was added outside them — the Scenarios module
+ * The header and the footer show only the eight core modules (M·01–M·08),
+ * and the home page leads with them. Work that was added outside them — the Scenarios module
  * (M·55), the pathway-set screening, the Indicator Database (M·57), the EU
  * Competitiveness Dashboard (M·56, beta) and the ESABCC publication archive —
  * is attached here to the core module it belongs to, so that it is reachable
- * from that module and not only from the `/beta` "Other modules" page.
+ * from that module and not only from the home-page beta ribbon or the
+ * `/beta` "Other modules" page.
  *
  * This file is the single registry. `SiteHeader` reads it to
  *   1. keep the parent core module highlighted on a section's route, and
