@@ -69,7 +69,7 @@ Read more:
 | # | Module | Route | What it does | Docs |
 | --- | --- | --- | --- | --- |
 | M·55 | Scenarios | `/scenario-pathways` | 1,328 EU scenario pathways from the EEA export `EU_six_sectors_export.zip`, screened with movable 2040-advice criteria. Built by [`scripts/build-scenario-pathways.py`](scripts/build-scenario-pathways.py); embargoed Scenario Compass data, served only behind the site login. | [scenario pathways](docs/modules/scenario-pathways.md) |
-| M·57 | Indicator Database | `/indicator-database` | Indicators with 2030/2040/2050 benchmarks and progress scores; also downloadable as the Excel workbook "Indicator database v1". AI-compiled, pending Secretariat verification. | [indicator database](docs/modules/indicator-database.md) |
+| M·57 | Indicator Database | `/indicator-database` | Indicators with 2030/2040/2050 benchmarks and progress scores; also downloadable as the Excel workbook "Indicator database v1". The team adds indicators and values on the page by pasting from Excel into a table; a step-by-step slide deck teaches it. AI-compiled, pending Secretariat verification. | [indicator database](docs/modules/indicator-database.md) |
 
 Module index: [modules overview](docs/modules/index.md).
 

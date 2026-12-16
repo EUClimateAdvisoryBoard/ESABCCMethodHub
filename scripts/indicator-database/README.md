@@ -12,6 +12,27 @@ Builds `public/data/indicator-database/indicators.json` (read by the
   `report-benchmarks.json` (every exclusion has a reason under `notUsed`);
 * the Raw sheet of `EU_pathway_screening_three_sets.xlsx` for scenario coverage.
 
+The workbook is written by `xlsx.ts` (data sheets, Indicator dashboard) and
+`dashboard.ts` (Dashboard), then finished by `finish_xlsx.py` (openpyxl),
+which copies Derivations and Sources from
+`inputs/ESABCC_IndicatorCombined_202607.xlsx`, links agreeing time-series
+values to them, writes sheet *Derivation check* and adds the charts.
+
+Excel rules the workbook keeps (LibreOffice is more lenient, so `check_xlsx.py`
+alone does not catch breaches):
+
+- No formula feeds a function-returned row (`INDEX(range,r,0)`) into array
+  maths; Excel reduces it to one cell. Row statistics live on the hidden sheet
+  *Series calc* (one row per Time series row) as plain functions over plain
+  ranges, and the dashboards look them up.
+- `finish_xlsx.py` ends with `clean_for_excel()`, which removes what triggers
+  Excel's "We found a problem with some content" prompt: frozen panes without a
+  split, overlapping data validations, internal links written as external
+  `#…` targets, stale hyperlink refs after a row insert, and printer DPI
+  4294967295.
+- The system charts show the inventory, the selected benchmarks and, where
+  sheet Projections has them, the WEM and WAM projections (dashed).
+
 ```bash
 npx tsx scripts/indicator-database/build.ts
 python3 scripts/indicator-database/check_xlsx.py   # needs LibreOffice (soffice)
@@ -24,3 +45,24 @@ report benchmark's scale factor against the stored series is inconsistent.
 
 Scenario medians derive from embargoed Scenario Compass data: keep the outputs
 under `public/data/` (behind site auth) and nowhere else.
+
+## The page's paste table
+
+The table that team members paste into on the page reads the clipboard with
+`src/lib/indicator-database/paste.ts` (layouts, decimal separators, heading
+rows, several series). Its cases are checked by:
+
+```bash
+npx tsx scripts/indicator-database/check_paste.ts
+```
+
+Run it after any change to `paste.ts`. A cell that cannot be read must come
+back as unreadable with its text, never as a number and never dropped.
+
+## Teaching guide
+
+[`guide/`](guide/README.md) builds the slide deck "Adding an indicator — step
+by step" (`public/data/indicator-database/Adding_an_indicator_step_by_step.pdf`)
+from screenshots of the page. PDF files under `public/` are served without the
+site login, so the guide must not show embargoed data; the rules are in its
+README.

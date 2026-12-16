@@ -86,6 +86,15 @@ export const KIND_LABEL: Record<BenchmarkKind, string> = {
   'scenario-pathway': 'Single pathway',
 };
 
+/** Set on records that come from a team submission (see submissions.ts), not from the build. */
+export interface TeamMark {
+  submissionId: string;
+  status: 'published' | 'pending';
+  by: string;
+  /** Date submitted, YYYY-MM-DD. */
+  at: string;
+}
+
 export interface Benchmark {
   /** Stable id, unique within the indicator. */
   id: string;
@@ -105,6 +114,7 @@ export interface Benchmark {
   sourceUrl?: string;
   /** Selected when the indicator is first opened. */
   defaultOn: boolean;
+  team?: TeamMark;
 }
 
 export interface Projection {
@@ -130,6 +140,7 @@ export interface SeriesPoint {
   value: number;
   /** 'after-report' = added after the 2024 report; 'estimated' = interpolated. */
   flag?: 'after-report' | 'estimated';
+  team?: TeamMark;
 }
 
 export interface DbIndicator {
@@ -158,6 +169,7 @@ export interface DbIndicator {
   projections: Projection[];
   scenarioPoints: ScenarioPoint[];
   duplicateOf?: string;
+  team?: TeamMark;
 }
 
 export interface ScenarioCoverageRow {
@@ -184,4 +196,5 @@ export const GROUP_LABEL: Record<string, string> = {
   'beta-adaptation': 'Beta adaptation indicators (provisional)',
   advanced: 'Advanced indicators',
   'advanced-adaptation': 'Advanced adaptation indicators',
+  team: 'Added by the team (from the page)',
 };
