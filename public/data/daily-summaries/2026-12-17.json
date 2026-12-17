@@ -1,9 +1,15 @@
 {
   "date": "2026-12-17",
-  "generatedAt": "2026-12-17T11:32:32.264Z",
+  "generatedAt": "2026-12-17T20:59:50.852Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Thursday, 17 December 2026 — Key developments from the last 24 hours",
   "highlights": [
+    {
+      "headline": "Briefing - 2027 Commission work programme - PE 797.090 - Committee on Legal Affairs - Committee on Civil Liberties, Justice and Home Affairs - Committee on Agriculture and Rural Development - Committee on Employment and Social Affairs - Committee on Culture and Education - Committee on Budgets - Committee on Foreign Affairs - Committee on Transport and Tourism - Committee on Budgetary Control - Committee on Development - Committee on Petitions - Committee on Constitutional Affairs - Committee on International Trade - Committee on the Internal Market and Consumer Protection - Committee on Public Health - Committee on Regional Development - Committee on Security and Defence - Committee on the Environment, Public Health and Food Safety - Committee on Industry, Research and Energy - Committee on Economic and Monetary Affairs - Committee on Women’s Rights and Gender Equality - Committee on Fisheries",
+      "summary": "&lt;div&gt;On 4 November 2026, the European Commission adopted its 2027 work programme, setting out key initiatives across seven headline priorities: over a third target competitiveness and economic security, alongside defence, social policy, the environment and democracy. Regulatory simplification, implementation and enforcement remain central horizontal priorities, supported by the 2026 annual overview report and urgency around pending proposals, including the One Europe, One Market roadmap. A",
+      "tag": "EU POLICY",
+      "color": "#007B6C"
+    },
     {
       "headline": "Commission proposes amendments to support farmers facing energy crisis and water scarcity",
       "summary": "European Commission Press release Brussels, 17 Dec 2026 The European Commission is today proposing targeted amendments to the Common Agricultural Policy (CAP) for 2023-2027.",
@@ -11,14 +17,14 @@
       "color": "#E87722"
     },
     {
-      "headline": "Climate change will drive ‘catastrophic’ mass coral bleaching over next six months",
-      "summary": "The world’s coral reefs will face a mass bleaching event over the next six months, resulting in “catastrophic” damage, including&#8230; The post Climate change will drive ‘catastrophic’ mass coral bleaching over next six months appeared first on Carbon Brief.",
+      "headline": "Questions and Answers on the 22nd package of sanctions against Russia",
+      "summary": "European Commission Questions and answers Brussels, 17 Dec 2026 ENERGY MEASURES\r\nWhy have ports and airports in Russia been listed? \r\nTo further restrict Russia's ability to sustain its war economy, the package introduces more...",
       "tag": "CLIMATE",
       "color": "#2E8B57"
     },
     {
-      "headline": "Modernisation Fund disburses €2.7 billion to 10 EU Member States for clean energy investments",
-      "summary": "European Commission Joint press release Brussels, 17 Dec 2026 Today, the European Commission and the European Investment Bank announced the disbursement of €2.72 billion in EU Emissions Trading System (EU ETS) revenues via the Modernisation Fund.",
+      "headline": "EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWloxM2VlUm9YWkg0NlJtemVVampsZ3ZibVFKU0psU0NfZ2NPQk1NZnZ2cWN5WGdScmRadGg2YjVSSGZJcHpTN0VvUmxBNWFvOWhRSGdleTdRdmdaQVZubC1hWDN2RFlWV010eXZ5NmFub0JXWUNQWm1sbUY0V2xjdTBWQndIZ3Y4ck1PZTJnMlZVNzRwOU9hY1Vpd3VpVG4zVHltUHFnbUN2dXRSQ3BQWmE5dHIwaXFNbGpORmdPX3Y?oc=5\" target=\"_blank\"&gt;EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
       "tag": "FINANCE",
       "color": "#7C3AED"
     }
@@ -27,7 +33,16 @@
     {
       "id": "eu_policy",
       "title": "EU Policy & Legislation",
-      "items": []
+      "items": [
+        {
+          "title": "Briefing - 2027 Commission work programme - PE 797.090 - Committee on Legal Affairs - Committee on Civil Liberties, Justice and Home Affairs - Committee on Agriculture and Rural Development - Committee on Employment and Social Affairs - Committee on Culture and Education - Committee on Budgets - Committee on Foreign Affairs - Committee on Transport and Tourism - Committee on Budgetary Control - Committee on Development - Committee on Petitions - Committee on Constitutional Affairs - Committee on International Trade - Committee on the Internal Market and Consumer Protection - Committee on Public Health - Committee on Regional Development - Committee on Security and Defence - Committee on the Environment, Public Health and Food Safety - Committee on Industry, Research and Energy - Committee on Economic and Monetary Affairs - Committee on Women’s Rights and Gender Equality - Committee on Fisheries",
+          "link": "https://www.europarl.europa.eu/RegData/etudes/BRIE/2026/797090/EPRS_BRI(2026)797090_EN.pdf",
+          "source": "EU Parliament ENVI Committee",
+          "description": "&lt;div&gt;On 4 November 2026, the European Commission adopted its 2027 work programme, setting out key initiatives across seven headline priorities: over a third target competitiveness and economic security, alongside defence, social policy, the environment and democracy. Regulatory simplification, implementation and enforcement remain central horizontal priorities, supported by the 2026 annual overview report and urgency around pending proposals, including the One Europe, One Market roadmap. A",
+          "published": "2026-12-16T23:00:00.000Z",
+          "score": 27
+        }
+      ]
     },
     {
       "id": "energy",
@@ -42,11 +57,27 @@
           "score": 23
         },
         {
-          "title": "Nigeria hit by nationwide blackout after power grid collapse",
+          "title": "Nigeria hit by nationwide blackouts after power grid collapse",
           "link": "https://www.bbc.co.uk/news/articles/cqx2eegnde7zo?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC World News",
-          "description": "Nigeria grid collapse exposes long-standing challenges in the country's electricity sector.",
-          "published": "2026-12-17T09:33:39.000Z",
+          "description": "Two collapses in as many days expose long-standing challenges in the country's electricity sector.",
+          "published": "2026-12-17T17:46:04.000Z",
+          "score": 7
+        },
+        {
+          "title": "India&#039;s energy security faces major test amid Middle East conflict",
+          "link": "https://www.dw.com/en/india-s-energy-security-faces-major-test-amid-middle-east-conflict/a-80254853?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "India&#039;s dependence on imported energy has become a major foreign policy and economic challenge as the conflict in the Middle East disrupts oil and gas supplies.",
+          "published": "2026-12-17T14:27:00.000Z",
+          "score": 7
+        },
+        {
+          "title": "Trump gambles on Saudi nuclear deal to win Israel recognition, Riyadh holds firm - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPbGE5aVp0RGdLZXpOTmdXSE1yWTlzVnFYY3RLOVZkUWVxSU81T1NWWE4xZjQzdEUxVTRWUkRLMk9XUjlRSlpYWEg1ZkpsRktVQVBLMGY1Tk5jZUN1Z0h2cUd6cDNZdlQ2cEtMd1U2T2FrWGVNWmNMZ05MdExCVHFvMTdPSHBQMGt4MVE4Wmg5dzVzc3l4Z3FEc1BxOER5a3JHWHFZWHpWSlc0TXBPTHFQMnFaQ3ZqRVZueVNnRnpxVVJnTHh5aVE?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixgFBVV95cUxPbGE5aVp0RGdLZXpOTmdXSE1yWTlzVnFYY3RLOVZkUWVxSU81T1NWWE4xZjQzdEUxVTRWUkRLMk9XUjlRSlpYWEg1ZkpsRktVQVBLMGY1Tk5jZUN1Z0h2cUd6cDNZdlQ2cEtMd1U2T2FrWGVNWmNMZ05MdExCVHFvMTdPSHBQMGt4MVE4Wmg5dzVzc3l4Z3FEc1BxOER5a3JHWHFZWHpWSlc0TXBPTHFQMnFaQ3ZqRVZueVNnRnpxVVJnTHh5aVE?oc=5\" target=\"_blank\"&gt;Trump gambles on Saudi nuclear deal to win Israel recognition, Riyadh holds firm&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font",
+          "published": "2026-12-17T17:25:18.000Z",
           "score": 7
         },
         {
@@ -56,22 +87,6 @@
           "description": "&lt;p&gt;Permission granted for ‘proppant squeeze’ in West Newton despite local council voting unanimously against the plans&lt;/p&gt;&lt;p&gt;Permission has been granted for “mini-fracking” of gas on the site of a potential bitcoin mining datacentre in a Yorkshire village, despite public opposition and the UK government banning fracking last month.&lt;/p&gt;&lt;p&gt;In November, the government announced it would use the new energy independence bill to introduce a &lt;a href=\"https://www.theguar",
           "published": "2026-12-17T06:00:06.000Z",
           "score": 6
-        },
-        {
-          "title": "Toxic fumes, trespassers and 100lb fish: the strange final days of the UK’s last coal plant",
-          "link": "https://www.theguardian.com/news/2026/dec/17/toxic-fumes-trespassers-and-100lb-fish-the-strange-final-days-of-the-uks-last-coal-plant",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;How do you take an industrial behemoth out of action? And how do you keep out the people desperate for a last look inside?&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;The crime issue of the Long Read magazine is out now. &lt;a href=\"https://guardianbookshop.com/the-guardian-long-read-winter-2026-9781919464329?utm_source=theguardian&amp;amp;utm_medium=onplatform&amp;amp;utm_campaign=longreadvol5&amp;amp;utm_content=in-articlestandfirst\"&gt;Click here&lt;/a&gt; to order&lt;/p&gt;&lt;/li&gt;&lt;",
-          "published": "2026-12-17T05:00:06.000Z",
-          "score": 2
-        },
-        {
-          "title": "Galaxy discovery casts light on how stars form",
-          "link": "https://www.bbc.co.uk/news/articles/c8p3v0l3v1zko?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "Researchers say the discovery means we can view gas with evidence of the universe's first explosions.",
-          "published": "2026-12-16T16:10:04.000Z",
-          "score": 2
         }
       ]
     },
@@ -80,19 +95,27 @@
       "title": "Climate & Environment",
       "items": [
         {
+          "title": "Questions and Answers on the 22nd package of sanctions against Russia",
+          "link": "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2868",
+          "source": "European Commission",
+          "description": "European Commission Questions and answers Brussels, 17 Dec 2026 ENERGY MEASURES\r\nWhy have ports and airports in Russia been listed? \r\nTo further restrict Russia's ability to sustain its war economy, the package introduces more...",
+          "published": "2026-12-17T08:34:49.000Z",
+          "score": 16
+        },
+        {
+          "title": "Q&#038;A: What Andy Burnham’s UK ‘10-year plan’ means for climate, energy and nature",
+          "link": "https://www.carbonbrief.org/qa-what-andy-burnhams-uk-10-year-plan-means-for-climate-energy-and-nature",
+          "source": "Carbon Brief",
+          "description": "UK prime minister Andy Burnham’s new 10-year plan says the country will “not turn away from tackling” the “national security”&#8230; The post Q&amp;A: What Andy Burnham’s UK ‘10-year plan’ means for climate, energy and nature appeared first on Carbon Brief.",
+          "published": "2026-12-17T17:56:27.000Z",
+          "score": 13
+        },
+        {
           "title": "Climate change will drive ‘catastrophic’ mass coral bleaching over next six months",
           "link": "https://www.carbonbrief.org/climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months",
           "source": "Carbon Brief",
           "description": "The world’s coral reefs will face a mass bleaching event over the next six months, resulting in “catastrophic” damage, including&#8230; The post Climate change will drive ‘catastrophic’ mass coral bleaching over next six months appeared first on Carbon Brief.",
           "published": "2026-12-16T23:01:00.000Z",
-          "score": 13
-        },
-        {
-          "title": "India secures EU carbon-rule safeguards and funding alongside landmark trade pact - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYlZkWGs4c0V3NklvUlZ4M0Radlhna1E3SXpTeEJRU3ZJNkM2SkRFOElqUGotMGRpcDJ1MWxKbzZBeVdjYTdKbDBxejdGd01BUV9DZnVPaC1RdnUyRmp5XzRXMlZHTERLMWhvelRWNUR0bG9XWENFUVQ5MkZSQXhiNE5iemRHdnhqRWsxeU1kUlp2M2xkYVdXeV9LMlNMS0VXVnl2azZXMzZwR1BpMXJDc3l5YzgxRHI2cjE0dEdtVkNPdzg?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYlZkWGs4c0V3NklvUlZ4M0Radlhna1E3SXpTeEJRU3ZJNkM2SkRFOElqUGotMGRpcDJ1MWxKbzZBeVdjYTdKbDBxejdGd01BUV9DZnVPaC1RdnUyRmp5XzRXMlZHTERLMWhvelRWNUR0bG9XWENFUVQ5MkZSQXhiNE5iemRHdnhqRWsxeU1kUlp2M2xkYVdXeV9LMlNMS0VXVnl2azZXMzZwR1BpMXJDc3l5YzgxRHI2cjE0dEdtVkNPdzg?oc=5\" target=\"_blank\"&gt;India secures EU carbon-rule safeguards and funding alongside landmark trade pact&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt",
-          "published": "2026-12-16T15:30:20.000Z",
           "score": 13
         },
         {
@@ -104,20 +127,12 @@
           "score": 7
         },
         {
-          "title": "China's carbon emissions set for first fall in decade as early peak looks likelier - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQYWVxWFN6OU0za1NlUUNqVlpQVWtOM2JGeFNicmlGV05KOGg2blVvSWVvem5pbjdQdjBCWkhMUnF0d3NJYktkclQxOHN1dFNDTW9fa1VMWlZkeUU2eUF4VXFCS3MwOENaT0FqUGRuM0RhbUNIN0ZIU1h2eDY1a0pDTnJHNGk4UngwdGV6azBjejVXaDUwakwySUxaUl92WjBnRmQ5M19wUEdQQ1RXT2ppak1vckxYRkdFT2VBbG1lQ0hRMXc2?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixAFBVV95cUxQYWVxWFN6OU0za1NlUUNqVlpQVWtOM2JGeFNicmlGV05KOGg2blVvSWVvem5pbjdQdjBCWkhMUnF0d3NJYktkclQxOHN1dFNDTW9fa1VMWlZkeUU2eUF4VXFCS3MwOENaT0FqUGRuM0RhbUNIN0ZIU1h2eDY1a0pDTnJHNGk4UngwdGV6azBjejVXaDUwakwySUxaUl92WjBnRmQ5M19wUEdQQ1RXT2ppak1vckxYRkdFT2VBbG1lQ0hRMXc2?oc=5\" target=\"_blank\"&gt;China's carbon emissions set for first fall in decade as early peak looks likelier&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&",
-          "published": "2026-12-17T06:25:44.000Z",
+          "title": "Five countries first to receive cash from UN loss and damage climate fund",
+          "link": "https://www.bbc.co.uk/news/articles/c699eeg377vgo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "Armenia, Ivory Coast, Jamaica, Somalia and Vanuatu are selected from among 119 countries by a UN fund.",
+          "published": "2026-12-17T16:38:34.000Z",
           "score": 7
-        },
-        {
-          "title": "Burnham to offer free travel for teenagers and bring England’s buses under public control",
-          "link": "https://www.theguardian.com/politics/2026/dec/17/price-cap-long-distance-train-fares-burnham-10-year-plan",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Rail fare caps, more council housing and possible takeover of failing water firms also promised in 10-year-plan&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://www.theguardian.com/politics/live/2026/dec/17/andy-burnham-10-year-plan-for-britain-trains-bus-house-building-water-ownership-latest-news-updates\"&gt;UK politics live – latest updates&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Andy Burnham has promised to bring all buses in England under public control, price cap",
-          "published": "2026-12-17T09:51:20.000Z",
-          "score": 4
         }
       ]
     },
@@ -126,28 +141,12 @@
       "title": "Green Finance & Investment",
       "items": [
         {
-          "title": "Modernisation Fund disburses €2.7 billion to 10 EU Member States for clean energy investments",
-          "link": "https://ec.europa.eu/commission/presscorner/detail/en/jp_26_2862",
-          "source": "European Commission",
-          "description": "European Commission Joint press release Brussels, 17 Dec 2026 Today, the European Commission and the European Investment Bank announced the disbursement of €2.72 billion in EU Emissions Trading System (EU ETS) revenues via the Modernisation Fund.",
-          "published": "2026-12-16T23:00:00.000Z",
-          "score": 23
-        },
-        {
-          "title": "FIFA slams door on independent review of abandoned investment plan - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOa2ZwVm5KNTY4S0hHUndiM3I2cU9GLWF6STg2UFJickdjUWRYYXpfRHIxZERtM0FLZEstcW9DbzVOUzZ5TmNISmhqX21jY0g3YmdhemppdmVKX2I0SmNHOTVmV0Y2R2dLZmJrSDdiUFV3SXhpcTdXejlKSzZ6Yng5b0o1WVZFN3JpcEYxMERIb0ZxUGpHZXNTTnkxUzE4MDZtQlFHdzBQeXZsaHM4NkRJd2Q2M1M2MFdyM3NYdUtpLVFZc2RVek51eXRXVkg?oc=5",
+          "title": "EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWloxM2VlUm9YWkg0NlJtemVVampsZ3ZibVFKU0psU0NfZ2NPQk1NZnZ2cWN5WGdScmRadGg2YjVSSGZJcHpTN0VvUmxBNWFvOWhRSGdleTdRdmdaQVZubC1hWDN2RFlWV010eXZ5NmFub0JXWUNQWm1sbUY0V2xjdTBWQndIZ3Y4ck1PZTJnMlZVNzRwOU9hY1Vpd3VpVG4zVHltUHFnbUN2dXRSQ3BQWmE5dHIwaXFNbGpORmdPX3Y?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMizAFBVV95cUxOa2ZwVm5KNTY4S0hHUndiM3I2cU9GLWF6STg2UFJickdjUWRYYXpfRHIxZERtM0FLZEstcW9DbzVOUzZ5TmNISmhqX21jY0g3YmdhemppdmVKX2I0SmNHOTVmV0Y2R2dLZmJrSDdiUFV3SXhpcTdXejlKSzZ6Yng5b0o1WVZFN3JpcEYxMERIb0ZxUGpHZXNTTnkxUzE4MDZtQlFHdzBQeXZsaHM4NkRJd2Q2M1M2MFdyM3NYdUtpLVFZc2RVek51eXRXVkg?oc=5\" target=\"_blank\"&gt;FIFA slams door on independent review of abandoned investment plan&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-16T12:55:45.000Z",
-          "score": 2
-        },
-        {
-          "title": "Saudi wealth fund PIF combines EA, Savvy to create video game giant - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSURiUTh2d1JmQUNnZnVwaEstUGV5dDRtVEM1UGlJeDRZd3Y1N09MdHEyUFRXUTZmT1hIS3JaMDlBLUtkV1o1QmFLMVcxSE10OWp4ZWdDajFzX0lkaUItWUt3azJSTWlqV3F3ME92VGIxSUxCR284bm05dzlGSkJmM2tXRzhRTXliYzJiYmhMMFFfRFV6MTBSa3FfakxKODhKenpXRHJ0cF80QzlBd2dWbjZpVnFIV2dU?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSURiUTh2d1JmQUNnZnVwaEstUGV5dDRtVEM1UGlJeDRZd3Y1N09MdHEyUFRXUTZmT1hIS3JaMDlBLUtkV1o1QmFLMVcxSE10OWp4ZWdDajFzX0lkaUItWUt3azJSTWlqV3F3ME92VGIxSUxCR284bm05dzlGSkJmM2tXRzhRTXliYzJiYmhMMFFfRFV6MTBSa3FfakxKODhKenpXRHJ0cF80QzlBd2dWbjZpVnFIV2dU?oc=5\" target=\"_blank\"&gt;Saudi wealth fund PIF combines EA, Savvy to create video game giant&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-16T15:33:11.000Z",
-          "score": 2
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWloxM2VlUm9YWkg0NlJtemVVampsZ3ZibVFKU0psU0NfZ2NPQk1NZnZ2cWN5WGdScmRadGg2YjVSSGZJcHpTN0VvUmxBNWFvOWhRSGdleTdRdmdaQVZubC1hWDN2RFlWV010eXZ5NmFub0JXWUNQWm1sbUY0V2xjdTBWQndIZ3Y4ck1PZTJnMlZVNzRwOU9hY1Vpd3VpVG4zVHltUHFnbUN2dXRSQ3BQWmE5dHIwaXFNbGpORmdPX3Y?oc=5\" target=\"_blank\"&gt;EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-17T13:16:08.000Z",
+          "score": 8
         }
       ]
     },
@@ -164,19 +163,19 @@
           "score": 8
         },
         {
-          "title": "Cars, steel, wines - what is in EU-India trade deal - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOc2xCbjhEVTRTZ1c1Z2hicUFHbG5vczZpazVPVVBQeDRvaVM3cmN3cHJHd2xkLXZWYzJ2WXJVOExBbVZDcTVoNllUalNua2ltSEp3dG8yV1BlWlR0MnFWUkxvN21ZVWtkZGxmNDBkZ0pNeVNDY2djVnAzRUVZcXZLOXZZV3ZuMTFKMlhLZnNpT1Z5dlpTNEdJ?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMilwFBVV95cUxOc2xCbjhEVTRTZ1c1Z2hicUFHbG5vczZpazVPVVBQeDRvaVM3cmN3cHJHd2xkLXZWYzJ2WXJVOExBbVZDcTVoNllUalNua2ltSEp3dG8yV1BlWlR0MnFWUkxvN21ZVWtkZGxmNDBkZ0pNeVNDY2djVnAzRUVZcXZLOXZZV3ZuMTFKMlhLZnNpT1Z5dlpTNEdJ?oc=5\" target=\"_blank\"&gt;Cars, steel, wines - what is in EU-India trade deal&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-16T12:24:51.000Z",
+          "title": "Ukraine: Zelenskyy in Brussels as Trump takes &#039;Russia&#039;s side&#039;",
+          "link": "https://www.dw.com/en/ukraine-zelenskyy-in-brussels-as-trump-takes-russia-s-side/live-80254829?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Ukraine&#039;s Volodymyr Zelenskyy is in Brussels for talks with EU and NATO partners as support from the US fades and Donald Trump makes clear he is uninterested in helping Kyiv fend off Russian aggression.",
+          "published": "2026-12-17T14:00:00.000Z",
           "score": 8
         },
         {
-          "title": "EU clears ferrous scrap exports to India ahead of trade deal - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNa1VZTlNxenZFSlRLT29aREFZY0lfU3duc3VVd3ZGWmstQVBTM3lWaVVXQzg5MmtmUzVQSmVSSnJmYW9BOWp4RU1LcjZIX1JndENkVzVwMDdjNWlYampQNjA4Qy1pem15WjFpYklYLTVEWlNwTHdiNDItaFNqbEJYYWRaN0xSZHJ3WVdJZ3VWMW4wSzB1MXBhaTM2TjR3eXFUY0d6aQ?oc=5",
+          "title": "India PM Modi meets Ukraine's Zelenskiy in Brussels - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUzBqZUJVdi1Mamo2UjIyWXRPWmV6Z0RrWlZHQXd1YzhoTVRGa1FsQnNJSktpeW1TZDZJS0QxaTlFZTdDeVRremZTV3NvLWc0a2dzQ1l1SmpoXy1DclNGWnBpTGJ3UjJQa0tseHlRbW1BU0pkTDVjQXBGTkotNDF1Q2tYQmp4OUdDZjBieFQxeUNsYmRTMEtFaEFOZw?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMipAFBVV95cUxNa1VZTlNxenZFSlRLT29aREFZY0lfU3duc3VVd3ZGWmstQVBTM3lWaVVXQzg5MmtmUzVQSmVSSnJmYW9BOWp4RU1LcjZIX1JndENkVzVwMDdjNWlYampQNjA4Qy1pem15WjFpYklYLTVEWlNwTHdiNDItaFNqbEJYYWRaN0xSZHJ3WVdJZ3VWMW4wSzB1MXBhaTM2TjR3eXFUY0d6aQ?oc=5\" target=\"_blank\"&gt;EU clears ferrous scrap exports to India ahead of trade deal&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-16T17:04:22.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMimwFBVV95cUxOUzBqZUJVdi1Mamo2UjIyWXRPWmV6Z0RrWlZHQXd1YzhoTVRGa1FsQnNJSktpeW1TZDZJS0QxaTlFZTdDeVRremZTV3NvLWc0a2dzQ1l1SmpoXy1DclNGWnBpTGJ3UjJQa0tseHlRbW1BU0pkTDVjQXBGTkotNDF1Q2tYQmp4OUdDZjBieFQxeUNsYmRTMEtFaEFOZw?oc=5\" target=\"_blank\"&gt;India PM Modi meets Ukraine's Zelenskiy in Brussels&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-17T13:28:12.000Z",
           "score": 8
         },
         {
@@ -194,19 +193,27 @@
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
-          "title": "Security Council continues to be in deadlock over next UN chief",
-          "link": "https://www.dw.com/en/security-council-continues-to-be-in-deadlock-over-next-un-chief/a-80246496?maca=en-rss-en-all-1573-xml-mrss",
+          "title": "ECB raises interest rates again amid Iran war energy inflation",
+          "link": "https://www.dw.com/en/ecb-raises-interest-rates-again-amid-iran-war-energy-inflation/a-80254905?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
-          "description": "The UN Security Council could not agree on a candidate to lead the United Nations for an 11th time. The clock is ticking for Council members to prevent a vacuum as Secretary-General Antonio Guterres leaves in two weeks.",
-          "published": "2026-12-17T03:41:00.000Z",
+          "description": "The European Central Bank has raised its benchmark interest rates for the eurozone for the third time in 2026. It cited the &quot;energy shock that started in March&quot; amid the outbreak of conflict between Iran and the US.",
+          "published": "2026-12-17T14:54:00.000Z",
+          "score": 9
+        },
+        {
+          "title": "Germany: Former transport minister sentenced for deceiving parliament",
+          "link": "https://www.dw.com/en/germany-former-transport-minister-sentenced-for-deceiving-parliament/a-80259282?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Former German Transport Minister Andreas Scheuer has been found guilty of making false statements in connection with a failed scheme to charge foreign motorists highway tolls.",
+          "published": "2026-12-17T17:14:00.000Z",
           "score": 8
         },
         {
-          "title": "EU appoints de Cos new head of European Central Bank",
-          "link": "https://www.dw.com/en/eu-appoints-de-cos-new-head-of-european-central-bank/a-80246297?maca=en-rss-en-all-1573-xml-mrss",
+          "title": "EU hits TikTok with record fine over addictive design",
+          "link": "https://www.dw.com/en/eu-hits-tiktok-with-record-fine-over-addictive-design/a-80254730?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
-          "description": "Spanish economist Pablo Hernandez de Cos will replace the departing Christine Lagarde as ECB president in February. De Cos is considered an advocate of a relatively loose monetary policy with lower interest rates.",
-          "published": "2026-12-17T00:38:00.000Z",
+          "description": "The EU has imposed a record €1.91 billion fine on TikTok over its addictive design. Regulators want the video-sharing platform to disable features that encourage compulsive use and disrupt children&#039;s sleep.",
+          "published": "2026-12-17T13:38:00.000Z",
           "score": 8
         },
         {
@@ -218,28 +225,20 @@
           "score": 8
         },
         {
-          "title": "Norway's parliament formally ousts head of Nobel Peace Prize body - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNVptdkE4T0dmd044aE9vRTNSemprRVk3MlpxWk10bzMtYW05MjlTM0IzMzRPem56aHpZVjVPWDBtbWY0bm1oOFlRU2lIdzh3MzdNNjNCTkNKUGI4VzhMbGRubldWXzhUT0h1MW5HSjhRdGpqUW9xUEhEb3dvdzBzZTZ3aW9HRWQ4R01HZ1ZfWWpkOGZ4R0NBc053Y2xVU2xsUExGU0RoWFY5c0lmcVFJ?oc=5",
+          "title": "TikTok fined record $2 billion by EU over harmful addictive designs - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZG5iS0ZlVGkzLUtxRHdFS1MxRl9MVG1MTFZob2JrM0xNUnl4QW9ESXpNRDZCUjF6a183REp0MkVFNHBXZFd0WmdodWVEQ2ljTEVicXh6dWlkdXpnWVdHRFRPbzZjT2tGUHdUWGhwc0htck5OUm5LdlhTUmtDOFR0Qi04QWRPdkMwaXpGRnprVGs3N3R6ZTNlR2xUX2FQMTQzN1h6THlB?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirwFBVV95cUxPNVptdkE4T0dmd044aE9vRTNSemprRVk3MlpxWk10bzMtYW05MjlTM0IzMzRPem56aHpZVjVPWDBtbWY0bm1oOFlRU2lIdzh3MzdNNjNCTkNKUGI4VzhMbGRubldWXzhUT0h1MW5HSjhRdGpqUW9xUEhEb3dvdzBzZTZ3aW9HRWQ4R01HZ1ZfWWpkOGZ4R0NBc053Y2xVU2xsUExGU0RoWFY5c0lmcVFJ?oc=5\" target=\"_blank\"&gt;Norway's parliament formally ousts head of Nobel Peace Prize body&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-16T17:00:09.000Z",
-          "score": 8
-        },
-        {
-          "title": "Rupee trips on dollar rally; extends gains against euro, pound - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYy1sTmFRd2dITHowRHdqelhtYnhJVGVKWmlLUXpXRDR0MGhndTl2TFdlMWxGMEtrUUFlbEJTRTJ1MEZMMnNqcjdJQjJHMGRqZm9jRW8xRE43dEhxWjY0bGVXTGVqbExvZ1hqZUZyMW55Q3I1UWhCNjFfb2lXYTdfNDdLTmk3OUkxS0tkR1kyRUY0dnVlSDJ3MXNhSHVSYm12djB6T3Rwd2pPSG5qSVloSg?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxPYy1sTmFRd2dITHowRHdqelhtYnhJVGVKWmlLUXpXRDR0MGhndTl2TFdlMWxGMEtrUUFlbEJTRTJ1MEZMMnNqcjdJQjJHMGRqZm9jRW8xRE43dEhxWjY0bGVXTGVqbExvZ1hqZUZyMW55Q3I1UWhCNjFfb2lXYTdfNDdLTmk3OUkxS0tkR1kyRUY0dnVlSDJ3MXNhSHVSYm12djB6T3Rwd2pPSG5qSVloSg?oc=5\" target=\"_blank\"&gt;Rupee trips on dollar rally; extends gains against euro, pound&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-16T13:38:49.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMipgFBVV95cUxPZG5iS0ZlVGkzLUtxRHdFS1MxRl9MVG1MTFZob2JrM0xNUnl4QW9ESXpNRDZCUjF6a183REp0MkVFNHBXZFd0WmdodWVEQ2ljTEVicXh6dWlkdXpnWVdHRFRPbzZjT2tGUHdUWGhwc0htck5OUm5LdlhTUmtDOFR0Qi04QWRPdkMwaXpGRnprVGs3N3R6ZTNlR2xUX2FQMTQzN1h6THlB?oc=5\" target=\"_blank\"&gt;TikTok fined record $2 billion by EU over harmful addictive designs&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-17T19:21:43.000Z",
           "score": 8
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 392,
-    "articlesLast24h": 161,
-    "afterDedup": 147,
+    "totalArticlesScanned": 391,
+    "articlesLast24h": 166,
+    "afterDedup": 158,
     "feedsQueried": 19
   }
 }
