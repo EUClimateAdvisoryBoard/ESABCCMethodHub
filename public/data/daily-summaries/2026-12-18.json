@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T02:02:10.881Z",
+  "title": "EU Climate & Energy Daily Briefing",
+  "subtitle": "Friday, 18 December 2026 — Key developments from the last 24 hours",
+  "highlights": [
+    {
+      "headline": "Commission proposes amendments to support farmers facing energy crisis and water scarcity",
+      "summary": "European Commission Press release Brussels, 17 Dec 2026 The European Commission is today proposing targeted amendments to the Common Agricultural Policy (CAP) for 2023-2027.",
+      "tag": "ENERGY",
+      "color": "#E87722"
+    },
+    {
+      "headline": "Questions and Answers on the 22nd package of sanctions against Russia",
+      "summary": "European Commission Questions and answers Brussels, 17 Dec 2026 ENERGY MEASURES\r\nWhy have ports and airports in Russia been listed? \r\nTo further restrict Russia's ability to sustain its war economy, the package introduces more...",
+      "tag": "CLIMATE",
+      "color": "#2E8B57"
+    },
+    {
+      "headline": "EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWloxM2VlUm9YWkg0NlJtemVVampsZ3ZibVFKU0psU0NfZ2NPQk1NZnZ2cWN5WGdScmRadGg2YjVSSGZJcHpTN0VvUmxBNWFvOWhRSGdleTdRdmdaQVZubC1hWDN2RFlWV010eXZ5NmFub0JXWUNQWm1sbUY0V2xjdTBWQndIZ3Y4ck1PZTJnMlZVNzRwOU9hY1Vpd3VpVG4zVHltUHFnbUN2dXRSQ3BQWmE5dHIwaXFNbGpORmdPX3Y?oc=5\" target=\"_blank\"&gt;EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "tag": "FINANCE",
+      "color": "#7C3AED"
+    }
+  ],
+  "sections": [
+    {
+      "id": "eu_policy",
+      "title": "EU Policy & Legislation",
+      "items": []
+    },
+    {
+      "id": "energy",
+      "title": "Energy Transition",
+      "items": [
+        {
+          "title": "Commission proposes amendments to support farmers facing energy crisis and water scarcity",
+          "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2869",
+          "source": "European Commission",
+          "description": "European Commission Press release Brussels, 17 Dec 2026 The European Commission is today proposing targeted amendments to the Common Agricultural Policy (CAP) for 2023-2027.",
+          "published": "2026-12-17T08:49:50.000Z",
+          "score": 23
+        },
+        {
+          "title": "Nigeria hit by nationwide blackouts after power grid collapse",
+          "link": "https://www.bbc.co.uk/news/articles/cqx2eegnde7zo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "Two collapses in as many days expose long-standing challenges in the country's electricity sector.",
+          "published": "2026-12-17T17:46:04.000Z",
+          "score": 7
+        },
+        {
+          "title": "India&#039;s energy security faces major test amid Middle East conflict",
+          "link": "https://www.dw.com/en/india-s-energy-security-faces-major-test-amid-middle-east-conflict/a-80254853?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "India&#039;s dependence on imported energy has become a major foreign policy and economic challenge, as the conflict in the Middle East disrupts oil and gas supplies.",
+          "published": "2026-12-17T14:27:00.000Z",
+          "score": 7
+        },
+        {
+          "title": "Trump considering Red Cross HQ for library museum or office space, Washington Post reports - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaUhBZWVaWU9rTlJIdnJYOUJRQ0JvWVdtN3N2QUdCdkw1MjF6alU1YVNEdVFsUmtYemY5OGUyZEZweXRBUmRSZDZYNzF4dkhkOVpWTUNKZnNNLWc3NE5QYUVicldnSjVxcmc4eUlseGJDc3BZMjhkYUZSWjByVWk3NXFqMW1MaF9CLVRmWWs3UjUtRzAzdklUQ3RDQTVZbWwtZHVuM3N3UFpJR1U2eXBISUU5SkRrWTBzYmVjeVQzcw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMivwFBVV95cUxNaUhBZWVaWU9rTlJIdnJYOUJRQ0JvWVdtN3N2QUdCdkw1MjF6alU1YVNEdVFsUmtYemY5OGUyZEZweXRBUmRSZDZYNzF4dkhkOVpWTUNKZnNNLWc3NE5QYUVicldnSjVxcmc4eUlseGJDc3BZMjhkYUZSWjByVWk3NXFqMW1MaF9CLVRmWWs3UjUtRzAzdklUQ3RDQTVZbWwtZHVuM3N3UFpJR1U2eXBISUU5SkRrWTBzYmVjeVQzcw?oc=5\" target=\"_blank\"&gt;Trump considering Red Cross HQ for library museum or office space, Washington Post reports&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/fon",
+          "published": "2026-12-17T03:48:13.000Z",
+          "score": 7
+        },
+        {
+          "title": "Trump gambles on Saudi nuclear deal to win Israel recognition, Riyadh holds firm - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPbGE5aVp0RGdLZXpOTmdXSE1yWTlzVnFYY3RLOVZkUWVxSU81T1NWWE4xZjQzdEUxVTRWUkRLMk9XUjlRSlpYWEg1ZkpsRktVQVBLMGY1Tk5jZUN1Z0h2cUd6cDNZdlQ2cEtMd1U2T2FrWGVNWmNMZ05MdExCVHFvMTdPSHBQMGt4MVE4Wmg5dzVzc3l4Z3FEc1BxOER5a3JHWHFZWHpWSlc0TXBPTHFQMnFaQ3ZqRVZueVNnRnpxVVJnTHh5aVE?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixgFBVV95cUxPbGE5aVp0RGdLZXpOTmdXSE1yWTlzVnFYY3RLOVZkUWVxSU81T1NWWE4xZjQzdEUxVTRWUkRLMk9XUjlRSlpYWEg1ZkpsRktVQVBLMGY1Tk5jZUN1Z0h2cUd6cDNZdlQ2cEtMd1U2T2FrWGVNWmNMZ05MdExCVHFvMTdPSHBQMGt4MVE4Wmg5dzVzc3l4Z3FEc1BxOER5a3JHWHFZWHpWSlc0TXBPTHFQMnFaQ3ZqRVZueVNnRnpxVVJnTHh5aVE?oc=5\" target=\"_blank\"&gt;Trump gambles on Saudi nuclear deal to win Israel recognition, Riyadh holds firm&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font",
+          "published": "2026-12-17T17:25:18.000Z",
+          "score": 7
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "title": "Climate & Environment",
+      "items": [
+        {
+          "title": "Questions and Answers on the 22nd package of sanctions against Russia",
+          "link": "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2868",
+          "source": "European Commission",
+          "description": "European Commission Questions and answers Brussels, 17 Dec 2026 ENERGY MEASURES\r\nWhy have ports and airports in Russia been listed? \r\nTo further restrict Russia's ability to sustain its war economy, the package introduces more...",
+          "published": "2026-12-17T08:34:49.000Z",
+          "score": 16
+        },
+        {
+          "title": "Q&#038;A: What Andy Burnham’s UK ‘10-year plan’ means for climate, energy and nature",
+          "link": "https://www.carbonbrief.org/qa-what-andy-burnhams-uk-10-year-plan-means-for-climate-energy-and-nature",
+          "source": "Carbon Brief",
+          "description": "UK prime minister Andy Burnham’s new 10-year plan says the country will “not turn away from tackling” the “national security”&#8230; The post Q&amp;A: What Andy Burnham’s UK ‘10-year plan’ means for climate, energy and nature appeared first on Carbon Brief.",
+          "published": "2026-12-17T17:56:27.000Z",
+          "score": 13
+        },
+        {
+          "title": "Peruvians living with flood risk begin latest climate litigation against German energy company",
+          "link": "https://www.theguardian.com/world/2026/dec/17/peru-huaraz-flood-risk-glacier-climate-litigation-rwe-german-energy-company",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Four claimants who could lose their homes from a melting glacier hope to build on landmark litigation precedent &lt;/p&gt;&lt;p&gt;Four Peruvians at risk of losing their homes because of a glacier melting are bringing the latest in a series of climate damages claims against the German energy company RWE.&lt;/p&gt;&lt;p&gt;Three women and one man are filing a claim this week at a court in Essen, home of RWE’s headquarters in Germany, hoping to build on a landmark climate litigation prece",
+          "published": "2026-12-17T05:00:05.000Z",
+          "score": 7
+        },
+        {
+          "title": "Five countries first to receive cash from UN loss and damage climate fund",
+          "link": "https://www.bbc.co.uk/news/articles/c699eeg377vgo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "Armenia, Ivory Coast, Jamaica, Somalia and Vanuatu are selected from among 119 countries by a UN fund.",
+          "published": "2026-12-17T16:38:34.000Z",
+          "score": 7
+        },
+        {
+          "title": "Peruvians target German energy giant in new climate lawsuit",
+          "link": "https://www.dw.com/en/peruvians-target-german-energy-giant-in-new-climate-lawsuit/a-80255430?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "A group of Andean villagers have filed a new David vs. Goliath lawsuit against a German energy company as they seek its help to protect their city from the threat of a glacial lake flood.",
+          "published": "2026-12-17T15:14:00.000Z",
+          "score": 7
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Green Finance & Investment",
+      "items": [
+        {
+          "title": "EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWloxM2VlUm9YWkg0NlJtemVVampsZ3ZibVFKU0psU0NfZ2NPQk1NZnZ2cWN5WGdScmRadGg2YjVSSGZJcHpTN0VvUmxBNWFvOWhRSGdleTdRdmdaQVZubC1hWDN2RFlWV010eXZ5NmFub0JXWUNQWm1sbUY0V2xjdTBWQndIZ3Y4ck1PZTJnMlZVNzRwOU9hY1Vpd3VpVG4zVHltUHFnbUN2dXRSQ3BQWmE5dHIwaXFNbGpORmdPX3Y?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWloxM2VlUm9YWkg0NlJtemVVampsZ3ZibVFKU0psU0NfZ2NPQk1NZnZ2cWN5WGdScmRadGg2YjVSSGZJcHpTN0VvUmxBNWFvOWhRSGdleTdRdmdaQVZubC1hWDN2RFlWV010eXZ5NmFub0JXWUNQWm1sbUY0V2xjdTBWQndIZ3Y4ck1PZTJnMlZVNzRwOU9hY1Vpd3VpVG4zVHltUHFnbUN2dXRSQ3BQWmE5dHIwaXFNbGpORmdPX3Y?oc=5\" target=\"_blank\"&gt;EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-17T13:16:08.000Z",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "id": "eu_general",
+      "title": "Beyond Climate — Other Major EU News",
+      "items": [
+        {
+          "title": "Ukraine: Zelenskyy in Brussels as Trump takes &#039;Russia&#039;s side&#039;",
+          "link": "https://www.dw.com/en/ukraine-zelenskyy-in-brussels-as-trump-takes-russia-s-side/live-80254829?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Ukraine&#039;s Volodymyr Zelenskyy is in Brussels for talks with EU and NATO partners as support from the US fades and Donald Trump makes clear he is uninterested in helping Kyiv fend off Russian aggression.",
+          "published": "2026-12-17T14:00:00.000Z",
+          "score": 8
+        },
+        {
+          "title": "India PM Modi meets Ukraine's Zelenskiy in Brussels - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUzBqZUJVdi1Mamo2UjIyWXRPWmV6Z0RrWlZHQXd1YzhoTVRGa1FsQnNJSktpeW1TZDZJS0QxaTlFZTdDeVRremZTV3NvLWc0a2dzQ1l1SmpoXy1DclNGWnBpTGJ3UjJQa0tseHlRbW1BU0pkTDVjQXBGTkotNDF1Q2tYQmp4OUdDZjBieFQxeUNsYmRTMEtFaEFOZw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMimwFBVV95cUxOUzBqZUJVdi1Mamo2UjIyWXRPWmV6Z0RrWlZHQXd1YzhoTVRGa1FsQnNJSktpeW1TZDZJS0QxaTlFZTdDeVRremZTV3NvLWc0a2dzQ1l1SmpoXy1DclNGWnBpTGJ3UjJQa0tseHlRbW1BU0pkTDVjQXBGTkotNDF1Q2tYQmp4OUdDZjBieFQxeUNsYmRTMEtFaEFOZw?oc=5\" target=\"_blank\"&gt;India PM Modi meets Ukraine's Zelenskiy in Brussels&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-17T13:28:12.000Z",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "id": "other_world",
+      "title": "Beyond Climate & EU — World News Highlights",
+      "items": [
+        {
+          "title": "ECB raises interest rates again amid Iran war energy inflation",
+          "link": "https://www.dw.com/en/ecb-raises-interest-rates-again-amid-iran-war-energy-inflation/a-80254905?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "The European Central Bank has raised its benchmark interest rates for the eurozone for the third time in 2026. It cited the &quot;energy shock that started in March&quot; amid the outbreak of conflict between Iran and the US.",
+          "published": "2026-12-17T14:54:00.000Z",
+          "score": 9
+        },
+        {
+          "title": "Police sent to HQ of Spain's far-right Vox party in EU fraud inquiry",
+          "link": "https://www.bbc.co.uk/news/articles/c6kgvvkj4q8vo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "It comes as Vox continues talks on forming a potential coalition government as a junior partner.",
+          "published": "2026-12-17T22:13:02.000Z",
+          "score": 8
+        },
+        {
+          "title": "Germany: Former transport minister sentenced for deceiving parliament",
+          "link": "https://www.dw.com/en/germany-former-transport-minister-sentenced-for-deceiving-parliament/a-80259282?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Former German Transport Minister Andreas Scheuer has been found guilty of making false statements in connection with a failed scheme to charge foreign motorists highway tolls.",
+          "published": "2026-12-17T17:14:00.000Z",
+          "score": 8
+        },
+        {
+          "title": "EU hits TikTok with record fine over addictive design",
+          "link": "https://www.dw.com/en/eu-hits-tiktok-with-record-fine-over-addictive-design/a-80254730?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "The EU has imposed a record €1.91 billion fine on TikTok over its addictive design. Regulators want the video-sharing platform to disable features that encourage compulsive use and disrupt children&#039;s sleep.",
+          "published": "2026-12-17T13:38:00.000Z",
+          "score": 8
+        },
+        {
+          "title": "TikTok fined record $2 billion by EU over harmful addictive designs - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZG5iS0ZlVGkzLUtxRHdFS1MxRl9MVG1MTFZob2JrM0xNUnl4QW9ESXpNRDZCUjF6a183REp0MkVFNHBXZFd0WmdodWVEQ2ljTEVicXh6dWlkdXpnWVdHRFRPbzZjT2tGUHdUWGhwc0htck5OUm5LdlhTUmtDOFR0Qi04QWRPdkMwaXpGRnprVGs3N3R6ZTNlR2xUX2FQMTQzN1h6THlB?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMipgFBVV95cUxPZG5iS0ZlVGkzLUtxRHdFS1MxRl9MVG1MTFZob2JrM0xNUnl4QW9ESXpNRDZCUjF6a183REp0MkVFNHBXZFd0WmdodWVEQ2ljTEVicXh6dWlkdXpnWVdHRFRPbzZjT2tGUHdUWGhwc0htck5OUm5LdlhTUmtDOFR0Qi04QWRPdkMwaXpGRnprVGs3N3R6ZTNlR2xUX2FQMTQzN1h6THlB?oc=5\" target=\"_blank\"&gt;TikTok fined record $2 billion by EU over harmful addictive designs&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-17T19:21:43.000Z",
+          "score": 8
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "totalArticlesScanned": 393,
+    "articlesLast24h": 162,
+    "afterDedup": 151,
+    "feedsQueried": 19
+  }
+}

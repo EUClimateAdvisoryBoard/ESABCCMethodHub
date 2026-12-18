@@ -1,15 +1,9 @@
 {
-  "date": "2026-12-17",
-  "generatedAt": "2026-12-17T20:59:50.852Z",
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T02:02:10.881Z",
   "title": "EU Climate & Energy Daily Briefing",
-  "subtitle": "Thursday, 17 December 2026 — Key developments from the last 24 hours",
+  "subtitle": "Friday, 18 December 2026 — Key developments from the last 24 hours",
   "highlights": [
-    {
-      "headline": "Briefing - 2027 Commission work programme - PE 797.090 - Committee on Legal Affairs - Committee on Civil Liberties, Justice and Home Affairs - Committee on Agriculture and Rural Development - Committee on Employment and Social Affairs - Committee on Culture and Education - Committee on Budgets - Committee on Foreign Affairs - Committee on Transport and Tourism - Committee on Budgetary Control - Committee on Development - Committee on Petitions - Committee on Constitutional Affairs - Committee on International Trade - Committee on the Internal Market and Consumer Protection - Committee on Public Health - Committee on Regional Development - Committee on Security and Defence - Committee on the Environment, Public Health and Food Safety - Committee on Industry, Research and Energy - Committee on Economic and Monetary Affairs - Committee on Women’s Rights and Gender Equality - Committee on Fisheries",
-      "summary": "&lt;div&gt;On 4 November 2026, the European Commission adopted its 2027 work programme, setting out key initiatives across seven headline priorities: over a third target competitiveness and economic security, alongside defence, social policy, the environment and democracy. Regulatory simplification, implementation and enforcement remain central horizontal priorities, supported by the 2026 annual overview report and urgency around pending proposals, including the One Europe, One Market roadmap. A",
-      "tag": "EU POLICY",
-      "color": "#007B6C"
-    },
     {
       "headline": "Commission proposes amendments to support farmers facing energy crisis and water scarcity",
       "summary": "European Commission Press release Brussels, 17 Dec 2026 The European Commission is today proposing targeted amendments to the Common Agricultural Policy (CAP) for 2023-2027.",
@@ -33,16 +27,7 @@
     {
       "id": "eu_policy",
       "title": "EU Policy & Legislation",
-      "items": [
-        {
-          "title": "Briefing - 2027 Commission work programme - PE 797.090 - Committee on Legal Affairs - Committee on Civil Liberties, Justice and Home Affairs - Committee on Agriculture and Rural Development - Committee on Employment and Social Affairs - Committee on Culture and Education - Committee on Budgets - Committee on Foreign Affairs - Committee on Transport and Tourism - Committee on Budgetary Control - Committee on Development - Committee on Petitions - Committee on Constitutional Affairs - Committee on International Trade - Committee on the Internal Market and Consumer Protection - Committee on Public Health - Committee on Regional Development - Committee on Security and Defence - Committee on the Environment, Public Health and Food Safety - Committee on Industry, Research and Energy - Committee on Economic and Monetary Affairs - Committee on Women’s Rights and Gender Equality - Committee on Fisheries",
-          "link": "https://www.europarl.europa.eu/RegData/etudes/BRIE/2026/797090/EPRS_BRI(2026)797090_EN.pdf",
-          "source": "EU Parliament ENVI Committee",
-          "description": "&lt;div&gt;On 4 November 2026, the European Commission adopted its 2027 work programme, setting out key initiatives across seven headline priorities: over a third target competitiveness and economic security, alongside defence, social policy, the environment and democracy. Regulatory simplification, implementation and enforcement remain central horizontal priorities, supported by the 2026 annual overview report and urgency around pending proposals, including the One Europe, One Market roadmap. A",
-          "published": "2026-12-16T23:00:00.000Z",
-          "score": 27
-        }
-      ]
+      "items": []
     },
     {
       "id": "energy",
@@ -68,8 +53,16 @@
           "title": "India&#039;s energy security faces major test amid Middle East conflict",
           "link": "https://www.dw.com/en/india-s-energy-security-faces-major-test-amid-middle-east-conflict/a-80254853?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
-          "description": "India&#039;s dependence on imported energy has become a major foreign policy and economic challenge as the conflict in the Middle East disrupts oil and gas supplies.",
+          "description": "India&#039;s dependence on imported energy has become a major foreign policy and economic challenge, as the conflict in the Middle East disrupts oil and gas supplies.",
           "published": "2026-12-17T14:27:00.000Z",
+          "score": 7
+        },
+        {
+          "title": "Trump considering Red Cross HQ for library museum or office space, Washington Post reports - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaUhBZWVaWU9rTlJIdnJYOUJRQ0JvWVdtN3N2QUdCdkw1MjF6alU1YVNEdVFsUmtYemY5OGUyZEZweXRBUmRSZDZYNzF4dkhkOVpWTUNKZnNNLWc3NE5QYUVicldnSjVxcmc4eUlseGJDc3BZMjhkYUZSWjByVWk3NXFqMW1MaF9CLVRmWWs3UjUtRzAzdklUQ3RDQTVZbWwtZHVuM3N3UFpJR1U2eXBISUU5SkRrWTBzYmVjeVQzcw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMivwFBVV95cUxNaUhBZWVaWU9rTlJIdnJYOUJRQ0JvWVdtN3N2QUdCdkw1MjF6alU1YVNEdVFsUmtYemY5OGUyZEZweXRBUmRSZDZYNzF4dkhkOVpWTUNKZnNNLWc3NE5QYUVicldnSjVxcmc4eUlseGJDc3BZMjhkYUZSWjByVWk3NXFqMW1MaF9CLVRmWWs3UjUtRzAzdklUQ3RDQTVZbWwtZHVuM3N3UFpJR1U2eXBISUU5SkRrWTBzYmVjeVQzcw?oc=5\" target=\"_blank\"&gt;Trump considering Red Cross HQ for library museum or office space, Washington Post reports&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/fon",
+          "published": "2026-12-17T03:48:13.000Z",
           "score": 7
         },
         {
@@ -79,14 +72,6 @@
           "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixgFBVV95cUxPbGE5aVp0RGdLZXpOTmdXSE1yWTlzVnFYY3RLOVZkUWVxSU81T1NWWE4xZjQzdEUxVTRWUkRLMk9XUjlRSlpYWEg1ZkpsRktVQVBLMGY1Tk5jZUN1Z0h2cUd6cDNZdlQ2cEtMd1U2T2FrWGVNWmNMZ05MdExCVHFvMTdPSHBQMGt4MVE4Wmg5dzVzc3l4Z3FEc1BxOER5a3JHWHFZWHpWSlc0TXBPTHFQMnFaQ3ZqRVZueVNnRnpxVVJnTHh5aVE?oc=5\" target=\"_blank\"&gt;Trump gambles on Saudi nuclear deal to win Israel recognition, Riyadh holds firm&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font",
           "published": "2026-12-17T17:25:18.000Z",
           "score": 7
-        },
-        {
-          "title": "‘Mini-fracked’ gas could power Yorkshire datacentre despite fracking ban",
-          "link": "https://www.theguardian.com/environment/2026/dec/17/west-newton-yorkshire-datacentre-bitcoin-fracking-ban",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Permission granted for ‘proppant squeeze’ in West Newton despite local council voting unanimously against the plans&lt;/p&gt;&lt;p&gt;Permission has been granted for “mini-fracking” of gas on the site of a potential bitcoin mining datacentre in a Yorkshire village, despite public opposition and the UK government banning fracking last month.&lt;/p&gt;&lt;p&gt;In November, the government announced it would use the new energy independence bill to introduce a &lt;a href=\"https://www.theguar",
-          "published": "2026-12-17T06:00:06.000Z",
-          "score": 6
         }
       ]
     },
@@ -111,14 +96,6 @@
           "score": 13
         },
         {
-          "title": "Climate change will drive ‘catastrophic’ mass coral bleaching over next six months",
-          "link": "https://www.carbonbrief.org/climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months",
-          "source": "Carbon Brief",
-          "description": "The world’s coral reefs will face a mass bleaching event over the next six months, resulting in “catastrophic” damage, including&#8230; The post Climate change will drive ‘catastrophic’ mass coral bleaching over next six months appeared first on Carbon Brief.",
-          "published": "2026-12-16T23:01:00.000Z",
-          "score": 13
-        },
-        {
           "title": "Peruvians living with flood risk begin latest climate litigation against German energy company",
           "link": "https://www.theguardian.com/world/2026/dec/17/peru-huaraz-flood-risk-glacier-climate-litigation-rwe-german-energy-company",
           "source": "The Guardian - Climate",
@@ -132,6 +109,14 @@
           "source": "BBC Science & Environment",
           "description": "Armenia, Ivory Coast, Jamaica, Somalia and Vanuatu are selected from among 119 countries by a UN fund.",
           "published": "2026-12-17T16:38:34.000Z",
+          "score": 7
+        },
+        {
+          "title": "Peruvians target German energy giant in new climate lawsuit",
+          "link": "https://www.dw.com/en/peruvians-target-german-energy-giant-in-new-climate-lawsuit/a-80255430?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "A group of Andean villagers have filed a new David vs. Goliath lawsuit against a German energy company as they seek its help to protect their city from the threat of a glacial lake flood.",
+          "published": "2026-12-17T15:14:00.000Z",
           "score": 7
         }
       ]
@@ -155,14 +140,6 @@
       "title": "Beyond Climate — Other Major EU News",
       "items": [
         {
-          "title": "India and EU sign 'mother of all deals' as Trump reshapes global trade",
-          "link": "https://www.bbc.co.uk/news/articles/c61wrrqwve1do?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "India and EU sign landmark trade deal, opening markets and reshaping ties amid Trump's global tariff wars.",
-          "published": "2026-12-17T06:22:05.000Z",
-          "score": 8
-        },
-        {
           "title": "Ukraine: Zelenskyy in Brussels as Trump takes &#039;Russia&#039;s side&#039;",
           "link": "https://www.dw.com/en/ukraine-zelenskyy-in-brussels-as-trump-takes-russia-s-side/live-80254829?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
@@ -176,14 +153,6 @@
           "source": "Reuters World (via Google News)",
           "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMimwFBVV95cUxOUzBqZUJVdi1Mamo2UjIyWXRPWmV6Z0RrWlZHQXd1YzhoTVRGa1FsQnNJSktpeW1TZDZJS0QxaTlFZTdDeVRremZTV3NvLWc0a2dzQ1l1SmpoXy1DclNGWnBpTGJ3UjJQa0tseHlRbW1BU0pkTDVjQXBGTkotNDF1Q2tYQmp4OUdDZjBieFQxeUNsYmRTMEtFaEFOZw?oc=5\" target=\"_blank\"&gt;India PM Modi meets Ukraine's Zelenskiy in Brussels&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
           "published": "2026-12-17T13:28:12.000Z",
-          "score": 8
-        },
-        {
-          "title": "EU leaders agree Ukraine can take further step in membership bid - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOLUpMd0gxcFdLTDNHTDlub01LeWd4ck80QVQ1UFRLVlloVHl1enZ3R0U2cjlUQmFlNEZEbFczLXM4dWtGb3J1cFJCVXVOVks5ZzdDWmtiZ3RrdF9IbGl2UWlJbnQ4cDV2NnYzTDhGcVlpT3Z5TmF0cUVJbFd0SEtnWUM2ZmJSdEVvWW91clR0SUlYczQ3dGNLeHV1SkhBUENNaGdQR1lR?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMipgFBVV95cUxOLUpMd0gxcFdLTDNHTDlub01LeWd4ck80QVQ1UFRLVlloVHl1enZ3R0U2cjlUQmFlNEZEbFczLXM4dWtGb3J1cFJCVXVOVks5ZzdDWmtiZ3RrdF9IbGl2UWlJbnQ4cDV2NnYzTDhGcVlpT3Z5TmF0cUVJbFd0SEtnWUM2ZmJSdEVvWW91clR0SUlYczQ3dGNLeHV1SkhBUENNaGdQR1lR?oc=5\" target=\"_blank\"&gt;EU leaders agree Ukraine can take further step in membership bid&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-17T00:31:43.000Z",
           "score": 8
         }
       ]
@@ -199,6 +168,14 @@
           "description": "The European Central Bank has raised its benchmark interest rates for the eurozone for the third time in 2026. It cited the &quot;energy shock that started in March&quot; amid the outbreak of conflict between Iran and the US.",
           "published": "2026-12-17T14:54:00.000Z",
           "score": 9
+        },
+        {
+          "title": "Police sent to HQ of Spain's far-right Vox party in EU fraud inquiry",
+          "link": "https://www.bbc.co.uk/news/articles/c6kgvvkj4q8vo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "It comes as Vox continues talks on forming a potential coalition government as a junior partner.",
+          "published": "2026-12-17T22:13:02.000Z",
+          "score": 8
         },
         {
           "title": "Germany: Former transport minister sentenced for deceiving parliament",
@@ -217,14 +194,6 @@
           "score": 8
         },
         {
-          "title": "EU leaders show support for Zelenskiy after Trump's G20 criticism - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOeE41c3FSNVptcC0xU1dnSFQydEZieWM1VTFiMEJCc2lwZW5CRlBRN2VRMmcxT1BxMFJWdVNHcFByQWY0MjhSY2twZXFLNHNqWmlUdndHN242bG5Vck5Nckdpc1k4Y2VmQUpNRFlHNU9lUEtfeWRzMElvWEFnWG5MS1JRSDRoN2twOUE0SFU4RjUxWW1yMGZCcV9lLWtLdGp3YVIyNQ?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMipAFBVV95cUxOeE41c3FSNVptcC0xU1dnSFQydEZieWM1VTFiMEJCc2lwZW5CRlBRN2VRMmcxT1BxMFJWdVNHcFByQWY0MjhSY2twZXFLNHNqWmlUdndHN242bG5Vck5Nckdpc1k4Y2VmQUpNRFlHNU9lUEtfeWRzMElvWEFnWG5MS1JRSDRoN2twOUE0SFU4RjUxWW1yMGZCcV9lLWtLdGp3YVIyNQ?oc=5\" target=\"_blank\"&gt;EU leaders show support for Zelenskiy after Trump's G20 criticism&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-17T00:18:39.000Z",
-          "score": 8
-        },
-        {
           "title": "TikTok fined record $2 billion by EU over harmful addictive designs - Reuters",
           "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZG5iS0ZlVGkzLUtxRHdFS1MxRl9MVG1MTFZob2JrM0xNUnl4QW9ESXpNRDZCUjF6a183REp0MkVFNHBXZFd0WmdodWVEQ2ljTEVicXh6dWlkdXpnWVdHRFRPbzZjT2tGUHdUWGhwc0htck5OUm5LdlhTUmtDOFR0Qi04QWRPdkMwaXpGRnprVGs3N3R6ZTNlR2xUX2FQMTQzN1h6THlB?oc=5",
           "source": "Reuters World (via Google News)",
@@ -236,9 +205,9 @@
     }
   ],
   "stats": {
-    "totalArticlesScanned": 391,
-    "articlesLast24h": 166,
-    "afterDedup": 158,
+    "totalArticlesScanned": 393,
+    "articlesLast24h": 162,
+    "afterDedup": 151,
     "feedsQueried": 19
   }
 }
