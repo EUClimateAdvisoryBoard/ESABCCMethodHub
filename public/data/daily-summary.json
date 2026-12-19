@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-18",
-  "generatedAt": "2026-12-18T21:01:24.557Z",
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T01:59:45.877Z",
   "title": "EU Climate & Energy Daily Briefing",
-  "subtitle": "Friday, 18 December 2026 — Key developments from the last 24 hours",
+  "subtitle": "Saturday, 19 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
       "headline": "What the Democratic Republic of the Congo’s 2035 climate pledge means for forests",
@@ -15,6 +15,12 @@
       "summary": "The UK has fallen nearly £170m short of a funding pledge to protect forests in developing countries, according to data&#8230; The post Revealed: UK falls £170m short of forest-finance pledge – after claiming it was ‘exceeded’ appeared first on Carbon Brief.",
       "tag": "CLIMATE",
       "color": "#2E8B57"
+    },
+    {
+      "headline": "Yellow Cake and SPUT in talks to create $10 billion uranium fund - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxOVkwzRUF5SDEtN0Rrbnlselc2UVpqQWVlY042MUxLRDBfQkVqOGdmV040YkVpVXhXeTFZbjU4b3drc3VXLUwtb19WTlFmQnhIUk9WZVFSallRSVpxMGJMWkxFQnplTmJnQ2NnMFlHSFFKZjJacnRiWGpkeVdWdnhHVGdLN3VWOEllZVpYOUUxdGVTbXhidnk4LTZ1LUZKWHFTalRUdTdEZmdVeXYxbElfbFFYLTVPTVU?oc=5\" target=\"_blank\"&gt;Yellow Cake and SPUT in talks to create $10 billion uranium fund&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "tag": "FINANCE",
+      "color": "#7C3AED"
     }
   ],
   "sections": [
@@ -60,12 +66,12 @@
           "score": 7
         },
         {
-          "title": "Japan solar use drops due to record wasted output, bucking global surge - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVHZVUDJ0VmJVelhmMmNySWt3RkRCMEZkRll1MG9VTmVlWndZTGd1VWxvWWZtckZEdElDRlZ4OWVFcG9nTzEtT2lnTW0ycENvTHhfUkwwbERJNHNnQmliY19YWDNHUFNjVjl2YkFFdXNPVTVZRVhGZ09lMElGQjRIT1pUR19qMGxjUHYzYlVtcmZhWEJGV2ExZ1JoRnA4WkQzYTBQQ2ZPTHRjRFpOdzZFbEFTRUZnZGliTTU4?oc=5",
+          "title": "Death toll rises to 42 from India coal mine blast - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNM1RHcEk2bHdrRUYtc2RQQXYza1RnSVRxVl9KX2dteEI4YVF6Ry1yUGhTZmZ6THBhYnpKTHhMSjBfcktIOFJtMWNvMG4wX1JmQW1XMDZrdFFmVnFEakRNaXB1elU1RHI5NmhpbVZYeVFtREFSMU5aQW5fS2lzZmFhQzc1c211b2s3VFplT2pMR0RHdzQ?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVHZVUDJ0VmJVelhmMmNySWt3RkRCMEZkRll1MG9VTmVlWndZTGd1VWxvWWZtckZEdElDRlZ4OWVFcG9nTzEtT2lnTW0ycENvTHhfUkwwbERJNHNnQmliY19YWDNHUFNjVjl2YkFFdXNPVTVZRVhGZ09lMElGQjRIT1pUR19qMGxjUHYzYlVtcmZhWEJGV2ExZ1JoRnA4WkQzYTBQQ2ZPTHRjRFpOdzZFbEFTRUZnZGliTTU4?oc=5\" target=\"_blank\"&gt;Japan solar use drops due to record wasted output, bucking global surge&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-17T23:40:45.000Z",
-          "score": 7
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMikwFBVV95cUxNM1RHcEk2bHdrRUYtc2RQQXYza1RnSVRxVl9KX2dteEI4YVF6Ry1yUGhTZmZ6THBhYnpKTHhMSjBfcktIOFJtMWNvMG4wX1JmQW1XMDZrdFFmVnFEakRNaXB1elU1RHI5NmhpbVZYeVFtREFSMU5aQW5fS2lzZmFhQzc1c211b2s3VFplT2pMR0RHdzQ?oc=5\" target=\"_blank\"&gt;Death toll rises to 42 from India coal mine blast&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-18T05:16:29.000Z",
+          "score": 2
         }
       ]
     },
@@ -118,7 +124,16 @@
     {
       "id": "finance",
       "title": "Green Finance & Investment",
-      "items": []
+      "items": [
+        {
+          "title": "Yellow Cake and SPUT in talks to create $10 billion uranium fund - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVkwzRUF5SDEtN0Rrbnlselc2UVpqQWVlY042MUxLRDBfQkVqOGdmV040YkVpVXhXeTFZbjU4b3drc3VXLUwtb19WTlFmQnhIUk9WZVFSallRSVpxMGJMWkxFQnplTmJnQ2NnMFlHSFFKZjJacnRiWGpkeVdWdnhHVGdLN3VWOEllZVpYOUUxdGVTbXhidnk4LTZ1LUZKWHFTalRUdTdEZmdVeXYxbElfbFFYLTVPTVU?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxOVkwzRUF5SDEtN0Rrbnlselc2UVpqQWVlY042MUxLRDBfQkVqOGdmV040YkVpVXhXeTFZbjU4b3drc3VXLUwtb19WTlFmQnhIUk9WZVFSallRSVpxMGJMWkxFQnplTmJnQ2NnMFlHSFFKZjJacnRiWGpkeVdWdnhHVGdLN3VWOEllZVpYOUUxdGVTbXhidnk4LTZ1LUZKWHFTalRUdTdEZmdVeXYxbElfbFFYLTVPTVU?oc=5\" target=\"_blank\"&gt;Yellow Cake and SPUT in talks to create $10 billion uranium fund&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-18T16:49:43.000Z",
+          "score": 2
+        }
+      ]
     },
     {
       "id": "eu_general",
@@ -187,11 +202,11 @@
           "score": 8
         },
         {
-          "title": "A reset of diplomatic ties between the EU and the Sahel?",
-          "link": "https://www.dw.com/en/a-reset-of-diplomatic-ties-between-the-eu-and-the-sahel/a-80230135?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "After several years of diplomatic tension, the EU appears to be making an effort to resume ties with the countries of the Alliance of Sahel States. But can Europe succeed in its attempt at achieving rapprochement?",
-          "published": "2026-12-18T06:39:00.000Z",
+          "title": "Water polo-Russia thrown out of women's World Cup event after EU sanctions - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWGRZNGR6V3dDSFlGWndIdGZHUnBzRFhTSEtCY0s2dDBLcFR3VGtRRVJHem11WGxXZFFsQ3ZUVFktUjIwT2loY3llMHAzVWlGUld5V3BwRUc0OFZDekNNSlBBRkJ3UXEzQkFxM05DbjVDNms5RTVLMXFDS0pobXd1RDlPX1NQWlNtX2NtSmExNnVxY3M4a0tMZlVPSEJLNDBhRUtrZnZpLXhnSlhpb3JyMGNHRQ?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxPWGRZNGR6V3dDSFlGWndIdGZHUnBzRFhTSEtCY0s2dDBLcFR3VGtRRVJHem11WGxXZFFsQ3ZUVFktUjIwT2loY3llMHAzVWlGUld5V3BwRUc0OFZDekNNSlBBRkJ3UXEzQkFxM05DbjVDNms5RTVLMXFDS0pobXd1RDlPX1NQWlNtX2NtSmExNnVxY3M4a0tMZlVPSEJLNDBhRUtrZnZpLXhnSlhpb3JyMGNHRQ?oc=5\" target=\"_blank\"&gt;Water polo-Russia thrown out of women's World Cup event after EU sanctions&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-18T13:22:47.000Z",
           "score": 8
         }
       ]
@@ -199,7 +214,7 @@
   ],
   "stats": {
     "totalArticlesScanned": 384,
-    "articlesLast24h": 151,
+    "articlesLast24h": 152,
     "afterDedup": 146,
     "feedsQueried": 19
   }
