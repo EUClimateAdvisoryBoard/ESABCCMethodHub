@@ -1,26 +1,14 @@
 {
   "date": "2026-12-19",
-  "generatedAt": "2026-12-19T10:33:13.370Z",
+  "generatedAt": "2026-12-19T15:46:15.984Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Saturday, 19 December 2026 — Key developments from the last 24 hours",
   "highlights": [
-    {
-      "headline": "What the Democratic Republic of the Congo’s 2035 climate pledge means for forests",
-      "summary": "The Democratic Republic of the Congo (DRC) has pledged to cut its greenhouse gas emissions by 21% by 2035.&#160; The&#8230; The post What the Democratic Republic of the Congo’s 2035 climate pledge means for forests appeared first on Carbon Brief.",
-      "tag": "ENERGY",
-      "color": "#E87722"
-    },
     {
       "headline": "Fiji extends state of disaster as El Niño fuels severe drought",
       "summary": "Water supplies are also under threat, with more than 65% of the country's monitored sources at critical levels.",
       "tag": "CLIMATE",
       "color": "#2E8B57"
-    },
-    {
-      "headline": "EXCLUSIVE: Brazil's J&amp;F, owner of meatpacker JBS, aims for investment grade rating from 2028 - Reuters",
-      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxPRm5OZWtXTFFoZXFWN2U5ZXBHZ25BNS1PcjZfcFFDRmdVYUk1RzVzM2ZheEticjVlTTBRZ1Z5UnFfV0R3X00tNUxmUTdiVzgxRVk2NVpCNnVFNHdObjVtcVhuZVR0Qk9YcE1wR3p2UWdDSnFwUmhNWHBmNmJ0MDQteUZTUnB2ODVuV01zQlkzY2ZsX2pRT09jTDdIbUd5ZGwwODA4bUJQUGdqSHJacENneXR1M0xUdlE?oc=5\" target=\"_blank\"&gt;EXCLUSIVE: Brazil's J&amp;F, owner of meatpacker JBS, aims for investment grade rating from 2028&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-      "tag": "FINANCE",
-      "color": "#7C3AED"
     }
   ],
   "sections": [
@@ -32,48 +20,7 @@
     {
       "id": "energy",
       "title": "Energy Transition",
-      "items": [
-        {
-          "title": "What the Democratic Republic of the Congo’s 2035 climate pledge means for forests",
-          "link": "https://www.carbonbrief.org/what-the-democratic-republic-of-the-congos-2035-climate-pledge-means-for-forests",
-          "source": "Carbon Brief",
-          "description": "The Democratic Republic of the Congo (DRC) has pledged to cut its greenhouse gas emissions by 21% by 2035.&#160; The&#8230; The post What the Democratic Republic of the Congo’s 2035 climate pledge means for forests appeared first on Carbon Brief.",
-          "published": "2026-12-18T12:10:52.000Z",
-          "score": 13
-        },
-        {
-          "title": "TotalEnergies, NextDecade to develop three more trains at Rio Grande LNG site - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcXRaX1FyaXNpSWdmZ3BPNWJIZUcySU0wdEhXWXVwZWhUMk05N2Z6QkxxUUdxTTVCSkpiLUk1cVVaQjIyT05zak5yZ1V5aDloY2ZQeFYwd1ppNWZGeFE3cVcyaEJNdmp3YmNBMWI0bWRoQW9LRFpjcV9sOGNGdEdfVGtSWS1SM1FuVm14bk1NOWthdXdGODJYZG52Y24zbnNPSVZoLWEzNXlxRTVCTVFOZ3lFNDF5NkRXNGFtMXRDdWdBUzdt?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixAFBVV95cUxQcXRaX1FyaXNpSWdmZ3BPNWJIZUcySU0wdEhXWXVwZWhUMk05N2Z6QkxxUUdxTTVCSkpiLUk1cVVaQjIyT05zak5yZ1V5aDloY2ZQeFYwd1ppNWZGeFE3cVcyaEJNdmp3YmNBMWI0bWRoQW9LRFpjcV9sOGNGdEdfVGtSWS1SM1FuVm14bk1NOWthdXdGODJYZG52Y24zbnNPSVZoLWEzNXlxRTVCTVFOZ3lFNDF5NkRXNGFtMXRDdWdBUzdt?oc=5\" target=\"_blank\"&gt;TotalEnergies, NextDecade to develop three more trains at Rio Grande LNG site&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-18T14:15:54.000Z",
-          "score": 7
-        },
-        {
-          "title": "India halts subsidised rooftop solar applications after reaching target - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOYUpybndRMElFMjJoQjBFV0FXb1hFeHJZWkYwbkFmRDJ2NlVhU3hQd1UyWUVSY1F4S2lKakkwRFNvWFpoTDJqYkp2TS1xR2Y1cWF4YmMzX29IQXFkTDJ0NWUwWWRnNE5DXzlFSlk5MVdibHhtWVM2Y1RtcjFXLV9lc0JZbGVJTHc3V3dBeVRKZ2ktblpfdXUtOHYzTzJzaHMwaFdRTGpqSDZoNWxDbGZKeHB3RUVSYnIzWEp4RVlNZWg?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxOYUpybndRMElFMjJoQjBFV0FXb1hFeHJZWkYwbkFmRDJ2NlVhU3hQd1UyWUVSY1F4S2lKakkwRFNvWFpoTDJqYkp2TS1xR2Y1cWF4YmMzX29IQXFkTDJ0NWUwWWRnNE5DXzlFSlk5MVdibHhtWVM2Y1RtcjFXLV9lc0JZbGVJTHc3V3dBeVRKZ2ktblpfdXUtOHYzTzJzaHMwaFdRTGpqSDZoNWxDbGZKeHB3RUVSYnIzWEp4RVlNZWg?oc=5\" target=\"_blank\"&gt;India halts subsidised rooftop solar applications after reaching target&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-18T11:36:37.000Z",
-          "score": 7
-        },
-        {
-          "title": "India coal mine rescue resumes despite deadly gases, death toll hits 42 - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQdW5wcWVuT1BMOEFhSnhOYjFSN29ZOG9fTEVMUURRV3lXVEFHOWdnMnh2alM3VC01a1pqLThTdEVxbnRTUjhFZG1XNVVibkFpOVJMV2ZvbDdOVTRsczVLYWlvTUM0Vlp6SU54RER0ekxzMU90SU5hUlpGUnJKY3pCaHdLelozSG9BWDZ2aWluS0k4MllZX1dHa29HbEVlQzVzaWNBdVgzQTVxTlRWaGRLUndlWElIdzV3UW5IUHBB?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxQdW5wcWVuT1BMOEFhSnhOYjFSN29ZOG9fTEVMUURRV3lXVEFHOWdnMnh2alM3VC01a1pqLThTdEVxbnRTUjhFZG1XNVVibkFpOVJMV2ZvbDdOVTRsczVLYWlvTUM0Vlp6SU54RER0ekxzMU90SU5hUlpGUnJKY3pCaHdLelozSG9BWDZ2aWluS0k4MllZX1dHa29HbEVlQzVzaWNBdVgzQTVxTlRWaGRLUndlWElIdzV3UW5IUHBB?oc=5\" target=\"_blank\"&gt;India coal mine rescue resumes despite deadly gases, death toll hits 42&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-18T16:33:31.000Z",
-          "score": 2
-        },
-        {
-          "title": "Hopes for India coal-mine blast survivors fade as flooding hampers rescue - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRjM5d2pZa2EzMGx0LXdJM3BtUHpJT1A1YkpIMnU3ajNnTWFnOVdtRjVnWXBBbDc0RTRkVHFaR3dqQ21NOVZfUEZ4QkNHeE5WQlMzblVSc1NQMTZlWUJkbDZFbWhHTTN6eGdJX0NLbjdoQmxxQ083SDdBR0Vhc21pTW5xaDBmZFU4MDUxQmJoWHh1a3did3lOWGNiXzZ1T2dLUmpMVjBR?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMipgFBVV95cUxNRjM5d2pZa2EzMGx0LXdJM3BtUHpJT1A1YkpIMnU3ajNnTWFnOVdtRjVnWXBBbDc0RTRkVHFaR3dqQ21NOVZfUEZ4QkNHeE5WQlMzblVSc1NQMTZlWUJkbDZFbWhHTTN6eGdJX0NLbjdoQmxxQ083SDdBR0Vhc21pTW5xaDBmZFU4MDUxQmJoWHh1a3did3lOWGNiXzZ1T2dLUmpMVjBR?oc=5\" target=\"_blank\"&gt;Hopes for India coal-mine blast survivors fade as flooding hampers rescue&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-19T06:08:14.000Z",
-          "score": 2
-        }
-      ]
+      "items": []
     },
     {
       "id": "climate",
@@ -85,14 +32,6 @@
           "source": "BBC World News",
           "description": "Water supplies are also under threat, with more than 65% of the country's monitored sources at critical levels.",
           "published": "2026-12-19T04:47:47.000Z",
-          "score": 7
-        },
-        {
-          "title": "Mexico City struggles to curb pollution as clean-air days plunge - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMTlOOVBTbkxKREVSaS1CYURscElCVnNubml3UGhvNmp6Y3ZGX2N6Q2kzSjJmUzdXYmNHR0ZDME5SVmhndWRLNldlTGtLNEQwd1NsMHUwdmRfaXNjNFZoaWhCb01rUW5LT2hpYlR3M1Q2Q0hBV0VTSEZUVmRuM291WkJ1ajg3TXBfZzNPX1Y3Y0kxMDVjUEp0eVF1SDJZUDZJbmZXZmJnUnhDU0JramRER1VxNGYyUQ?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxNMTlOOVBTbkxKREVSaS1CYURscElCVnNubml3UGhvNmp6Y3ZGX2N6Q2kzSjJmUzdXYmNHR0ZDME5SVmhndWRLNldlTGtLNEQwd1NsMHUwdmRfaXNjNFZoaWhCb01rUW5LT2hpYlR3M1Q2Q0hBV0VTSEZUVmRuM291WkJ1ajg3TXBfZzNPX1Y3Y0kxMDVjUEp0eVF1SDJZUDZJbmZXZmJnUnhDU0JramRER1VxNGYyUQ?oc=5\" target=\"_blank\"&gt;Mexico City struggles to curb pollution as clean-air days plunge&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-18T13:27:44.000Z",
           "score": 7
         },
         {
@@ -118,42 +57,33 @@
           "description": "Excessive rain exacerbated by El Niño caused the landslip that buried houses in a three-storey torrent of mud and rocks.",
           "published": "2026-12-18T17:01:26.000Z",
           "score": 2
+        },
+        {
+          "title": "Sydney to host William's environmental Earthshot Prize in 2027",
+          "link": "https://www.bbc.co.uk/news/articles/c9m2j2kre53po?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "The Prince of Wales says the region \"is on the frontline of so many of the challenges our planet faces\".",
+          "published": "2026-12-19T13:01:23.000Z",
+          "score": 2
         }
       ]
     },
     {
       "id": "finance",
       "title": "Green Finance & Investment",
-      "items": [
-        {
-          "title": "EXCLUSIVE: Brazil's J&amp;F, owner of meatpacker JBS, aims for investment grade rating from 2028 - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRm5OZWtXTFFoZXFWN2U5ZXBHZ25BNS1PcjZfcFFDRmdVYUk1RzVzM2ZheEticjVlTTBRZ1Z5UnFfV0R3X00tNUxmUTdiVzgxRVk2NVpCNnVFNHdObjVtcVhuZVR0Qk9YcE1wR3p2UWdDSnFwUmhNWHBmNmJ0MDQteUZTUnB2ODVuV01zQlkzY2ZsX2pRT09jTDdIbUd5ZGwwODA4bUJQUGdqSHJacENneXR1M0xUdlE?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxPRm5OZWtXTFFoZXFWN2U5ZXBHZ25BNS1PcjZfcFFDRmdVYUk1RzVzM2ZheEticjVlTTBRZ1Z5UnFfV0R3X00tNUxmUTdiVzgxRVk2NVpCNnVFNHdObjVtcVhuZVR0Qk9YcE1wR3p2UWdDSnFwUmhNWHBmNmJ0MDQteUZTUnB2ODVuV01zQlkzY2ZsX2pRT09jTDdIbUd5ZGwwODA4bUJQUGdqSHJacENneXR1M0xUdlE?oc=5\" target=\"_blank\"&gt;EXCLUSIVE: Brazil's J&amp;F, owner of meatpacker JBS, aims for investment grade rating from 2028&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-18T18:45:49.000Z",
-          "score": 2
-        },
-        {
-          "title": "Yellow Cake and SPUT in talks to create $10 billion uranium fund - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVkwzRUF5SDEtN0Rrbnlselc2UVpqQWVlY042MUxLRDBfQkVqOGdmV040YkVpVXhXeTFZbjU4b3drc3VXLUwtb19WTlFmQnhIUk9WZVFSallRSVpxMGJMWkxFQnplTmJnQ2NnMFlHSFFKZjJacnRiWGpkeVdWdnhHVGdLN3VWOEllZVpYOUUxdGVTbXhidnk4LTZ1LUZKWHFTalRUdTdEZmdVeXYxbElfbFFYLTVPTVU?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxOVkwzRUF5SDEtN0Rrbnlselc2UVpqQWVlY042MUxLRDBfQkVqOGdmV040YkVpVXhXeTFZbjU4b3drc3VXLUwtb19WTlFmQnhIUk9WZVFSallRSVpxMGJMWkxFQnplTmJnQ2NnMFlHSFFKZjJacnRiWGpkeVdWdnhHVGdLN3VWOEllZVpYOUUxdGVTbXhidnk4LTZ1LUZKWHFTalRUdTdEZmdVeXYxbElfbFFYLTVPTVU?oc=5\" target=\"_blank\"&gt;Yellow Cake and SPUT in talks to create $10 billion uranium fund&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-18T16:49:43.000Z",
-          "score": 2
-        }
-      ]
+      "items": []
     },
     {
       "id": "eu_general",
       "title": "Beyond Climate — Other Major EU News",
       "items": [
         {
-          "title": "Rule of law key for advancing Ukraine's EU membership talks, commissioner says - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMW9WUHhWWDFSa0N0MXBQN2xfRnZ0X2pGcWpVeFpCQ09uYmxTNmh5VUhDSmVFOTlTRWg1SVFlNE95OS1vdXh0aFNKWkRMNWdYY1N5S3NqLUt3OUhfb3V1RnNJZkV4M2pvck9KM3Vvdm1teWloM2xIQktVZE5keUFMZ0FvMjhmZWJkT0MxN0dtU21BSUtZODB4bWFXR1V6YWVSeXp0Y0ZHX09Nb2QxTUpfUA?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxPMW9WUHhWWDFSa0N0MXBQN2xfRnZ0X2pGcWpVeFpCQ09uYmxTNmh5VUhDSmVFOTlTRWg1SVFlNE95OS1vdXh0aFNKWkRMNWdYY1N5S3NqLUt3OUhfb3V1RnNJZkV4M2pvck9KM3Vvdm1teWloM2xIQktVZE5keUFMZ0FvMjhmZWJkT0MxN0dtU21BSUtZODB4bWFXR1V6YWVSeXp0Y0ZHX09Nb2QxTUpfUA?oc=5\" target=\"_blank\"&gt;Rule of law key for advancing Ukraine's EU membership talks, commissioner says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-18T12:19:28.000Z",
-          "score": 12
+          "title": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
+          "link": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "Concern has been growing across Europe over Russian hybrid attacks against countries backing Ukraine.",
+          "published": "2026-12-19T15:05:05.000Z",
+          "score": 4
         }
       ]
     },
@@ -170,44 +100,44 @@
           "score": 8
         },
         {
-          "title": "Are Serbia and the EU turning a new page?",
-          "link": "https://www.dw.com/en/are-serbia-and-the-eu-turning-a-new-page/a-80261129?maca=en-rss-en-all-1573-xml-mrss",
+          "title": "Release of new Epstein files faces uncertain path even with new law, legal experts say",
+          "link": "https://www.bbc.co.uk/news/articles/cwx2e25pp62vo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "The Trump administration has threatened a legal fight over the new Epstein law - and legal experts say it could delay any new revelations in the case.",
+          "published": "2026-12-19T03:33:24.000Z",
+          "score": 6
+        },
+        {
+          "title": "What will happen to Epstein files after Congress overrides Trump veto?",
+          "link": "https://www.dw.com/en/what-will-happen-to-epstein-files-after-congress-overrides-trump-veto/a-80264884?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
-          "description": "The European Union has pledged support and financial assistance to Serbia and urged a push for reforms. Amid a power change in Belgrade, is there a genuine shift in EU-Serbia relations?",
-          "published": "2026-12-18T11:03:00.000Z",
-          "score": 8
+          "description": "In a historic vote, the US Congress has overturned the president&#039;s veto of the Epstein Files Transparency Act II, which has now gone into effect. What&#039;s next?",
+          "published": "2026-12-18T19:17:00.000Z",
+          "score": 6
         },
         {
-          "title": "Water polo-Russia thrown out of women's World Cup event after EU sanctions - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWGRZNGR6V3dDSFlGWndIdGZHUnBzRFhTSEtCY0s2dDBLcFR3VGtRRVJHem11WGxXZFFsQ3ZUVFktUjIwT2loY3llMHAzVWlGUld5V3BwRUc0OFZDekNNSlBBRkJ3UXEzQkFxM05DbjVDNms5RTVLMXFDS0pobXd1RDlPX1NQWlNtX2NtSmExNnVxY3M4a0tMZlVPSEJLNDBhRUtrZnZpLXhnSlhpb3JyMGNHRQ?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxPWGRZNGR6V3dDSFlGWndIdGZHUnBzRFhTSEtCY0s2dDBLcFR3VGtRRVJHem11WGxXZFFsQ3ZUVFktUjIwT2loY3llMHAzVWlGUld5V3BwRUc0OFZDekNNSlBBRkJ3UXEzQkFxM05DbjVDNms5RTVLMXFDS0pobXd1RDlPX1NQWlNtX2NtSmExNnVxY3M4a0tMZlVPSEJLNDBhRUtrZnZpLXhnSlhpb3JyMGNHRQ?oc=5\" target=\"_blank\"&gt;Water polo-Russia thrown out of women's World Cup event after EU sanctions&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-18T13:22:47.000Z",
-          "score": 8
+          "title": "UN peacekeepers to phase out Lebanon withdrawal over next year",
+          "link": "https://www.bbc.co.uk/news/articles/c65y1yde4ke1o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "The United Nations Security Council has voted to adopt a resolution that allows the peacekeeping mission in Lebanon to continue to carry out some activities after the end of the force's mandate.",
+          "published": "2026-12-18T19:57:35.000Z",
+          "score": 4
         },
         {
-          "title": "EU gives conditional clearance to Boston Scientific's takeover of Penumbra - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNTg1ZlZWTGdhYVhMNWYwSXhSZU9VY1JvUDRza0N2MkhHVTBXcVBTdGpLbGRMbWJzN2lSUkFrX2VkWHNmZnJKdmY4R3JLOE1kMWZ2MmpjUTk3VnR3eXB1Wk9TUF9oeEoxZ20xWjlUSHJKc3dlTjJ6YjBYa0U3RDdMU0o5S295WXAwTXR4TUdiUHdQQnp6LTl6cHFHcEN1dmdxSHZMYmJNcDZYb2FPTVE?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxNNTg1ZlZWTGdhYVhMNWYwSXhSZU9VY1JvUDRza0N2MkhHVTBXcVBTdGpLbGRMbWJzN2lSUkFrX2VkWHNmZnJKdmY4R3JLOE1kMWZ2MmpjUTk3VnR3eXB1Wk9TUF9oeEoxZ20xWjlUSHJKc3dlTjJ6YjBYa0U3RDdMU0o5S295WXAwTXR4TUdiUHdQQnp6LTl6cHFHcEN1dmdxSHZMYmJNcDZYb2FPTVE?oc=5\" target=\"_blank\"&gt;EU gives conditional clearance to Boston Scientific's takeover of Penumbra&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-18T20:41:35.000Z",
-          "score": 8
-        },
-        {
-          "title": "UN Security Council backs phased UNIFIL exit from Lebanon - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOGhDZnQ5SnRfSEVWRVA4ekhtXy1RWmNpMGxSbGt1aWp5dzZ6NFBsSWJUX05pWTNMZEY3NjFKQXlWTkVSVVMtXzhMcUlsY2pBMFp2SGt3WE9NRzRCc0dQQTZzOEE5M2c1VzZVMzJQMTBfQU12al9pYV81eHVXRTlvZUFEaWt2Qm91c3hQamlIa0hWX1MyZjYzdkpTNXVGU282NDc0NGlCcU5xdw?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOGhDZnQ5SnRfSEVWRVA4ekhtXy1RWmNpMGxSbGt1aWp5dzZ6NFBsSWJUX05pWTNMZEY3NjFKQXlWTkVSVVMtXzhMcUlsY2pBMFp2SGt3WE9NRzRCc0dQQTZzOEE5M2c1VzZVMzJQMTBfQU12al9pYV81eHVXRTlvZUFEaWt2Qm91c3hQamlIa0hWX1MyZjYzdkpTNXVGU282NDc0NGlCcU5xdw?oc=5\" target=\"_blank\"&gt;UN Security Council backs phased UNIFIL exit from Lebanon&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-18T19:37:30.000Z",
-          "score": 8
+          "title": "Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEO",
+          "link": "https://www.bbc.co.uk/news/articles/ck1l00re22gyo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "Before the sentence, Brian Thompson's family offered tearful testimony and Mangione gave a detailed apology in the targeted killing.",
+          "published": "2026-12-18T23:54:54.000Z",
+          "score": 2
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 384,
-    "articlesLast24h": 148,
-    "afterDedup": 145,
+    "totalArticlesScanned": 287,
+    "articlesLast24h": 46,
+    "afterDedup": 43,
     "feedsQueried": 19
   }
 }
