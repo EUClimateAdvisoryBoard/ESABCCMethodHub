@@ -1,14 +1,26 @@
 {
   "date": "2026-12-19",
-  "generatedAt": "2026-12-19T15:46:15.984Z",
+  "generatedAt": "2026-12-19T20:06:47.652Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Saturday, 19 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Fiji extends state of disaster as El Niño fuels severe drought",
-      "summary": "Water supplies are also under threat, with more than 65% of the country's monitored sources at critical levels.",
+      "headline": "Trump administration maintains oil, gas leasing ban near New Mexico's Chaco Canyon - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMizgFBVV95cUxNNWpHZm11dEM4MFktU1c0RzBIVTJnVVNjSmIzYnhTTEt3OG9yVWZxVHhZeW02dlhDTTZpMXp1dmxYSkVBRzZDRWNJdEFpMkdRc2VVZ3diaU9JUmZucGpKc1g2Z1VQeGRseVUxcENpOE5zRHJnd0I5SlBlZ0Z0TU94dVdKcVRLYVFoeFdyVGxNQXVma0gyQnZyWngyeWVyMlNOYTJIRjN3TnJUcHZidHdZRG5vNkFNd2JkdTU1azF2cDBfRkhjTnRDQlUzX2JSZw?oc=5\" target=\"_blank\"&gt;Trump administration maintains oil, gas leasing ban near New Mexico's Chaco Canyon&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reu",
+      "tag": "ENERGY",
+      "color": "#E87722"
+    },
+    {
+      "headline": "Wales' longest drought in 20 years comes to an end",
+      "summary": "Parts of the country were under drought status for a total of 148 days.",
       "tag": "CLIMATE",
       "color": "#2E8B57"
+    },
+    {
+      "headline": "Bolivia passes investment law aimed at attracting private capital - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxPU1ZKWjJCS1p4VFJ5ekdEejhRWTlLSVFiR1Jic2dQNV9JdjFJUTdvSHIyQjZCS1I4MUhxWG96bVg0V3NFZVJnZFpIYWJiMVhweEdCWncyRi11UWpZYUlPeWNVR1VfS3JpNDZYQ04wUlltUXgtOTNfV21hMTYzckNkSmxJeldSUG9EVXJlNDllWTYtcjZFWmxjOGVNTTJwRlVuNTl1anFNb1Z4RFBoMTFTQ1p6dw?oc=5\" target=\"_blank\"&gt;Bolivia passes investment law aimed at attracting private capital&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "tag": "FINANCE",
+      "color": "#7C3AED"
     }
   ],
   "sections": [
@@ -20,18 +32,59 @@
     {
       "id": "energy",
       "title": "Energy Transition",
-      "items": []
+      "items": [
+        {
+          "title": "Trump administration maintains oil, gas leasing ban near New Mexico's Chaco Canyon - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNNWpHZm11dEM4MFktU1c0RzBIVTJnVVNjSmIzYnhTTEt3OG9yVWZxVHhZeW02dlhDTTZpMXp1dmxYSkVBRzZDRWNJdEFpMkdRc2VVZ3diaU9JUmZucGpKc1g2Z1VQeGRseVUxcENpOE5zRHJnd0I5SlBlZ0Z0TU94dVdKcVRLYVFoeFdyVGxNQXVma0gyQnZyWngyeWVyMlNOYTJIRjN3TnJUcHZidHdZRG5vNkFNd2JkdTU1azF2cDBfRkhjTnRDQlUzX2JSZw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMizgFBVV95cUxNNWpHZm11dEM4MFktU1c0RzBIVTJnVVNjSmIzYnhTTEt3OG9yVWZxVHhZeW02dlhDTTZpMXp1dmxYSkVBRzZDRWNJdEFpMkdRc2VVZ3diaU9JUmZucGpKc1g2Z1VQeGRseVUxcENpOE5zRHJnd0I5SlBlZ0Z0TU94dVdKcVRLYVFoeFdyVGxNQXVma0gyQnZyWngyeWVyMlNOYTJIRjN3TnJUcHZidHdZRG5vNkFNd2JkdTU1azF2cDBfRkhjTnRDQlUzX2JSZw?oc=5\" target=\"_blank\"&gt;Trump administration maintains oil, gas leasing ban near New Mexico's Chaco Canyon&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reu",
+          "published": "2026-12-18T22:37:28.000Z",
+          "score": 2
+        },
+        {
+          "title": "India coal mine disaster prompts review of private mining contract, safety audits - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZEJ2c2lldlVzYTNDamREbjJfUnBYel9pNnQzS3IwdEVpRHptNjhrbjBtTEF6ZVJ4Y21uWXRNTmRFTW96cUdERDh5VzZ3RkdwMkpGQTNEWTdZb3NKT2tlaXY2LVpfQ1NUYXBBUHp4a2FFbUo4Ym5vUF9EWlRwTjlnN0RZVVpBTEN0bHBZdG0xMDB4QU9HT0w4bXF0YW9mVjREQzBFWWlNT2xWeThxOGZxSlp2NkxVbXF2OWx5UVZVc0RWMUE?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZEJ2c2lldlVzYTNDamREbjJfUnBYel9pNnQzS3IwdEVpRHptNjhrbjBtTEF6ZVJ4Y21uWXRNTmRFTW96cUdERDh5VzZ3RkdwMkpGQTNEWTdZb3NKT2tlaXY2LVpfQ1NUYXBBUHp4a2FFbUo4Ym5vUF9EWlRwTjlnN0RZVVpBTEN0bHBZdG0xMDB4QU9HT0w4bXF0YW9mVjREQzBFWWlNT2xWeThxOGZxSlp2NkxVbXF2OWx5UVZVc0RWMUE?oc=5\" target=\"_blank\"&gt;India coal mine disaster prompts review of private mining contract, safety audits&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt",
+          "published": "2026-12-19T17:12:43.000Z",
+          "score": 2
+        },
+        {
+          "title": "Witness video captures huge fireball in suspected gas blast in Nigeria - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE53dFZ3U0NValhwaUNmNHpEV1RxSmt3ZlMzMVJMV01XVG1pRHl3R2h4ZnYxSm96eGZEOXRzTGI2OFNxRG1jQ1RNZmw5VnBrcDZ5VHZ3cXROUGNQdVpfQkZCRzJaZ1RVRlk?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE53dFZ3U0NValhwaUNmNHpEV1RxSmt3ZlMzMVJMV01XVG1pRHl3R2h4ZnYxSm96eGZEOXRzTGI2OFNxRG1jQ1RNZmw5VnBrcDZ5VHZ3cXROUGNQdVpfQkZCRzJaZ1RVRlk?oc=5\" target=\"_blank\"&gt;Witness video captures huge fireball in suspected gas blast in Nigeria&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-19T15:54:35.000Z",
+          "score": 2
+        }
+      ]
     },
     {
       "id": "climate",
       "title": "Climate & Environment",
       "items": [
         {
+          "title": "Wales' longest drought in 20 years comes to an end",
+          "link": "https://www.bbc.co.uk/news/articles/cqy7r7jmyjp3o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "Parts of the country were under drought status for a total of 148 days.",
+          "published": "2026-12-19T19:17:14.000Z",
+          "score": 7
+        },
+        {
           "title": "Fiji extends state of disaster as El Niño fuels severe drought",
           "link": "https://www.bbc.co.uk/news/articles/cknv4v5pg1leo?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC World News",
           "description": "Water supplies are also under threat, with more than 65% of the country's monitored sources at critical levels.",
           "published": "2026-12-19T04:47:47.000Z",
+          "score": 7
+        },
+        {
+          "title": "Mexico City struggles to curb pollution as clean-air days plunge - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMTlOOVBTbkxKREVSaS1CYURscElCVnNubml3UGhvNmp6Y3ZGX2N6Q2kzSjJmUzdXYmNHR0ZDME5SVmhndWRLNldlTGtLNEQwd1NsMHUwdmRfaXNjNFZoaWhCb01rUW5LT2hpYlR3M1Q2Q0hBV0VTSEZUVmRuM291WkJ1ajg3TXBfZzNPX1Y3Y0kxMDVjUEp0eVF1SDJZUDZJbmZXZmJnUnhDU0JramRER1VxNGYyUQ?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxNMTlOOVBTbkxKREVSaS1CYURscElCVnNubml3UGhvNmp6Y3ZGX2N6Q2kzSjJmUzdXYmNHR0ZDME5SVmhndWRLNldlTGtLNEQwd1NsMHUwdmRfaXNjNFZoaWhCb01rUW5LT2hpYlR3M1Q2Q0hBV0VTSEZUVmRuM291WkJ1ajg3TXBfZzNPX1Y3Y0kxMDVjUEp0eVF1SDJZUDZJbmZXZmJnUnhDU0JramRER1VxNGYyUQ?oc=5\" target=\"_blank\"&gt;Mexico City struggles to curb pollution as clean-air days plunge&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-19T14:02:13.000Z",
           "score": 7
         },
         {
@@ -43,27 +96,11 @@
           "score": 4
         },
         {
-          "title": "How are forests responding to global heating? Tree ring data has encouraging results",
-          "link": "https://www.theguardian.com/environment/2026/dec/18/tree-ring-data-study-forests-global-heating",
+          "title": "Tasmania’s ancient pines reveal 2,000 years of summer temperatures – and a dramatic recent rise",
+          "link": "https://www.theguardian.com/environment/2026/dec/20/tasmanias-ancient-pines-reveal-2000-years-of-summer-temperatures-and-a-dramatic-recent-rise",
           "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Leaf photosynthesis rose by a quarter between 1901 and 2014, according to a global study of tree species&lt;/p&gt;&lt;p&gt;Forests have responded to a century of mounting carbon pollution by increasing their rate of photosynthesis, research shows, in an “encouraging” finding for efforts to stop the planet from heating.&lt;/p&gt;&lt;p&gt;Leaf photosynthesis rose 25% between 1901 and 2014, according to the &lt;a href=\"https://10.0.4.102/sciadv.aem9401\"&gt;study&lt;/a&gt; of tree rings fro",
-          "published": "2026-12-18T19:00:15.000Z",
-          "score": 4
-        },
-        {
-          "title": "At least 21 killed by mudslide in Peruvian Andes",
-          "link": "https://www.bbc.co.uk/news/articles/cmz6qq8qlj59o?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "Excessive rain exacerbated by El Niño caused the landslip that buried houses in a three-storey torrent of mud and rocks.",
-          "published": "2026-12-18T17:01:26.000Z",
-          "score": 2
-        },
-        {
-          "title": "Sydney to host William's environmental Earthshot Prize in 2027",
-          "link": "https://www.bbc.co.uk/news/articles/c9m2j2kre53po?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "The Prince of Wales says the region \"is on the frontline of so many of the challenges our planet faces\".",
-          "published": "2026-12-19T13:01:23.000Z",
+          "description": "&lt;p&gt;Scientists have used growth rings from Huon and King Billy pines to reconstruct 2,000 years of Tasmanian summer temperatures, revealing an unprecedented recent increase&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;Get our &lt;a href=\"https://www.theguardian.com/email-newsletters?CMP=cvau_sfl\"&gt;breaking news email&lt;/a&gt;, &lt;a href=\"https://app.adjust.com/w4u7jx3\"&gt;free app&lt;/a&gt; or &lt;a href=\"https://www.theguardian.com/australia-news/series/full-story?CMP=cvau_sfl\"&gt;daily news ",
+          "published": "2026-12-19T19:00:45.000Z",
           "score": 2
         }
       ]
@@ -71,7 +108,16 @@
     {
       "id": "finance",
       "title": "Green Finance & Investment",
-      "items": []
+      "items": [
+        {
+          "title": "Bolivia passes investment law aimed at attracting private capital - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPU1ZKWjJCS1p4VFJ5ekdEejhRWTlLSVFiR1Jic2dQNV9JdjFJUTdvSHIyQjZCS1I4MUhxWG96bVg0V3NFZVJnZFpIYWJiMVhweEdCWncyRi11UWpZYUlPeWNVR1VfS3JpNDZYQ04wUlltUXgtOTNfV21hMTYzckNkSmxJeldSUG9EVXJlNDllWTYtcjZFWmxjOGVNTTJwRlVuNTl1anFNb1Z4RFBoMTFTQ1p6dw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxPU1ZKWjJCS1p4VFJ5ekdEejhRWTlLSVFiR1Jic2dQNV9JdjFJUTdvSHIyQjZCS1I4MUhxWG96bVg0V3NFZVJnZFpIYWJiMVhweEdCWncyRi11UWpZYUlPeWNVR1VfS3JpNDZYQ04wUlltUXgtOTNfV21hMTYzckNkSmxJeldSUG9EVXJlNDllWTYtcjZFWmxjOGVNTTJwRlVuNTl1anFNb1Z4RFBoMTFTQ1p6dw?oc=5\" target=\"_blank\"&gt;Bolivia passes investment law aimed at attracting private capital&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-18T21:33:21.000Z",
+          "score": 6
+        }
+      ]
     },
     {
       "id": "eu_general",
@@ -81,8 +127,8 @@
           "title": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
           "link": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC World News",
-          "description": "Concern has been growing across Europe over Russian hybrid attacks against countries backing Ukraine.",
-          "published": "2026-12-19T15:05:05.000Z",
+          "description": "Concern has been growing across Europe over Russian moves against countries backing Ukraine.",
+          "published": "2026-12-19T17:22:40.000Z",
           "score": 4
         }
       ]
@@ -92,12 +138,28 @@
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
-          "title": "France drops &#039;conjugal duty&#039; from civil code",
-          "link": "https://www.dw.com/en/france-drops-conjugal-duty-from-civil-code/a-80263733?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "France&#039;s parliament has passed a law to change a rule that some courts have interpreted as requiring married couples to have sex regularly.",
-          "published": "2026-12-18T16:29:00.000Z",
+          "title": "EU gives conditional clearance to Boston Scientific's takeover of Penumbra - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNTg1ZlZWTGdhYVhMNWYwSXhSZU9VY1JvUDRza0N2MkhHVTBXcVBTdGpLbGRMbWJzN2lSUkFrX2VkWHNmZnJKdmY4R3JLOE1kMWZ2MmpjUTk3VnR3eXB1Wk9TUF9oeEoxZ20xWjlUSHJKc3dlTjJ6YjBYa0U3RDdMU0o5S295WXAwTXR4TUdiUHdQQnp6LTl6cHFHcEN1dmdxSHZMYmJNcDZYb2FPTVE?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxNNTg1ZlZWTGdhYVhMNWYwSXhSZU9VY1JvUDRza0N2MkhHVTBXcVBTdGpLbGRMbWJzN2lSUkFrX2VkWHNmZnJKdmY4R3JLOE1kMWZ2MmpjUTk3VnR3eXB1Wk9TUF9oeEoxZ20xWjlUSHJKc3dlTjJ6YjBYa0U3RDdMU0o5S295WXAwTXR4TUdiUHdQQnp6LTl6cHFHcEN1dmdxSHZMYmJNcDZYb2FPTVE?oc=5\" target=\"_blank\"&gt;EU gives conditional clearance to Boston Scientific's takeover of Penumbra&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-18T20:41:35.000Z",
           "score": 8
+        },
+        {
+          "title": "UN Security Council backs phased UNIFIL exit from Lebanon - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOGhDZnQ5SnRfSEVWRVA4ekhtXy1RWmNpMGxSbGt1aWp5dzZ6NFBsSWJUX05pWTNMZEY3NjFKQXlWTkVSVVMtXzhMcUlsY2pBMFp2SGt3WE9NRzRCc0dQQTZzOEE5M2c1VzZVMzJQMTBfQU12al9pYV81eHVXRTlvZUFEaWt2Qm91c3hQamlIa0hWX1MyZjYzdkpTNXVGU282NDc0NGlCcU5xdw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOGhDZnQ5SnRfSEVWRVA4ekhtXy1RWmNpMGxSbGt1aWp5dzZ6NFBsSWJUX05pWTNMZEY3NjFKQXlWTkVSVVMtXzhMcUlsY2pBMFp2SGt3WE9NRzRCc0dQQTZzOEE5M2c1VzZVMzJQMTBfQU12al9pYV81eHVXRTlvZUFEaWt2Qm91c3hQamlIa0hWX1MyZjYzdkpTNXVGU282NDc0NGlCcU5xdw?oc=5\" target=\"_blank\"&gt;UN Security Council backs phased UNIFIL exit from Lebanon&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-19T14:02:39.000Z",
+          "score": 8
+        },
+        {
+          "title": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQUW5wRElJS0ZhZ2RVMjVEdThDZVhKY2JybUxoTjBnRUZXcVFYYWRsSlB2YTZCay10TW0zaVZHN08zUlZxcDYzRVdoYnpRNGRzR3RxT2dFaFJnRlpKc1A5ZjdjLU9xZWRBNXo0alUxNll1MjRmZVRkaVVDV1lkTjlkcjVIcjFwcVdzcWtpb1hvcVZjZGJJSWJmOHZhNDlhSkxqRndfVXZ6Y2pPSlJ1aE43OS1WT0xnbVVxVUswOUc4c0Nudw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwgFBVV95cUxQUW5wRElJS0ZhZ2RVMjVEdThDZVhKY2JybUxoTjBnRUZXcVFYYWRsSlB2YTZCay10TW0zaVZHN08zUlZxcDYzRVdoYnpRNGRzR3RxT2dFaFJnRlpKc1A5ZjdjLU9xZWRBNXo0alUxNll1MjRmZVRkaVVDV1lkTjlkcjVIcjFwcVdzcWtpb1hvcVZjZGJJSWJmOHZhNDlhSkxqRndfVXZ6Y2pPSlJ1aE43OS1WT0xnbVVxVUswOUc4c0Nudw?oc=5\" target=\"_blank\"&gt;Yemen's Houthis say they targeted energy facilities across Saudi Arabia&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-18T21:33:27.000Z",
+          "score": 7
         },
         {
           "title": "Release of new Epstein files faces uncertain path even with new law, legal experts say",
@@ -108,36 +170,20 @@
           "score": 6
         },
         {
-          "title": "What will happen to Epstein files after Congress overrides Trump veto?",
-          "link": "https://www.dw.com/en/what-will-happen-to-epstein-files-after-congress-overrides-trump-veto/a-80264884?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "In a historic vote, the US Congress has overturned the president&#039;s veto of the Epstein Files Transparency Act II, which has now gone into effect. What&#039;s next?",
-          "published": "2026-12-18T19:17:00.000Z",
+          "title": "North Korea says it convened key party plenary meeting - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOMm9nUUVDTWFWVmVUMjVzeG4wMWJJZXVvVUVobEZNOUV6cllqaEU3M09zRW5EeF83SWxnclQ2ejh5Y1RqdDd2Q0Nnd0VabnZFX2hLbF9Ma2g1eURPdmxaNlRLYXBGV295NnEycktpNjhrYmVDLWtXRk1BSHNJOUotTGJZSF9tU2dzWWYybHZvX3A0dmhncEUwQTdFZnc4d2cxeUVmdkw3NU5YU0FfT3c?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxOMm9nUUVDTWFWVmVUMjVzeG4wMWJJZXVvVUVobEZNOUV6cllqaEU3M09zRW5EeF83SWxnclQ2ejh5Y1RqdDd2Q0Nnd0VabnZFX2hLbF9Ma2g1eURPdmxaNlRLYXBGV295NnEycktpNjhrYmVDLWtXRk1BSHNJOUotTGJZSF9tU2dzWWYybHZvX3A0dmhncEUwQTdFZnc4d2cxeUVmdkw3NU5YU0FfT3c?oc=5\" target=\"_blank\"&gt;North Korea says it convened key party plenary meeting&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-18T21:49:43.000Z",
           "score": 6
-        },
-        {
-          "title": "UN peacekeepers to phase out Lebanon withdrawal over next year",
-          "link": "https://www.bbc.co.uk/news/articles/c65y1yde4ke1o?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "The United Nations Security Council has voted to adopt a resolution that allows the peacekeeping mission in Lebanon to continue to carry out some activities after the end of the force's mandate.",
-          "published": "2026-12-18T19:57:35.000Z",
-          "score": 4
-        },
-        {
-          "title": "Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEO",
-          "link": "https://www.bbc.co.uk/news/articles/ck1l00re22gyo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "Before the sentence, Brian Thompson's family offered tearful testimony and Mangione gave a detailed apology in the targeted killing.",
-          "published": "2026-12-18T23:54:54.000Z",
-          "score": 2
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 287,
-    "articlesLast24h": 46,
-    "afterDedup": 43,
+    "totalArticlesScanned": 385,
+    "articlesLast24h": 146,
+    "afterDedup": 133,
     "feedsQueried": 19
   }
 }
