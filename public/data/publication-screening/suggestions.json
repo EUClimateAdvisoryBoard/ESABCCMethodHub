@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T10:41:41.516Z",
+  "generatedAt": "2026-12-19T10:13:16.243Z",
   "windowDays": 60,
   "journals": [
     "Nature Climate Change",
@@ -20,6 +20,26 @@
     "Mitigation and Adaptation Strategies for Global Change"
   ],
   "suggestions": [
+    {
+      "doi": "10.1038/s44168-026-00456-1",
+      "title": "UNFCCC Climate Data Hub enables comprehensive greenhouse gas emissions tracking for the Paris Agreement",
+      "journal": "npj Climate Action",
+      "authors": "Alice Alpert, Brian Buma, John P. Holdren, Jonathan Pershing",
+      "published": "2026-12-18",
+      "url": "https://doi.org/10.1038/s44168-026-00456-1",
+      "abstract": "",
+      "suggestedOn": "2026-12-19",
+      "projects": [
+        {
+          "projectId": "policy-gap-2-0",
+          "score": 6,
+          "matched": [
+            "greenhouse gas emissions",
+            "paris agreement"
+          ]
+        }
+      ]
+    },
     {
       "doi": "10.1088/1748-9326/aecb84",
       "title": "Unpacking downward adjustments in emission and temperature projections in the decade after the Paris Agreement",
