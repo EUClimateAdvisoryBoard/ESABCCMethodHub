@@ -1,12 +1,12 @@
 {
   "date": "2026-12-20",
-  "generatedAt": "2026-12-20T01:43:38.911Z",
+  "generatedAt": "2026-12-20T10:38:10.879Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Sunday, 20 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Uranium crunch to hit nuclear boom 'no matter what' | The Exchange - Reuters",
-      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiXEFVX3lxTE9DNXFpenM2YXlpajdoWjlhSUFuRU1BZzRkelpLTnZaU3d5eXRQVVdCX0kteS1YT3RtRU9PbFEzaUhQcFlVa2d2cVpjN3haQTBMeHdNdGctSG9qdDZn?oc=5\" target=\"_blank\"&gt;Uranium crunch to hit nuclear boom 'no matter what' | The Exchange&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "headline": "Sellafield nuclear waste dump cleanup cost jumps £40bn in a year",
+      "summary": "&lt;p&gt;Bill for decommissioning Cumbria site now forecast to cost £190.7bn with completion put back from 2120 to 2145&lt;/p&gt;&lt;p&gt;The cost of cleaning up the vast Sellafield nuclear waste dump has jumped by £40bn in a single year, and it will take 25 years longer to complete than previously expected.&lt;/p&gt;&lt;p&gt;The bill for decommissioning the state-owned site in Cumbria is now forecast to cost £190.7bn, according to financial accounts. The expected completion of work has been pus",
       "tag": "ENERGY",
       "color": "#E87722"
     },
@@ -28,6 +28,22 @@
       "title": "Energy Transition",
       "items": [
         {
+          "title": "Sellafield nuclear waste dump cleanup cost jumps £40bn in a year",
+          "link": "https://www.theguardian.com/business/2026/dec/20/sellafield-nuclear-waste-dump-cleanup-cost-jumps-40bn-in-a-year",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;Bill for decommissioning Cumbria site now forecast to cost £190.7bn with completion put back from 2120 to 2145&lt;/p&gt;&lt;p&gt;The cost of cleaning up the vast Sellafield nuclear waste dump has jumped by £40bn in a single year, and it will take 25 years longer to complete than previously expected.&lt;/p&gt;&lt;p&gt;The bill for decommissioning the state-owned site in Cumbria is now forecast to cost £190.7bn, according to financial accounts. The expected completion of work has been pus",
+          "published": "2026-12-20T07:00:02.000Z",
+          "score": 7
+        },
+        {
+          "title": "Battery makers win Nobel Chemistry Prize - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBUTkVYYjZBemtXZGk5MkpyZWVMbHVZUFJBUGltV3JUUS1ib0JkSTJlYjlaWTVZQ2Z2djNkeElaSXlsLS1iRE51dXQ1U1hvS0h1QWVYQXNJbVE1Q2RY?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiXEFVX3lxTFBUTkVYYjZBemtXZGk5MkpyZWVMbHVZUFJBUGltV3JUUS1ib0JkSTJlYjlaWTVZQ2Z2djNkeElaSXlsLS1iRE51dXQ1U1hvS0h1QWVYQXNJbVE1Q2RY?oc=5\" target=\"_blank\"&gt;Battery makers win Nobel Chemistry Prize&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-20T07:40:36.000Z",
+          "score": 7
+        },
+        {
           "title": "Uranium crunch to hit nuclear boom 'no matter what' | The Exchange - Reuters",
           "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9DNXFpenM2YXlpajdoWjlhSUFuRU1BZzRkelpLTnZaU3d5eXRQVVdCX0kteS1YT3RtRU9PbFEzaUhQcFlVa2d2cVpjN3haQTBMeHdNdGctSG9qdDZn?oc=5",
           "source": "Reuters World (via Google News)",
@@ -36,35 +52,19 @@
           "score": 7
         },
         {
+          "title": "India news: Army divers join rescue efforts at coal mine",
+          "link": "https://www.dw.com/en/india-news-army-divers-join-rescue-efforts-at-coal-mine/live-80265506?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Authorities have little hope of finding survivors at the Chinakuri coal mine in West Bengal, which collapsed after a huge blast last week. DW has more.",
+          "published": "2026-12-20T06:45:00.000Z",
+          "score": 2
+        },
+        {
           "title": "India coal mine disaster prompts review of private mining contract, safety audits - Reuters",
           "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZEJ2c2lldlVzYTNDamREbjJfUnBYel9pNnQzS3IwdEVpRHptNjhrbjBtTEF6ZVJ4Y21uWXRNTmRFTW96cUdERDh5VzZ3RkdwMkpGQTNEWTdZb3NKT2tlaXY2LVpfQ1NUYXBBUHp4a2FFbUo4Ym5vUF9EWlRwTjlnN0RZVVpBTEN0bHBZdG0xMDB4QU9HT0w4bXF0YW9mVjREQzBFWWlNT2xWeThxOGZxSlp2NkxVbXF2OWx5UVZVc0RWMUE?oc=5",
           "source": "Reuters World (via Google News)",
           "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZEJ2c2lldlVzYTNDamREbjJfUnBYel9pNnQzS3IwdEVpRHptNjhrbjBtTEF6ZVJ4Y21uWXRNTmRFTW96cUdERDh5VzZ3RkdwMkpGQTNEWTdZb3NKT2tlaXY2LVpfQ1NUYXBBUHp4a2FFbUo4Ym5vUF9EWlRwTjlnN0RZVVpBTEN0bHBZdG0xMDB4QU9HT0w4bXF0YW9mVjREQzBFWWlNT2xWeThxOGZxSlp2NkxVbXF2OWx5UVZVc0RWMUE?oc=5\" target=\"_blank\"&gt;India coal mine disaster prompts review of private mining contract, safety audits&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt",
-          "published": "2026-12-19T17:12:43.000Z",
-          "score": 2
-        },
-        {
-          "title": "Witness video captures huge fireball in suspected gas blast in Nigeria - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE53dFZ3U0NValhwaUNmNHpEV1RxSmt3ZlMzMVJMV01XVG1pRHl3R2h4ZnYxSm96eGZEOXRzTGI2OFNxRG1jQ1RNZmw5VnBrcDZ5VHZ3cXROUGNQdVpfQkZCRzJaZ1RVRlk?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE53dFZ3U0NValhwaUNmNHpEV1RxSmt3ZlMzMVJMV01XVG1pRHl3R2h4ZnYxSm96eGZEOXRzTGI2OFNxRG1jQ1RNZmw5VnBrcDZ5VHZ3cXROUGNQdVpfQkZCRzJaZ1RVRlk?oc=5\" target=\"_blank\"&gt;Witness video captures huge fireball in suspected gas blast in Nigeria&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-19T15:54:35.000Z",
-          "score": 2
-        },
-        {
-          "title": "India's coal mine rescuers are in the final stretch. Lethal gases loom. - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8xdTNEYUFnZXh3UmVXNlpvYXp0VnR3Sk9JOWszY0FZdXJwZjJxR3JxcThRSzdMZjFhSi1WS0xtc196cnl0SUR1cS1YX2lGdXpjTEFYbXRjTkFxcDZlZHBvUWRjQnZHVlk?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8xdTNEYUFnZXh3UmVXNlpvYXp0VnR3Sk9JOWszY0FZdXJwZjJxR3JxcThRSzdMZjFhSi1WS0xtc196cnl0SUR1cS1YX2lGdXpjTEFYbXRjTkFxcDZlZHBvUWRjQnZHVlk?oc=5\" target=\"_blank\"&gt;India's coal mine rescuers are in the final stretch. Lethal gases loom.&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-19T13:36:50.000Z",
-          "score": 2
-        },
-        {
-          "title": "French police fire tear gas and charge at protesters in Paris - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5UZklrN2NJNjk3WGkxZmJRZUJEeWJpdlJ3RndUSkh3QzVYdFhXb09rdW1WdzlVNThwNEp2SEhjNUIwWEtGclVxbjNHWmNjeUtLV3d2NFBiM2M1WkFhcXZzOWRBMWRiZW8?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5UZklrN2NJNjk3WGkxZmJRZUJEeWJpdlJ3RndUSkh3QzVYdFhXb09rdW1WdzlVNThwNEp2SEhjNUIwWEtGclVxbjNHWmNjeUtLV3d2NFBiM2M1WkFhcXZzOWRBMWRiZW8?oc=5\" target=\"_blank\"&gt;French police fire tear gas and charge at protesters in Paris&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-19T19:30:00.000Z",
+          "published": "2026-12-20T01:31:25.000Z",
           "score": 2
         }
       ]
@@ -82,35 +82,35 @@
           "score": 7
         },
         {
-          "title": "Fiji extends state of disaster as El Niño fuels severe drought",
-          "link": "https://www.bbc.co.uk/news/articles/cknv4v5pg1leo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "Water supplies are also under threat, with more than 65% of the country's monitored sources at critical levels.",
-          "published": "2026-12-19T04:47:47.000Z",
-          "score": 7
-        },
-        {
-          "title": "Mexico City struggles to curb pollution as clean-air days plunge - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMTlOOVBTbkxKREVSaS1CYURscElCVnNubml3UGhvNmp6Y3ZGX2N6Q2kzSjJmUzdXYmNHR0ZDME5SVmhndWRLNldlTGtLNEQwd1NsMHUwdmRfaXNjNFZoaWhCb01rUW5LT2hpYlR3M1Q2Q0hBV0VTSEZUVmRuM291WkJ1ajg3TXBfZzNPX1Y3Y0kxMDVjUEp0eVF1SDJZUDZJbmZXZmJnUnhDU0JramRER1VxNGYyUQ?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxNMTlOOVBTbkxKREVSaS1CYURscElCVnNubml3UGhvNmp6Y3ZGX2N6Q2kzSjJmUzdXYmNHR0ZDME5SVmhndWRLNldlTGtLNEQwd1NsMHUwdmRfaXNjNFZoaWhCb01rUW5LT2hpYlR3M1Q2Q0hBV0VTSEZUVmRuM291WkJ1ajg3TXBfZzNPX1Y3Y0kxMDVjUEp0eVF1SDJZUDZJbmZXZmJnUnhDU0JramRER1VxNGYyUQ?oc=5\" target=\"_blank\"&gt;Mexico City struggles to curb pollution as clean-air days plunge&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-19T14:02:13.000Z",
-          "score": 7
-        },
-        {
-          "title": "Landslide kills 21 in Peru as El Niño causes havoc in Latin America",
-          "link": "https://www.theguardian.com/environment/2026/dec/18/landslide-kills-20-in-peru-as-el-nino-continues-to-devastate-latin-america",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Separate flooding also kills 11 in Ecuador and displaces more than 30,000 households in Paraguay&lt;/p&gt;&lt;p&gt;A landslide has killed more than 20 people in Peru while flooding has forced more than 30,000 households from their homes in Paraguay as Latin American countries come increasingly under the grip of a historic El Niño.&lt;/p&gt;&lt;p&gt;The climate phenomenon, in which the eastern Pacific warms every few years, occurs naturally, but this year is at its strongest in decades a",
-          "published": "2026-12-19T06:49:56.000Z",
-          "score": 4
-        },
-        {
           "title": "How far back in time do you have to go to find an Australia as hot as 2026? Ancient trees offer clues",
           "link": "https://www.theguardian.com/environment/2026/dec/20/tasmanias-ancient-pines-reveal-2000-years-of-summer-temperatures-and-a-dramatic-recent-rise",
           "source": "The Guardian - Climate",
           "description": "&lt;p&gt;Scientists use Tasmanian pines to reveal 2,000 years of temperatures, but say it could be more than 100,000 years since the country was this warm&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;Get our &lt;a href=\"https://www.theguardian.com/email-newsletters?CMP=cvau_sfl\"&gt;breaking news email&lt;/a&gt;, &lt;a href=\"https://app.adjust.com/w4u7jx3\"&gt;free app&lt;/a&gt; or &lt;a href=\"https://www.theguardian.com/australia-news/series/full-story?CMP=cvau_sfl\"&gt;daily news podcast&lt;/a&gt;&lt;/p",
           "published": "2026-12-19T23:43:01.000Z",
+          "score": 2
+        },
+        {
+          "title": "Discovering birdsong's secret language during my painful year",
+          "link": "https://www.bbc.co.uk/news/articles/c933gxxexlkpo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "BBC's Victoria Gill reflects on the science behind how birdsong can provide human comfort.",
+          "published": "2026-12-20T00:17:49.000Z",
+          "score": 2
+        },
+        {
+          "title": "Rare and deadly 'butcher bird' causes a stir on nature reserve",
+          "link": "https://www.bbc.co.uk/news/articles/cq7022xwgy63o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "The great grey shrike - not for impaling its prey to eat it later - was spotted in the Tarras Valley.",
+          "published": "2026-12-20T09:23:15.000Z",
+          "score": 2
+        },
+        {
+          "title": "Ancient woodland purchase expands nature reserve",
+          "link": "https://www.bbc.co.uk/news/articles/ckvg22q6wl24o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "Kent Wildlife Trust says the move is about \"giving nature more space to recover and thrive\".",
+          "published": "2026-12-20T07:05:49.000Z",
           "score": 2
         }
       ]
@@ -147,11 +147,11 @@
           "score": 8
         },
         {
-          "title": "Give deal a \"second look\", British PM May urges parliament - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1MRDgtNGdJejU4RThlVllGX19STEJpMDJrYjBseDg2RkhFdmNWZUJNZm9TOTc0c0lLeGktYm41elVENUpPb05xTXlHLWpCeFBFUjhxMVRfaGU0bTVK?oc=5",
+          "title": "Peacekeepers will exit Lebanon. Security Council is making it gradual. - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA3V25qR1JndXpQSDdBcVBUSU9CWnZRYV9PSzR3ZWlXT3RHVWZzRHZFaERoeUJpMEpLTGJPVGEwcUQ2ME16RVBBdFZ4dV9SS1dFdDB3U0tjVGtOZkRIaGxfaXFtM013ZlU?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiXEFVX3lxTE1MRDgtNGdJejU4RThlVllGX19STEJpMDJrYjBseDg2RkhFdmNWZUJNZm9TOTc0c0lLeGktYm41elVENUpPb05xTXlHLWpCeFBFUjhxMVRfaGU0bTVK?oc=5\" target=\"_blank\"&gt;Give deal a \"second look\", British PM May urges parliament&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-19T11:57:14.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA3V25qR1JndXpQSDdBcVBUSU9CWnZRYV9PSzR3ZWlXT3RHVWZzRHZFaERoeUJpMEpLTGJPVGEwcUQ2ME16RVBBdFZ4dV9SS1dFdDB3U0tjVGtOZkRIaGxfaXFtM013ZlU?oc=5\" target=\"_blank\"&gt;Peacekeepers will exit Lebanon. Security Council is making it gradual.&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-19T14:14:13.000Z",
           "score": 8
         },
         {
@@ -163,28 +163,28 @@
           "score": 6
         },
         {
-          "title": "Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel",
-          "link": "https://www.bbc.co.uk/news/articles/cqy7r713k6m4o?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "The US Department of State says it will sell $7.8bn (£6.1bn) in weapons to four allies.",
-          "published": "2026-12-19T19:12:38.000Z",
-          "score": 2
+          "title": "North Korean leader Kim makes 'important speech' at plenary meeting, KCNA reports - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQc0V1bktUa21sZGRmbzNwZ29kaHo2VnBYS1Jfb0xvOXZ5aVlJUUZLSGdGb3JycGdqeEg4TWtsYUItV1otNnVBbFZyNGUyeW1IX3NKTFFjQ1ZHMHFqdkxkZC0xZTg1YWxJdkdhaEVJeFJoU1lHSmt4UHdQMjhqRHhYNzAwUlJudEZhQlJhQmJEb1JiY19CbHVVVDN5dGd5YVBOZE5SN0xFWEtsZ0RFVHg4MkIxU3JGSTd4ejF2VjJpZ3Rib3NBVVU3N3ln?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiygFBVV95cUxQc0V1bktUa21sZGRmbzNwZ29kaHo2VnBYS1Jfb0xvOXZ5aVlJUUZLSGdGb3JycGdqeEg4TWtsYUItV1otNnVBbFZyNGUyeW1IX3NKTFFjQ1ZHMHFqdkxkZC0xZTg1YWxJdkdhaEVJeFJoU1lHSmt4UHdQMjhqRHhYNzAwUlJudEZhQlJhQmJEb1JiY19CbHVVVDN5dGd5YVBOZE5SN0xFWEtsZ0RFVHg4MkIxU3JGSTd4ejF2VjJpZ3Rib3NBVVU3N3ln?oc=5\" target=\"_blank\"&gt;North Korean leader Kim makes 'important speech' at plenary meeting, KCNA reports&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt",
+          "published": "2026-12-19T21:31:56.000Z",
+          "score": 6
         },
         {
-          "title": "Ukraine says it has identified suspect in Kyiv car bomb that killed senior general",
-          "link": "https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&amp;at_campaign=rss",
+          "title": "Eisenkot says government 'will not surrender' as Israel protests turn violent",
+          "link": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC World News",
-          "description": "Ukrainian officials have not released the name of the man they want to charge in absentia with terrorism offences.",
-          "published": "2026-12-19T15:59:59.000Z",
+          "description": "Thousands took to the streets in Tel Aviv following calls from the former prime minister Benjamin Netanyahu.",
+          "published": "2026-12-20T09:24:29.000Z",
           "score": 2
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 379,
-    "articlesLast24h": 141,
-    "afterDedup": 123,
+    "totalArticlesScanned": 381,
+    "articlesLast24h": 143,
+    "afterDedup": 124,
     "feedsQueried": 19
   }
 }
