@@ -58,8 +58,8 @@ something.
    site login (the middleware matcher leaves `.pdf` out). The guide therefore
    shows only the add-data screens and the worked example's own indicator. It
    must never capture a system indicator, a pathway value or a scenario
-   chart. The one screen of the module's front page shows its title, its
-   caveat box and five counts, nothing else.
+   chart. The one slide of the module's front page shows the menu, the title,
+   the buttons and the strip of views, nothing else.
 2. **Nothing is written anywhere.** The sign-in and the submissions API are
    answered inside the browser by the script. It refuses any address that is
    not local.
@@ -81,6 +81,12 @@ something.
 4. **No real people.** "Anna Analyst" and "Rita Reviewer" are invented names.
 5. The picture of the Excel sheet is a drawing, labelled as such, not a
    screenshot of Excel.
+6. **Little text, and no "AI-compiled" label on the slides.** The steward
+   asked for both on 21 December 2026 (guide v3): one short line per numbered
+   mark, at most one tip per slide. The label stays in this README and in the
+   header of the script. The last slide keeps the source of every figure and
+   the sentence that the example is an illustration, not an assessment; do
+   not shorten those away.
 
 ## Changing the guide
 
