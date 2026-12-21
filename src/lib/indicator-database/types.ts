@@ -78,11 +78,11 @@ export type BenchmarkKind =
   | 'scenario-pathway';
 
 export const KIND_LABEL: Record<BenchmarkKind, string> = {
-  'policy-target': 'Policy target',
-  'report-benchmark': '2024 report benchmark',
-  'advice-scenario': 'ESABCC 2040 advice scenarios',
+  'policy-target': 'Policy target (law or strategy)',
+  'report-benchmark': 'Benchmark from the ESABCC 2024 report',
+  'advice-scenario': 'ESABCC 2040 advice scenario',
   'industry-estimate': 'Industry estimate',
-  'scenario-median': 'Pathway-set median',
+  'scenario-median': 'Median of a pathway set',
   'scenario-pathway': 'Single pathway',
 };
 

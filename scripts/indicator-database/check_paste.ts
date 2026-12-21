@@ -9,7 +9,7 @@
  * a line break after each row) and what the entry table must make of it.
  * AI-compiled — pending Secretariat verification.
  */
-import { canonical, inferDecimal, readBlock, readCell, yearOf, type PastedBlock } from '../../src/lib/indicator-database/paste';
+import { canonical, inferDecimal, isSubAnnual, readBlock, readCell, yearOf, type PastedBlock } from '../../src/lib/indicator-database/paste';
 
 let failed = 0, passed = 0;
 function check(name: string, got: unknown, want: unknown) {
@@ -31,9 +31,13 @@ const block = (text: string) => {
   return {
     layout: b.layout,
     years: b.years,
+    // The Year column as text is only spelt out where a year could not be read.
+    ...(b.years?.some((y) => y == null) ? { yearCells: b.yearCells } : {}),
     series: b.series.map((s) => ({ label: s.label, values: s.cells.map((c) => num(c, dec?.decimal)) })),
   };
 };
+const notesOf = (text: string) => (readBlock(text) as PastedBlock).notes ?? [];
+const errorOf = (text: string) => (readBlock(text) as { error?: string }).error ?? '';
 
 // ── single cells ─────────────────────────────────────────────────────────
 check('plain', num('412.5'), 412.5);
@@ -128,6 +132,75 @@ const notes = (readBlock('TIME\t2019\t2020\nEU\t1\t2\n') as PastedBlock).notes;
 check('turning a wide block is reported', notes.some((n) => n.includes('years ran across')), true);
 const foot = (readBlock('Year\tv\n2019\t1\n2020\t2\nSource: x\t\n') as PastedBlock).notes;
 check('a dropped footnote row is reported', foot.some((n) => n.includes('below the data')), true);
+
+
+// ── rows whose year cannot be read are kept, with the rows after them ────
+check('a year out of range in the middle keeps its row and the rows after it', block('2019\t1\n3020\t2\n2021\t3\n'), {
+  layout: 'columns', years: [2019, null, 2021], yearCells: ['2019', '3020', '2021'], series: [{ label: 'Column B', values: [1, 2, 3] }],
+});
+check('four unreadable years among six rows: all six rows are kept', block('2015\t1\n1899\t2\n15\t3\n2017/18\t4\nFY2019\t5\n2020\t6\n'), {
+  layout: 'columns', years: [2015, null, null, null, null, 2020], yearCells: ['2015', '1899', '15', '2017/18', 'FY2019', '2020'],
+  series: [{ label: 'Column B', values: [1, 2, 3, 4, 5, 6] }],
+});
+check('unreadable years before the first readable one are data, not headings', block('1899\t1\n15\t2\n2017\t3\n2018\t4\n'), {
+  layout: 'columns', years: [null, null, 2017, 2018], yearCells: ['1899', '15', '2017', '2018'], series: [{ label: 'Column B', values: [1, 2, 3, 4] }],
+});
+check('an unreadable year after the last readable one is kept', block('Year\tv\n2019\t1\n2020\t2\n3020\t3\n'), {
+  layout: 'columns', years: [2019, 2020, null], yearCells: ['2019', '2020', '3020'], series: [{ label: 'v', values: [1, 2, 3] }],
+});
+check('a value without a year between two years is kept', block('2019\t1\n\t2\n2021\t3\n'), {
+  layout: 'columns', years: [2019, null, 2021], yearCells: ['2019', '', '2021'], series: [{ label: 'Column B', values: [1, 2, 3] }],
+});
+check('a total row below the data is not data', block('2019\t1\n2020\t2\nTotal\t3\n'), {
+  layout: 'columns', years: [2019, 2020], series: [{ label: 'Column B', values: [1, 2] }],
+});
+check('the total row is reported', notesOf('2019\t1\n2020\t2\nTotal\t3\n').some((n) => n.includes('below the data') && n.includes('Total')), true);
+check('unreadable years are reported with their text', notesOf('2019\t1\n3020\t2\n2021\t3\n').some((n) => n.includes('could not be read') && n.includes('“3020”')), true);
+check('a text row without values inside the data is reported', notesOf('2019\t1\nbreak in series\t\n2021\t3\n').some((n) => n.includes('inside the data') && n.includes('break in series')), true);
+check('years across: a column with an unreadable year is kept', block('TIME\t2019\t3020\t2021\nEU\t1\t2\t3\n'), {
+  layout: 'rows', years: [2019, null, 2021], yearCells: ['2019', '3020', '2021'], series: [{ label: 'EU', values: [1, 2, 3] }],
+});
+
+// ── quarterly and monthly data ───────────────────────────────────────────
+check('quarter is recognised', [isSubAnnual('2020-Q1'), isSubAnnual('2020Q4'), isSubAnnual('2020M01'), isSubAnnual('2020-12'), isSubAnnual('Q2 2021'), isSubAnnual('Jan 2020')], [true, true, true, true, true, true]);
+check('a year or a split year is not a quarter', [isSubAnnual('2020'), isSubAnnual('2017/18'), isSubAnnual('FY2019'), isSubAnnual('2020-13')], [false, false, false, false]);
+check('quarterly data are refused with the reason', errorOf('2020-Q1\t5\n2020-Q2\t6\n2020-Q3\t7\n').includes('one value per calendar year'), true);
+check('monthly data across are refused with the reason', errorOf('TIME\t2020-01\t2020-02\nEU\t5\t6\n').includes('one value per calendar year'), true);
+check('a quarter among years is kept as a row and explained', [
+  (block('2019\t1\n2020-Q1\t2\n2021\t3\n') as { yearCells?: string[] | null }).yearCells,
+  notesOf('2019\t1\n2020-Q1\t2\n2021\t3\n').some((n) => n.includes('one value per calendar year')),
+], [['2019', '2020-Q1', '2021'], true]);
+check('the general error says what to copy', errorOf('a\tb\n1\t2\n3\t4\n').startsWith('No years were found'), true);
+
+// ── Eurostat exports with flag columns ───────────────────────────────────
+const FLAGGED = 'TIME\t2023\t\t2024\t\t2025\t\nEuropean Union\t47.9\t\t49.4\te\t50.1\t\n';
+check('Eurostat wide table with a flag column between the years', block(FLAGGED), {
+  layout: 'rows', years: [2023, 2024, 2025], series: [{ label: 'European Union', values: [47.9, 49.4, 50.1] }],
+});
+check('the flag column is reported, with the flag', notesOf(FLAGGED).some((n) => n.includes('only flags') && n.includes('“e”')), true);
+check('Eurostat wide table with a flag after the last year', block('TIME\t2023\t2024\t\nEuropean Union\t47.9\t49.4\tp\n'), {
+  layout: 'rows', years: [2023, 2024], series: [{ label: 'European Union', values: [47.9, 49.4] }],
+});
+check('the flag after the last year is reported too', notesOf('TIME\t2023\t2024\t\nEuropean Union\t47.9\t49.4\tp\n').some((n) => n.includes('only flags')), true);
+check('two flag columns, several countries', block('TIME\t2023\t\t2024\t\nEU\t1\tp\t2\t\nDE\t3\t\t4\te\n'), {
+  layout: 'rows', years: [2023, 2024], series: [{ label: 'EU', values: [1, 2] }, { label: 'DE', values: [3, 4] }],
+});
+check('a column without a year that holds numbers is kept, its year to be typed', block('TIME\t2023\t\t2025\nEU\t1\t2\t3\n'), {
+  layout: 'rows', years: [2023, null, 2025], yearCells: ['2023', '', '2025'], series: [{ label: 'EU', values: [1, 2, 3] }],
+});
+check('years down with a flag column: only the values are a series', block('Year\tValue\tFlag\n2019\t1\t\n2020\t2\te\n'), {
+  layout: 'columns', years: [2019, 2020], series: [{ label: 'Value', values: [1, 2] }],
+});
+check('the left-out flag column is reported', notesOf('Year\tValue\tFlag\n2019\t1\t\n2020\t2\te\n').some((n) => n.includes('“Flag”') && n.includes('left out')), true);
+check('a column of unreadable text is not taken for flags', block('Year\tValue\n2019\tabout 49\n2020\tabcd\n'), {
+  layout: 'columns', years: [2019, 2020], series: [{ label: 'Value', values: ['unreadable', 'unreadable'] }],
+});
+check('one stray year in a table of text is not a heading of years', block('Name\tSince\nAlpha\t2019\nBeta\t2020\n'), { error: true });
+
+// ── comma-separated text with a heading line ─────────────────────────────
+check('comma-separated text with a heading line', block('year,value\n2019,412.5\n2020,398.1\n'), {
+  layout: 'columns', years: [2019, 2020], series: [{ label: 'value', values: [412.5, 398.1] }],
+});
 
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

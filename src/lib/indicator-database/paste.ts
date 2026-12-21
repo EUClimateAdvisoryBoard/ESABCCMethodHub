@@ -18,7 +18,9 @@
  * Rule that every function here keeps: nothing is dropped or changed
  * silently. Cells that cannot be read are returned as they were typed, so the
  * table can show them in red; what was skipped or converted is reported in
- * plain-language notes.
+ * plain-language notes. This holds for the year cells too: a row whose year
+ * cannot be read ("3020", "2017/18", "FY2019") stays in the block, with the
+ * rows after it, and the table marks it red.
  *
  * Checked by scripts/indicator-database/check_paste.ts.
  * AI-compiled — pending Secretariat verification.
@@ -122,6 +124,19 @@ export function yearOf(raw: string): number | null {
   return y >= YEAR_MIN && y <= YEAR_MAX ? y : null;
 }
 
+/**
+ * A quarter, half-year or month ("2020-Q1", "2020M01", "2020-01", "Q1 2020", "Jan 2020").
+ * The table takes one value per calendar year, so these are named in the messages.
+ */
+export function isSubAnnual(raw: string): boolean {
+  const t = raw.replace(/[   ]/g, ' ').trim();
+  return (
+    /^\d{4}[-\s]?(q[1-4]|h[12]|m?(0[1-9]|1[0-2]))$/i.test(t) ||
+    /^(q[1-4]|h[12])[-\s]?\d{4}$/i.test(t) ||
+    /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[-\s.]?\d{2,4}$/i.test(t)
+  );
+}
+
 // ── the decimal separator of a block ─────────────────────────────────────
 
 export interface NumberFormat {
@@ -192,6 +207,9 @@ export function inferDecimal(cells: string[]): NumberFormat {
 /** One number written with spaces between the thousands ("1 234 567,8"), not several cells. */
 const GROUPED = /^[-−(]?\d{1,3}(\s\d{3})+([.,]\d+)?\)?\s*[%a-zA-Z()]*$/;
 
+/** One line of comma-separated text holding a year and its value: "2019,412.5". */
+const isPair = (l: string) => /^\s*\d{4}\s*,\s*[^,]+$/.test(l);
+
 /** Split clipboard text into rows of trimmed cells (tabs from Excel; quoted cells may hold line breaks). */
 export function splitBlock(text: string): string[][] {
   const src = text.replace(/\r\n?/g, '\n');
@@ -213,7 +231,10 @@ export function splitBlock(text: string): string[][] {
   } else {
     const lines = src.split('\n').filter((l) => l.trim());
     if (lines.some((l) => l.includes(';'))) rows = lines.map((l) => l.split(';'));
-    else if (lines.length > 1 && lines.every((l) => /^\s*\d{4}\s*,\s*[^,]+$/.test(l))) rows = lines.map((l) => [l.slice(0, l.indexOf(',')), l.slice(l.indexOf(',') + 1)]);
+    else if (lines.length > 1 && (lines.every(isPair) || (lines.length > 2 && /^[^,\d]*[A-Za-z][^,\d]*,[^,]+$/.test(lines[0]) && lines.slice(1).every(isPair)))) {
+      // "2019,412.5" on every line, with or without a heading line such as "year,value".
+      rows = lines.map((l) => [l.slice(0, l.indexOf(',')), l.slice(l.indexOf(',') + 1)]);
+    }
     else if (lines.every((l) => !/\s/.test(l.trim()) || GROUPED.test(l.trim()))) rows = lines.map((l) => [l]);
     else {
       const tokens = lines.map((l) => l.trim().split(/\s+/));
@@ -244,7 +265,16 @@ export interface PastedBlock {
    * row; 'list' = one row or column of values without years; 'years' = only years.
    */
   layout: 'columns' | 'rows' | 'list' | 'years';
-  years: number[] | null;
+  /**
+   * One entry per row of the entry table: the year, or null where the year
+   * cell could not be read (that row is kept and shown in red). Null for 'list'.
+   */
+  years: (number | null)[] | null;
+  /**
+   * The same rows as text for the Year column: "2019" for a year that was read,
+   * otherwise the cell as it was pasted ("3020", "2017/18", "" when it was empty).
+   */
+  yearCells: string[] | null;
   series: PastedSeries[];
   /** What was recognised and done, in plain words. */
   notes: string[];
@@ -253,15 +283,16 @@ export interface PastedBlock {
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const colName = (j: number) => `Column ${LETTERS[j] ?? j + 1}`;
 const quote = (cells: string[]) => cells.filter(Boolean).slice(0, 3).map((c) => `“${c.length > 40 ? `${c.slice(0, 40)}…` : c}”`).join(', ');
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
-/** The first unbroken run of year cells. */
-function yearRun(cells: string[]): { from: number; to: number } | null {
-  const from = cells.findIndex((c) => yearOf(c) != null);
-  if (from < 0) return null;
-  let to = from;
-  while (to + 1 < cells.length && yearOf(cells[to + 1]) != null) to++;
-  return { from, to };
-}
+/** A flag on its own in a cell, as in the flag columns of a Eurostat export: "e", "p", "(b)", "bp". */
+const isFlag = (c: string) => /^\(?[a-zA-Z]{1,3}\)?$/.test(c.trim());
+/** Cells that hold nothing but flags (at least one), so the row or column carries no value. */
+const onlyFlags = (cells: string[]) => cells.some((c) => !isMissing(c)) && cells.every((c) => isMissing(c) || isFlag(c));
+const hasContent = (cells: string[]) => cells.some((c) => !isMissing(c));
+const hasNumber = (cells: string[]) => cells.some((c) => readCell(c).ok);
+/** Short text with a digit: meant as a year or period, but not a calendar year ("3020", "15", "2017/18", "FY2019"). */
+const yearLike = (c: string) => c.length <= 12 && /\d/.test(c);
 
 /** Years one after the other (2010, 2011, 2012 …), up or down: a list of years and not of values. */
 function consecutiveYears(cells: string[]): boolean {
@@ -271,6 +302,59 @@ function consecutiveYears(cells: string[]): boolean {
   return Math.abs(step) === 1 && ys.every((y, i) => i === 0 || y! - ys[i - 1]! === step);
 }
 
+/** How the cells along the year axis (the first column, or the heading row) were sorted. */
+interface Axis {
+  /** Index of the first cell that belongs to the data. */
+  first: number;
+  /** Indexes kept as rows of the entry table, in order. */
+  keep: number[];
+  /** Number of kept cells that hold a readable year. */
+  nYears: number;
+  /** Kept cells whose year could not be read, as pasted (empty cells left out). */
+  unreadable: string[];
+  /** Indexes left out because they held only flags. */
+  flags: number[];
+  /** Indexes inside the data left out because they held no value. */
+  blank: number[];
+  /** Indexes after the data that were not used (footnotes, totals). */
+  after: number[];
+}
+
+/**
+ * Sort the cells of the year axis. `cells[i]` is the year cell and `other(i)`
+ * the cells beside or below it. A cell that is not a readable year stays in
+ * the data when values belong to it: always between two readable years, and
+ * before the first or after the last one when it looks like a year ("3020",
+ * "2017/18") and has a number beside it. Footnotes and totals are left out
+ * and reported by the caller.
+ */
+function readAxis(cells: string[], other: (i: number) => string[], start: number): Axis | null {
+  const isYear = cells.map((c, i) => i >= start && yearOf(c) != null);
+  const firstYear = isYear.indexOf(true);
+  if (firstYear < 0) return null;
+  const lastYear = isYear.lastIndexOf(true);
+  const stray = (i: number) => !!cells[i] && yearLike(cells[i]) && hasNumber(other(i));
+  let first = firstYear;
+  for (let i = firstYear - 1; i >= start && stray(i); i--) first = i;
+  const a: Axis = { first, keep: [], nYears: 0, unreadable: [], flags: [], blank: [], after: [] };
+  for (let i = first; i < cells.length; i++) {
+    const rest = other(i);
+    if (isYear[i]) {
+      a.keep.push(i);
+      a.nYears++;
+    } else if (!cells[i]) {
+      // No year cell at all: a flag column or row, or values whose year is still to be typed.
+      if (onlyFlags(rest)) a.flags.push(i);
+      else if (hasNumber(rest)) a.keep.push(i);
+      else if (hasContent(rest)) (i < lastYear ? a.blank : a.after).push(i);
+    } else if (i < lastYear ? hasContent(rest) : stray(i)) {
+      a.keep.push(i);
+      a.unreadable.push(cells[i]);
+    } else (i < lastYear ? a.blank : a.after).push(i);
+  }
+  return a;
+}
+
 /** Read a clipboard block. Returns `{ error }` when no layout fits, never a guess. */
 export function readBlock(text: string): PastedBlock | { error: string } {
   const m = splitBlock(text);
@@ -278,49 +362,83 @@ export function readBlock(text: string): PastedBlock | { error: string } {
   const R = m.length, C = m[0].length;
   const used = (s: PastedSeries) => s.cells.some((c) => !isMissing(c));
   const notes: string[] = [];
-  const yearsOnly = (years: number[]): PastedBlock => ({ layout: 'years', years, series: [], notes: ['Only years were pasted: they were put in the Year column.'] });
+  const yearsOnly = (years: (number | null)[]): PastedBlock => {
+    const ys = years.filter((y): y is number => y != null);
+    return { layout: 'years', years: ys, yearCells: ys.map(String), series: [], notes: ['Only years were pasted: they were put in the Year column.'] };
+  };
+  /** Series that hold only flags or letter codes carry no value: leave them out, and say so. */
+  const withoutFlags = (all: PastedSeries[], what: string): PastedSeries[] => {
+    const out = all.filter((s) => !onlyFlags(s.cells));
+    for (const s of all) if (onlyFlags(s.cells)) notes.push(`The ${what} “${s.label}” held only letters (${quote(s.cells.filter((c) => !isMissing(c)))}) and no numbers, so it was left out.`);
+    return out;
+  };
+  const yearNotes = (a: Axis, what: 'row' | 'column') => {
+    if (a.unreadable.length) {
+      const n = a.unreadable.length;
+      notes.push(`${n} ${what}${n > 1 ? 's have' : ' has'} a year that could not be read (${quote(a.unreadable)}). ${n > 1 ? 'They are' : 'It is'} in the table, marked red: correct the year or remove the row.`);
+    }
+    if (a.unreadable.some(isSubAnnual)) notes.push('The table takes one value per calendar year. Quarterly or monthly values cannot be added.');
+  };
 
   // Only years (the year row or column copied on its own).
   if ((R === 1 || C === 1) && consecutiveYears(m.flat())) return yearsOnly(m.flat().map((c) => yearOf(c)!));
 
   // Years down the first column, below at most three title or heading rows.
   const col0 = m.map((r) => r[0]);
-  const down = yearRun(col0);
-  const downOk = !!down && C >= 2 && down.from <= 3 && !(R === 1 && C > 2) && down.to - down.from + 1 >= Math.min(2, R - down.from);
-  // Years across a row (one of the first four), after at most two label columns.
-  let across: { t: number; from: number; to: number } | null = null;
+  const down = C >= 2 ? readAxis(col0, (i) => m[i].slice(1), 0) : null;
+  const downOk = !!down && down.first <= 3 && !(R === 1 && C > 2) && down.nYears >= Math.min(2, R - down.first);
+  // Years across a row (one of the first four), after at most two label columns. Columns without a
+  // year in the heading that hold only flags (Eurostat exports) are passed over.
+  let across: (Axis & { t: number }) | null = null;
   for (let t = 0; t < Math.min(4, R - 1) && !across; t++) {
-    const run = yearRun(m[t]);
-    const last = m[t].reduce((k, c, j) => (c ? j : k), -1);
-    if (run && run.from <= 2 && run.to === last && run.to > run.from) across = { t, ...run };
+    const a = readAxis(m[t], (j) => m.slice(t + 1).map((r) => r[j]), 0);
+    // The years must be most of the row: one stray year in a row of text is not a heading of years.
+    if (a && a.first <= 2 && a.nYears >= 2 && a.keep.length - a.nYears + a.blank.length + a.after.length <= a.nYears) across = { t, ...a };
   }
-  const takeDown = downOk && (!across || down!.to - down!.from >= across.to - across.from);
+  const takeDown = downOk && (!across || down!.nYears >= across.nYears);
 
   if (takeDown) {
-    const { from, to } = down!;
-    const years = col0.slice(from, to + 1).map((c) => yearOf(c)!);
-    const head = from > 0 ? m[from - 1] : null;
-    const series = Array.from({ length: C - 1 }, (_, k): PastedSeries => {
-      const h = head?.[k + 1] ?? '';
-      return { label: h || colName(k + 1), named: !!h, cells: m.slice(from, to + 1).map((r) => r[k + 1] ?? '') };
-    }).filter(used);
-    if (from > 0) notes.push(`The first ${from === 1 ? 'row was' : `${from} rows were`} read as headings and not as data (${quote(m.slice(0, from).flat())}).`);
-    if (to < R - 1) notes.push(`${R - 1 - to} row${R - 1 - to > 1 ? 's' : ''} below the data ${R - 1 - to > 1 ? 'were' : 'was'} not used (${quote(m.slice(to + 1).flat())}).`);
+    const a = down!;
+    const years = a.keep.map((i) => yearOf(col0[i]));
+    const head = a.first > 0 ? m[a.first - 1] : null;
+    const series = withoutFlags(
+      Array.from({ length: C - 1 }, (_, k): PastedSeries => {
+        const h = head?.[k + 1] ?? '';
+        return { label: h || colName(k + 1), named: !!h, cells: a.keep.map((i) => m[i][k + 1] ?? '') };
+      }).filter(used),
+      'column',
+    );
+    if (a.first > 0) notes.push(`The first ${a.first === 1 ? 'row was' : `${a.first} rows were`} read as headings and not as data (${quote(m.slice(0, a.first).flat())}).`);
+    yearNotes(a, 'row');
+    if (a.blank.length) notes.push(`${a.blank.length} ${plural(a.blank.length, 'row', 'rows')} inside the data held no value and ${plural(a.blank.length, 'was', 'were')} left out (${quote(a.blank.map((i) => col0[i]))}).`);
+    if (a.flags.length) notes.push(`${a.flags.length} ${plural(a.flags.length, 'row', 'rows')} without a year held only flags and ${plural(a.flags.length, 'was', 'were')} left out.`);
+    if (a.after.length) notes.push(`${a.after.length} ${plural(a.after.length, 'row', 'rows')} below the data ${plural(a.after.length, 'was', 'were')} not used (${quote(a.after.flatMap((i) => m[i]))}).`);
     if (!series.length) return yearsOnly(years);
-    return { layout: 'columns', years, series, notes };
+    return { layout: 'columns', years, yearCells: a.keep.map((i) => (yearOf(col0[i]) != null ? String(yearOf(col0[i])) : col0[i])), series, notes };
   }
 
   if (across) {
-    const { t, from, to } = across;
-    const years = m[t].slice(from, to + 1).map((c) => yearOf(c)!);
-    const series = m.slice(t + 1).map((r, k): PastedSeries => {
-      const h = r.slice(0, from).find(Boolean) ?? '';
-      return { label: h || `Row ${t + k + 2}`, named: !!h, cells: r.slice(from, to + 1) };
-    }).filter(used);
+    const { t } = across;
+    const row = m[t];
+    const years = across.keep.map((j) => yearOf(row[j]));
+    const series = withoutFlags(
+      m.slice(t + 1).map((r, k): PastedSeries => {
+        const h = r.slice(0, across!.first).find(Boolean) ?? '';
+        return { label: h || `Row ${t + k + 2}`, named: !!h, cells: across!.keep.map((j) => r[j] ?? '') };
+      }).filter(used),
+      'row',
+    );
     notes.push('The years ran across the top, so the block was turned into one row per year.');
     if (t > 0) notes.push(`The first ${t === 1 ? 'row was' : `${t} rows were`} read as headings and not as data (${quote(m.slice(0, t).flat())}).`);
+    yearNotes(across, 'column');
+    if (across.flags.length) {
+      const flags = across.flags.flatMap((j) => m.slice(t + 1).map((r) => r[j])).filter((c) => !isMissing(c));
+      notes.push(`${across.flags.length} ${plural(across.flags.length, 'column', 'columns')} without a year in the heading held only flags (${quote([...new Set(flags)])}) and ${plural(across.flags.length, 'was', 'were')} left out. Flags are not kept.`);
+    }
+    const unused = [...across.blank, ...across.after];
+    if (unused.length) notes.push(`${unused.length} ${plural(unused.length, 'column', 'columns')} without a year ${plural(unused.length, 'was', 'were')} not used (${quote(unused.map((j) => row[j]))}).`);
     if (!series.length) return yearsOnly(years);
-    return { layout: 'rows', years, series, notes };
+    return { layout: 'rows', years, yearCells: across.keep.map((j) => (yearOf(row[j]) != null ? String(yearOf(row[j])) : row[j])), series, notes };
   }
 
   // No years: one row or one column of values.
@@ -335,8 +453,15 @@ export function readBlock(text: string): PastedBlock | { error: string } {
       notes.push(`“${label}” was read as a heading and not as data.`);
     }
     notes.push('No years were pasted with the values, so they were put one below the other.');
-    return { layout: 'list', years: null, series: [{ label: label || 'Values', named, cells }], notes };
+    return { layout: 'list', years: null, yearCells: null, series: [{ label: label || 'Values', named, cells }], notes };
   }
 
-  return { error: 'No row or column of years was found in what you pasted. Copy the years together with the values (years in the first column or in the first row), or copy just one row or column of values.' };
+  // Quarters or months where the years should be: say why this cannot be pasted.
+  const period = [...col0, ...m.slice(0, 4).flat()].find(isSubAnnual);
+  if (period) {
+    return { error: `This looks like quarterly or monthly data (“${period}”). The table takes one value per calendar year. Work out the yearly values in Excel first, then paste them.` };
+  }
+  return {
+    error: 'No years were found in what you pasted. Copy the years together with the values, with the years in the first column or in the first row. Or copy only one row or one column of values and type the first year afterwards.',
+  };
 }

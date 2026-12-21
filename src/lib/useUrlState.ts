@@ -24,6 +24,13 @@
 //
 // Updates are debounced (default 120 ms) so rapid typing into a search
 // field doesn't spam the history stack.
+//
+// Per-call history entry (optional)
+//   A single update can ask for a history entry of its own, whatever the
+//   hook-level strategy is: `update(patch, { push: true })`. It is written at
+//   once (not debounced), after any pending debounced write, so the browser
+//   Back button returns to the exact view the user left. Calls without the
+//   second argument behave exactly as before.
 // ---------------------------------------------------------------------------
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -90,10 +97,15 @@ export type UseUrlStateOptions = {
   debounceMs?: number;
 };
 
+export type UrlUpdateOptions = {
+  /** Write this update at once as a new history entry (router.push), so Back returns to the view before it. */
+  push?: boolean;
+};
+
 export function useUrlState<S extends Schema>(
   schema: S,
   options: UseUrlStateOptions = {},
-): [Values<S>, (patch: Partial<Values<S>>) => void, () => void] {
+): [Values<S>, (patch: Partial<Values<S>>, opts?: UrlUpdateOptions) => void, () => void] {
   const { push = false, debounceMs = 120 } = options;
   const router = useRouter();
   const pathname = usePathname();
@@ -113,6 +125,8 @@ export function useUrlState<S extends Schema>(
 
   // Mirror in local state so consumers can read without a re-render race.
   const [state, setState] = useState<Values<S>>(fromUrl);
+  // Latest state for per-call pushes, which must not run inside a state updater.
+  const stateRef = useRef<Values<S>>(fromUrl);
 
   // When the URL changes externally (e.g. nav back), pull it in.
   const lastUrlRef = useRef<string>('');
@@ -120,43 +134,81 @@ export function useUrlState<S extends Schema>(
     const sig = JSON.stringify(fromUrl);
     if (sig !== lastUrlRef.current) {
       lastUrlRef.current = sig;
+      stateRef.current = fromUrl;
       setState(fromUrl);
     }
   }, [fromUrl]);
 
+  const urlFor = useCallback(
+    (next: Values<S>) => {
+      const params = new URLSearchParams(searchParams?.toString() ?? '');
+      for (const key of Object.keys(schema) as (keyof S)[]) {
+        const codec = schema[key];
+        const encoded = codec.stringify((next as Record<string, unknown>)[key as string]);
+        if (encoded == null) params.delete(key as string);
+        else params.set(key as string, encoded);
+      }
+      const qs = params.toString();
+      return qs ? `${pathname}?${qs}` : pathname;
+    },
+    [pathname, schema, searchParams],
+  );
+
   // Debounced URL writer.
   const writeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // State of a debounced write that has not reached the URL yet.
+  const pendingRef = useRef<Values<S> | null>(null);
   const writeUrl = useCallback(
     (next: Values<S>) => {
       if (writeTimerRef.current) clearTimeout(writeTimerRef.current);
+      pendingRef.current = next;
       writeTimerRef.current = setTimeout(() => {
-        const params = new URLSearchParams(searchParams?.toString() ?? '');
-        for (const key of Object.keys(schema) as (keyof S)[]) {
-          const codec = schema[key];
-          const encoded = codec.stringify((next as Record<string, unknown>)[key as string]);
-          if (encoded == null) params.delete(key as string);
-          else params.set(key as string, encoded);
-        }
-        const qs = params.toString();
-        const url = qs ? `${pathname}?${qs}` : pathname;
+        writeTimerRef.current = null;
+        pendingRef.current = null;
         // scroll: false keeps the page anchored when only state changes.
-        if (push) router.push(url, { scroll: false });
-        else router.replace(url, { scroll: false });
+        if (push) router.push(urlFor(next), { scroll: false });
+        else router.replace(urlFor(next), { scroll: false });
         lastUrlRef.current = JSON.stringify(next);
       }, debounceMs);
     },
-    [debounceMs, pathname, push, router, schema, searchParams],
+    [debounceMs, push, router, urlFor],
+  );
+
+  // Immediate history entry for one update (see "Per-call history entry" above).
+  const pushUrl = useCallback(
+    (next: Values<S>) => {
+      if (writeTimerRef.current) {
+        clearTimeout(writeTimerRef.current);
+        writeTimerRef.current = null;
+        // Complete the entry the user is leaving before a new one is added. The
+        // native call is synchronous (the App Router follows it), so the push
+        // below cannot overtake it.
+        if (pendingRef.current) window.history.replaceState(null, '', urlFor(pendingRef.current));
+      }
+      pendingRef.current = null;
+      router.push(urlFor(next), { scroll: false });
+      lastUrlRef.current = JSON.stringify(next);
+    },
+    [router, urlFor],
   );
 
   const update = useCallback(
-    (patch: Partial<Values<S>>) => {
+    (patch: Partial<Values<S>>, opts?: UrlUpdateOptions) => {
+      if (opts && typeof opts === 'object' && opts.push === true) {
+        const next = { ...stateRef.current, ...patch } as Values<S>;
+        stateRef.current = next;
+        setState(next);
+        pushUrl(next);
+        return;
+      }
       setState((prev) => {
         const next = { ...prev, ...patch } as Values<S>;
+        stateRef.current = next;
         writeUrl(next);
         return next;
       });
     },
-    [writeUrl],
+    [pushUrl, writeUrl],
   );
 
   const reset = useCallback(() => {
@@ -165,6 +217,7 @@ export function useUrlState<S extends Schema>(
       const codec = schema[key];
       (blank as Record<string, unknown>)[key as string] = codec.parse(null);
     }
+    stateRef.current = blank;
     setState(blank);
     writeUrl(blank);
   }, [schema, writeUrl]);
