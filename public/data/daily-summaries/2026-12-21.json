@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "generatedAt": "2026-12-21T12:43:17.186Z",
+  "generatedAt": "2026-12-21T23:32:40.817Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Monday, 21 December 2026 — Key developments from the last 24 hours",
   "highlights": [
@@ -11,22 +11,16 @@
       "color": "#007B6C"
     },
     {
-      "headline": "Power cuts and skyrocketing prices: Iranians reel from energy and inflation crises",
-      "summary": "&lt;p&gt;Households face soaring food and medicine prices as damage from war with US and Israel worsens fuel shortages&lt;/p&gt;&lt;p&gt;From inadequate heating as winter temperatures fall, to soaring food and medicine prices and disruptions to education, Iranians have been struggling to cope with the impacts of the country’s desperate energy crisis and persistently high inflation.&lt;/p&gt;&lt;p&gt;“Throughout the week, the power goes out for at least two hours a day,” one Tehran resident said.",
+      "headline": "Power cuts and rocketing prices: Iranians reel from energy and inflation crises",
+      "summary": "&lt;p&gt;Households face soaring food and medicine prices as damage from war with US and Israel worsens fuel shortages &lt;/p&gt;&lt;p&gt;From inadequate heating as winter temperatures fall, to soaring food and medicine prices and disruptions to education, Iranians have been struggling to cope with the impacts of the country’s desperate energy crisis and persistently high inflation.&lt;/p&gt;&lt;p&gt;“Throughout the week, the power goes out for at least two hours a day,” one Tehran resident said",
       "tag": "ENERGY",
       "color": "#E87722"
     },
     {
-      "headline": "He was a climate change warrior in the Senate. Then he championed Trump’s permitting law",
-      "summary": "&lt;p&gt;Sheldon Whitehouse was a trusted voice on climate issues, until he championed a bill advocates see as a betrayal&lt;/p&gt;&lt;p&gt;Last month Sheldon Whitehouse, a patrician Rhode Island Democrat who has long been heralded as a climate change champion, spoke on the floor of the Senate to celebrate the passage of a sweeping energy and infrastructure permitting bill he had quietly negotiated with Republicans.&lt;/p&gt;&lt;p&gt;Whitehouse spoke of the “honorable trust” he had established w",
+      "headline": "Statement by the Commission on the adoption by the US Congress of the MATCH Act",
+      "summary": "European Commission Statement Brussels, 21 Dec 2026 The EU regrets the adoption by the US Congress of the MATCH Act (Multilateral Alignment of Technology Controls on Hardware Act). The EU and the US are strong pa...",
       "tag": "CLIMATE",
       "color": "#2E8B57"
-    },
-    {
-      "headline": "Roche ends investment freeze in Germany - Reuters",
-      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxNLU1SSUJGbGF6UzlpNXliemFzbFBuRnluTlFxSS03R3R2dXJMelhycXRaNzV2TmZLUDNMSlVQV2FSaVVJeG1yYTdjRExtTHFwU1FYcEI4OUVQUHNMTTJFTzZ1Uy0tTmcyQ1J5a21xb2dOek81Y2p1bXRPaWhCTWgwbDQ0YmtLb0YxOF9xQ19LZEZOZ20yOG5Eemg4OHFubHJQTFpZ?oc=5\" target=\"_blank\"&gt;Roche ends investment freeze in Germany&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-      "tag": "FINANCE",
-      "color": "#7C3AED"
     }
   ],
   "sections": [
@@ -49,10 +43,10 @@
       "title": "Energy Transition",
       "items": [
         {
-          "title": "Power cuts and skyrocketing prices: Iranians reel from energy and inflation crises",
+          "title": "Power cuts and rocketing prices: Iranians reel from energy and inflation crises",
           "link": "https://www.theguardian.com/world/2026/dec/21/power-cuts-and-skyrocketing-prices-iranians-reel-from-energy-and-inflation-crises",
           "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Households face soaring food and medicine prices as damage from war with US and Israel worsens fuel shortages&lt;/p&gt;&lt;p&gt;From inadequate heating as winter temperatures fall, to soaring food and medicine prices and disruptions to education, Iranians have been struggling to cope with the impacts of the country’s desperate energy crisis and persistently high inflation.&lt;/p&gt;&lt;p&gt;“Throughout the week, the power goes out for at least two hours a day,” one Tehran resident said.",
+          "description": "&lt;p&gt;Households face soaring food and medicine prices as damage from war with US and Israel worsens fuel shortages &lt;/p&gt;&lt;p&gt;From inadequate heating as winter temperatures fall, to soaring food and medicine prices and disruptions to education, Iranians have been struggling to cope with the impacts of the country’s desperate energy crisis and persistently high inflation.&lt;/p&gt;&lt;p&gt;“Throughout the week, the power goes out for at least two hours a day,” one Tehran resident said",
           "published": "2026-12-21T10:32:31.000Z",
           "score": 7
         },
@@ -65,14 +59,6 @@
           "score": 7
         },
         {
-          "title": "Yemen's Houthis hit Saudi gas company with drone - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWFN0V21fMG9ITE55eXQ5MEZGSWgwU19ERHFMT3dlVFdQSWFEZVlPMDBPT2dsYnV4MFpGQmhacVpZMFE0X1FESXJwbG9kd1NRZlZlMlZrS0lUSHVwNnoxamNRdGIta2J0akFfMnB3WHk4anBkNkJCSGJYdkRiUDBBVW5ET0Q2bkFPVVFEVURmWTJpeERGVUhlWEQtS3RNTXdaRkwxSmlGUm1oZFJjWWh6ZU5OSTVZSXYz?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWFN0V21fMG9ITE55eXQ5MEZGSWgwU19ERHFMT3dlVFdQSWFEZVlPMDBPT2dsYnV4MFpGQmhacVpZMFE0X1FESXJwbG9kd1NRZlZlMlZrS0lUSHVwNnoxamNRdGIta2J0akFfMnB3WHk4anBkNkJCSGJYdkRiUDBBVW5ET0Q2bkFPVVFEVURmWTJpeERGVUhlWEQtS3RNTXdaRkwxSmlGUm1oZFJjWWh6ZU5OSTVZSXYz?oc=5\" target=\"_blank\"&gt;Yemen's Houthis hit Saudi gas company with drone&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-20T18:20:37.000Z",
-          "score": 2
-        },
-        {
           "title": "Families prepare for worst as India coal mine rescue enters final phase - Reuters",
           "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQa2xEX2FtTmtwbUkyTDFPcDZYWnhXTHRGMWJJdDJaTC1Gd2laREVlY29jdXR5NGJ3Q3VaUGlndHh3MDJwZzRkeEZvbENRNVBuQ1F5VU9zQmt3X0tpenVaYmI1bmF3Z3ZVQlJaMldMT3lmZ1dYRlBUQWRJemRYSVU4TTI5MHFiaVE4QXg3S0otdjBJVnhScFAzU2kyc0RZQ01VdlBtQmlSMWgwM2huX1ZMSmhsRQ?oc=5",
           "source": "Reuters World (via Google News)",
@@ -81,11 +67,11 @@
           "score": 2
         },
         {
-          "title": "Flooding stalls recovery of missing miners after India coal mine blast - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbllHM01WNXBlLWhUUzlGbm5ySG9sT2c1WEdfOG5MZTFTQlNHaVdPZFJRUVdwY0VTOVhyM2FrUTItS21pcGZfSC1PUEZ4ZjA0WGY0R1VWMmw5X2ZVVEpHU0JKRl9hdVd2Mmc4cmk2MmlseF9PVlg5SzFHVUE2SXVaV1k2ZGlCTUttS0dFZ1g4cGFEam4wX1dLR0ZTZVRzYU9NajdhRDE0cFZNUm8yY1E?oc=5",
+          "title": "Trump imposes 100% tariff on US anthracite coal imports - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxPbllHM01WNXBlLWhUUzlGbm5ySG9sT2c1WEdfOG5MZTFTQlNHaVdPZFJRUVdwY0VTOVhyM2FrUTItS21pcGZfSC1PUEZ4ZjA0WGY0R1VWMmw5X2ZVVEpHU0JKRl9hdVd2Mmc4cmk2MmlseF9PVlg5SzFHVUE2SXVaV1k2ZGlCTUttS0dFZ1g4cGFEam4wX1dLR0ZTZVRzYU9NajdhRDE0cFZNUm8yY1E?oc=5\" target=\"_blank\"&gt;Flooding stalls recovery of missing miners after India coal mine blast&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-21T10:10:39.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5\" target=\"_blank\"&gt;Trump imposes 100% tariff on US anthracite coal imports&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-21T22:04:54.000Z",
           "score": 2
         }
       ]
@@ -95,6 +81,22 @@
       "title": "Climate & Environment",
       "items": [
         {
+          "title": "Statement by the Commission on the adoption by the US Congress of the MATCH Act",
+          "link": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2902",
+          "source": "European Commission",
+          "description": "European Commission Statement Brussels, 21 Dec 2026 The EU regrets the adoption by the US Congress of the MATCH Act (Multilateral Alignment of Technology Controls on Hardware Act). The EU and the US are strong pa...",
+          "published": "2026-12-21T16:36:54.000Z",
+          "score": 18
+        },
+        {
+          "title": "How a common mineral could help Europe’s ski resorts hold off climate crisis",
+          "link": "https://www.theguardian.com/world/2026/dec/21/how-common-mineral-could-save-europe-ski-resorts-climate-crisis",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Field trial in Pyrenees to test whether feldspar boosts snow cannon output and helps delay collapse of winter tourism&lt;/p&gt;&lt;p&gt;As winter starts to bite, the ski resort of Vall de Núria in the eastern Pyrenees draws families who ride the rack railway to the car-free mountain valley for its nearly a dozen mostly gentle, tree-lined runs.&lt;/p&gt;&lt;p&gt;This season, a team of researchers will join them for a field trial that could have consequences for resorts across Europe. The",
+          "published": "2026-12-21T20:00:43.000Z",
+          "score": 13
+        },
+        {
           "title": "He was a climate change warrior in the Senate. Then he championed Trump’s permitting law",
           "link": "https://www.theguardian.com/environment/2026/dec/21/sheldon-whitehouse-senate-baaja-climate",
           "source": "The Guardian - Energy",
@@ -103,71 +105,46 @@
           "score": 11
         },
         {
-          "title": "Antti Niemi, who helped Blackhawks end Cup drought, dies - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPODhwaGhCaHVwZGpOd2ZYM0JoZ3JWNzJYMWN0TFY3WnZhblF5RjVtSFFCMWJJR2lZdE53Z1g2OHljSjBDZ1l2TEJ3SUZlalN5WTM3cTlWTXdVRkNqMEI3Z29UV3VSTDdKSEJNV1B2R0dIMkhiUjc0MmdaX2djcnA4X0pKMDI2MU51czBkQWpnbTN2WlB6U0hiWFRfNEZvMm15WTBNdQ?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMipAFBVV95cUxPODhwaGhCaHVwZGpOd2ZYM0JoZ3JWNzJYMWN0TFY3WnZhblF5RjVtSFFCMWJJR2lZdE53Z1g2OHljSjBDZ1l2TEJ3SUZlalN5WTM3cTlWTXdVRkNqMEI3Z29UV3VSTDdKSEJNV1B2R0dIMkhiUjc0MmdaX2djcnA4X0pKMDI2MU51czBkQWpnbTN2WlB6U0hiWFRfNEZvMm15WTBNdQ?oc=5\" target=\"_blank\"&gt;Antti Niemi, who helped Blackhawks end Cup drought, dies&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-20T17:33:18.000Z",
+          "title": "The Guardian view on the climate crisis: vulnerable communities need our help | Editorial",
+          "link": "https://www.theguardian.com/commentisfree/2026/dec/21/the-guardian-view-on-the-climate-crisis-vulnerable-communities-need-our-help",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Charities know how to get support to the people and places that are worst affected by global heating&lt;/p&gt;&lt;p&gt;The climate crisis is far from the only injustice in the world. Nor is it the sole threat that humanity faces. But the fact that the countries most exposed to climate risks are those that have done least to cause them, while the nations that have contributed most through historically high emissions are relatively insulated, makes the ethical case for supporting them ove",
+          "published": "2026-12-21T18:30:41.000Z",
           "score": 7
         },
         {
-          "title": "‘Now I am able to plan’: the project helping farmers in Malawi prepare for El Niño",
-          "link": "https://www.theguardian.com/society/2026/dec/21/care-international-project-farmers-malawi-el-nino-preparation",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;A Care International project gets real-time climate data to women working the land, taking the guesswork out of what and when to plant&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://guardian.ctdonate.org/\"&gt;Donate to the charity appeal here&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Beneath the hazy, towering outline of Mount Mulanje in southern Malawi, Loveness Chaponda bends over a neat row of leafy green sweet potato vines, checking the soil’s moisture.&lt;/p&gt;&",
-          "published": "2026-12-21T11:35:03.000Z",
-          "score": 4
-        },
-        {
-          "title": "US braces for storm that could bring Christmas travel disruption",
-          "link": "https://www.bbc.co.uk/news/articles/cq6228l377mdo?at_medium=RSS&amp;at_campaign=rss",
+          "title": "Hydropower project threatens one of India's richest biodiversity hotspots",
+          "link": "https://www.bbc.co.uk/news/articles/cqkgr84npymno?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC Science & Environment",
-          "description": "Rain, snow, and powerful winds are on the horizon for the US this week as millions travel for Christmas.",
-          "published": "2026-12-21T02:09:25.000Z",
-          "score": 2
-        },
-        {
-          "title": "Storm to cause 'problems with Christmas travel' in the US",
-          "link": "https://www.bbc.co.uk/news/videos/c8zxx613qq41o?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "BBC's weather presenter Tomasz Schafernaker explains what to expect ahead of the Christmas holidays in the US.",
-          "published": "2026-12-20T18:20:30.000Z",
-          "score": 2
+          "description": "A push for clean energy is raising concerns over the future of forests and communities in the Western Ghats.",
+          "published": "2026-12-21T23:06:49.000Z",
+          "score": 7
         }
       ]
     },
     {
       "id": "finance",
       "title": "Green Finance & Investment",
-      "items": [
-        {
-          "title": "Roche ends investment freeze in Germany - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNLU1SSUJGbGF6UzlpNXliemFzbFBuRnluTlFxSS03R3R2dXJMelhycXRaNzV2TmZLUDNMSlVQV2FSaVVJeG1yYTdjRExtTHFwU1FYcEI4OUVQUHNMTTJFTzZ1Uy0tTmcyQ1J5a21xb2dOek81Y2p1bXRPaWhCTWgwbDQ0YmtLb0YxOF9xQ19LZEZOZ20yOG5Eemg4OHFubHJQTFpZ?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxNLU1SSUJGbGF6UzlpNXliemFzbFBuRnluTlFxSS03R3R2dXJMelhycXRaNzV2TmZLUDNMSlVQV2FSaVVJeG1yYTdjRExtTHFwU1FYcEI4OUVQUHNMTTJFTzZ1Uy0tTmcyQ1J5a21xb2dOek81Y2p1bXRPaWhCTWgwbDQ0YmtLb0YxOF9xQ19LZEZOZ20yOG5Eemg4OHFubHJQTFpZ?oc=5\" target=\"_blank\"&gt;Roche ends investment freeze in Germany&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-21T10:18:52.000Z",
-          "score": 2
-        },
-        {
-          "title": "HSBC to absorb Hang Seng investment arm in first major post-buyout integration - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNcThaVXNpZmVvYnRWak9INWhhSGtDMkdmZTl4bHpROHdGSTdTLWd2cmg3RTB5VGpfckV6UExZNTliSy0wSXA5NEs3clVIMGxhOUNCODFibmNMSEhma0wyLURLNEtnLXVxam9lUk9qbE9BWVotbFhCLXgxSXVkT3lueEtJT0xtZVNGTkdPaEtRdF9qYmVXSTBicEt5R1ppamdfVXh3X09tT3M0SVFhc2pMT2U3S01zWlluZ3VKcVRyNGoxMUE?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxNcThaVXNpZmVvYnRWak9INWhhSGtDMkdmZTl4bHpROHdGSTdTLWd2cmg3RTB5VGpfckV6UExZNTliSy0wSXA5NEs3clVIMGxhOUNCODFibmNMSEhma0wyLURLNEtnLXVxam9lUk9qbE9BWVotbFhCLXgxSXVkT3lueEtJT0xtZVNGTkdPaEtRdF9qYmVXSTBicEt5R1ppamdfVXh3X09tT3M0SVFhc2pMT2U3S01zWlluZ3VKcVRyNGoxMUE?oc=5\" target=\"_blank\"&gt;HSBC to absorb Hang Seng investment arm in first major post-buyout integration&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-21T11:40:25.000Z",
-          "score": 2
-        }
-      ]
+      "items": []
     },
     {
       "id": "eu_general",
       "title": "Beyond Climate — Other Major EU News",
       "items": [
         {
+          "title": "Minutes - Thursday, 1 October 2026 - PE796.379v01-00 - Committee on the Environment, Public Health and Food Safety",
+          "link": "https://www.europarl.europa.eu/doceo/document/ENVI-PV-2026-10-01-1_EN.pdf",
+          "source": "EU Parliament ENVI Committee",
+          "description": "Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
+          "published": "2026-12-21T14:43:02.000Z",
+          "score": 18
+        },
+        {
           "title": "European investigators to help Serbia establish cause of deadly explosion",
           "link": "https://www.bbc.co.uk/news/articles/cvrllr2w18n0o?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC World News",
           "description": "A team from Eurojust will help local prosecutors compare suspected sabotage and drone attacks from elsewhere in Europe.",
-          "published": "2026-12-21T12:27:07.000Z",
+          "published": "2026-12-21T13:08:30.000Z",
           "score": 8
         },
         {
@@ -175,23 +152,7 @@
           "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeGo4a2RHT09PMGJZOVNmYm11WmVSXzlGTkFBQ211THB0SmtlZEJmLWo1c0tiOWNLZTlEYzlWMEY5cjEzbE5XeGRwTlltaUR4UmhXZ1VyTzF3LW9OVmpzSGFRMzhoeTVLcnNSRmVjNDdiUXRTMjRsTjB2TllHZVFtWTVLWmg3N0ZfbmJrRk1IZE54SFBjMWxsTEszdmRnaGJMLU9HRVV6cjdfQQ?oc=5",
           "source": "Reuters World (via Google News)",
           "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeGo4a2RHT09PMGJZOVNmYm11WmVSXzlGTkFBQ211THB0SmtlZEJmLWo1c0tiOWNLZTlEYzlWMEY5cjEzbE5XeGRwTlltaUR4UmhXZ1VyTzF3LW9OVmpzSGFRMzhoeTVLcnNSRmVjNDdiUXRTMjRsTjB2TllHZVFtWTVLWmg3N0ZfbmJrRk1IZE54SFBjMWxsTEszdmRnaGJMLU9HRVV6cjdfQQ?oc=5\" target=\"_blank\"&gt;How migration pushed Europe to cut deals with Libya's Haftars&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-21T10:21:01.000Z",
-          "score": 8
-        },
-        {
-          "title": "European shares steady as defence, tech gains lend support - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQVV5SkRXakRYSzExbnNxQlZzalpxWlVCeGZMYzM2LXpISTdwZTFIemx5NjN6UUt1UmFTTVF1SVpfejdDdktGelM1dXNveXQ0UzZEX0pQcnF0SC11MkxtNDk2YXd1clIyRVZnV2pRNFd1WFpjWWJYRll5bFY5UUZYZzFMcmFhX3Z2Sk1QaVFhTTNHWnlqWjhwYU1yOUI?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxPQVV5SkRXakRYSzExbnNxQlZzalpxWlVCeGZMYzM2LXpISTdwZTFIemx5NjN6UUt1UmFTTVF1SVpfejdDdktGelM1dXNveXQ0UzZEX0pQcnF0SC11MkxtNDk2YXd1clIyRVZnV2pRNFd1WFpjWWJYRll5bFY5UUZYZzFMcmFhX3Z2Sk1QaVFhTTNHWnlqWjhwYU1yOUI?oc=5\" target=\"_blank\"&gt;European shares steady as defence, tech gains lend support&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-21T10:30:36.000Z",
-          "score": 8
-        },
-        {
-          "title": "Bodyguards and burner phones: European defense firms step up security over Russia threat - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNQTNxRGJGdW9UMHZma1d5ODZLeVRpTVNsLWpGak9ZQjI0RDkwS3RVREtzaXdfVTMtSFV0dFk4ZDRpY2E5WXBjdmVaUThTdThlN3gwRTN2V3NxbHYwOXpUT2p6Qzc5clFONm9ZeFBZM3duZFVSbUFkLXAya2tfTF94UkMxVi1OOFotNzVSZzkxcnhFUDJzTEI3U2RLV1dFVXVnZHhFN0J5VllYeG1IeHFMTENBSUJOa1NuRGpyc1pKMFVLWWptZmp1c2xpY3ZyeWFiLW5aeVF3?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMi1gFBVV95cUxNQTNxRGJGdW9UMHZma1d5ODZLeVRpTVNsLWpGak9ZQjI0RDkwS3RVREtzaXdfVTMtSFV0dFk4ZDRpY2E5WXBjdmVaUThTdThlN3gwRTN2V3NxbHYwOXpUT2p6Qzc5clFONm9ZeFBZM3duZFVSbUFkLXAya2tfTF94UkMxVi1OOFotNzVSZzkxcnhFUDJzTEI3U2RLV1dFVXVnZHhFN0J5VllYeG1IeHFMTENBSUJOa1NuRGpyc1pKMFVLWWptZmp1c2xpY3ZyeWFiLW5aeVF3?oc=5\" target=\"_blank\"&gt;Bodyguards and burner phones: European defense firms step up security over Russia threat&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=",
-          "published": "2026-12-21T07:27:43.000Z",
+          "published": "2026-12-21T14:58:20.000Z",
           "score": 8
         }
       ]
@@ -201,12 +162,12 @@
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
-          "title": "As Europe's energy costs soar, the 'Siberia of Greece' feels the pinch - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQa2N5ZkdybUE5R3QyN0tQM3Y1YmZwYnNqTG54LWhxUGVLUjZVWURSbVhuMVZiQzJLSXUzLVpvaWpCOUdQX3BiQkVFWUJCOXU4SXNxYzA3TkZQRzNwZ0JLUDBhOExXQjR5X19pTDVkSjYtR2gweW9KUUcwS3VxWmY4RnhTZHI3ZGlZV05FeWk1Nk5ZSjFIUWE1UGg4YTV2SFRnb3ZWNFl3MVc2SlV0RUE?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxQa2N5ZkdybUE5R3QyN0tQM3Y1YmZwYnNqTG54LWhxUGVLUjZVWURSbVhuMVZiQzJLSXUzLVpvaWpCOUdQX3BiQkVFWUJCOXU4SXNxYzA3TkZQRzNwZ0JLUDBhOExXQjR5X19pTDVkSjYtR2gweW9KUUcwS3VxWmY4RnhTZHI3ZGlZV05FeWk1Nk5ZSjFIUWE1UGg4YTV2SFRnb3ZWNFl3MVc2SlV0RUE?oc=5\" target=\"_blank\"&gt;As Europe's energy costs soar, the 'Siberia of Greece' feels the pinch&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-21T09:56:56.000Z",
-          "score": 13
+          "title": "EU investigators visit Serbia to review blasts at explosives factory",
+          "link": "https://www.dw.com/en/eu-investigators-visit-serbia-to-review-blasts-at-explosives-factory/a-80270452?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Acting President Aleksandar Cupic said he had asked for international assistance to determine how the explosives plant was destroyed. Moscow has denied involvement despite US intelligence reports to the contrary.",
+          "published": "2026-12-21T12:45:00.000Z",
+          "score": 8
         },
         {
           "title": "India news: Opposition demands debate on SIR in Parliament",
@@ -217,36 +178,36 @@
           "score": 8
         },
         {
-          "title": "European luxury stocks shed $375 billion in bruising 2026 - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWXJCTTdyRDNzUHpVaVFlZ1E2eFQ5OXVJd0EtSE9xczEzUmYwMDFaakxKZWVXX3B2QTZVQzJwLTdNQkViM215UVZwLTVlQ2ViNWlWdUdfaVRkT3dLVzd1VzNKVzNHOTFkOUZuaGgxRms2c0hISmdTS0ZmTENXaEhyeGx4dkFxYUpPaE5JSzBFWXpHTm5qdXg1UGR4N3hkbE10QmNLN0lpUXhEN2FjaWdrWVB6d3o?oc=5",
+          "title": "EU investigators to arrive in Serbia to probe deadly munitions factory blast - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUUJzZk9wNl9JeFB2TDRCblYtZnIzSjdYNjJvblJuVEdEaEFGODMyaHA3dUZXa2Z5OXFvYUs5WEZZanpWZUxWa0xiUDR1TjE1YmdxSjczN1NMZW12NUpxa2diakpzZzRnYUxxUlZZS3d0a2xnam5zVF9mOU1fall0Tnl5T1o1Rlp3ZE9iWndBUmJmUGNOaWZjeUFtSVh5VGRwNzhLajV6YVFPeTUxZjBYVUd1a2wweXc?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxNWXJCTTdyRDNzUHpVaVFlZ1E2eFQ5OXVJd0EtSE9xczEzUmYwMDFaakxKZWVXX3B2QTZVQzJwLTdNQkViM215UVZwLTVlQ2ViNWlWdUdfaVRkT3dLVzd1VzNKVzNHOTFkOUZuaGgxRms2c0hISmdTS0ZmTENXaEhyeGx4dkFxYUpPaE5JSzBFWXpHTm5qdXg1UGR4N3hkbE10QmNLN0lpUXhEN2FjaWdrWVB6d3o?oc=5\" target=\"_blank\"&gt;European luxury stocks shed $375 billion in bruising 2026&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-21T09:19:51.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxOUUJzZk9wNl9JeFB2TDRCblYtZnIzSjdYNjJvblJuVEdEaEFGODMyaHA3dUZXa2Z5OXFvYUs5WEZZanpWZUxWa0xiUDR1TjE1YmdxSjczN1NMZW12NUpxa2diakpzZzRnYUxxUlZZS3d0a2xnam5zVF9mOU1fall0Tnl5T1o1Rlp3ZE9iWndBUmJmUGNOaWZjeUFtSVh5VGRwNzhLajV6YVFPeTUxZjBYVUd1a2wweXc?oc=5\" target=\"_blank\"&gt;EU investigators to arrive in Serbia to probe deadly munitions factory blast&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-21T13:43:43.000Z",
           "score": 8
         },
         {
-          "title": "Alphabet pays $362 mln in EU tax outside Ireland despite $100 bln in European sales - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQTXFBNGJDZkRISTdwUURZRHFyTFAySHpXekU4eHlTcEs5SWQ0NGJzaElxc3FRZ0Q4Z3VER2Y3SEtuNHo5X2FiTXNQOWRwNlJ4Y2w5UnpzN2d0YjRkX3k2ZjdaNHFkSEJfVXlQRnc1eFczY0FpSjJ4SWVVdUVEcF9VdEU1b2NBajgzaE5XcHAtZ1VrVWY3eTdpMjlRakwtdElCR1ZGWU1DZ2lCX1V3UnI3cG1QRm5FREo3M3FubjVzN05zeVJlS1dRaVRtd0l1RktGVVE?oc=5",
+          "title": "Spain's PP to lead both houses of parliament after agreement with far-right Vox - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRkxPOHBoTWFPOEZ5a21MUmFvSGtwdHBoTllJQ1plTG80YzhBMnpHbzV2cVYyeGN2OC1uVHZHR1c3c3dqUnBoSkFoUW9zMFlOaTVvQmJoYnJOUFdYRlhJVkJHM09WVGctUWtSaEs4T1I4eGltX1BWbDh6X0lCR0Y5WklhMWJPUGxWZ094OXBZWlEycTlYT0hYT1hjU1ZMLUFJdWsxQU51WV9OS2d5eXFMamdoaXg?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMi0gFBVV95cUxQTXFBNGJDZkRISTdwUURZRHFyTFAySHpXekU4eHlTcEs5SWQ0NGJzaElxc3FRZ0Q4Z3VER2Y3SEtuNHo5X2FiTXNQOWRwNlJ4Y2w5UnpzN2d0YjRkX3k2ZjdaNHFkSEJfVXlQRnc1eFczY0FpSjJ4SWVVdUVEcF9VdEU1b2NBajgzaE5XcHAtZ1VrVWY3eTdpMjlRakwtdElCR1ZGWU1DZ2lCX1V3UnI3cG1QRm5FREo3M3FubjVzN05zeVJlS1dRaVRtd0l1RktGVVE?oc=5\" target=\"_blank\"&gt;Alphabet pays $362 mln in EU tax outside Ireland despite $100 bln in European sales&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&",
-          "published": "2026-12-21T07:11:22.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxQRkxPOHBoTWFPOEZ5a21MUmFvSGtwdHBoTllJQ1plTG80YzhBMnpHbzV2cVYyeGN2OC1uVHZHR1c3c3dqUnBoSkFoUW9zMFlOaTVvQmJoYnJOUFdYRlhJVkJHM09WVGctUWtSaEs4T1I4eGltX1BWbDh6X0lCR0Y5WklhMWJPUGxWZ094OXBZWlEycTlYT0hYT1hjU1ZMLUFJdWsxQU51WV9OS2d5eXFMamdoaXg?oc=5\" target=\"_blank\"&gt;Spain's PP to lead both houses of parliament after agreement with far-right Vox&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-21T14:44:15.000Z",
           "score": 8
         },
         {
-          "title": "Pacific oil pipeline will show the world Canada is open for business, energy minister tells BBC",
-          "link": "https://www.bbc.co.uk/news/articles/cw4gn17l4yyro?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "Energy minister Tim Hodgson told the BBC that the completing the proposed Pacific Link pipeline would that Canada is a reliable partner.",
-          "published": "2026-12-21T00:28:22.000Z",
-          "score": 7
+          "title": "Sterling nudges up versus dollar, falls against euro - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWm5JV1pvck1wQWxBd2hqdmp1eU9jUnRpMFh5dFdVR3NoUUY2NXpsVkIzcm5FSFIycmlnOWhBcXZYQmxEaG16RHdGcGRDcEhxT2JWMk04REZfM3BTVU9IS0pRNklmNzQxbkVCVzFPdGZDNFhCb0tFS2dwemNXNVhTbjdIYWE5LXVlX0tuOU5ONGhaXzBoNmRDaVlXcmg?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxNWm5JV1pvck1wQWxBd2hqdmp1eU9jUnRpMFh5dFdVR3NoUUY2NXpsVkIzcm5FSFIycmlnOWhBcXZYQmxEaG16RHdGcGRDcEhxT2JWMk04REZfM3BTVU9IS0pRNklmNzQxbkVCVzFPdGZDNFhCb0tFS2dwemNXNVhTbjdIYWE5LXVlX0tuOU5ONGhaXzBoNmRDaVlXcmg?oc=5\" target=\"_blank\"&gt;Sterling nudges up versus dollar, falls against euro&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-21T12:15:25.000Z",
+          "score": 8
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 388,
-    "articlesLast24h": 148,
-    "afterDedup": 141,
+    "totalArticlesScanned": 397,
+    "articlesLast24h": 169,
+    "afterDedup": 160,
     "feedsQueried": 19
   }
 }
