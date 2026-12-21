@@ -5,6 +5,11 @@
  *
  * States are kept distinct so a failure never looks like "no submissions":
  * signed-out, not-configured (no database on this server), error, ready.
+ *
+ * Every failure carries two texts: `message`, in plain words for the analyst
+ * (what happened and what to do), and `detail`, the technical cause for the
+ * administrator. The page shows the detail only behind a disclosure.
+ * AI-compiled — pending Secretariat verification.
  */
 'use client';
 
@@ -24,15 +29,24 @@ export interface Me {
 export type SubsState =
   | { state: 'loading' }
   | { state: 'signed-out' }
-  | { state: 'not-configured'; message: string }
-  | { state: 'error'; message: string }
+  | { state: 'not-configured'; message: string; detail?: string }
+  | { state: 'error'; message: string; detail?: string }
   | { state: 'ready'; subs: Submission[]; me: Me };
 
 export class SubmitError extends Error {
-  constructor(message: string, public issues: Issue[] = []) {
+  status?: number;
+  code?: string;
+  /** The technical cause, for the administrator. */
+  detail?: string;
+  constructor(message: string, public issues: Issue[] = [], extra: { status?: number; code?: string; detail?: string } = {}) {
     super(message);
+    this.status = extra.status;
+    this.code = extra.code;
+    this.detail = extra.detail;
   }
 }
+
+const TELL_ADMIN = 'Try again in a minute. If it fails again, tell the MethodHub administrator.';
 
 async function authHeader(): Promise<Record<string, string>> {
   if (!supabase) return {};
@@ -42,21 +56,38 @@ async function authHeader(): Promise<Record<string, string>> {
 }
 
 async function call<T>(method: 'GET' | 'POST' | 'PATCH', body?: unknown): Promise<T> {
-  const res = await fetch(URL_, {
-    method,
-    cache: 'no-store',
-    headers: { 'content-type': 'application/json', ...(await authHeader()) },
-    body: body ? JSON.stringify(body) : undefined,
-  });
+  let res: Response;
+  try {
+    res = await fetch(URL_, {
+      method,
+      cache: 'no-store',
+      headers: { 'content-type': 'application/json', ...(await authHeader()) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch (e) {
+    throw new SubmitError('The server could not be reached. Check your connection and try again.', [], { detail: String((e as Error)?.message ?? e) });
+  }
   const json = await res.json().catch(() => null);
   if (!res.ok) {
-    const msg = (json && (json.error as string)) || `The server answered ${res.status}.`;
-    const err = new SubmitError(msg, (json?.issues as Issue[]) ?? []);
-    (err as SubmitError & { status?: number; code?: string }).status = res.status;
-    (err as SubmitError & { status?: number; code?: string }).code = json?.code;
-    throw err;
+    // The server writes "Plain sentence. (Detail: technical cause)"; anything else from a 5xx answer is technical throughout.
+    const raw = json && typeof json.error === 'string' ? (json.error as string) : '';
+    const parts = raw.match(/^([\s\S]*?)\s*\(Detail: ([\s\S]*)\)\s*$/);
+    const code = json?.code as string | undefined;
+    const status = `code ${res.status}`;
+    let message: string, detail: string;
+    if (code === 'not-configured') {
+      message = 'Submitting is switched off on this copy of MethodHub.';
+      detail = `${raw || 'The submissions database is not configured.'} (${status})`;
+    } else if (res.status >= 500) {
+      message = parts ? parts[1] : `The server could not do this. ${TELL_ADMIN}`;
+      detail = `${parts ? parts[2] : raw || 'The server gave no message.'} (${status})`;
+    } else {
+      message = (parts ? parts[1] : raw) || `The server did not respond as expected. ${TELL_ADMIN}`;
+      detail = parts ? `${parts[2]} (${status})` : status;
+    }
+    throw new SubmitError(message, (json?.issues as Issue[]) ?? [], { status: res.status, code, detail });
   }
-  if (json == null) throw new Error('The server answered with an empty body.');
+  if (json == null) throw new SubmitError(`The server did not respond as expected. ${TELL_ADMIN}`, [], { status: res.status, detail: 'The answer had an empty body.' });
   return json as T;
 }
 
@@ -76,14 +107,14 @@ export function useSubmissions() {
     (async () => {
       try {
         const r = await call<{ submissions: Submission[]; me: Me }>('GET');
-        if (!Array.isArray(r.submissions)) throw new Error('The server answer holds no submissions list.');
+        if (!Array.isArray(r.submissions)) throw new SubmitError(`The submissions could not be loaded. ${TELL_ADMIN}`, [], { detail: 'The answer holds no list of submissions.' });
         if (!cancelled) setSt({ state: 'ready', subs: r.submissions, me: r.me });
       } catch (e) {
-        const x = e as SubmitError & { status?: number; code?: string };
+        const x = e as SubmitError;
         if (cancelled) return;
-        if (x.code === 'not-configured') setSt({ state: 'not-configured', message: x.message });
+        if (x.code === 'not-configured') setSt({ state: 'not-configured', message: x.message, detail: x.detail });
         else if (x.status === 401) setSt({ state: 'signed-out' });
-        else setSt({ state: 'error', message: x.message });
+        else setSt({ state: 'error', message: x.message, detail: x.detail });
       }
     })();
     return () => {

@@ -29,14 +29,14 @@ export type Method = 'endpoints' | 'regression' | 'cagr';
 export type RequiredMode = 'chained' | 'from-latest';
 
 export const METHOD_LABEL: Record<Method, string> = {
-  endpoints: 'End points (first and last year)',
-  regression: 'Linear regression (least squares)',
-  cagr: 'Compound annual growth',
+  endpoints: 'Straight line from the first to the last year',
+  regression: 'Trend line through all years (linear regression)',
+  cagr: 'Constant percentage change each year (compound growth)',
 };
 
 export const REQUIRED_LABEL: Record<RequiredMode, string> = {
-  chained: 'Chained: latest value → 1st benchmark → next benchmark',
-  'from-latest': 'Each benchmark from the latest value',
+  chained: 'Step by step: latest value → first benchmark → next benchmark',
+  'from-latest': 'Always from the latest value',
 };
 
 export const CATEGORIES = [
@@ -118,7 +118,7 @@ export function historicRate(
       pct = -(Math.pow(b.value / a.value, 1 / span) - 1) * 100;
     } else {
       pct = null;
-      note = 'Compound rate not defined: the series changes sign or starts at zero.';
+      note = 'Compound growth cannot be calculated here, because the values change sign or start at zero. Choose another method.';
     }
   }
   return {
@@ -158,7 +158,7 @@ export interface Required {
   pp: number | null;
   ratio: number | null;
   category: number;
-  /** True when the category was raised by the cap rule. */
+  /** True when the score was lowered by the cap rule (a later benchmark cannot score better than the first). */
   capped: boolean;
   /** Value the historic pace reaches in the benchmark year, and the gap to the benchmark. */
   projected: number | null;
