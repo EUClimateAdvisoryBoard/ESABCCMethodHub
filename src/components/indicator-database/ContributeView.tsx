@@ -113,6 +113,9 @@ interface ToFix {
 
 // ── drafts (per-browser convenience; never the store of record) ──────────
 
+/** The banner's title already says that the submissions could not be loaded: do not say it a second time in the text below. */
+const sayOnce = (message: string) => message.replace(/^The submissions could not be loaded\.\s*/, '');
+
 const draftKey = (key: string) => `mh-idb-draft:${key}`;
 
 /** A draft as it lies in this browser, with the time it was last saved. */
@@ -1855,8 +1858,8 @@ export default function ContributeView({ file, subs, task, setTask, focusId, ope
     : st.state === 'loading' ? { kind: 'loading' }
     : st.state === 'signed-out' ? { kind: 'signed-out', signIn }
     : st.state === 'not-configured'
-      ? { kind: 'unavailable', title: 'Submitting is switched off on this copy of MethodHub', message: 'Please tell the MethodHub administrator.', detail: `${st.detail ?? st.message} To switch it on: apply migration 092 and set SUPABASE_SERVICE_ROLE_KEY.` }
-      : { kind: 'unavailable', title: 'The submissions could not be loaded', message: st.message, detail: st.detail, retry: subs.reload };
+      ? { kind: 'unavailable', title: 'Submitting is switched off on this copy of MethodHub', message: 'Please tell the MethodHub administrator.', detail: /092/.test(st.detail ?? '') ? st.detail : `${st.detail ?? st.message} To switch it on: apply migration 092 and set SUPABASE_SERVICE_ROLE_KEY.` }
+      : { kind: 'unavailable', title: 'The submissions could not be loaded', message: sayOnce(st.message), detail: st.detail, retry: subs.reload };
 
   const ready = st.state === 'ready' ? st : null;
   const pending = ready ? ready.subs.filter((x) => x.status === 'pending').length : 0;
@@ -1913,7 +1916,7 @@ export default function ContributeView({ file, subs, task, setTask, focusId, ope
         )}
         {st.state === 'error' && (
           <>
-            <ErrorState title="The submissions could not be loaded" body={st.message} primaryAction={{ label: 'Try again', onClick: subs.reload }} />
+            <ErrorState title="The submissions could not be loaded" body={sayOnce(st.message)} primaryAction={{ label: 'Try again', onClick: subs.reload }} />
             <AdminDetails>{st.detail}</AdminDetails>
           </>
         )}

@@ -47,6 +47,19 @@ const NOT_CONFIGURED = withDetail(
   'Submissions are not switched on for this server yet.',
   'the Supabase service role is missing; apply migration 092 and set SUPABASE_SERVICE_ROLE_KEY',
 );
+/**
+ * The service role is there but the table is not: the migration was never run on this database.
+ * This is a set-up fault and not a passing one, so it is answered like a missing service role
+ * (503, "not-configured") with the one step that puts it right, and not as "try again in a minute".
+ */
+const NO_TABLE = withDetail(
+  'Submissions are not switched on for this server yet.',
+  `the table ${TABLE} does not exist in the database; run supabase/migrations/092_indicator_database_submissions.sql once (for example in the Supabase SQL Editor), then reload the page`,
+);
+class MissingTable extends Error {}
+/** PostgREST answers PGRST205 when a table is not in its schema cache; Postgres itself answers 42P01. */
+const tableMissing = (e: { code?: string; message?: string } | null | undefined) =>
+  !!e && (e.code === 'PGRST205' || e.code === '42P01' || (/could not find the table|does not exist/i.test(e.message ?? '') && (e.message ?? '').includes(TABLE)));
 const TRY_LATER = 'Try again in a minute. If it fails again, tell the MethodHub administrator.';
 const DONE: Record<SubmissionStatus, string> = { pending: 'pending review', published: 'published', rejected: 'rejected', withdrawn: 'withdrawn' };
 
@@ -95,6 +108,7 @@ async function builtFile(req: NextRequest): Promise<IndicatorDatabaseFile> {
 
 async function allRows(sb: NonNullable<ReturnType<typeof db>>) {
   const { data, error } = await sb.from(TABLE).select('*').order('created_at', { ascending: true });
+  if (tableMissing(error)) throw new MissingTable(error!.message);
   if (error) throw new Error(`reading ${TABLE} failed: ${error.message}`);
   return (data as Row[]).map(toSub);
 }
@@ -107,6 +121,7 @@ export async function GET(req: NextRequest) {
   try {
     return NextResponse.json({ submissions: await allRows(sb), me });
   } catch (e) {
+    if (e instanceof MissingTable) return fail(503, NO_TABLE, { code: 'not-configured' });
     return fail(500, withDetail(`The submissions could not be loaded. ${TRY_LATER}`, (e as Error).message));
   }
 }
@@ -136,6 +151,7 @@ export async function POST(req: NextRequest) {
     if (error) return fail(500, withDetail(`The submission could not be saved. ${TRY_LATER}`, error.message));
     return NextResponse.json({ submission: toSub(data as Row) }, { status: 201 });
   } catch (e) {
+    if (e instanceof MissingTable) return fail(503, NO_TABLE, { code: 'not-configured' });
     return fail(500, withDetail(`The submission could not be checked and saved. ${TRY_LATER}`, (e as Error).message));
   }
 }
@@ -148,6 +164,7 @@ export async function PATCH(req: NextRequest) {
   const { id, action, note } = ((await req.json().catch(() => ({}))) ?? {}) as { id?: string; action?: string; note?: string };
   if (!id || !['publish', 'reject', 'withdraw'].includes(action ?? '')) return fail(400, 'The request could not be read. Reload the page and try again.');
   const { data: cur, error: e1 } = await sb.from(TABLE).select('*').eq('id', id).maybeSingle();
+  if (tableMissing(e1)) return fail(503, NO_TABLE, { code: 'not-configured' });
   if (e1) return fail(500, withDetail(`The submission could not be opened. ${TRY_LATER}`, e1.message));
   if (!cur) return fail(404, 'This submission no longer exists. Reload the page.');
   const r = cur as Row;
