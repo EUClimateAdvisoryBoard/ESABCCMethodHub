@@ -354,8 +354,15 @@ async function takeShots(browser) {
       { n: 4, at: [lastCol.first(), lastCol.nth(RAW.years.length)], inset: 0, side: 'top' },
     ],
   });
+  // What the formula gives must be in the other tab without any copying; then a fresh form for the published rate.
   await g(page, 'mode-final').click();
   await g(page, 'grid').waitFor();
+  if ((await gridCount(page)) !== RAW.years.length) throw new Error('The calculated values did not arrive in the tab “Final values”.');
+  await page.goto(`${BASE}/indicator-database`, { waitUntil: 'networkidle' });
+  await page.evaluate(() => Object.keys(window.localStorage).filter((k) => k.startsWith('mh-idb-draft')).forEach((k) => window.localStorage.removeItem(k)));
+  await page.goto(`${BASE}/indicator-database?view=contribute&task=new`, { waitUntil: 'networkidle' });
+  await g(page, 'grid').waitFor();
+  if (await gridCount(page)) throw new Error('The form is not empty before the worked example goes on.');
 
   // Slide: the pasted series, as the page understood it
   await gridCell(page, 0, 'year').click();
@@ -680,7 +687,7 @@ function slides(s) {
       'Choose <b>Raw data + formula</b> and paste several columns.',
       'Each column gets a letter.',
       'Write the formula, with + − × ÷ and brackets, or pick a ready-made one.',
-      'The final values. These are shown and plotted.',
+      'The final values. They go into the tab <b>Final values</b> by themselves.',
     ],
     note: tip('Raw data and formula stay with the indicator, so anyone can check them.', 'Good to know'),
   }));
