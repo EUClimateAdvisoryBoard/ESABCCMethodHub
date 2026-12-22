@@ -1,18 +1,12 @@
 {
-  "date": "2026-12-21",
-  "generatedAt": "2026-12-21T23:32:40.817Z",
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T12:30:18.984Z",
   "title": "EU Climate & Energy Daily Briefing",
-  "subtitle": "Monday, 21 December 2026 — Key developments from the last 24 hours",
+  "subtitle": "Tuesday, 22 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Daily News 21 / 12 / 2026",
-      "summary": "European Commission Daily news Brussels, 21 Dec 2026 Simplified EU rules on deforestation to enter into application \r\nOn 30 December 2026, the revised, simplified EU Deforestation Regulation (EUDR) will enter into ...",
-      "tag": "EU POLICY",
-      "color": "#007B6C"
-    },
-    {
-      "headline": "Power cuts and rocketing prices: Iranians reel from energy and inflation crises",
-      "summary": "&lt;p&gt;Households face soaring food and medicine prices as damage from war with US and Israel worsens fuel shortages &lt;/p&gt;&lt;p&gt;From inadequate heating as winter temperatures fall, to soaring food and medicine prices and disruptions to education, Iranians have been struggling to cope with the impacts of the country’s desperate energy crisis and persistently high inflation.&lt;/p&gt;&lt;p&gt;“Throughout the week, the power goes out for at least two hours a day,” one Tehran resident said",
+      "headline": "QatarEnergy to supply KOGAS with LNG from 2028 under 3-year deal - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMirAFBVV95cUxOOEluYnRMTWhtUmlKM290QjgycjltWEVad2M1bzN4UVVmYVBFM1J5cG5uV1FSSDJLS2IxeUZ3YzFXVmw4a0hsRUFscFRJa0d3MUNNQWVZWTZEVzdJNWF6d0N0WDc2ZnBFTGx6SWFVWm9jWm1hOHBhd0RCUmYtSnllczdqQ1ZWaVRZbmEycHE0QUdPdGs4SE1pQ080dTVkTjhMN0FpNjlUMkJMbjc3?oc=5\" target=\"_blank\"&gt;QatarEnergy to supply KOGAS with LNG from 2028 under 3-year deal&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
       "tag": "ENERGY",
       "color": "#E87722"
     },
@@ -27,51 +21,50 @@
     {
       "id": "eu_policy",
       "title": "EU Policy & Legislation",
-      "items": [
-        {
-          "title": "Daily News 21 / 12 / 2026",
-          "link": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2893",
-          "source": "European Commission",
-          "description": "European Commission Daily news Brussels, 21 Dec 2026 Simplified EU rules on deforestation to enter into application \r\nOn 30 December 2026, the revised, simplified EU Deforestation Regulation (EUDR) will enter into ...",
-          "published": "2026-12-21T10:24:02.000Z",
-          "score": 20
-        }
-      ]
+      "items": []
     },
     {
       "id": "energy",
       "title": "Energy Transition",
       "items": [
         {
-          "title": "Power cuts and rocketing prices: Iranians reel from energy and inflation crises",
-          "link": "https://www.theguardian.com/world/2026/dec/21/power-cuts-and-skyrocketing-prices-iranians-reel-from-energy-and-inflation-crises",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Households face soaring food and medicine prices as damage from war with US and Israel worsens fuel shortages &lt;/p&gt;&lt;p&gt;From inadequate heating as winter temperatures fall, to soaring food and medicine prices and disruptions to education, Iranians have been struggling to cope with the impacts of the country’s desperate energy crisis and persistently high inflation.&lt;/p&gt;&lt;p&gt;“Throughout the week, the power goes out for at least two hours a day,” one Tehran resident said",
-          "published": "2026-12-21T10:32:31.000Z",
+          "title": "QatarEnergy to supply KOGAS with LNG from 2028 under 3-year deal - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOOEluYnRMTWhtUmlKM290QjgycjltWEVad2M1bzN4UVVmYVBFM1J5cG5uV1FSSDJLS2IxeUZ3YzFXVmw4a0hsRUFscFRJa0d3MUNNQWVZWTZEVzdJNWF6d0N0WDc2ZnBFTGx6SWFVWm9jWm1hOHBhd0RCUmYtSnllczdqQ1ZWaVRZbmEycHE0QUdPdGs4SE1pQ080dTVkTjhMN0FpNjlUMkJMbjc3?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirAFBVV95cUxOOEluYnRMTWhtUmlKM290QjgycjltWEVad2M1bzN4UVVmYVBFM1J5cG5uV1FSSDJLS2IxeUZ3YzFXVmw4a0hsRUFscFRJa0d3MUNNQWVZWTZEVzdJNWF6d0N0WDc2ZnBFTGx6SWFVWm9jWm1hOHBhd0RCUmYtSnllczdqQ1ZWaVRZbmEycHE0QUdPdGs4SE1pQ080dTVkTjhMN0FpNjlUMkJMbjc3?oc=5\" target=\"_blank\"&gt;QatarEnergy to supply KOGAS with LNG from 2028 under 3-year deal&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-22T07:36:14.000Z",
           "score": 7
         },
         {
-          "title": "Russian 2026 LNG output expected to match last year's figure, paper says - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcEpMUkJqMzNoWWVjaDR6Q2dzbzZBRHVnOHM2OVdhWWNhbUV3TWJJUGo0bWNKUFRSN1NvbGdPLUpweC02VE8tSEFZbEI1ZGd6SnBwbHVYQmFtLVJsZVB6cWtfVzlEdHdYQ1BuMWRoejdaek1vVlZId3NLQ1VTZFlqT1JuRk9tUVR2QTJsc0hkYzV6d3k0emNPYnFaWm9CVXY3Xy1SWWlhcmdoYnR5RVBYdl8yeHAycXVVSmdn?oc=5",
+          "title": "Democrats rebuke government's reported Red Cross HQ sale to Trump library foundation - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdkd5cU5felJqejViclphWlRCd3RjM3p4VG11TXZ6X2lMNU01bktQeWFKZ0paSDYwZHJGaWZvdnpJMG5hYWUxblpJQ19pekU5bTlPUHRUVkV0MHg1RjcwRTMybnZDRWJZMkhrbmdlN0plQ1NKRnJCSkNUdmhlWERXalZZMEx2WmZEWW1vM2p1bEIwdkgtMnJQelZ2dlJlek9vN2JZRy14bmx1aGQtTXZwWXUySHgxVUZaOFc4?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcEpMUkJqMzNoWWVjaDR6Q2dzbzZBRHVnOHM2OVdhWWNhbUV3TWJJUGo0bWNKUFRSN1NvbGdPLUpweC02VE8tSEFZbEI1ZGd6SnBwbHVYQmFtLVJsZVB6cWtfVzlEdHdYQ1BuMWRoejdaek1vVlZId3NLQ1VTZFlqT1JuRk9tUVR2QTJsc0hkYzV6d3k0emNPYnFaWm9CVXY3Xy1SWWlhcmdoYnR5RVBYdl8yeHAycXVVSmdn?oc=5\" target=\"_blank\"&gt;Russian 2026 LNG output expected to match last year's figure, paper says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-21T07:32:09.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdkd5cU5felJqejViclphWlRCd3RjM3p4VG11TXZ6X2lMNU01bktQeWFKZ0paSDYwZHJGaWZvdnpJMG5hYWUxblpJQ19pekU5bTlPUHRUVkV0MHg1RjcwRTMybnZDRWJZMkhrbmdlN0plQ1NKRnJCSkNUdmhlWERXalZZMEx2WmZEWW1vM2p1bEIwdkgtMnJQelZ2dlJlek9vN2JZRy14bmx1aGQtTXZwWXUySHgxVUZaOFc4?oc=5\" target=\"_blank\"&gt;Democrats rebuke government's reported Red Cross HQ sale to Trump library foundation&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-22T05:21:02.000Z",
           "score": 7
         },
         {
-          "title": "Families prepare for worst as India coal mine rescue enters final phase - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQa2xEX2FtTmtwbUkyTDFPcDZYWnhXTHRGMWJJdDJaTC1Gd2laREVlY29jdXR5NGJ3Q3VaUGlndHh3MDJwZzRkeEZvbENRNVBuQ1F5VU9zQmt3X0tpenVaYmI1bmF3Z3ZVQlJaMldMT3lmZ1dYRlBUQWRJemRYSVU4TTI5MHFiaVE4QXg3S0otdjBJVnhScFAzU2kyc0RZQ01VdlBtQmlSMWgwM2huX1ZMSmhsRQ?oc=5",
+          "title": "North Korea adopts new measures to bolster nuclear forces, Kim says - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNU0JNZHhTai1Yd2EtNUxRNTdaaGE2UXdwbHYtdGx6a01fSnlGTmN3dUVSYnN6VEY3MFA2TzZXMGlCUHo3SzU1UURWOVpWRDJ6RE9tS3k0VkQ2aGtwRzdoVUFfRnFoM3dOZDJjTWUzYWhXelFYVHBWb0puZ0ZWQk9UN2hmWU0tbVdZX1Q1dXBkSGJKbG81cHhhUkFGckdaSG5yNEgtU3kzTGp3ZWh5T3RkYXVKaVItZFVSRFE?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxQa2xEX2FtTmtwbUkyTDFPcDZYWnhXTHRGMWJJdDJaTC1Gd2laREVlY29jdXR5NGJ3Q3VaUGlndHh3MDJwZzRkeEZvbENRNVBuQ1F5VU9zQmt3X0tpenVaYmI1bmF3Z3ZVQlJaMldMT3lmZ1dYRlBUQWRJemRYSVU4TTI5MHFiaVE4QXg3S0otdjBJVnhScFAzU2kyc0RZQ01VdlBtQmlSMWgwM2huX1ZMSmhsRQ?oc=5\" target=\"_blank\"&gt;Families prepare for worst as India coal mine rescue enters final phase&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-21T10:07:24.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiugFBVV95cUxNU0JNZHhTai1Yd2EtNUxRNTdaaGE2UXdwbHYtdGx6a01fSnlGTmN3dUVSYnN6VEY3MFA2TzZXMGlCUHo3SzU1UURWOVpWRDJ6RE9tS3k0VkQ2aGtwRzdoVUFfRnFoM3dOZDJjTWUzYWhXelFYVHBWb0puZ0ZWQk9UN2hmWU0tbVdZX1Q1dXBkSGJKbG81cHhhUkFGckdaSG5yNEgtU3kzTGp3ZWh5T3RkYXVKaVItZFVSRFE?oc=5\" target=\"_blank\"&gt;North Korea adopts new measures to bolster nuclear forces, Kim says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-22T02:55:09.000Z",
+          "score": 7
+        },
+        {
+          "title": "Australia says &#039;offshore&#039; cybercriminals are behind series of hacks",
+          "link": "https://www.dw.com/en/australia-says-offshore-cybercriminals-are-behind-series-of-hacks/a-80273372?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Australian officials say the surge in hacks that have hit the country in recent weeks were the work of offshore cybercriminals chasing financial gain.",
+          "published": "2026-12-22T04:51:00.000Z",
           "score": 2
         },
         {
-          "title": "Trump imposes 100% tariff on US anthracite coal imports - Reuters",
+          "title": "Trump announces 100% tariff on US anthracite coal imports on national security grounds - Reuters",
           "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5\" target=\"_blank\"&gt;Trump imposes 100% tariff on US anthracite coal imports&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-21T22:04:54.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkZHTGU4U0hVa1k2X0ozbXB5OWF4ZDZ2bzFCVjRfTmtPaV9ZZXU1c2NhOFViWElVMjhIRGMwdkgzeFRGYUdfZHA2REVnbGpOQnIzZXdYNHFMcjlMdlVJa0txTFp0RU93Sno1SjFsLWwtWUZjWlRTaFFqc3ZwTERJRzNfLVZNRFNNNWU3bGhmN0VUZVY2WWdubEF1UVE?oc=5\" target=\"_blank\"&gt;Trump announces 100% tariff on US anthracite coal imports on national security grounds&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-22T04:21:34.000Z",
           "score": 2
         }
       ]
@@ -97,14 +90,6 @@
           "score": 13
         },
         {
-          "title": "He was a climate change warrior in the Senate. Then he championed Trump’s permitting law",
-          "link": "https://www.theguardian.com/environment/2026/dec/21/sheldon-whitehouse-senate-baaja-climate",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Sheldon Whitehouse was a trusted voice on climate issues, until he championed a bill advocates see as a betrayal&lt;/p&gt;&lt;p&gt;Last month Sheldon Whitehouse, a patrician Rhode Island Democrat who has long been heralded as a climate change champion, spoke on the floor of the Senate to celebrate the passage of a sweeping energy and infrastructure permitting bill he had quietly negotiated with Republicans.&lt;/p&gt;&lt;p&gt;Whitehouse spoke of the “honorable trust” he had established w",
-          "published": "2026-12-21T12:00:35.000Z",
-          "score": 11
-        },
-        {
           "title": "The Guardian view on the climate crisis: vulnerable communities need our help | Editorial",
           "link": "https://www.theguardian.com/commentisfree/2026/dec/21/the-guardian-view-on-the-climate-crisis-vulnerable-communities-need-our-help",
           "source": "The Guardian - Climate",
@@ -117,7 +102,15 @@
           "link": "https://www.bbc.co.uk/news/articles/cqkgr84npymno?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC Science & Environment",
           "description": "A push for clean energy is raising concerns over the future of forests and communities in the Western Ghats.",
-          "published": "2026-12-21T23:06:49.000Z",
+          "published": "2026-12-22T12:25:25.000Z",
+          "score": 7
+        },
+        {
+          "title": "Five children among 19 dead after flash flood engulfs Ecuadorean coastal town",
+          "link": "https://www.bbc.co.uk/news/articles/c8y5542lpp35o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "San Vicente has been hit by flash floods as torrential rains associated with El Niño cause rivers to overflow.",
+          "published": "2026-12-21T12:47:35.000Z",
           "score": 7
         }
       ]
@@ -132,11 +125,11 @@
       "title": "Beyond Climate — Other Major EU News",
       "items": [
         {
-          "title": "Minutes - Thursday, 1 October 2026 - PE796.379v01-00 - Committee on the Environment, Public Health and Food Safety",
-          "link": "https://www.europarl.europa.eu/doceo/document/ENVI-PV-2026-10-01-1_EN.pdf",
+          "title": "Minutes - Monday, 5 October 2026 - PE796.514v01-00 - Committee on the Environment, Public Health and Food Safety",
+          "link": "https://www.europarl.europa.eu/doceo/document/ENVI-PV-2026-10-05-1_EN.pdf",
           "source": "EU Parliament ENVI Committee",
           "description": "Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
-          "published": "2026-12-21T14:43:02.000Z",
+          "published": "2026-12-22T11:45:58.000Z",
           "score": 18
         },
         {
@@ -148,11 +141,11 @@
           "score": 8
         },
         {
-          "title": "How migration pushed Europe to cut deals with Libya's Haftars - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeGo4a2RHT09PMGJZOVNmYm11WmVSXzlGTkFBQ211THB0SmtlZEJmLWo1c0tiOWNLZTlEYzlWMEY5cjEzbE5XeGRwTlltaUR4UmhXZ1VyTzF3LW9OVmpzSGFRMzhoeTVLcnNSRmVjNDdiUXRTMjRsTjB2TllHZVFtWTVLWmg3N0ZfbmJrRk1IZE54SFBjMWxsTEszdmRnaGJMLU9HRVV6cjdfQQ?oc=5",
+          "title": "EU transfers nearly €10 billion to Ukraine - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNYi1iM1VhcEN5TmUxaDlrb0R4VHNKOUZUcjlOSHpsVVNYN1dhSDRIZDNJQVU0S25ydHlxQURFeUh6dm1fdDFLT3k0QlZIQk5JOXFad3ZlUWc4RTQ5UXoxaVVfTncwdGNrazhjMXZyTVRxUWZwTWZxZDhjdS1lSTc5OU5FSWk0dXM?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeGo4a2RHT09PMGJZOVNmYm11WmVSXzlGTkFBQ211THB0SmtlZEJmLWo1c0tiOWNLZTlEYzlWMEY5cjEzbE5XeGRwTlltaUR4UmhXZ1VyTzF3LW9OVmpzSGFRMzhoeTVLcnNSRmVjNDdiUXRTMjRsTjB2TllHZVFtWTVLWmg3N0ZfbmJrRk1IZE54SFBjMWxsTEszdmRnaGJMLU9HRVV6cjdfQQ?oc=5\" target=\"_blank\"&gt;How migration pushed Europe to cut deals with Libya's Haftars&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-21T14:58:20.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxNYi1iM1VhcEN5TmUxaDlrb0R4VHNKOUZUcjlOSHpsVVNYN1dhSDRIZDNJQVU0S25ydHlxQURFeUh6dm1fdDFLT3k0QlZIQk5JOXFad3ZlUWc4RTQ5UXoxaVVfTncwdGNrazhjMXZyTVRxUWZwTWZxZDhjdS1lSTc5OU5FSWk0dXM?oc=5\" target=\"_blank\"&gt;EU transfers nearly €10 billion to Ukraine&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-22T11:19:31.000Z",
           "score": 8
         }
       ]
@@ -162,27 +155,19 @@
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
-          "title": "EU investigators visit Serbia to review blasts at explosives factory",
-          "link": "https://www.dw.com/en/eu-investigators-visit-serbia-to-review-blasts-at-explosives-factory/a-80270452?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "Acting President Aleksandar Cupic said he had asked for international assistance to determine how the explosives plant was destroyed. Moscow has denied involvement despite US intelligence reports to the contrary.",
-          "published": "2026-12-21T12:45:00.000Z",
-          "score": 8
-        },
-        {
-          "title": "India news: Opposition demands debate on SIR in Parliament",
-          "link": "https://www.dw.com/en/india-news-opposition-demands-debate-on-sir-in-parliament/live-80268914?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "The winter session is scheduled to have just seven sittings, making it among the shortest parliamentary sessions in recent years. The opposition has criticized the short duration.",
-          "published": "2026-12-21T07:38:00.000Z",
-          "score": 8
-        },
-        {
-          "title": "EU investigators to arrive in Serbia to probe deadly munitions factory blast - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUUJzZk9wNl9JeFB2TDRCblYtZnIzSjdYNjJvblJuVEdEaEFGODMyaHA3dUZXa2Z5OXFvYUs5WEZZanpWZUxWa0xiUDR1TjE1YmdxSjczN1NMZW12NUpxa2diakpzZzRnYUxxUlZZS3d0a2xnam5zVF9mOU1fall0Tnl5T1o1Rlp3ZE9iWndBUmJmUGNOaWZjeUFtSVh5VGRwNzhLajV6YVFPeTUxZjBYVUd1a2wweXc?oc=5",
+          "title": "UN Security Council recommends insider for caretaker leader after deadlock - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQaTBELUZON29EajlKdjlrMkxwY3AtVkstOGZ0dWRuMWZfaFkwQWkyejMySndVVGxLSDJZc3FNYXpIb093M3JBUGYwU1BzTVJzdk90ZjFYMHhIUlRYQ09qZDFhbExiYVRZNFExcWFwR1U5R3hZWEU2LVdhLUpzNFhFZThlSUZ6U0dLdTFmVG5Jd1AtZGdZUmJ1M3ZEbjA0Uzc2RUpGMWxvbDRFMF9PR1Y0WHVTTVVydU15Y0E?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxOUUJzZk9wNl9JeFB2TDRCblYtZnIzSjdYNjJvblJuVEdEaEFGODMyaHA3dUZXa2Z5OXFvYUs5WEZZanpWZUxWa0xiUDR1TjE1YmdxSjczN1NMZW12NUpxa2diakpzZzRnYUxxUlZZS3d0a2xnam5zVF9mOU1fall0Tnl5T1o1Rlp3ZE9iWndBUmJmUGNOaWZjeUFtSVh5VGRwNzhLajV6YVFPeTUxZjBYVUd1a2wweXc?oc=5\" target=\"_blank\"&gt;EU investigators to arrive in Serbia to probe deadly munitions factory blast&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-21T13:43:43.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiugFBVV95cUxQaTBELUZON29EajlKdjlrMkxwY3AtVkstOGZ0dWRuMWZfaFkwQWkyejMySndVVGxLSDJZc3FNYXpIb093M3JBUGYwU1BzTVJzdk90ZjFYMHhIUlRYQ09qZDFhbExiYVRZNFExcWFwR1U5R3hZWEU2LVdhLUpzNFhFZThlSUZ6U0dLdTFmVG5Jd1AtZGdZUmJ1M3ZEbjA0Uzc2RUpGMWxvbDRFMF9PR1Y0WHVTTVVydU15Y0E?oc=5\" target=\"_blank\"&gt;UN Security Council recommends insider for caretaker leader after deadlock&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-21T22:16:27.000Z",
+          "score": 8
+        },
+        {
+          "title": "Euro finds small relief ahead of this week's US inflation print - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbXdoV0F4MER1Y2RROHMxRjRlY2R2VGhDTVlDMFQzMEdXclVDWDdiUEU0a2lHVTlDdFI4LUN6OUZjWTZUcFRjWnhQY3p5VGQ1dmwtVVk2LUJPa0RReW51UXdiQVlYdE5zYXRNY3d5T2lkbTVPWjFzUDBHaUpoVm40aE43aG1NR1NfaWFwWHQ3emw3Wm1JcmpqSEFsOGR2a0lp?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMioAFBVV95cUxQbXdoV0F4MER1Y2RROHMxRjRlY2R2VGhDTVlDMFQzMEdXclVDWDdiUEU0a2lHVTlDdFI4LUN6OUZjWTZUcFRjWnhQY3p5VGQ1dmwtVVk2LUJPa0RReW51UXdiQVlYdE5zYXRNY3d5T2lkbTVPWjFzUDBHaUpoVm40aE43aG1NR1NfaWFwWHQ3emw3Wm1JcmpqSEFsOGR2a0lp?oc=5\" target=\"_blank\"&gt;Euro finds small relief ahead of this week's US inflation print&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-22T09:54:40.000Z",
           "score": 8
         },
         {
@@ -194,20 +179,28 @@
           "score": 8
         },
         {
-          "title": "Sterling nudges up versus dollar, falls against euro - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWm5JV1pvck1wQWxBd2hqdmp1eU9jUnRpMFh5dFdVR3NoUUY2NXpsVkIzcm5FSFIycmlnOWhBcXZYQmxEaG16RHdGcGRDcEhxT2JWMk04REZfM3BTVU9IS0pRNklmNzQxbkVCVzFPdGZDNFhCb0tFS2dwemNXNVhTbjdIYWE5LXVlX0tuOU5ONGhaXzBoNmRDaVlXcmg?oc=5",
+          "title": "European shares rise and Wall Street looks weaker on US chip curbs - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxNWm5JV1pvck1wQWxBd2hqdmp1eU9jUnRpMFh5dFdVR3NoUUY2NXpsVkIzcm5FSFIycmlnOWhBcXZYQmxEaG16RHdGcGRDcEhxT2JWMk04REZfM3BTVU9IS0pRNklmNzQxbkVCVzFPdGZDNFhCb0tFS2dwemNXNVhTbjdIYWE5LXVlX0tuOU5ONGhaXzBoNmRDaVlXcmg?oc=5\" target=\"_blank\"&gt;Sterling nudges up versus dollar, falls against euro&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-21T12:15:25.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5\" target=\"_blank\"&gt;European shares rise and Wall Street looks weaker on US chip curbs&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-22T10:18:56.000Z",
+          "score": 8
+        },
+        {
+          "title": "EU investigators to arrive in Serbia to probe deadly munitions factory blast - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUUJzZk9wNl9JeFB2TDRCblYtZnIzSjdYNjJvblJuVEdEaEFGODMyaHA3dUZXa2Z5OXFvYUs5WEZZanpWZUxWa0xiUDR1TjE1YmdxSjczN1NMZW12NUpxa2diakpzZzRnYUxxUlZZS3d0a2xnam5zVF9mOU1fall0Tnl5T1o1Rlp3ZE9iWndBUmJmUGNOaWZjeUFtSVh5VGRwNzhLajV6YVFPeTUxZjBYVUd1a2wweXc?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxOUUJzZk9wNl9JeFB2TDRCblYtZnIzSjdYNjJvblJuVEdEaEFGODMyaHA3dUZXa2Z5OXFvYUs5WEZZanpWZUxWa0xiUDR1TjE1YmdxSjczN1NMZW12NUpxa2diakpzZzRnYUxxUlZZS3d0a2xnam5zVF9mOU1fall0Tnl5T1o1Rlp3ZE9iWndBUmJmUGNOaWZjeUFtSVh5VGRwNzhLajV6YVFPeTUxZjBYVUd1a2wweXc?oc=5\" target=\"_blank\"&gt;EU investigators to arrive in Serbia to probe deadly munitions factory blast&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-21T13:43:43.000Z",
           "score": 8
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 397,
-    "articlesLast24h": 169,
-    "afterDedup": 160,
+    "totalArticlesScanned": 387,
+    "articlesLast24h": 164,
+    "afterDedup": 145,
     "feedsQueried": 19
   }
 }
