@@ -42,29 +42,30 @@ workbook keep their older names; this table maps them.
 | Pathway set | A group of modelled EU pathways that reach net zero by 2050 (the 85–90 % set and the 90–95 % set, named after their cut in 2040 against 1990). Its benchmark is the median of its pathways. | scenario set |
 | Projections (WEM/WAM) | The Member States' own greenhouse gas projections: with existing measures, with additional measures. | WEM/WAM |
 | Measured in % | An indicator whose values are percentages on the 0–100 scale (25 % is typed as 25). Changes are also shown in percentage points (pp). | share, `isShare` |
-| In the database | Built data plus published submissions. | stored |
+| In the database | Built data plus the changes of the team. | stored |
+| Validated / Not validated | Whether someone has compared the data as they are now with the source. | — |
+| Raw data + formula | Yearly values that the page calculates from pasted columns. | derivation |
+| Project database | A selection of indicators for one project, empty at the start. | — |
 
 ## What the user chooses
 
-* **Benchmarks** — checkboxes grouped by year, with *Reset selection*,
-  *Select all* and *Select none*. Single pathways sit behind a disclosure.
-* **Years used for the change so far** — first and last year within the
+* **Benchmarks** — checkboxes grouped by year, with *Standard*, *All* and
+  *None*. Single pathways sit behind a disclosure.
+* Under **Years and method**: the years used for the change so far — first and last year within the
   yearly values (standard: 2005, or the first year with a value, to the
-  latest year).
-* Under **More options**: how the change so far is calculated (straight line
+  latest year); how the change so far is calculated (straight line
   from the first to the last year, trend line through all years, or constant
   percentage change each year) and how the change needed is calculated (step
   by step: latest value → first benchmark → next benchmark, or always from
   the latest value). When a setting differs from the standard, the page says
-  so in a banner with a one-click reset.
+  so, with a one-click reset.
 
 ## Outputs
 
-* **In short** — a box at the top of the Analyse view that says in plain
-  sentences what the change so far is, what change is needed to reach the
-  earliest selected benchmark, the score, and where the change so far leads
-  if it continues. It is built from the same numbers as the tables below it
-  and carries the same caveat (an aid to judgement, not a finding).
+* **Four figures** at the top of an indicator's page: the latest value, the
+  change so far, the change needed to reach the earliest selected benchmark,
+  and the scores. The same in plain sentences, and the table for each
+  benchmark, are folded under *Change needed for each benchmark*.
 * Charts: values, index or change per year; shading of the years used; the
   change so far continued as a dashed line; benchmark diamonds coloured by
   score with the range of the pathway set. Projections (WEM/WAM) and single
@@ -91,29 +92,66 @@ Where that base is below 5 % of the latest value the per-cent rate is shown as
 
 | View | Purpose |
 |---|---|
-| Find an indicator | Searchable catalogue with system filters, trend line, latest value, change so far and scores for 2030/2040/2050. The search finds all words in any order ("transport emissions"), the table sorts by name, latest value or score, and on a phone each indicator is a card. Clicking a name opens it under *Analyse*; *Back to the list* and the browser's Back button return to the same place in the list. |
-| Analyse an indicator | The *In short* box, all choices above, the chart, the tables of the change so far and the change needed, sources, framework locations and a CSV download. If no trend can be calculated (one value, years the wrong way round), the page says why instead of showing nothing. |
-| See progress by system | Six small charts of the mitigation systems for the main-report progress overview. |
-| Compare indicators | A compact scoreboard of the underlying indicators per system for the technical report: the change needed per year with the score, or "met" where the benchmark is already met. |
+| Indicators | Searchable list with the validation mark, trend line, latest value, change so far and scores for 2030/2040/2050. Filters: system, validated, not validated, with benchmarks. The search finds all words in any order ("transport emissions"), the table sorts by name, latest value or score, and on a phone each indicator is a card. |
+| The page of an indicator | Opens with a click on a name: description and source, the validation mark, how the values are calculated, the four figures, the chart, and buttons to edit, add to or delete it. Details are folded below the chart. If no trend can be calculated (one value, years the wrong way round), the page says why. |
+| By system | Six small charts of the mitigation systems. Hidden in a project that holds no system indicator. |
+| Compare | A compact scoreboard per system: the change needed per year with the score, or "met" where the benchmark is already met. |
 | Benchmarks | Every benchmark in the database, by category, with a chart per indicator; each can be edited or deleted. Under *Scenario data* also the pathways themselves and the median of a set, per sector (below). |
-| Add or update data | The team adds indicators, yearly values and benchmarks in the browser by pasting from Excel into a table — no code (below). |
+| Add data | The team adds indicators, yearly values and benchmarks in the browser by pasting from Excel into a table — no code (below). *Recent changes* lists what was changed, by whom, and undoes it. |
 
-## Adding data from the page (team submissions)
+Since 22 December 2026 the page shows little text. Explanations of scores and
+methods are folded under *How to read this* and *Caveats & sources*; the one
+line that must be seen (internal, embargoed data, scores not fact-checked)
+stays visible at the end of the page.
 
-The **Add or update data** view lets any signed-in team member change the
-database without code. The **+ Add a new indicator** button at the top of the
-module opens the first task directly; **Add values or a benchmark** opens the
-view. These are the tasks:
+## General database and project databases
+
+The switch at the top of the page chooses the database. The **general
+database** holds every indicator. A **project database** starts empty:
+
+- **Add from the general database** ticks existing indicators. They stay one
+  record: a correction, a new value or a validation mark counts in both
+  databases. *Take out* removes the indicator from the project only.
+- **New indicator** in a project creates one that only this project shows.
+- *Rename* gives the project its name.
+
+There is one project database at present. Another one is a line in `PROJECTS`
+in `src/lib/indicator-database/submissions.ts`; the identifier must not change
+once it is in use, because the stored picks refer to it.
+
+## Validated and not validated
+
+There is no review step. What someone saves is in the database at once, and
+nobody has to wait for anybody. Instead every indicator carries a mark:
+**Not validated** (dashed circle) or **Validated** (green tick, with the name
+and the date). It stands in the list, on the page of the indicator, in the
+comparison and on the *Benchmarks* page.
+
+- Any signed-in member of the team can tick *Mark as validated* after
+  comparing the values and benchmarks with their source, and can remove the
+  mark. The page does not prevent people from validating their own entries;
+  the name shows who did it.
+- The mark belongs to the data as they were when it was set. When a value, a
+  benchmark, the description or the formula changes, it lapses by itself; when
+  the change is undone, it is back (`versionOf` in `submissions.ts`). The
+  server refuses a mark for data that have changed in the meantime.
+- The built indicators start as not validated: no separate fact-check pass has
+  yet been run on their benchmarks and scores.
+- Scores do not depend on the mark.
+
+## Adding data from the page
+
+Any signed-in team member can change the database without code. **+ New
+indicator** at the top opens the first task directly; **Add data** shows all:
 
 | Task | How it works |
 |---|---|
-| Add a new indicator | Five steps, data first: paste the values → describe the indicator → add benchmarks (optional) → give the source → check and submit. A name that exists exactly is refused with a link to the existing indicator; similar names are flagged. Errors appear under their field once a step is left, the row of steps shows how many points are missing in each, and the last step lists them grouped by step. |
-| Add or update yearly values | Pick the indicator and paste into the same table. Each row shows the value in the database now and what the row does: a new year, a replacement, or the same as in the database and therefore not submitted. Give the source, submit. |
-| Add a benchmark | One or several values for 2030, 2040, 2050 or another year, each with its type, a short label and a description, and one source for all. Type them, paste rows from Excel, or take them from a scenario. |
-| Edit an indicator | From the indicator's page: its name, unit, direction, description and yearly values. The form shows "now → new" before it is sent. |
-| Edit a benchmark | From the *Benchmarks* page. |
-| Delete an indicator or a benchmark | From the same places, with a reason. |
-| Submissions and review | Everything submitted, filterable by status. Reviewers (admin role) open the source, choose *Show the data* to see the submitted numbers next to what is in the database now, and publish or reject with a note; authors withdraw their own pending submissions (the page asks first). There is no e-mail: the view's home shows a notice when a submission was rejected. |
+| New indicator | Five steps, data first: paste the values → describe the indicator → add benchmarks (optional) → give the source → check and save. A name that exists exactly is refused with a link to the existing indicator; similar names are flagged. Errors appear under their field once a step is left, and the last step lists them grouped by step. |
+| Yearly values | Pick the indicator and paste into the same table. Each row shows the value in the database now and what the row does: a new year, a replacement, or the same as in the database and therefore left out. |
+| Benchmark | One or several values for 2030, 2040, 2050 or another year, each with its type, a short label and a description, and one source for all. Type them, paste rows from Excel, or take them from a scenario. |
+| Add from the general database | In a project only: tick existing indicators. |
+| Recent changes | Everything the team changed, with the data, the source and *Undo* or *Put back*. |
+| Edit or delete | From the page of the indicator, and for benchmarks from the *Benchmarks* page. The form shows "now → new" before it is saved. |
 
 A slide deck for teaching colleagues, made of screenshots of the page with a
 worked example, is linked from the view ("Step-by-step guide with
@@ -123,27 +161,53 @@ It is rebuilt from the page itself by
 without the site login, so the guide contains no embargoed data: only the
 add-data screens and a worked example from public Eurostat figures.
 
-### Edits and deletions go to review first
+### Raw data and a formula
 
-A new indicator, value or benchmark shows at once as "Pending review". A
-request to **edit or delete** what is already there does not: the record
-stays as it is, with the mark "Edit pending review" or "Deletion pending
-review", until a reviewer agrees.
+Above the table of values stands a switch: **Final values** or **Raw data +
+formula**. With raw data, up to eight columns can be pasted. Each gets a
+letter, a name and a unit, and the formula says how the final value of a year
+is calculated from them. The final values appear beside the raw data and in
+the preview while typing; they are what the page shows, plots and scores.
 
-- A reviewer sees "now → new" for an edit, and what would go for a deletion.
-- A published edit or deletion can be undone: *Withdraw* in the list of
-  submissions brings the old record back. Nothing is erased from the table of
-  submissions, and `indicators.json` and the Excel workbook do not change.
+| In the formula | Meaning |
+|---|---|
+| `A`, `B`, … | The value of that column in the same year |
+| `+ − × ÷ ^ ( )` | The operators, by button or keyboard (`-`, `*`, `/` work too) |
+| `PREV(A)` | The value one year earlier |
+| `AT(A, 2005)` | The value of a fixed year, for example for an index |
+| `ROUND`, `ABS`, `SQRT`, `MIN`, `MAX` | As in Excel, in English |
+
+*Ready-made…* offers common cases, for example a share in % or an index.
+
+- **A missing value is never passed over.** A year in which a column of the
+  formula has no value gets no result, and the row says why. This holds for
+  `MIN` and `MAX` as well.
+- A pasted series never lands on a column that says something else for one of
+  its years: it goes into the next free column.
+- A table with several rows or columns pasted under *Final values* can be
+  carried over with *Calculate from several rows*.
+- Raw data and formula are stored with the indicator and shown on its page
+  (*How it is calculated*, *Raw data*). The server calculates the values again
+  and refuses values that differ (`validateDerivation`).
+- When the formula or the raw data change later, only the years they cover
+  change. Years entered directly stay, and the form names them.
+
+### Edits, deletions and undo
+
+- An edit or a deletion takes effect at once and needs a reason in one line.
+- **Every change can be undone** in *Recent changes* by any signed-in member
+  of the team, and put back again. Nothing is erased from the table, and
+  `indicators.json` and the Excel workbook do not change.
 - An edit stores only what changes. A changed number needs a source; a new
   wording or direction and a deletion need only a reason.
 - When the value or year of a median changes, its range and its number of
   pathways are dropped, because they described the old value.
-- One open request per record at a time. A record that is itself still
-  pending review cannot be edited: its author withdraws it instead.
 
-The requests need no change to the database table. They are stored under the
-kinds `indicator` and `benchmark` with `op` in the payload (`toStored` and
-`fromStored` in `submissions.ts`).
+The kinds of change beyond the three of the database table (`indicator`,
+`values`, `benchmark`) are stored under these with `op` in the payload
+(`toStored` and `fromStored` in `submissions.ts`), so migration 092 is still
+the only one needed. Rows saved before 22 December 2026 with the status
+`pending` count as in effect; rows that a reviewer had rejected stay out.
 
 ### Benchmarks from a scenario
 
@@ -191,12 +255,12 @@ clipboard is read by `src/lib/indicator-database/paste.ts`:
   ways (is "1,234" a thousand or a decimal?), the page says which reading it
   chose and offers the other one with one click.
 - **Nothing is guessed or dropped.** A cell that cannot be read stays in the
-  table, marked red with its text, and blocks the submission until it is
+  table, marked red with its text, and cannot be saved until it is
   corrected or removed. This holds for the year as well: a row whose year
   cannot be read ("3020", "2017/18") stays in place with the rows after it.
   Empty cells and ":" are skipped and named with their year.
-- **The page says what it did** in a box under the table ("What the page did
-  with your paste"), and each row carries a status in the Result column.
+- **The page says what it did** in a folded box under the table ("What the
+  page did with your paste"; open when something needs correcting), and each row carries a status in the Result column.
   The same counts appear in the message after the paste, under the table and
   on the last step.
 - Rows can also be typed (Tab and Enter move between cells). **Undo** takes
@@ -210,7 +274,7 @@ Everything can be filled in without being signed in; only the last step
 asks for the sign-in, and the draft is kept in the browser meanwhile. A
 draft belongs to one indicator: opening the form for another indicator asks
 whether to continue the draft or discard it, and never shows it under the
-other name. If submissions cannot be saved (database not configured or not
+other name. If changes cannot be saved (database not configured or not
 reachable), the view says so before anything is typed. Error messages say
 what to do in plain words; the technical cause is behind "Details for the
 administrator".
@@ -219,8 +283,7 @@ The design follows patterns from data-entry platforms reviewed for this
 module (Our World in Data, Wikidata, DHIS2, OpenStreetMap, Eurostat
 validation, Flatfile/OneSchema importers, GOV.UK form patterns):
 
-- **Every submission is one change set** with a one-line reason and a
-  structured source: who produced the figures, title, link, where in the
+- **Every save is one change set** with a structured source: who produced the figures, title, link, where in the
   source (table, page, article, CELEX) and the date consulted.
 - **Errors block, warnings explain.** Errors (not a number, duplicate year,
   missing source, a name that exists already) must be fixed. Warnings — a
@@ -228,16 +291,14 @@ validation, Flatfile/OneSchema importers, GOV.UK form patterns):
   for an indicator measured in %, replacing a value in the database, a
   similar indicator name, a benchmark not after the latest value, a benchmark
   that the latest value already meets (often the wrong direction) — can be
-  accepted with an explanation, which the reviewer sees. Each warning is
+  accepted with an explanation, which stays with the change. Each warning is
   raised once and names the years it is about, so one explanation is enough;
   the rows concerned are marked in the table.
 - **Nothing is blanked or deleted silently.** Pasted cells that cannot be
   read stay in the table, marked red; empty and “n/a” cells are counted.
-  Submissions are append-only: pending → published or rejected, or
-  withdrawn; replaced values stay in the history.
-- **Pending changes show at once**, marked “Pending review”, and can be
-  hidden with one switch. Published changes are part of every view and
-  score. Each indicator page lists its team changes.
+  The table is append-only; replaced values stay in the history.
+- **Changes show at once** and are part of every view and score. The page of
+  an indicator lists them under *History*.
 - Drafts save automatically in the browser.
 
 Storage: table `idb_submissions` (migration
@@ -245,18 +306,18 @@ Storage: table `idb_submissions` (migration
 written only through `/api/indicator-database/submissions` with the service
 role (no RLS read policy, because the rows sit next to embargoed pathway
 data). The same validators run in the page and in the API
-(`src/lib/indicator-database/submissions.ts`). A new indicator is submitted
+(`src/lib/indicator-database/submissions.ts`). A new indicator is saved
 with one source, that of its yearly values; a benchmark from another source
 names it in its own description, and the page says so rather than showing
 the values' source as the benchmark's. The Excel workbook and
-`indicators.json` hold the built data only; publishing a submission does not
-change them. A later rebuild can fold published submissions into the build.
+`indicators.json` hold the built data only; changes on the page do not alter
+them. A later rebuild can fold them into the build.
 
 ## Excel workbook — the master file
 
 `public/data/indicator-database/Indicator_database_v1.xlsx` is a standalone
 master workbook: it does not read from or write to the MethodHub. It holds
-the built data only; team submissions made on the page are not in it. Sheets, in order:
+the built data only; changes made on the page are not in it. Sheets, in order:
 
 | Sheet | What it is |
 |---|---|

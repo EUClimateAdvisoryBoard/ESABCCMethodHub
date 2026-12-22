@@ -15,7 +15,7 @@
  *     "2017/18") stays, and so do the rows after it;
  *   • nothing is guessed: a value written differently from the rest of its
  *     block ("650,5" among "1,234.5") stays red until it is typed again;
- *   • what is shown is what is submitted: readable numbers are rewritten with
+ *   • what is shown is what is saved: readable numbers are rewritten with
  *     a decimal point, so "412,5" visibly becomes "412.5";
  *   • one count for one thing: the message after a paste, the notes, the line
  *     under the table and the summary on the last step all come from
@@ -71,7 +71,7 @@ const s = (n: number) => (n === 1 ? '' : 's');
 /**
  * ok = read (new indicator); new / same / change = compared with the value in
  * the database; year = a value that still needs its year (amber, the page asks
- * for the first year); error = cannot be submitted as it is (red).
+ * for the first year); error = cannot be saved as it is (red).
  */
 export type RowKind = 'ok' | 'new' | 'same' | 'change' | 'year' | 'error';
 export interface RowState {
@@ -103,12 +103,12 @@ export function rowStates(rows: Row[], existing: SeriesPoint[], opts: { issues?:
     const hint = opts.hints?.get(Number(y));
     const old = stored.get(Number(y));
     if (old == null) return existing.length ? { kind: 'new', text: 'New year', hint } : { kind: 'ok', text: 'OK', hint };
-    if (old === c.value) return { kind: 'same', text: 'Same as in the database: not submitted' };
+    if (old === c.value) return { kind: 'same', text: 'Same as in the database' };
     return { kind: 'change', text: `Replaces ${fmtNum(old)}`, hint };
   });
 }
 
-/** The rows that can be submitted (a year and a number, each year once), and what is wrong with the others. */
+/** The rows that can be saved (a year and a number, each year once), and what is wrong with the others. */
 export function rowsToPoints(rows: Row[]): { points: YearValue[]; cell: Map<number, string>; toCorrect: number; noYear: number } {
   const points: YearValue[] = [];
   const cell = new Map<number, string>();
@@ -132,7 +132,7 @@ export function rowsToPoints(rows: Row[]): { points: YearValue[]; cell: Map<numb
 /** The notes for single rows (jumps, values outside 0–100), from the same checks as the warnings on the last step. */
 function hintsFor(rows: Row[], existing: SeriesPoint[], isShare: boolean): Map<number, string> {
   const stored = new Map(existing.map((p) => [p.year, p.value]));
-  // A value that is already in the database is not submitted, so it is not checked as a change either.
+  // A value that is already in the database is not saved again, so it is not checked as a change either.
   return pointHints(rowsToPoints(rows).points.filter((p) => stored.get(p.year) !== p.value), { isShare, existing });
 }
 
@@ -143,15 +143,15 @@ export interface Tally {
   fresh: number;
   replaced: number;
   same: number;
-  /** ready − same: what a submission to an existing indicator contains. */
-  submitted: number;
+  /** ready − same: what is saved for an existing indicator. */
+  toSave: number;
   /** Rows marked red. */
   toCorrect: number;
   /** Values without a year. */
   noYear: number;
   /** Rows with a note to look at (amber △). */
   toCheck: number;
-  /** First and last year of what will be submitted. */
+  /** First and last year of what will be saved. */
   span: string;
 }
 
@@ -163,18 +163,18 @@ export function tallyRows(rows: Row[], existing: SeriesPoint[], isShare = false)
   const ready = n('ok') + fresh + replaced + same;
   const years = rows.filter((_, i) => st[i] && st[i]!.kind !== 'error' && st[i]!.kind !== 'year' && st[i]!.kind !== 'same').map((r) => Number(r.year.trim()));
   const span = years.length ? (Math.min(...years) === Math.max(...years) ? String(years[0]) : `${Math.min(...years)}–${Math.max(...years)}`) : '';
-  return { ready, fresh, replaced, same, submitted: ready - same, toCorrect: n('error'), noYear: n('year'), toCheck: st.filter((x) => x?.hint).length, span };
+  return { ready, fresh, replaced, same, toSave: ready - same, toCorrect: n('error'), noYear: n('year'), toCheck: st.filter((x) => x?.hint).length, span };
 }
 
 /**
  * The count as a sentence, the number first. For a new indicator: "5 values
  * ready (2010–2014)". For an indicator that has values: "2 values will be
- * submitted (2024–2025): 1 new, 1 replacement; 3 are unchanged and left out".
+ * saved (2024–2025): 1 new, 1 replacement; 3 are unchanged and left out".
  */
 export function tallyText(t: Tally, hasStored: boolean): [number, string] {
   if (!hasStored) return [t.ready, ` value${s(t.ready)} ready${t.span ? ` (${t.span})` : ''}`];
-  const n = t.submitted;
-  let text = ` value${s(n)} will be submitted${n && t.span ? ` (${t.span})` : ''}`;
+  const n = t.toSave;
+  let text = ` value${s(n)} will be saved${n && t.span ? ` (${t.span})` : ''}`;
   if (n) text += `: ${t.fresh} new, ${t.replaced} replacement${s(t.replaced)}`;
   if (t.same) text += `; ${t.same} ${t.same === 1 ? 'is' : 'are'} unchanged and left out`;
   return [n, text];
@@ -229,7 +229,7 @@ const tool =
   'mh-focus inline-flex min-h-8 items-center gap-1.5 rounded-md border border-grey-300 bg-white px-3 py-1.5 text-[12.5px] font-semibold text-tertiary-dark hover:bg-grey-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)] dark:text-[var(--mh-fg)]';
 const kbd = 'rounded border border-grey-300 bg-grey-50 px-1 font-mono text-[11px] dark:border-[var(--mh-border)] dark:bg-[var(--mh-bg)]';
 
-export default function DataGrid({ rows, setRows, existing, issues, unit, isShare = false, onPasteInfo, minRows = 8 }: {
+export default function DataGrid({ rows, setRows, existing, issues, unit, isShare = false, onPasteInfo, onRaw, minRows = 8 }: {
   rows: Row[];
   setRows: (r: Row[]) => void;
   /** The values of the indicator that are in the database (empty for a new indicator). */
@@ -240,10 +240,12 @@ export default function DataGrid({ rows, setRows, existing, issues, unit, isShar
   /** The indicator is measured in %: values outside 0–100 get a note in their row. */
   isShare?: boolean;
   onPasteInfo?: (info: PasteInfo) => void;
+  /** Take a copied block with several columns as raw data, to calculate the values from them. */
+  onRaw?: (text: string) => void;
   minRows?: number;
 }) {
   const [history, setHistory] = useState<Row[][]>([]);
-  const [chooser, setChooser] = useState<{ block: PastedBlock; at: Sel | null; pick: number } | null>(null);
+  const [chooser, setChooser] = useState<{ block: PastedBlock; text: string; at: Sel | null; pick: number } | null>(null);
   const [last, setLast] = useState<LastPaste | null>(null);
   const [firstYear, setFirstYear] = useState('');
   const focus = useRef<Sel | null>(null);
@@ -414,7 +416,7 @@ export default function DataGrid({ rows, setRows, existing, issues, unit, isShar
     for (const [sym, k] of stripped) notes.push(`“${sym}” was taken off ${k} cell${s(k)}.`);
     if (skipped.length) {
       const many = skipped.length > 1;
-      notes.push(`${yearList(skipped)} had no value${skippedAs ? ` (“${skippedAs}”)` : ''} and ${many ? 'were' : 'was'} skipped: nothing is submitted for ${many ? 'those years' : 'that year'}.`);
+      notes.push(`${yearList(skipped)} had no value${skippedAs ? ` (“${skippedAs}”)` : ''} and ${many ? 'were' : 'was'} skipped: nothing is saved for ${many ? 'those years' : 'that year'}.`);
     }
     if (skippedCells) notes.push(`${skippedCells} empty or “not available” cell${skippedCells > 1 ? 's were' : ' was'} skipped.`);
     if (replaced.length > 4) notes.push(`${replaced.length} years were already in the table and their values were replaced (${yearList(replaced.map((r) => Number(r.year)))}).`);
@@ -474,7 +476,7 @@ export default function DataGrid({ rows, setRows, existing, issues, unit, isShar
       return;
     }
     if (b.series.length > 1) {
-      setChooser({ block: b, at, pick: 0 });
+      setChooser({ block: b, text, at, pick: 0 });
       return;
     }
     applySeries(b, 0, at);
@@ -576,14 +578,13 @@ export default function DataGrid({ rows, setRows, existing, issues, unit, isShar
         {outOfOrder && <button type="button" onClick={() => commit(sortRows(rows))} className={tool}>Sort by year</button>}
         <button type="button" onClick={() => { commit([]); setLast(null); }} disabled={empty} className={tool}>Clear the table</button>
         <span className="ml-auto text-[12px] text-tertiary dark:text-[var(--mh-muted)]">
-          Click a cell, then <kbd className={kbd}>Ctrl</kbd>+<kbd className={kbd}>V</kbd> (⌘V on a Mac) — or just type
+          or click a cell and press <kbd className={kbd}>Ctrl</kbd>+<kbd className={kbd}>V</kbd>
         </span>
       </div>
 
       {chooser && (
         <div role="group" aria-label="Choose the values to paste" data-guide="chooser" className="rounded-lg border-2 border-secondary bg-surface-teal p-3 dark:bg-[var(--mh-card)]">
-          <p className="text-[13.5px] font-bold text-tertiary-dark dark:text-[var(--mh-fg)]">You copied {chooser.block.series.length} {what} of values. Which one belongs to this indicator?</p>
-          <p className="text-[12px] text-tertiary dark:text-[var(--mh-muted)]">An indicator has one set of yearly values. The others are not used. If you need them, add them as separate indicators.</p>
+          <p className="text-[13.5px] font-bold text-tertiary-dark dark:text-[var(--mh-fg)]">You copied {chooser.block.series.length} {what} of values. Which one is the indicator?</p>
           <ul className="mt-2 max-h-56 space-y-1 overflow-auto">
             {chooser.block.series.map((ser, i) => {
               const fmt = inferDecimal(ser.cells);
@@ -605,6 +606,7 @@ export default function DataGrid({ rows, setRows, existing, issues, unit, isShar
             <button type="button" className="mh-focus min-h-8 rounded-md bg-primary px-3 py-1.5 text-[12.5px] font-semibold text-white hover:opacity-90" onClick={() => applySeries(chooser.block, chooser.pick, chooser.at)}>
               Use “{chooser.block.series[chooser.pick].label}”
             </button>
+            {onRaw && chooser.block.yearCells && <button type="button" className={tool} data-guide="use-raw" onClick={() => { onRaw(chooser.text); setChooser(null); }}>Calculate from several {what}</button>}
             <button type="button" className={tool} onClick={() => setChooser(null)}>Cancel</button>
           </div>
         </div>
@@ -619,7 +621,6 @@ export default function DataGrid({ rows, setRows, existing, issues, unit, isShar
             onKeyDown={(e) => { if (e.key === 'Enter') fillYears(); }} placeholder="e.g. 2015"
             className="mh-focus w-24 rounded-md border border-grey-300 bg-white px-2 py-1 font-mono text-[13px] tabular-nums text-tertiary-dark placeholder:text-grey-600 dark:border-[var(--mh-border)] dark:bg-[var(--mh-bg)] dark:text-[var(--mh-fg)] dark:placeholder:text-[var(--mh-muted)]" />
           <button type="button" onClick={fillYears} className="mh-focus min-h-8 rounded-md bg-primary px-3 py-1.5 text-[12.5px] font-semibold text-white hover:opacity-90">Fill in the years</button>
-          <span className="text-[12px] text-tertiary-dark dark:text-[var(--mh-fg)]">The values below it get the next years, one per row.</span>
         </div>
       )}
 
@@ -700,7 +701,7 @@ export default function DataGrid({ rows, setRows, existing, issues, unit, isShar
 
       <p className="text-[12.5px] text-tertiary-dark dark:text-[var(--mh-fg)]" aria-live="polite" data-guide="grid-summary">
         {empty ? (
-          <span className="text-tertiary dark:text-[var(--mh-muted)]">The table is empty. Paste your numbers, or type a year and its value in the first row.</span>
+          <span className="text-tertiary dark:text-[var(--mh-muted)]">The table is empty.</span>
         ) : (
           <>
             <b className="font-mono tabular-nums">{count}</b>{countText}
@@ -710,20 +711,16 @@ export default function DataGrid({ rows, setRows, existing, issues, unit, isShar
           </>
         )}
       </p>
-      {!empty && (
-        <p className="text-[12px] text-tertiary dark:text-[var(--mh-muted)]">
-          Enter and the arrow keys move between cells. <kbd className={kbd}>Ctrl</kbd>+<kbd className={kbd}>Delete</kbd> or ✕ removes a row. “Undo” takes the last change back.
-        </p>
-      )}
-
       {last && (
         <div className="rounded-lg border border-grey-200 bg-grey-50 p-3 text-[12.5px] dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)]" data-guide="paste-notes">
-          <p className="font-bold text-tertiary-dark dark:text-[var(--mh-fg)]">What the page did with your paste</p>
+          <details open={last.toCorrect > 0 || undefined}>
+          <summary className="mh-focus cursor-pointer rounded-sm font-semibold text-tertiary-dark dark:text-[var(--mh-fg)]">What the page did with your paste</summary>
           <ul className="mt-1 space-y-0.5 text-tertiary dark:text-[var(--mh-muted)]">
             <li>• {last.ok + last.noYear} value{s(last.ok + last.noYear)} read{last.block.series[last.idx].named ? ` from “${last.block.series[last.idx].label}”` : ''}.</li>
             {last.toCorrect > 0 && <li className="font-semibold text-[var(--mh-status-danger)]">• {last.toCorrect} row{last.toCorrect > 1 ? 's need' : ' needs'} correcting (marked red in the table).</li>}
             {last.notes.map((n) => <li key={n}>• {n}</li>)}
           </ul>
+          </details>
           {last.ambiguous && last.example && (() => {
             const example = last.example;
             const readings = (['.', ','] as Decimal[]).map((d) => ({ d, c: readCell(example, d) })).filter((x) => x.c.ok) as { d: Decimal; c: { ok: true; value: number } }[];
@@ -767,7 +764,7 @@ export function PasteLayouts() {
   const sub = 'mt-1.5 text-[11.5px] leading-snug text-tertiary dark:text-[var(--mh-muted)]';
   return (
     <div data-guide="layouts">
-      <p className="text-[13px] font-bold text-tertiary-dark dark:text-[var(--mh-fg)]">Copy it as it is in Excel — all of these work</p>
+      <p className="text-[13px] font-bold text-tertiary-dark dark:text-[var(--mh-fg)]">All of these work</p>
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
         <div className={fig}>
           <p className={cap}>Years down, values beside them</p>
@@ -785,14 +782,14 @@ export function PasteLayouts() {
             <tr><td className={head}>2022</td><td className={head}>2023</td><td className={head}>2024</td></tr>
             <tr><td className={cell}>49,1</td><td className={cell}>47,9</td><td className={cell}>49,4</td></tr>
           </tbody></table>
-          <p className={sub}>As in most Eurostat tables. The page turns it round.</p>
+          <p className={sub}>As in most Eurostat tables.</p>
         </div>
         <div className={fig}>
           <p className={cap}>Only the values</p>
           <table className="border-collapse"><tbody>
             <tr><td className={cell}>49,1</td><td className={cell}>47,9</td><td className={cell}>49,4</td></tr>
           </tbody></table>
-          <p className={sub}>One row or one column. You then type the first year and the page fills in the rest.</p>
+          <p className={sub}>You then type the first year.</p>
         </div>
         <div className={fig}>
           <p className={cap}>A whole table with several rows of values</p>
@@ -801,15 +798,10 @@ export function PasteLayouts() {
             <tr><td className={cell}>EU-27</td><td className={cell}>49.1</td><td className={cell}>47.9</td><td className={cell}>49.4</td></tr>
             <tr><td className={cell}>Germany</td><td className={cell}>69.6</td><td className={cell}>68.7</td><td className={cell}>69.0</td></tr>
           </tbody></table>
-          <p className={sub}>The page asks which row you want.</p>
+          <p className={sub}>Pick one, or calculate from several.</p>
         </div>
       </div>
-      <p className={`${sub} mt-2`}>
-        Decimal commas (49,1), thousands separators (1 234 or 1,234), % and € signs and Eurostat flags such as (p) are understood. Empty cells and “:” are skipped, and the page says which years.
-      </p>
-      <p className={`${sub} mt-1`}>
-        A cell that cannot be read is never dropped: it stays in the table, marked red. The table takes one value per calendar year, so quarterly or monthly values cannot be pasted.
-      </p>
+      <p className={`${sub} mt-2`}>Decimal commas, % signs and Eurostat flags are understood. One value per calendar year.</p>
       <p className={`${sub} mt-1`}>Figures in the pictures: Eurostat, recycling rate of municipal waste (sdg_11_60), in %.</p>
     </div>
   );

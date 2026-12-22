@@ -1,5 +1,5 @@
 /**
- * M · 57 — browser side of the team submissions (see
+ * M · 57 — browser side of the team's changes (see
  * src/lib/indicator-database/submissions.ts and
  * src/app/api/indicator-database/submissions/route.ts).
  *
@@ -128,8 +128,8 @@ export function useSubmissions() {
     return r.submission;
   }, []);
 
-  const act = useCallback(async (id: string, action: 'publish' | 'reject' | 'withdraw', note?: string) => {
-    const r = await call<{ submission: Submission }>('PATCH', { id, action, note });
+  const act = useCallback(async (id: string, action: 'undo' | 'redo') => {
+    const r = await call<{ submission: Submission }>('PATCH', { id, action });
     setSt((cur) => (cur.state === 'ready' ? { ...cur, subs: cur.subs.map((s) => (s.id === id ? r.submission : s)) } : cur));
     return r.submission;
   }, []);

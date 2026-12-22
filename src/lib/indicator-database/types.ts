@@ -8,6 +8,8 @@
  *
  * AI-compiled — pending Secretariat verification.
  */
+import type { Derivation } from './derive';
+
 
 /** The six mitigation systems of the industry report, plus the groups that sit outside them. */
 export type SystemId =
@@ -105,20 +107,18 @@ export const CATEGORY_OF: Record<BenchmarkKind, BenchmarkCategory> = {
   'scenario-pathway': 'scenario',
 };
 
-/** Set on records that come from a team submission (see submissions.ts), not from the build. */
+/** Set on records that come from a change by the team (see submissions.ts), not from the build. */
 export interface TeamMark {
   submissionId: string;
-  status: 'published' | 'pending';
   by: string;
-  /** Date submitted, YYYY-MM-DD. */
+  /** Date saved, YYYY-MM-DD. */
   at: string;
 }
 
-/** A request to edit or delete a record that a reviewer has not decided on yet. The record itself is unchanged until then. */
-export interface ChangeRequest {
-  op: 'edit' | 'delete';
-  submissionId: string;
+/** Someone compared the data with the source and ticked the indicator as validated. It lapses when the data change. */
+export interface ValidationMark {
   by: string;
+  /** YYYY-MM-DD */
   at: string;
 }
 
@@ -142,9 +142,8 @@ export interface Benchmark {
   /** Selected when the indicator is first opened. */
   defaultOn: boolean;
   team?: TeamMark;
-  /** Set when a published edit changed the record. */
+  /** Set when an edit changed the record. */
   edited?: TeamMark;
-  request?: ChangeRequest;
 }
 
 export interface Projection {
@@ -199,10 +198,15 @@ export interface DbIndicator {
   projections: Projection[];
   scenarioPoints: ScenarioPoint[];
   duplicateOf?: string;
+  /** How the yearly values were calculated from raw data, when the author entered raw data. */
+  derivation?: Derivation;
+  /** Present while the data are the ones that were validated. */
+  validation?: ValidationMark;
+  /** The project database the indicator was created in. Without it, it belongs to the general database. */
+  home?: string;
   team?: TeamMark;
-  /** Set when a published edit changed the record. */
+  /** Set when an edit changed the record. */
   edited?: TeamMark;
-  request?: ChangeRequest;
 }
 
 export interface ScenarioCoverageRow {
@@ -212,12 +216,22 @@ export interface ScenarioCoverageRow {
   g2: number;
 }
 
+/** A project database: a selection of general indicators plus those created in it. */
+export interface ProjectDatabase {
+  id: string;
+  name: string;
+  /** Indicators taken over from the general database. They stay one and the same record. */
+  linked: string[];
+}
+
 export interface IndicatorDatabaseFile {
   version: string;
   built: string;
   caveat: string;
   sets: { g1: string; g2: string };
   indicators: DbIndicator[];
+  /** Added by the overlay of the team's changes (submissions.ts), not by the build. */
+  projects?: ProjectDatabase[];
   scenarioCoverage: { nG1: number; nG2: number; rows: ScenarioCoverageRow[]; note: string };
 }
 

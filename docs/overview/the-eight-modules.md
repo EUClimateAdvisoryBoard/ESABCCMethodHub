@@ -22,7 +22,7 @@ Their data are file-based (no migrations), so they are listed separately below.
 | M·07  | Project Workspace    | `/project-workspace`   | A workspace per analytical project, bundling indicator databases, the recommendation tracker, the member-state matrix and policy analysis. | [open](../modules/project-workspace.md)          |
 | M·08  | Recommendations      | `/recommendations`     | Tracker for Advisory-Board recommendations — implementation status and dated uptake events against EU legislation. | [open](../modules/recommendations.md)            |
 | M·55  | Scenarios (main)     | `/scenario-pathways`   | 1,328 EU scenario pathways under the 2040 screening, every criterion movable, all deck charts recomputed. | [open](../modules/scenario-pathways.md)          |
-| M·57  | Indicator Database   | `/indicator-database`  | Indicators with 2030/2040/2050 benchmarks and progress scores; also shipped as an Excel workbook. | [open](../modules/indicator-database.md)         |
+| M·57  | Indicator Database   | `/indicator-database`  | Indicators with 2030/2040/2050 benchmarks, progress scores and a validation mark, in a general and a project database; also shipped as an Excel workbook. | [open](../modules/indicator-database.md)         |
 
 <figure class="mh-figure mh-figure--wide" markdown>
 <img src="../../assets/fig-five-modules.svg" alt="Corpus-backed modules (References, Data & Scenarios, News, Policy Navigator, Content Analysis) plus the project-scoped Workspace and Recommendations modules, arranged around a shared Postgres corpus, with the isolated Voting Tool kept separate.">
