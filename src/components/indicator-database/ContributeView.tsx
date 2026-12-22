@@ -672,9 +672,11 @@ const previousSources = (subs: Submission[]): SourceRef[] => {
 /** Part of every draft that holds yearly values. */
 interface ValuesDraft {
   rows: Row[];
-  /** Raw data are kept when the author switches back to final values, and the other way round. */
   raw: RawDraft | null;
+  /** The final values are those of the formula. Turned off when the author changes a final value by hand. */
   useRaw: boolean;
+  /** The tab that is open; without it (older drafts) the one that holds the values. */
+  tab?: 'final' | 'raw';
 }
 const NO_VALUES: ValuesDraft = { rows: [], raw: null, useRaw: false };
 
@@ -693,35 +695,67 @@ function useEntered(d: ValuesDraft) {
 }
 const valuesStarted = (d: Partial<ValuesDraft>) => (d.useRaw ? rawStarted(d.raw) : rowsFilled(d.rows ?? []) > 0);
 
-function ValuesEntry({ d, set, calc, existing, issues, unit, isShare, derivation, onPasteInfo, preview }: {
+/** Rows as text, without the empty ones: two tables with the same content are equal. */
+const rowsKey = (rows: Row[]) => JSON.stringify(rows.filter((r) => r.year.trim() || r.value.trim()).map((r) => [r.year.trim(), r.value.trim()]));
+const pointRows = (points: YearValue[]): Row[] => points.map((p) => ({ year: String(p.year), value: canonical(p.value) }));
+
+/**
+ * The two tabs. What the formula gives is the content of “Final values”: nothing has to be copied over.
+ * A final value that is then changed by hand takes the place of the calculation, and the page says so.
+ */
+function ValuesEntry({ d, set, calc, existing, issues, unit, isShare, derivation, onPasteInfo, preview, finalsOf = (c) => c.points }: {
   d: ValuesDraft; set: (p: Partial<ValuesDraft>) => void; calc: Calculated | null; existing: SeriesPoint[]; issues: Issue[]; unit: string; isShare: boolean;
   /** The calculation the indicator has now: the raw table starts with its data. */
   derivation?: Derivation; onPasteInfo?: (i: PasteInfo) => void; preview: ReactNode;
+  /** The final values that belong to a calculation; when editing, also the years that it does not cover. */
+  finalsOf?: (c: Calculated) => YearValue[];
 }) {
   const start = (): RawDraft => d.raw ?? (derivation ? rawFrom(derivation) : rowsFilled(d.rows) ? rawFromRows(d.rows) : EMPTY_RAW);
-  const mode = <ValuesMode raw={d.useRaw} onFinal={() => set({ useRaw: false })} onRaw={() => set({ useRaw: true, raw: start() })} />;
-  if (d.useRaw && calc) {
+  /** What the raw data give, also while hand-made final values stand in their place. */
+  const given = useMemo(() => (d.raw && rawStarted(d.raw) ? calculate(d.raw) : null), [d.raw]);
+  const gives = !!given && given.points.length > 0;
+  const onRawTab = (d.tab ?? (d.useRaw ? 'raw' : 'final')) === 'raw';
+  const linked = d.useRaw && gives;
+  const byHand = !d.useRaw && gives;
+  const rows = linked ? pointRows(finalsOf(given!)) : d.rows;
+  const setRows = (next: Row[]) => set(gives && rowsKey(next) === rowsKey(pointRows(finalsOf(given!))) ? { useRaw: true, tab: 'final' } : { useRaw: false, tab: 'final', rows: next });
+  const mode = <ValuesMode raw={onRawTab} count={linked ? rows.length : 0}
+    onFinal={() => set({ tab: 'final', useRaw: linked })}
+    // Values changed by hand are not thrown away by a look at the raw data.
+    onRaw={() => set({ tab: 'raw', raw: start(), useRaw: !byHand })} />;
+  const useFormula = <button type="button" className={link} onClick={() => set({ useRaw: true })} data-guide="use-formula">Use the formula again</button>;
+  const bar = `mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border px-3 py-2 text-[12.5px] ${ink}`;
+  const warnBar = `${bar} border-[var(--mh-status-warning)] bg-[var(--mh-status-warning-bg)]`;
+  if (onRawTab && d.raw) {
     return (
       <div className="min-w-0">
         {mode}
-        <RawData raw={d.raw!} setRaw={(raw) => set({ raw })} calc={calc} unit={unit} />
-        {calc.points.length > 0 && <div className="mt-4">{preview}</div>}
+        {byHand && <p role="status" className={warnBar} data-guide="by-hand"><span>The final values were changed by hand, so the formula is not used. A change here brings its values back.</span>{useFormula}</p>}
+        <RawData raw={d.raw} setRaw={(raw) => set({ raw, useRaw: true, tab: 'raw' })} calc={calc ?? given ?? calculate(d.raw)} unit={unit} />
+        {(calc ?? given)?.points.length ? <div className="mt-4">{preview}</div> : null}
       </div>
     );
   }
   return (
     <div className="min-w-0">
       {mode}
+      {linked && (
+        <p className={`${bar} border-secondary/50 bg-surface-teal dark:bg-[var(--mh-bg)]`} data-guide="calculated">
+          <span>Calculated: <DerivationText d={given!.derivation} /></span>
+          <button type="button" className={link} onClick={() => set({ tab: 'raw' })}>Change the formula</button>
+        </p>
+      )}
+      {byHand && <p role="status" className={warnBar} data-guide="by-hand"><span>Changed by hand: these values are saved without the formula.</span>{useFormula}</p>}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <DataGrid rows={d.rows} setRows={(rows) => set({ rows })} existing={existing} issues={issues} unit={unit} isShare={isShare} onPasteInfo={onPasteInfo}
+        <DataGrid rows={rows} setRows={setRows} existing={existing} issues={issues} unit={unit} isShare={isShare} onPasteInfo={onPasteInfo}
           onRaw={(text) => {
             const p = pasteRaw(EMPTY_RAW, text, null);
             if ('error' in p) showToast({ tone: 'warning', message: 'That could not be pasted', description: p.error, timeoutMs: 14000 });
-            else set({ useRaw: true, raw: p.raw });
+            else set({ useRaw: true, raw: p.raw, tab: 'raw' });
           }} />
         <div className="min-w-0">
-          {rowsFilled(d.rows) || existing.length ? preview : <PasteLayouts />}
-          {(rowsFilled(d.rows) > 0 || existing.length > 0) && (
+          {rowsFilled(rows) || existing.length ? preview : <PasteLayouts />}
+          {(rowsFilled(rows) > 0 || existing.length > 0) && (
             <details className="mt-4 text-[12.5px]">
               <summary className={`${link} cursor-pointer font-normal`}>Which Excel layouts can be pasted?</summary>
               <div className="mt-3"><PasteLayouts /></div>
@@ -1685,21 +1719,30 @@ function ChangeForm({ task, file, subs, done, ind, bm }: { task: 'edit' | 'delet
   const now = new Map(ind.series.map((p) => [p.year, p.value]));
   const inRows = new Set(d.rows.map((r) => Number(r.year.trim())));
   /**
-   * The change to the values. With a calculation, only what the new raw data or formula change is
+   * The change that a calculation makes. Only what the new raw data or formula change is
    * touched: a year that was entered directly, over or beside the calculation, stays as it is.
    */
-  const valueChange = useMemo((): { points: YearValue[]; removeYears: number[]; derivation?: Derivation | null } => {
+  const calculatedChange = (points: YearValue[], to?: Derivation): { points: YearValue[]; removeYears: number[]; derivation?: Derivation | null } => {
+    if (base.raw && JSON.stringify(d.raw) === JSON.stringify(base.raw)) return { points: [], removeYears: [] };
+    const before = new Map(ind.derivation ? derive(ind.derivation).points.map((p) => [p.year, p.value]) : []);
+    const has = new Set(points.map((p) => p.year));
+    return {
+      points: points.filter((p) => now.get(p.year) !== p.value && before.get(p.year) !== p.value),
+      removeYears: [...before].filter(([y, v]) => now.get(y) === v && !has.has(y)).map(([y]) => y),
+      derivation: to,
+    };
+  };
+  /** All final values after that change, also the years the calculation does not cover. */
+  const finalsOf = (c: Calculated): YearValue[] => {
+    const x = calculatedChange(c.points, c.derivation);
+    const m = new Map([...ind.series.filter((p) => !x.removeYears.includes(p.year)), ...x.points].map((p) => [p.year, p.value]));
+    return [...m].map(([year, value]) => ({ year, value })).sort((a, b) => a.year - b.year);
+  };
+  const valueChange = useMemo((): ReturnType<typeof calculatedChange> => {
     if (!d.useRaw) {
       return { points: entered.filter((p) => now.get(p.year) !== p.value), removeYears: ind.series.map((p) => p.year).filter((y) => !inRows.has(y)), ...(ind.derivation ? { derivation: null } : {}) };
     }
-    if (base.useRaw && JSON.stringify(d.raw) === JSON.stringify(base.raw)) return { points: [], removeYears: [] };
-    const before = new Map(ind.derivation ? derive(ind.derivation).points.map((p) => [p.year, p.value]) : []);
-    const has = new Set(entered.map((p) => p.year));
-    return {
-      points: entered.filter((p) => now.get(p.year) !== p.value && before.get(p.year) !== p.value),
-      removeYears: [...before].filter(([y, v]) => now.get(y) === v && !has.has(y)).map(([y]) => y),
-      derivation,
-    };
+    return calculatedChange(entered, derivation);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [d.useRaw, d.raw, d.rows, base]);
   /** Years the indicator has that the calculation does not give: they stay. */
@@ -1753,7 +1796,7 @@ function ChangeForm({ task, file, subs, done, ind, bm }: { task: 'edit' | 'delet
             </div>
             <div className={`${card} min-w-0 scroll-mt-28`} id="idb-change-values">
               <h3 tabIndex={-1} className={`${h3} mb-1`}>2 · Yearly values <span className="font-normal text-tertiary dark:text-[var(--mh-muted)]">(in {d.meta.unit})</span></h3>
-              <ValuesEntry d={d} set={(p) => setD((q) => ({ ...q, ...p }))} calc={calc} existing={ind.series} issues={issues} unit={d.meta.unit} isShare={d.meta.isShare} derivation={ind.derivation}
+              <ValuesEntry d={d} set={(p) => setD((q) => ({ ...q, ...p }))} calc={calc} existing={ind.series} issues={issues} unit={d.meta.unit} isShare={d.meta.isShare} derivation={ind.derivation} finalsOf={finalsOf}
                 preview={<PreviewChart existing={ind.series.filter((p) => (calc ? !valueChange.removeYears.includes(p.year) : inRows.has(p.year)))} points={edit!.points} benchmarks={ind.benchmarks.filter((b) => b.defaultOn)} unit={d.meta.unit} />} />
               {direct.length > 0 && <p className={`mt-3 ${muted}`}>Not covered by the calculation, and kept as entered: {yearList(direct)}.</p>}
             </div>
