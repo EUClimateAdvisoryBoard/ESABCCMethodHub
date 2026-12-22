@@ -81,7 +81,7 @@ Anything not listed here is shared chrome (Next.js, React, Tailwind, Radix).
 | M·07 Project Workspace       | `exceljs` (indicator workbooks), `leaflet` / `react-leaflet` + `topojson-client` (member-states map), `file-saver`, the indicator-refresh upstream clients (Eurostat / EEA / EAFO / IRENA / EHPA). |
 | M·08 Recommendations         | Shares the M·07 `pw_*` store; no extra runtime deps beyond the workspace API. |
 | M·55 Scenarios               | No third-party chart library — hand-drawn SVG charts in `components/scenario-pathways/charts.tsx`; reads the static `public/data/scenario-pathways/pathways.json` built offline by `scripts/build-scenario-pathways.py` (no database tables). |
-| M·57 Indicator Database      | No third-party chart library — hand-drawn SVG charts in `components/indicator-database/charts.tsx`; reads the static `public/data/indicator-database/indicators.json` built offline by `scripts/indicator-database/build.ts`, which also writes the Excel workbook with exceljs. Team submissions made on the page are the one database table, `idb_submissions`, read and written only through `/api/indicator-database/submissions` with the service role. |
+| M·57 Indicator Database      | No third-party chart library — hand-drawn SVG charts in `components/indicator-database/charts.tsx`; reads the static `public/data/indicator-database/indicators.json` built offline by `scripts/indicator-database/build.ts`, which also writes the Excel workbook with exceljs. Changes made on the page (values, formulas, benchmarks, validation marks, project databases) are the one database table, `idb_submissions`, read and written only through `/api/indicator-database/submissions` with the service role. |
 
 ## Auth & identity
 

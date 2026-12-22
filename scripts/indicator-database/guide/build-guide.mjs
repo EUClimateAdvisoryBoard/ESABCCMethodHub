@@ -8,8 +8,8 @@
  *
  * How it works. The script opens the Indicator Database in a headless
  * browser, walks through a worked example exactly as a colleague would
- * (paste, describe, benchmarks, source, submit, review), takes a screenshot
- * at each step, measures where the buttons and fields are so that the
+ * (paste, calculate, describe, benchmarks, source, save, validate), takes a
+ * screenshot at each step, measures where the buttons and fields are so that the
  * numbered marks sit on them, and lays the screenshots out as 16:9 slides.
  * Because the screenshots are taken from the page itself, re-running the
  * script after a change to the page brings the guide up to date.
@@ -31,9 +31,10 @@
  *     pathway value or a scenario chart. Keep it that way when adding slides.
  *   • No invented numbers: the worked example is Eurostat's "Recycling rate
  *     of municipal waste" (sdg_11_60) with the targets of Article 11(2) of
- *     Directive 2008/98/EC; the figures and their locators are below, and
- *     VERIFY=1 compares them with the Eurostat API before building.
- *   • The two names on the screens ("Anna Analyst", "Rita Reviewer") are not
+ *     Directive 2008/98/EC, and for the formula the tonnes behind that rate
+ *     (env_wasmun); the figures and their locators are below, and VERIFY=1
+ *     compares them with the Eurostat API before building.
+ *   • The two names on the screens ("Anna Analyst", "Ben Colleague") are not
  *     real people.
  *
  * AI-compiled — pending Secretariat verification. The slides themselves do
@@ -61,7 +62,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const BASE = (process.env.BASE || 'http://localhost:3000').replace(/\/$/, '');
 const OUT = path.join(ROOT, 'public/data/indicator-database/Adding_an_indicator_step_by_step.pdf');
 const SHOTS_DIR = process.env.SHOTS_DIR || ''; // optional: also write the slides as PNG files, for a visual check
-const GUIDE_VERSION = 'v3';
+const GUIDE_VERSION = 'v4';
 
 if (!/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) {
   console.error(`BASE is ${BASE}. The guide is built against a local development server only.`);
@@ -112,8 +113,24 @@ const TARGETS = [
   description: `Minimum of ${t.value} % by weight for preparing for re-use and recycling of municipal waste by ${t.year}: Art. 11(2)(${t.point}) of Directive 2008/98/EC, consolidated text of 16.10.2025 (CELEX 02008L0098-20251016).`,
 }));
 
+/**
+ * The raw data behind the rate: Eurostat, "Municipal waste by waste management
+ * operations", dataset env_wasmun, EU27_2020, unit THS_T (thousand tonnes),
+ * operations RCY ("Recycling") and GEN ("Waste generated"). Dataset last
+ * updated 2026-10-15; read on 2026-12-22. 2019 and 2024 are flagged "i"
+ * (imputed). RCY / GEN * 100, rounded to one decimal, gives the published rate
+ * of sdg_11_60 for each of these years; the build checks this.
+ */
+const RAW = { years: [2018, 2019, 2020, 2021, 2022, 2023, 2024], RCY: [103603, 106261, 112745, 118419, 112790, 109716, 114085], GEN: [223113, 225329, 232627, 238108, 229690, 229021, 230800] };
+const RAW_FORMULA = 'A / B * 100';
+RAW.years.forEach((y, i) => {
+  const rate = Number(((RAW.RCY[i] / RAW.GEN[i]) * 100).toFixed(1));
+  if (rate !== SERIES.EU27_2020.values[YEARS.indexOf(y)]) throw new Error(`The raw data for ${y} give ${rate} %, the published rate is ${SERIES.EU27_2020.values[YEARS.indexOf(y)]} %.`);
+});
+
 const comma = (v) => v.toFixed(1).replace('.', ','); // as a continental Excel shows it
 const TWO_COLUMNS = ['Year\tRecycling rate', ...YEARS.map((y, i) => `${y}\t${comma(SERIES.EU27_2020.values[i])}`)].join('\n');
+const RAW_BLOCK = ['Year\tRecycled\tGenerated', ...RAW.years.map((y, i) => `${y}\t${RAW.RCY[i]}\t${RAW.GEN[i]}`)].join('\n');
 const EUROSTAT_TABLE = [['TIME', ...YEARS].join('\t'), ...Object.values(SERIES).map((s) => [s.label, ...s.values.map((v) => v.toFixed(1))].join('\t'))].join('\n');
 const TYPO_BLOCK = YEARS.slice(0, 5).map((y, i) => `${y}\t${i === 2 ? '4o,9' : comma(SERIES.EU27_2020.values[i])}`).join('\n'); // a letter "o" for the zero of 40,9
 const UPDATE_BLOCK = YEARS.slice(11).map((y, i) => `${y}\t${comma(SERIES.EU27_2020.values[11 + i])}`).join('\n'); // 2021–2024
@@ -135,6 +152,15 @@ async function verifyFigures() {
   }
   if (problems.length) throw new Error(`The worked example no longer matches Eurostat (dataset updated ${d.updated}):\n  ${problems.join('\n  ')}`);
   console.log(`Verified ${Object.keys(SERIES).length * YEARS.length} figures against Eurostat sdg_11_60 (dataset updated ${d.updated}).`);
+
+  const res2 = await fetch(`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?format=JSON&lang=EN&geo=EU27_2020&unit=THS_T&wst_oper=GEN&wst_oper=RCY&sinceTimePeriod=${RAW.years[0]}&untilTimePeriod=${RAW.years.at(-1)}`);
+  if (!res2.ok) throw new Error(`Eurostat answered ${res2.status} for env_wasmun.`);
+  const w = await res2.json();
+  if (!w?.value || !Object.keys(w.value).length) throw new Error('Eurostat answered 200 with no values for env_wasmun: the query is wrong or the dataset moved.');
+  const wT = w.size[w.id.indexOf('time')];
+  const wrong = ['RCY', 'GEN'].flatMap((op) => RAW.years.map((y, i) => [op, y, RAW[op][i], w.value[String(w.dimension.wst_oper.category.index[op] * wT + w.dimension.time.category.index[String(y)])]])).filter(([, , ours, theirs]) => ours !== theirs);
+  if (wrong.length) throw new Error(`The raw data of the example no longer match Eurostat (dataset updated ${w.updated}):\n  ${wrong.map(([op, y, a, b]) => `${op} ${y}: guide ${a}, Eurostat ${b}`).join('\n  ')}`);
+  console.log(`Verified ${2 * RAW.years.length} figures against Eurostat env_wasmun (dataset updated ${w.updated}).`);
 }
 
 // ── browser with a stub sign-in and an in-memory submissions API ─────────
@@ -149,32 +175,33 @@ function siteCookie() {
   return { name: 'esabcc_site_auth', value: `${exp}.${sig}`, url: BASE };
 }
 
-async function open(browser, { name, admin = false, submissions = [] }) {
+async function open(browser, { name, submissions = [] }) {
   const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: SCALE, locale: 'en-GB' });
   await ctx.addCookies([siteCookie()]);
-  const user = { id: admin ? '22222222-2222-4222-8222-222222222222' : '11111111-1111-4111-8111-111111111111', aud: 'authenticated', role: 'authenticated', email: 'guide@example.org', app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' };
+  const user = { id: '11111111-1111-4111-8111-111111111111', aud: 'authenticated', role: 'authenticated', email: 'guide@example.org', app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' };
   const session = { access_token: 'stub-access', refresh_token: 'stub-refresh', token_type: 'bearer', expires_in: 86400, expires_at: Math.floor(Date.now() / 1000) + 86400, user };
   await ctx.addInitScript((s) => {
     window.localStorage.setItem('sb-stub-auth-token', JSON.stringify(s));
     window.localStorage.setItem('esabcc-consent-v1', JSON.stringify({ acknowledged_at: new Date().toISOString(), optional_storage: false }));
     // Screenshots without moving parts: no sticky header over the content, no toasts, no development badge, no caret.
-    const css = 'header.sticky{position:static!important}div.fixed[aria-live="polite"]{display:none!important}nextjs-portal{display:none!important}*{caret-color:transparent!important;scroll-behavior:auto!important}';
+    // No scroll bar either: a full-page screenshot is taken without it, and the marks were measured with it.
+    const css = 'html{scrollbar-width:none}header.sticky{position:static!important}div.fixed[aria-live="polite"]{display:none!important}nextjs-portal{display:none!important}*{caret-color:transparent!important;scroll-behavior:auto!important}';
     const add = () => { const el = document.createElement('style'); el.textContent = css; document.head.appendChild(el); };
     if (document.head) add(); else document.addEventListener('DOMContentLoaded', add);
   }, session);
   const store = { subs: submissions.map((s) => ({ ...s })), n: submissions.length };
   await ctx.route('https://stub.supabase.co/**', (route) => {
     const url = route.request().url();
-    if (url.includes('/rest/v1/profiles')) return route.fulfill({ json: { display_name: name, role: admin ? 'admin' : 'user' } });
+    if (url.includes('/rest/v1/profiles')) return route.fulfill({ json: { display_name: name, role: 'user' } });
     if (url.includes('/auth/v1/user')) return route.fulfill({ json: user });
     return route.fulfill({ json: {} });
   });
   await ctx.route('**/api/indicator-database/submissions', (route) => {
     const req = route.request();
-    const me = { id: user.id, name, isAdmin: admin };
+    const me = { id: user.id, name, isAdmin: false };
     if (req.method() === 'GET') return route.fulfill({ json: { submissions: store.subs, me } });
     if (req.method() === 'POST') {
-      const s = { ...req.postDataJSON(), id: `0000000${++store.n}-aaaa-4aaa-8aaa-aaaaaaaaaaaa`, status: 'pending', submittedBy: me.id, submittedByName: me.name, createdAt: new Date().toISOString(), reviewedByName: null, reviewedAt: null, reviewNote: null };
+      const s = { ...req.postDataJSON(), id: `0000000${++store.n}-aaaa-4aaa-8aaa-aaaaaaaaaaaa`, status: 'published', submittedBy: me.id, submittedByName: me.name, createdAt: new Date().toISOString(), reviewedByName: null, reviewedAt: null, reviewNote: null };
       store.subs.push(s);
       return route.fulfill({ status: 201, json: { submission: s } });
     }
@@ -245,24 +272,18 @@ async function takeShots(browser) {
   // Slide: open the page
   await page.goto(`${BASE}/indicator-database`, { waitUntil: 'networkidle' });
   await g(page, 'add-button').waitFor();
-  // Two pieces, so that the buttons are large enough to read: the menu with the title, and the buttons
-  // with the strip of views below them (the strip is in the clip so that it spans the full width).
   const indicatorsLink = page.getByRole('link', { name: 'Indicator data', exact: true });
-  shots.open = [
-    await capture(page, 'open (menu)', {
-      clip: ['main h1', indicatorsLink],
-      pad: [14, 14, 14, 4], // a small bottom margin, so that the next line of the page is not cut in half
-      marks: [{ n: 1, at: indicatorsLink, side: 'right' }],
-    }),
-    await capture(page, 'open (buttons)', {
-      clip: [g(page, 'add-button'), page.locator('main .grid').first()],
-      pad: [38, 14, 14, 14],
-      marks: [
-        { n: 2, at: g(page, 'add-button') },
-        { n: 3, at: page.getByRole('button', { name: 'Add values or a benchmark' }), side: 'top' },
-      ],
-    }),
-  ];
+  const addTab = page.locator('main').getByText('Add data', { exact: true }).first();
+  // The menu, the title, the databases and the row of views: nothing below them, because the list shows system indicators.
+  shots.open = await capture(page, 'open', {
+    clip: [indicatorsLink, page.locator('main h1'), g(page, 'db-general'), g(page, 'add-button'), addTab],
+    pad: [38, 14, 14, 14],
+    marks: [
+      { n: 1, at: indicatorsLink, side: 'right' },
+      { n: 2, at: g(page, 'add-button') },
+      { n: 3, at: addTab, side: 'right' },
+    ],
+  });
 
   // Slide: the empty table
   await g(page, 'add-button').click();
@@ -302,10 +323,39 @@ async function takeShots(browser) {
     pad: 12,
     marks: [
       { n: 1, at: chooser.locator('ul'), inset: -2 },
-      { n: 2, at: chooser.getByRole('button', { name: /^Use / }), side: 'bottom' },
+      { n: 2, at: chooser.getByRole('button', { name: /^Use / }), side: 'right' },
+      { n: 3, at: g(page, 'use-raw'), side: 'bottom' },
     ],
   });
   await chooser.getByRole('button', { name: 'Cancel' }).click();
+
+  // Slide: raw data and a formula. The worked example then goes on with the published rate.
+  await g(page, 'mode-raw').click();
+  await g(page, 'raw-data').waitFor();
+  await page.locator('[data-guide="raw-grid"] tbody input').first().click();
+  await page.evaluate(() => document.activeElement.blur());
+  await page.locator('[data-guide="raw-grid"] tbody input').nth(1).click();
+  await paste(page, RAW_BLOCK);
+  for (const c of ['A', 'B']) await page.getByLabel(`Unit of column ${c}`, { exact: true }).fill('thousand tonnes');
+  await page.locator('#idb-formula').fill(RAW_FORMULA);
+  await page.waitForTimeout(200);
+  const finals = await page.$$eval('[data-guide="raw-grid"] tbody tr td:last-child', (els) => els.map((e) => e.textContent.trim()).filter(Boolean).map((x) => Number(x).toFixed(1)));
+  if (finals.join() !== RAW.years.map((y) => SERIES.EU27_2020.values[YEARS.indexOf(y)].toFixed(1)).join()) throw new Error(`The page calculates ${finals.join()} from the raw data, not the published rates.`);
+  await page.evaluate(() => document.activeElement.blur());
+  await page.waitForTimeout(400);
+  const lastCol = page.locator('[data-guide="raw-grid"] tr > :last-child');
+  shots.raw = await capture(page, 'raw data and formula', {
+    clip: [g(page, 'mode-final'), g(page, 'raw-paste'), g(page, 'raw-grid'), g(page, 'formula')],
+    pad: [38, 10, 14, 10],
+    marks: [
+      { n: 1, at: g(page, 'mode-raw'), side: 'right' },
+      { n: 2, at: [page.locator('[data-guide="raw-grid"] thead th').nth(1), page.locator('[data-guide="raw-grid"] thead th').nth(2)], inset: 0, side: 'corner' },
+      { n: 3, at: g(page, 'formula'), inset: 0 },
+      { n: 4, at: [lastCol.first(), lastCol.nth(RAW.years.length)], inset: 0, side: 'top' },
+    ],
+  });
+  await g(page, 'mode-final').click();
+  await g(page, 'grid').waitFor();
 
   // Slide: the pasted series, as the page understood it
   await gridCell(page, 0, 'year').click();
@@ -339,7 +389,7 @@ async function takeShots(browser) {
   await system.selectOption(META.system);
   const unit = form.getByPlaceholder('e.g. Mt CO₂e or %');
   await unit.fill(META.unit);
-  const direction = form.getByRole('radiogroup');
+  const direction = form.getByRole('radiogroup').last();
   await form.getByRole('radio', { name: /Higher is better/ }).click();
   const share = form.getByLabel(/The indicator is measured in %/);
   await share.check();
@@ -385,7 +435,7 @@ async function takeShots(browser) {
   ];
 
   // Inset: what the last step says while the source is still missing
-  await form.getByRole('button', { name: /Check and submit/ }).click();
+  await form.getByRole('button', { name: /Check and save/ }).click();
   await g(page, 'to-fix').waitFor();
   shots.tofix = await capture(page, 'tofix', {
     clip: [g(page, 'to-fix'), g(page, 'submit').locator('..')],
@@ -421,68 +471,71 @@ async function takeShots(browser) {
     pad: [30, 10, 30, 10], // room for the numbers on the right
   });
 
-  // Slide: check and submit
+  // Slide: check and save
   await g(page, 'continue').click();
-  await g(page, 'reason').fill('New indicator: worked example for the step-by-step guide.');
   await page.waitForTimeout(200);
   if (await g(page, 'to-fix').count()) throw new Error(`The example is not complete: ${await g(page, 'to-fix').innerText()}`);
   for (const el of await g(page, 'warnings').locator('input').all()) await el.fill('Checked: it is a different indicator.');
-  await g(page, 'reason').click();
   shots.check = [
     await capture(page, 'check (summary)', { clip: form, until: form.locator('figure'), marks: [{ n: 1, at: form.locator('dl'), inset: -6 }] }),
-    await capture(page, 'check (reason and submit)', {
-      clip: [form.locator('label', { has: g(page, 'reason') }), g(page, 'submit').locator('..')],
-      marks: [
-        { n: 2, at: g(page, 'reason') },
-        { n: 3, at: g(page, 'submit') },
-      ],
-      pad: 14,
-    }),
+    await capture(page, 'check (save)', { clip: [g(page, 'submit').locator('..'), g(page, 'reason')], marks: [{ n: 2, at: g(page, 'submit') }], pad: [38, 34, 14, 14] }),
   ];
 
-  // Slide: submitted
+  // Slide: saved
   await g(page, 'submit').click();
   await g(page, 'done').waitFor();
   if (author.store.subs.length !== 1 || author.store.subs[0].payload.points.length !== YEARS.length || author.store.subs[0].payload.benchmarks.length !== TARGETS.length) {
-    throw new Error('The submission of the worked example is not what was entered.');
+    throw new Error('What was saved is not what was entered in the worked example.');
   }
   shots.done = await capture(page, 'done', { clip: g(page, 'done'), pad: [26, 8, 26, 8], marks: [{ n: 1, at: g(page, 'done').locator('h2'), inset: -4 }] });
   await g(page, 'done').getByRole('button', { name: 'Open the indicator' }).click();
   await g(page, 'analyse-chart').waitFor();
   await page.waitForTimeout(700);
-  // Only the head of the indicator page (title and the "In short" box): with the chart below it the picture would be too small to read.
+  // Only the head of the indicator page: with the chart below it the picture would be too small to read.
   shots.analyse = await capture(page, 'analyse', {
     clip: g(page, 'analyse-head'),
     pad: [26, 8, 26, 8],
     marks: [
-      { n: 2, at: g(page, 'analyse-head').locator('h2'), inset: -4 },
-      { n: 3, at: g(page, 'analyse-answer'), inset: 0 },
+      { n: 2, at: g(page, 'analyse-answer'), inset: 0 },
+      { n: 3, at: g(page, 'validation'), inset: -3, side: 'bottom' },
     ],
   });
   if (author.errors.length) throw new Error(`The page reported errors while the guide was built:\n${author.errors.join('\n')}`);
   const submitted = author.store.subs[0];
   await author.ctx.close();
 
-  // Slide: the reviewer
-  const reviewer = await open(browser, { name: 'Rita Reviewer', admin: true, submissions: [submitted] });
-  page = reviewer.page;
-  await page.goto(`${BASE}/indicator-database?view=contribute&task=review`, { waitUntil: 'networkidle' });
-  const review = page.locator('section[aria-label="Review submissions"]');
-  const publish = review.getByRole('button', { name: 'Publish', exact: true });
-  await publish.waitFor();
-  shots.review = await capture(page, 'review', {
-    clip: review,
-    marks: [
-      { n: 1, at: review.locator('li').first().locator('p').first(), inset: -4 },
-      { n: 2, at: review.getByLabel('Note for the author') },
-      { n: 3, at: [publish, review.getByRole('button', { name: 'Reject', exact: true })], side: 'right' },
-    ],
-  });
-  if (reviewer.errors.length) throw new Error(`The page reported errors while the guide was built:\n${reviewer.errors.join('\n')}`);
-  await reviewer.ctx.close();
+  // Slide: a colleague validates it
+  const colleague = await open(browser, { name: 'Ben Colleague', submissions: [submitted] });
+  page = colleague.page;
+  await page.goto(`${BASE}/indicator-database?view=analyse&id=${submitted.indicatorId}`, { waitUntil: 'networkidle' });
+  const mark = g(page, 'validation');
+  const tick = mark.getByRole('button', { name: /Mark as validated/ });
+  await tick.waitFor();
+  const before = await capture(page, 'not validated', { clip: mark, pad: [38, 10, 14, 10], marks: [{ n: 1, at: tick, side: 'bottom' }] });
+  await tick.click();
+  await mark.getByText('Ben Colleague').waitFor();
+  shots.validate = [before, await capture(page, 'validated', { clip: mark, pad: [38, 10, 14, 10], marks: [{ n: 2, at: mark, inset: 0 }] })];
 
-  // Slide: new years for an indicator that exists (stored up to 2022, published)
-  const stored = { ...submitted, status: 'published', reviewedByName: 'Rita Reviewer', reviewedAt: new Date().toISOString(), payload: { ...submitted.payload, points: submitted.payload.points.filter((p) => p.year <= 2022) } };
+  // Slide: the database of a project. The search keeps the list to the example's subject; no system indicator is shown.
+  await page.goto(`${BASE}/indicator-database?db=project-1`, { waitUntil: 'networkidle' });
+  await g(page, 'project-empty').waitFor();
+  shots.project = [await capture(page, 'project (empty)', {
+    clip: [g(page, 'db-general'), g(page, 'project-empty')], pad: [38, 10, 14, 10],
+    marks: [{ n: 1, at: g(page, 'db-project-1'), side: 'corner' }, { n: 2, at: page.getByRole('button', { name: 'Add from the general database' }) }],
+  })];
+  await page.getByRole('button', { name: 'Add from the general database' }).click();
+  await g(page, 'pick').waitFor();
+  await g(page, 'pick').locator('input:not([type=checkbox])').first().fill('municipal waste');
+  await page.waitForTimeout(300);
+  const own = g(page, 'pick').locator('li', { hasText: META.name }).first();
+  await own.locator('input[type=checkbox]').check();
+  if (/SYS-/.test(await g(page, 'pick').innerText())) throw new Error('A system indicator is in the picture of the project database.');
+  shots.project.push(await capture(page, 'project (choose)', { clip: g(page, 'pick'), pad: [38, 8, 14, 8], marks: [{ n: 3, at: own, inset: 0 }, { n: 4, at: g(page, 'pick-add') }] }));
+  if (colleague.errors.length) throw new Error(`The page reported errors while the guide was built:\n${colleague.errors.join('\n')}`);
+  await colleague.ctx.close();
+
+  // Slide: new years for an indicator that exists (stored up to 2022)
+  const stored = { ...submitted, payload: { ...submitted.payload, points: submitted.payload.points.filter((p) => p.year <= 2022) } };
   const later = await open(browser, { name: 'Anna Analyst', submissions: [stored] });
   page = later.page;
   await page.goto(`${BASE}/indicator-database?view=contribute&task=values&cid=${submitted.indicatorId}`, { waitUntil: 'networkidle' });
@@ -562,15 +615,15 @@ function slides(s) {
   out.push(`<section class="slide title">
     <p class="kicker">ESABCC MethodHub · Indicator Database (M · 57)</p>
     <h1>Adding an indicator</h1>
-    <p class="sub">Paste your numbers from Excel, describe them, submit them for review.</p>
-    <div class="five">${['Paste the values', 'Describe the indicator', 'Add benchmarks', 'Give the source', 'Check and submit'].map((t, i) => `<span><b>${i + 1}</b>${t}</span>`).join('<i>→</i>')}</div>
+    <p class="sub">Paste your numbers from Excel, describe them, save.</p>
+    <div class="five">${['Paste the values', 'Describe the indicator', 'Add benchmarks', 'Give the source', 'Check and save'].map((t, i) => `<span><b>${i + 1}</b>${t}</span>`).join('<i>→</i>')}</div>
     <p class="meta">Guide ${GUIDE_VERSION} · screens from a test copy of MethodHub, ${TODAY}</p>
   </section>`);
 
   out.push(`<section class="slide"><div class="head"><p class="kicker">Before you start</p><h1>What you need</h1></div>
     <div class="body two">
       <div><h2>Have ready</h2>${steps([
-        '<b>Your numbers in Excel</b>: years and one value per year.',
+        '<b>Your numbers in Excel</b>: final values, or raw data and how to calculate with them.',
         '<b>The source</b>: who, title, link, table or page.',
         '<b>Benchmarks</b>, if there are any.',
         '<b>Your MethodHub sign-in.</b>',
@@ -580,7 +633,7 @@ function slides(s) {
         <li><b>Describe the indicator</b></li>
         <li><b>Add benchmarks (optional)</b></li>
         <li><b>Give the source</b></li>
-        <li><b>Check and submit</b></li>
+        <li><b>Check and save</b></li>
       </ol></div>
     </div>
     <p class="foot-note">About five minutes. Your draft is saved in the browser as you go.</p></section>`);
@@ -589,8 +642,8 @@ function slides(s) {
     kicker: 'Getting there', title: 'Open the Indicator Database', shots: s.open,
     items: [
       'Open <b>Data</b>, then <b>Indicator data</b>.',
-      'Click <b>+ Add a new indicator</b>.',
-      'The indicator exists already? Use <b>Add values or a benchmark</b>.',
+      'Click <b>+ New indicator</b>.',
+      'The indicator exists already? Use <b>Add data</b>.',
     ],
   }));
 
@@ -615,17 +668,28 @@ function slides(s) {
     items: [
       'A green tick for every row that was read.',
       'The number of values that are ready.',
-      'What the page did with your paste.',
+      'What the page did with your paste. Click to open.',
       'Does the line look right?',
     ],
     note: tip('<b>Undo</b> takes the paste back.'),
   }));
 
   out.push(stepSlide({
+    kicker: 'Step 1 of 5 · Raw data instead of final values', title: 'Let the page calculate the final values', shots: s.raw,
+    items: [
+      'Choose <b>Raw data + formula</b> and paste several columns.',
+      'Each column gets a letter.',
+      'Write the formula, with + − × ÷ and brackets, or pick a ready-made one.',
+      'The final values. These are shown and plotted.',
+    ],
+    note: tip('Raw data and formula stay with the indicator, so anyone can check them.', 'Good to know'),
+  }));
+
+  out.push(stepSlide({
     kicker: 'Step 1 of 5 · When something is wrong', title: 'A cell that cannot be read is marked red', shots: s.typo,
     items: [
       'The row says what is wrong. Here: a letter “o” instead of a zero.',
-      'You cannot submit while a row is red.',
+      'You cannot save while a row is red.',
       'Correct the cell, or remove the row with ✕.',
     ],
     note: tip('Nothing is guessed. Nothing is left out silently.', 'Good to know'),
@@ -636,6 +700,7 @@ function slides(s) {
     items: [
       'Tick the row that belongs to this indicator.',
       'Click <b>Use “…”</b>.',
+      'Or calculate with several rows, for example their sum.',
     ],
     note: tip('Years across the top become one row per year.', 'Good to know'),
   }));
@@ -674,13 +739,12 @@ function slides(s) {
   }));
 
   out.push(stepSlide({
-    kicker: 'Step 5 of 5 · Check and submit', title: 'Read the summary, give a reason, submit', shots: s.check,
+    kicker: 'Step 5 of 5 · Check and save', title: 'Read the summary and save', shots: s.check,
     items: [
       'Read the summary.',
-      'Say in one line why you add this.',
-      'Click <b>Submit for review</b>.',
+      'Click <b>Save to the database</b>.',
     ],
-    note: tip('Nothing is sent before that.', 'Good to know'),
+    note: tip('Nothing is stored before that.', 'Good to know'),
   }));
 
   out.push(stepSlide({
@@ -690,33 +754,42 @@ function slides(s) {
       'Click the step to go there.',
       'The button stays grey until nothing is missing.',
     ],
-    note: tip('Not signed in? The button reads “Sign in to submit”.'),
+    note: tip('Not signed in? The page asks you to sign in first.'),
   }));
 
   out.push(stepSlide({
-    kicker: 'After you submit', title: 'Your indicator is on the page, “Pending review”', shots: [s.done, s.analyse],
+    kicker: 'After you save', title: 'Your indicator is in the database at once', shots: [s.done, s.analyse],
     items: [
-      'The page confirms your submission.',
-      'The indicator is shown at once, marked <b>Pending review</b>.',
-      '<b>In short</b> compares the change so far with the change needed.',
+      'The page confirms it. <b>Undo</b> takes it back.',
+      'The change so far and the change needed.',
+      'New data start as <b>Not validated</b>.',
     ],
-    note: tip('No e-mail is sent. Look under “Submissions and review”.'),
   }));
 
   out.push(stepSlide({
-    kicker: 'The reviewer', title: 'A reviewer checks the source and publishes', shots: s.review,
+    kicker: 'Validation', title: 'One click says: checked against the source', shots: s.validate,
     items: [
-      'What was submitted, the reason and the source. <b>Show the data</b> shows the numbers.',
-      'A note for the author, needed to reject.',
-      '<b>Publish</b> or <b>Reject</b>.',
+      'Compare the numbers with the source. Then click <b>Mark as validated</b>.',
+      'Everyone sees who checked it, and when.',
     ],
-    note: tip('Reviewers have the administrator role.', 'Good to know'),
+    note: tip('Nobody has to wait for it. When the data change, the mark goes back to “Not validated” by itself.', 'Good to know'),
+  }));
+
+  out.push(stepSlide({
+    kicker: 'A new project', title: 'Start with an empty database', shots: s.project,
+    items: [
+      'Switch to the project at the top of the page.',
+      'Click <b>Add from the general database</b>.',
+      'Tick what you need.',
+      'Add it.',
+    ],
+    note: tip('It stays one indicator: a correction shows in both databases.', 'Good to know'),
   }));
 
   out.push(stepSlide({
     kicker: 'Later · New years for an indicator that exists', title: 'Update the values the same way', shots: s.values,
     items: [
-      'Click <b>Add values or a benchmark</b> and pick the indicator.',
+      'Click <b>Add data</b>, then <b>Yearly values</b>, and pick the indicator.',
       'Paste as before. Years that are there already may be included.',
       'Each row says what it does: a new year, or the same as in the database.',
     ],
@@ -727,17 +800,17 @@ function slides(s) {
     <div class="body two">
       <div><h2>Remember</h2><ul class="bullets">
         <li>Your draft is saved in the browser.</li>
-        <li>You sign in only when you submit.</li>
-        <li>Nothing is published without a review.</li>
-        <li>To edit or delete something, use the buttons on the page of the indicator. A reviewer has to agree.</li>
+        <li>You sign in only when you save.</li>
+        <li>What you save shows at once, as “Not validated”.</li>
+        <li>To edit or delete something, use the buttons on the page of the indicator. Every change can be undone.</li>
         <li>One indicator holds one value per year.</li>
         <li>A benchmark from another source? Name it in the benchmark’s row.</li>
       </ul></div>
       <div><h2>The figures in this guide</h2><ul class="bullets small">
-        <li><b>Values.</b> Eurostat, “Recycling rate of municipal waste” (sdg_11_60), EU-27, Germany and France, 2010–2024. Dataset updated on 15 October 2026.</li>
+        <li><b>Values.</b> Eurostat, “Recycling rate of municipal waste” (sdg_11_60), EU-27, Germany and France, 2010–2024. Raw data: “Municipal waste by waste management operations” (env_wasmun), EU-27, 2018–2024. Both updated on 15 October 2026.</li>
         <li><b>Benchmarks.</b> Directive 2008/98/EC, Article 11(2)(c) to (e): 55 % by 2025, 60 % by 2030, 65 % by 2035. Consolidated text of 16 October 2025 (CELEX 02008L0098-20251016).</li>
         <li><b>The example is an illustration, not an assessment.</b> The targets apply to each Member State under the Directive’s own calculation rules (Article 11a). These were not compared with the Eurostat indicator.</li>
-        <li>The screens come from a test copy of MethodHub. Nothing was added to the live database. “Anna Analyst” and “Rita Reviewer” are not real people.</li>
+        <li>The screens come from a test copy of MethodHub. Nothing was added to the live database. “Anna Analyst” and “Ben Colleague” are not real people.</li>
       </ul></div>
     </div></section>`);
 

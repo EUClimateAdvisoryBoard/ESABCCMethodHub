@@ -4,7 +4,7 @@
  * Every benchmark of the database in one place, in three categories:
  * benchmark points, policy targets and scenario data. Each indicator shows its
  * yearly values with its benchmarks in one chart, and every benchmark can be
- * edited or deleted from its row (both go to a reviewer first).
+ * edited or deleted from its row.
  *
  * Under "Scenario data" the page also shows the pathways of the Scenarios page
  * (M·55) and the median of a set, per sector and variable, and turns them into
@@ -22,17 +22,17 @@ import {
   type Benchmark, type BenchmarkCategory, type DbIndicator, type IndicatorDatabaseFile,
 } from '@/lib/indicator-database/types';
 import { fmt } from '@/lib/indicator-database/calc';
-import { RequestBadge, StatusBadge } from './ContributeView';
+import { ValidatedIcon } from './Validation';
 import ScenarioSource, { axis, type PickedBenchmarks } from './ScenarioSource';
 import { useCategoryColour, usePalette } from './charts';
 import { btnPrimary, btnSecondary, card, ink, input, link, muted } from './styles';
 
 const CATS = Object.keys(CATEGORY_LABEL) as BenchmarkCategory[];
 const CATEGORY_TEXT: Record<BenchmarkCategory | 'all', string> = {
-  all: 'Everything the indicators are compared with. The benchmarks ticked as pre-selected count towards the score.',
+  all: '',
   point: 'Single values from reports or industry, or entered by the team.',
   policy: 'Targets set in EU law or policy.',
-  scenario: 'Values from modelled scenarios: the median of a set of pathways, or a single pathway.',
+  scenario: 'The median of a set of modelled pathways, or a single pathway.',
 };
 const PAGE = 10;
 const ROWS = 6;
@@ -105,7 +105,7 @@ function IndicatorCard({ ind, list, open, change, add }: {
     <li className={card} data-guide="benchmark-card">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className={`min-w-0 text-[14.5px] font-bold ${ink}`}>
-          <button type="button" className="mh-focus rounded-sm text-left hover:underline" onClick={() => open(ind.id)}>{ind.code ? `${ind.code} · ` : ''}{ind.name}</button> {ind.team && <StatusBadge s={ind.team.status} />}
+          <ValidatedIcon ind={ind} /> <button type="button" className="mh-focus rounded-sm text-left hover:underline" onClick={() => open(ind.id)}>{ind.code ? `${ind.code} · ` : ''}{ind.name}</button>
         </h3>
         <span className={muted}>{SYSTEM_BY_ID[ind.system].name} · in {ind.unit}</span>
       </div>
@@ -127,13 +127,11 @@ function IndicatorCard({ ind, list, open, change, add }: {
                       <span className="flex items-start gap-1.5"><span className="pt-px"><CategoryMark c={CATEGORY_OF[b.kind]} /></span><span className="font-semibold">{b.label}</span></span>
                       <span className={`block pl-5 text-[11.5px] ${muted}`}>
                         {KIND_LABEL[b.kind]}{b.low != null ? `, range ${fmt(b.low)} to ${fmt(b.high)}` : ''}{b.defaultOn ? ' · pre-selected' : ''}
-                        {b.edited && ` · edited by the team on ${b.edited.at}`}
                       </span>
-                      {(b.request || b.team) && <span className="mt-1 block pl-5">{b.request ? <RequestBadge r={b.request} /> : b.team!.status === 'pending' ? <StatusBadge s="pending" /> : <span className={`text-[11.5px] ${muted}`}>Added by the team</span>}</span>}
                       <details className="pl-5">
-                        <summary className="mh-focus w-fit cursor-pointer rounded-sm text-[11.5px] font-semibold text-primary dark:text-secondary-lighter">Description and source</summary>
+                        <summary className="mh-focus w-fit cursor-pointer rounded-sm text-[11.5px] font-semibold text-primary dark:text-secondary-lighter">Source</summary>
                         <p className={`mt-1 max-w-prose text-[12px] ${muted}`}>{b.description}</p>
-                        <p className={`mt-1 max-w-prose break-words text-[12px] ${muted}`}>Source: {b.source} {b.sourceUrl && <a href={b.sourceUrl} target="_blank" rel="noreferrer" className={link}>Open ↗</a>}</p>
+                        <p className={`mt-1 max-w-prose break-words text-[12px] ${muted}`}>Source: {b.source}{b.team ? ` · added by ${b.team.by || 'the team'}, ${b.team.at}` : ''}{b.edited ? ` · edited by ${b.edited.by || 'the team'}, ${b.edited.at}` : ''} {b.sourceUrl && <a href={b.sourceUrl} target="_blank" rel="noreferrer" className={link}>Open ↗</a>}</p>
                       </details>
                     </td>
                     <td className="whitespace-nowrap px-2.5 py-1.5 text-right">
@@ -147,7 +145,7 @@ function IndicatorCard({ ind, list, open, change, add }: {
           </div>
           <div className="mt-2 flex flex-wrap gap-x-4 text-[12.5px]">
             {shown.length < rows.length && <button type="button" className={link} onClick={() => setAll(true)}>Show all {rows.length} benchmarks</button>}
-            <button type="button" className={link} onClick={() => add(ind.id)}>+ Add a benchmark to this indicator</button>
+            <button type="button" className={link} onClick={() => add(ind.id)}>+ Benchmark</button>
           </div>
         </div>
       </div>
@@ -190,7 +188,7 @@ export default function BenchmarksView({ file, cat, sys, q, only, set, open, cha
           <FilterPill label="All" active={cat === 'all'} count={count('all')} onClick={() => pick({ cat: 'all' })} />
           {CATS.map((c) => <FilterPill key={c} icon={<CategoryMark c={c} />} label={CATEGORY_LABEL[c]} active={cat === c} count={count(c)} onClick={() => pick({ cat: c })} />)}
         </div>
-        <p className={`mt-2 max-w-4xl ${muted}`}>{CATEGORY_TEXT[cat]}</p>
+        {CATEGORY_TEXT[cat] && <p className={`mt-2 max-w-4xl ${muted}`}>{CATEGORY_TEXT[cat]}</p>}
         {one ? (
           <p className={`mt-3 text-[13px] ${ink}`}>Showing only <b>{one.name}</b>. <button type="button" className={link} onClick={() => pick({ only: '' })}>Show all indicators</button></p>
         ) : (
@@ -212,7 +210,7 @@ export default function BenchmarksView({ file, cat, sys, q, only, set, open, cha
           </div>
           {pathways && (
             <>
-              <p className={`mb-4 mt-1 max-w-4xl ${muted}`}>Choose a sector to see its pathways and the median of the set. You can turn the median or a pathway into a benchmark.</p>
+              <p className={`mb-4 mt-1 max-w-4xl ${muted}`}>Choose a sector. The median or a pathway can become a benchmark.</p>
               <ScenarioSource targetUnit={one?.unit} onUse={usePicked} useLabel="Use as a benchmark" />
             </>
           )}
@@ -224,7 +222,7 @@ export default function BenchmarksView({ file, cat, sys, q, only, set, open, cha
       ) : (
         <>
           <h3 className={`text-[15px] font-bold ${ink}`} aria-live="polite">
-            {cat === 'all' ? 'Benchmarks' : CATEGORY_LABEL[cat]} in the database <span className={`font-normal ${muted}`}>{count(cat)} for {rows.length} indicator{rows.length === 1 ? '' : 's'}</span>
+            {count(cat)} benchmark{count(cat) === 1 ? '' : 's'} for {rows.length} indicator{rows.length === 1 ? '' : 's'}
           </h3>
           <ul className="space-y-3">{rows.slice(0, n).map((x) => <IndicatorCard key={x.d.id} ind={x.d} list={x.list} open={open} change={change} add={add} />)}</ul>
           {rows.length > n && <button type="button" className={btnSecondary} onClick={() => setN(n + PAGE)}>Show more indicators ({rows.length - n} left)</button>}

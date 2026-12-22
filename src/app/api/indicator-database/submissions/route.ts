@@ -3,7 +3,11 @@
  *
  *   GET    → { submissions, me: { id, name, isAdmin } }   (signed-in users)
  *   POST   SubmissionInput → { submission }               (signed-in users)
- *   PATCH  { id, action: 'publish'|'reject'|'withdraw', note? } → { submission }
+ *   PATCH  { id, action: 'undo'|'redo' } → { submission }  (signed-in users)
+ *
+ * There is no review step: a change is in effect as soon as it is stored, and
+ * any signed-in member of the team can undo it or put it back. Rows are never
+ * deleted, and each keeps the name of the author and of whoever undid it.
  *
  * Reads and writes use the service role (table idb_submissions has no RLS
  * policies: the data sit next to embargoed pathway values and the anon key
@@ -26,7 +30,7 @@ import { createServerClient, getServerSupabase, hasServiceRole } from '@/lib/sup
 import { safeDisplayName } from '@/lib/display-name';
 import type { IndicatorDatabaseFile } from '@/lib/indicator-database/types';
 import {
-  SUBMISSION_KINDS, applySubmissions, blocking, fromStored, isDeletion, isRequest, needsSource, openRequest, toStored, validateSubmission, warningKey,
+  SUBMISSION_KINDS, applySubmissions, blocking, fromStored, isLive, needsSource, toStored, validateSubmission, warningKey,
   type Submission, type SubmissionInput, type SubmissionStatus,
 } from '@/lib/indicator-database/submissions';
 
@@ -61,7 +65,6 @@ class MissingTable extends Error {}
 const tableMissing = (e: { code?: string; message?: string } | null | undefined) =>
   !!e && (e.code === 'PGRST205' || e.code === '42P01' || (/could not find the table|does not exist/i.test(e.message ?? '') && (e.message ?? '').includes(TABLE)));
 const TRY_LATER = 'Try again in a minute. If it fails again, tell the MethodHub administrator.';
-const DONE: Record<SubmissionStatus, string> = { pending: 'pending review', published: 'published', rejected: 'rejected', withdrawn: 'withdrawn' };
 
 function db() {
   const sb = getServerSupabase();
@@ -117,12 +120,12 @@ export async function GET(req: NextRequest) {
   const sb = db();
   if (!sb) return fail(503, NOT_CONFIGURED, { code: 'not-configured' });
   const me = await who(req);
-  if (!me) return fail(401, 'Sign in to see and make submissions.', { code: 'unauthorised' });
+  if (!me) return fail(401, 'Sign in to see and make changes.', { code: 'unauthorised' });
   try {
     return NextResponse.json({ submissions: await allRows(sb), me });
   } catch (e) {
     if (e instanceof MissingTable) return fail(503, NO_TABLE, { code: 'not-configured' });
-    return fail(500, withDetail(`The submissions could not be loaded. ${TRY_LATER}`, (e as Error).message));
+    return fail(500, withDetail(`The changes of the team could not be loaded. ${TRY_LATER}`, (e as Error).message));
   }
 }
 
@@ -130,34 +133,29 @@ export async function POST(req: NextRequest) {
   const sb = db();
   if (!sb) return fail(503, NOT_CONFIGURED, { code: 'not-configured' });
   const me = await who(req);
-  if (!me) return fail(401, 'Sign in to submit.', { code: 'unauthorised' });
+  if (!me) return fail(401, 'Sign in to save.', { code: 'unauthorised' });
   const body = (await req.json().catch(() => null)) as SubmissionInput | null;
-  if (!body || !SUBMISSION_KINDS.includes(body.kind) || typeof body.indicatorId !== 'string') return fail(400, 'The submission could not be read. Reload the page and try again.');
+  if (!body || !SUBMISSION_KINDS.includes(body.kind) || typeof body.indicatorId !== 'string') return fail(400, 'This could not be read. Reload the page and try again.');
   try {
     const subs = await allRows(sb);
-    // Validate against what the page shows: built data plus every non-rejected, non-withdrawn submission.
-    const view = applySubmissions(await builtFile(req), subs, true).indicators;
-    if (isRequest(body.kind)) {
-      const bmId = body.kind === 'benchmark-edit' || body.kind === 'benchmark-delete' ? body.payload?.benchmarkId : undefined;
-      const open = openRequest(subs, body.indicatorId, bmId);
-      if (open) return fail(409, `${open.submittedByName || 'Someone'} has already asked to ${isDeletion(open.kind) ? 'delete' : 'change'} this. A reviewer has to decide on that request first.`);
-    }
+    // Validate against what the page shows: built data plus every change in effect, of all databases.
+    const view = applySubmissions(await builtFile(req), subs).indicators;
     const issues = validateSubmission(body, view);
     const accepted = Array.isArray(body.warnings) ? body.warnings : [];
     const { errors, unexplained } = blocking(issues, accepted);
-    if (errors.length || unexplained.length) return fail(422, 'Some points still need fixing. They are listed above the “Submit for review” button.', { issues: [...errors, ...unexplained] });
+    if (errors.length || unexplained.length) return fail(422, errors.length === 1 && !unexplained.length ? errors[0].message : 'Some points still need fixing. They are listed above the “Save” button.', { issues: [...errors, ...unexplained] });
     const live = new Set(issues.filter((i) => i.level === 'warning').map(warningKey));
     const row = {
-      ...toStored(body.kind, body.payload), indicator_id: body.indicatorId, reason: body.reason.trim(), source: needsSource(body, view) ? body.source : {},
+      ...toStored(body.kind, body.payload), indicator_id: body.indicatorId, reason: typeof body.reason === 'string' ? body.reason.trim() : '', status: 'published', source: needsSource(body, view) ? body.source : {},
       warnings: accepted.filter((a) => live.has(warningKey(a))).map((a) => ({ code: a.code, field: a.field, message: a.message, explanation: a.explanation.trim() })),
       submitted_by: me.id, submitted_by_name: me.name,
     };
     const { data, error } = await sb.from(TABLE).insert(row).select('*').single();
-    if (error) return fail(500, withDetail(`The submission could not be saved. ${TRY_LATER}`, error.message));
+    if (error) return fail(500, withDetail(`This could not be saved. ${TRY_LATER}`, error.message));
     return NextResponse.json({ submission: toSub(data as Row) }, { status: 201 });
   } catch (e) {
     if (e instanceof MissingTable) return fail(503, NO_TABLE, { code: 'not-configured' });
-    return fail(500, withDetail(`The submission could not be checked and saved. ${TRY_LATER}`, (e as Error).message));
+    return fail(500, withDetail(`This could not be checked and saved. ${TRY_LATER}`, (e as Error).message));
   }
 }
 
@@ -165,37 +163,24 @@ export async function PATCH(req: NextRequest) {
   const sb = db();
   if (!sb) return fail(503, NOT_CONFIGURED, { code: 'not-configured' });
   const me = await who(req);
-  if (!me) return fail(401, 'Sign in to review or withdraw a submission.', { code: 'unauthorised' });
-  const { id, action, note } = ((await req.json().catch(() => ({}))) ?? {}) as { id?: string; action?: string; note?: string };
-  if (!id || !['publish', 'reject', 'withdraw'].includes(action ?? '')) return fail(400, 'The request could not be read. Reload the page and try again.');
+  if (!me) return fail(401, 'Sign in to undo a change.', { code: 'unauthorised' });
+  const { id, action } = ((await req.json().catch(() => ({}))) ?? {}) as { id?: string; action?: string };
+  if (!id || (action !== 'undo' && action !== 'redo')) return fail(400, 'The request could not be read. Reload the page and try again.');
   const { data: cur, error: e1 } = await sb.from(TABLE).select('*').eq('id', id).maybeSingle();
   if (tableMissing(e1)) return fail(503, NO_TABLE, { code: 'not-configured' });
-  if (e1) return fail(500, withDetail(`The submission could not be opened. ${TRY_LATER}`, e1.message));
-  if (!cur) return fail(404, 'This submission no longer exists. Reload the page.');
+  if (e1) return fail(500, withDetail(`The change could not be opened. ${TRY_LATER}`, e1.message));
+  if (!cur) return fail(404, 'This change no longer exists. Reload the page.');
   const r = cur as Row;
-  const mine = r.submitted_by === me.id;
-  let next: SubmissionStatus;
-  const already = `This submission has already been ${DONE[r.status] ?? r.status}. Reload the page to see it.`;
-  if (action === 'publish' || action === 'reject') {
-    if (!me.isAdmin) return fail(403, 'Only reviewers can publish or reject a submission.');
-    if (r.status !== 'pending') return fail(409, already);
-    if (action === 'reject' && !(note ?? '').trim()) return fail(422, 'Write a note that says why the submission is rejected.');
-    next = action === 'publish' ? 'published' : 'rejected';
-  } else {
-    if (r.status === 'pending' && !(mine || me.isAdmin)) return fail(403, 'Only the author or a reviewer can withdraw a submission that is pending review.');
-    if (r.status === 'published' && !me.isAdmin) return fail(403, 'Only a reviewer can withdraw a published submission.');
-    if (r.status === 'published' && !(note ?? '').trim()) return fail(422, 'Write a note that says why the published submission is withdrawn.');
-    if (r.status !== 'pending' && r.status !== 'published') return fail(409, already);
-    next = 'withdrawn';
-  }
+  if (isLive(r) !== (action === 'undo')) return fail(409, `This change has already been ${action === 'undo' ? 'undone' : 'put back'}. Reload the page to see it.`);
+  const next: SubmissionStatus = action === 'undo' ? 'withdrawn' : 'published';
   const { data, error } = await sb
     .from(TABLE)
-    .update({ status: next, reviewed_by: me.id, reviewed_by_name: me.name, reviewed_at: new Date().toISOString(), review_note: (note ?? '').trim() || null })
+    .update({ status: next, reviewed_by: me.id, reviewed_by_name: me.name, reviewed_at: new Date().toISOString() })
     .eq('id', id)
-    .eq('status', r.status) // no lost update if two reviewers act at once
+    .eq('status', r.status) // no lost update if two people act at once
     .select('*')
     .maybeSingle();
-  if (error) return fail(500, withDetail(`The submission could not be changed. ${TRY_LATER}`, error.message));
-  if (!data) return fail(409, 'Someone else changed this submission in the meantime. Reload the page and try again.');
+  if (error) return fail(500, withDetail(`The change could not be undone or put back. ${TRY_LATER}`, error.message));
+  if (!data) return fail(409, 'Someone else changed this in the meantime. Reload the page and try again.');
   return NextResponse.json({ submission: toSub(data as Row) });
 }

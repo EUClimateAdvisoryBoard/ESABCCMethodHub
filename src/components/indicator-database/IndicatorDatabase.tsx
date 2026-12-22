@@ -12,18 +12,20 @@
  *
  * One name for one thing on this page: yearly values, change so far, change
  * needed, ratio (change needed ÷ change so far), score, benchmark, pathway
- * set, projections (WEM/WAM), submission.
+ * set, projections (WEM/WAM), validated, general database, project database.
  *
  * The same data and calculations ship as an Excel workbook ("Indicator
  * database v1", public/data/indicator-database/) whose formulas are checked
  * against this page's calculations by scripts/indicator-database/check_xlsx.py.
  *
- * Team submissions ("Add or update data", ContributeView.tsx): signed-in
- * users add indicators, yearly values and benchmarks by pasting from Excel
- * into an entry table on the page (DataGrid.tsx), and ask to edit or delete
- * an indicator or a benchmark; submissions are stored
- * append-only in Supabase (idb_submissions, migration 092) and laid over
- * the built data (published always, pending when shown, marked).
+ * Changes by the team ("Add data", ContributeView.tsx): signed-in users add,
+ * edit and delete indicators, yearly values and benchmarks on the page. The
+ * changes are stored append-only in Supabase (idb_submissions, migration 092)
+ * and laid over the built data at once. The mark "Validated" / "Not validated"
+ * (Validation.tsx) says whether someone has compared the data with the source.
+ *
+ * Databases: the general one, and a project database that starts empty and
+ * takes indicators from the general one (DatabaseSwitch, PickIndicators).
  *
  * Data: public/data/indicator-database/indicators.json, built by
  * scripts/indicator-database/build.ts and fetched at runtime (behind the
@@ -44,9 +46,10 @@ import ModeSwitcher from '@/components/ui/ModeSwitcher';
 import { FilterPill } from '@/components/ui/FilterPill';
 import { EmptyState, ErrorState, LoadingState, PartialState } from '@/components/ui/StateView';
 import Skeleton from '@/components/ui/Skeleton';
+import { showToast } from '@/components/ui/ToastHost';
 import { codecs, useUrlState } from '@/lib/useUrlState';
 import {
-  GROUP_LABEL, KIND_LABEL, SYSTEMS, SYSTEM_BY_ID,
+  KIND_LABEL, SYSTEMS, SYSTEM_BY_ID,
   type Benchmark, type BenchmarkCategory, type DbIndicator, type FrameworkLayer, type IndicatorDatabaseFile,
 } from '@/lib/indicator-database/types';
 import {
@@ -56,9 +59,14 @@ import {
 import { IndicatorChart, ScoreChip, Sparkline, SystemTile, chartLayers, usePalette, type ChartMode } from './charts';
 import BenchmarksView from './BenchmarksView';
 import type { PickedBenchmarks } from './ScenarioSource';
-import ContributeView, { RequestBadge, StatusBadge, TeamHistory, type Task } from './ContributeView';
+import ContributeView, { TeamHistory, type Task } from './ContributeView';
+import DatabaseSwitch from './DatabaseSwitch';
+import { savePick } from './PickIndicators';
+import { DerivationTable, DerivationText } from './RawData';
+import { ValidatedIcon, ValidationControl } from './Validation';
 import { useSubmissions } from './useSubmissions';
-import { applySubmissions, type Submission } from '@/lib/indicator-database/submissions';
+import { useAuth } from '@/lib/auth-context';
+import { GENERAL, PROJECTS, applySubmissions, projectOf, scopeTo, type Submission } from '@/lib/indicator-database/submissions';
 
 const DATA_URL = '/data/indicator-database/indicators.json';
 const XLSX_URL = '/data/indicator-database/Indicator_database_v1.xlsx';
@@ -78,6 +86,10 @@ const SORTS = ['default', 'name', 'name-desc', 'latest', 'latest-asc', 'score', 
 type Sort = (typeof SORTS)[number];
 const SCHEMA = {
   view: codecs.enum(VIEWS, 'find'),
+  /** The database that is open: the general one or a project. */
+  db: codecs.enum([GENERAL, ...PROJECTS.map((p) => p.id)], GENERAL),
+  /** Only validated or only not validated indicators. */
+  val: codecs.enum(['all', 'yes', 'no'] as const, 'all'),
   id: codecs.string('system-supply'),
   sys: codecs.string('all'),
   q: codecs.string(''),
@@ -94,9 +106,7 @@ const SCHEMA = {
   pts: codecs.boolean(false),
   rng: codecs.boolean(true),
   set: codecs.enum(['g1', 'g2'] as const, 'g1'),
-  task: codecs.enum(['home', 'new', 'values', 'benchmark', 'review', 'edit', 'delete', 'edit-bm', 'delete-bm'] as const, 'home'),
-  /** Show pending (not yet reviewed) team submissions, marked as such. */
-  pend: codecs.boolean(true),
+  task: codecs.enum(['home', 'new', 'values', 'benchmark', 'pick', 'changes', 'edit', 'delete', 'edit-bm', 'delete-bm'] as const, 'home'),
   /** Indicator preselected in the Contribute tasks, or the only one shown on the Benchmarks page. */
   cid: codecs.string(''),
   /** Benchmark to edit or delete, within the indicator `cid`. */
@@ -110,12 +120,12 @@ const SCHEMA = {
 // ── shared wording and styles ────────────────────────────────────────────
 
 const VIEW_LABEL: Record<View, string> = {
-  find: 'Find an indicator',
-  analyse: 'Analyse an indicator',
-  overview: 'See progress by system',
-  compare: 'Compare indicators',
+  find: 'Indicators',
+  analyse: 'Indicator',
+  overview: 'By system',
+  compare: 'Compare',
   benchmarks: 'Benchmarks',
-  contribute: 'Add or update data',
+  contribute: 'Add data',
 };
 
 /** What a pathway set is, in the words of the benchmark descriptions in the data. Shown once in each view that uses the sets. */
@@ -132,6 +142,7 @@ const muted = 'text-tertiary dark:text-[var(--mh-muted)]';
 const strong = 'text-tertiary-dark dark:text-[var(--mh-fg)]';
 const link = 'mh-focus rounded-sm text-primary underline-offset-2 hover:underline dark:text-secondary-lighter';
 const card = 'rounded-lg border border-grey-200 p-4 dark:border-[var(--mh-border)]';
+const field = 'mh-focus rounded-md border border-grey-300 px-3 py-2 text-[13px] dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)]';
 const outlineBtn = 'mh-focus rounded-md border border-secondary px-3 py-1.5 text-[12.5px] font-semibold text-secondary hover:bg-secondary/5 dark:border-secondary-lighter dark:text-secondary-lighter';
 const summaryCls = `${link} cursor-pointer py-1 text-[12px] font-semibold`;
 
@@ -228,7 +239,7 @@ export default function IndicatorDatabase() {
     <>
       <SiteHeader />
       <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 sm:py-8">
-        <Hero />
+        <h1 className={`mb-3 text-2xl font-bold ${strong}`}>Indicator Database</h1>
         {load.state === 'loading' && (
           <div className="mt-6 space-y-4">
             <LoadingState label="Loading the indicator database…" />
@@ -248,71 +259,30 @@ export default function IndicatorDatabase() {
   );
 }
 
-function Hero() {
-  return (
-    <section className="mb-4">
-      <div className={`mb-1.5 text-[11px] uppercase tracking-[0.12em] ${muted}`}>
-        Main module · M · 57 · Indicator Database
-      </div>
-      <h1 className={`text-2xl font-bold sm:text-3xl ${strong}`}>Indicator Database</h1>
-      <p className={`mt-1.5 max-w-3xl text-[13.5px] leading-relaxed ${muted}`}>
-        Look up any progress indicator: its yearly values, its benchmarks for 2030, 2040 and 2050, and whether the change
-        so far is enough to reach them. You can download everything as an Excel workbook, or add your own data.
-      </p>
-    </section>
-  );
-}
-
+/** Caveats and sources, folded: the one line that must be seen stays visible. */
 function SourcesPanel() {
   return (
-    <section className="mt-10 rounded-lg border border-grey-200 bg-grey-50 p-4 dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)]">
-      <h2 className={`text-[13px] font-bold uppercase tracking-[0.08em] ${strong}`}>Caveats &amp; sources</h2>
-      <ul className={`mt-2 max-w-4xl space-y-1.5 text-[12px] leading-relaxed ${muted}`}>
-        <li>
-          Internal only: the system indicators contain embargoed pathway data. Scores are an aid to judgement, not a
-          finding: they have not been fact-checked yet.
-        </li>
-        <li>
-          The indicators and their descriptions come from the Policy Gap 2.0 indicator database. The benchmarks come
-          from the data behind the Advisory Board&apos;s 2024 report. Each one was matched to its indicator, and every
-          value left out was recorded. For the seven system indicators the benchmarks come from two sets of pathways
-          screened in November 2026. The scoring follows the Advisory Board&apos;s 2024 method. With the standard
-          settings it reproduces the sector deck.
-        </li>
-        <li><ScoreRule /></li>
-        <li>
-          A change in % per year is the change per year divided by the value in the first of the years used. The same
-          starting value is used for the change so far and for the change needed, so the two compare directly. With the
-          trend-line method, the starting value is the value of the trend line in that year. With the
-          compound-growth method, the change so far in % is the compound rate instead. Indicators measured in % show
-          percentage points (pp).
-        </li>
-        <li>
-          There are six mitigation systems, plus removals. Indicators that fit none of them are grouped under
-          “Cross-cutting” or “Adaptation”. The system indicators use the new system boundaries of the industry report
-          (chapter 1). The indicators of the 2024 report use the sectors of the greenhouse gas inventory (CRF).
-        </li>
-        <li>
-          {PROJECTIONS_NOTE} They exist only for energy supply, built environment and mobility on the new system
-          boundaries, and for total greenhouse gas emissions (O1) as drawn in the 2024 report.
-        </li>
-        <li>
-          Benchmarks from the 2024 report were converted to the unit used in the database (×100 for indicators measured
-          in %). Each conversion was checked against the yearly values. The values of the 2024 data file that were not
-          used, and why, are recorded with the build scripts. Ask the MethodHub administrator for the list.
-        </li>
-        <li>
-          With the standard settings and the 85–90 % set, “See progress by system” reproduces the opening slide of the
-          sector deck.
-        </li>
-      </ul>
-      <ul className="mt-3 space-y-1 text-[12px]">
-        {SOURCES.map((s) => (
-          <li key={s.url}>
-            <a href={s.url} target="_blank" rel="noreferrer" className={link}>{s.label} ↗</a>
+    <section className={`mt-10 border-t border-grey-200 pt-3 text-[12px] dark:border-[var(--mh-border)] ${muted}`}>
+      <p>Internal only: the system indicators contain embargoed pathway data. Scores are an aid to judgement and have not been fact-checked.</p>
+      <details>
+        <summary className={summaryCls}>Caveats &amp; sources</summary>
+        <ul className="mt-2 max-w-4xl list-disc space-y-1.5 pl-4 leading-relaxed">
+          <li>
+            Indicators and descriptions: Policy Gap 2.0 indicator database. Benchmarks: the data behind the Advisory Board&apos;s
+            2024 report, converted to the unit used here; for the seven system indicators, two sets of pathways screened in November 2026.
           </li>
-        ))}
-      </ul>
+          <li><ScoreRule /></li>
+          <li>
+            A change in % per year is the change per year divided by the value in the first of the years used (with the trend-line
+            method, the value of the line in that year; with compound growth, the change so far is the compound rate).
+          </li>
+          <li>The system indicators use the system boundaries of the industry report (chapter 1), those of the 2024 report the sectors of the greenhouse gas inventory (CRF).</li>
+          <li>{PROJECTIONS_NOTE}</li>
+        </ul>
+        <ul className="mt-3 space-y-1">
+          {SOURCES.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className={link}>{s.label} ↗</a></li>)}
+        </ul>
+      </details>
     </section>
   );
 }
@@ -352,16 +322,20 @@ function Explorer({ file: built }: { file: IndicatorDatabaseFile }) {
   const subs = useSubmissions();
   // Benchmarks chosen from the scenarios on the Benchmarks page, on their way into the entry form.
   const [prefill, setPrefill] = useState<PickedBenchmarks | null>(null);
-  const team: Submission[] = subs.st.state === 'ready' ? subs.st.subs : [];
-  // Team submissions overlay the built file: published always, pending when chosen (marked in the views).
-  const file = useMemo(() => applySubmissions(built, team, u.pend), [built, team, u.pend]);
-  const nPending = team.filter((x) => x.status === 'pending').length;
-  const nPublished = team.filter((x) => x.status === 'published').length;
+  const { requireAuth } = useAuth();
+  const st = subs.st;
+  const team: Submission[] = st.state === 'ready' ? st.subs : [];
+  /** Every indicator of every database, with the team's changes. */
+  const full = useMemo(() => applySubmissions(built, team), [built, team]);
+  /** What the open database shows. */
+  const file = useMemo(() => scopeTo(full, u.db), [full, u.db]);
+  const project = projectOf(full, u.db);
   const byId = useMemo(() => new Map(file.indicators.map((d) => [d.id, d])), [file]);
   const defaults = useMemo(
     () => new Map(file.indicators.map((d) => [d.id, analyse(d, { method: u.method as Method, mode: u.mode as RequiredMode, bm: null })])),
     [file, u.method, u.mode],
   );
+  const hasSystems = file.indicators.some((d) => d.group === 'system' && SYSTEM_BY_ID[d.system].core);
 
   // Where the reader was before an indicator was opened, so that “Back” returns to the same place in the list.
   const origin = useRef<{ view: View; y: number } | null>(null);
@@ -377,11 +351,12 @@ function Explorer({ file: built }: { file: IndicatorDatabaseFile }) {
     intent.current = { why: 'switch', at: Date.now() };
     setU(patch, { push: true });
   };
-  /** Open one indicator in “Analyse an indicator”. */
+  /** Open the page of one indicator, in the database it is in. */
   const open = (id: string, bm: string[] = ['default']) => {
+    const db = byId.has(id) ? u.db : full.indicators.find((d) => d.id === id)?.home ?? GENERAL;
     if (u.view !== 'analyse') origin.current = { view: u.view as View, y: window.scrollY };
     intent.current = { why: 'open', at: Date.now() };
-    setU({ view: 'analyse', id, bm, from: 0, to: 0 }, { push: true });
+    setU({ view: 'analyse', db, id, bm, from: 0, to: 0 }, { push: true });
   };
   const backTo: View = origin.current?.view ?? 'find';
   const back = () => {
@@ -414,92 +389,88 @@ function Explorer({ file: built }: { file: IndicatorDatabaseFile }) {
     return () => cancelAnimationFrame(frame);
   }, [u.view, u.id, u.task]);
 
-  const stats = useMemo(() => {
-    const ind = file.indicators;
-    return {
-      n: ind.length,
-      withBm: ind.filter((d) => d.benchmarks.length).length,
-      inFw: ind.filter((d) => d.locations.length).length,
-      ww: ind.filter((d) => d.projections.length).length,
-      points: ind.reduce((s, d) => s + d.series.length, 0),
-    };
-  }, [file]);
   const changedSettings = u.method !== 'endpoints' || u.mode !== 'chained';
+
+  /** Take an indicator out of the project. The indicator itself stays in the general database. */
+  const unpick = async (id: string) => {
+    if (project && await savePick(subs, project.id, [], [id])) {
+      showToast({ tone: 'success', message: `Taken out of “${project.name}”`, description: 'It is still in the general database.' });
+      if (u.view === 'analyse') go({ view: 'find' });
+    }
+  };
+  const inspected = byId.get(u.id);
+  const elsewhere = inspected ? undefined : full.indicators.find((d) => d.id === u.id);
+  const emptyProject = !!project && file.indicators.length === 0 && u.view !== 'contribute' && u.view !== 'analyse';
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <button type="button" data-guide="add-button" onClick={() => go({ view: 'contribute', task: 'new', cid: '' })} className="mh-focus inline-flex min-h-[40px] items-center gap-2 rounded-md bg-secondary px-4 py-2 text-[14px] font-bold text-white shadow-sm hover:opacity-90">
-          <span aria-hidden="true" className="text-[18px] leading-none">+</span> Add a new indicator
-        </button>
-        <button type="button" onClick={() => go({ view: 'contribute', task: 'home' })} className="mh-focus inline-flex min-h-[40px] items-center gap-2 rounded-md border border-secondary px-3 py-2 text-[13px] font-semibold text-secondary hover:bg-secondary/5 dark:border-secondary-lighter dark:text-secondary-lighter">
-          Add values or a benchmark
-        </button>
-        <a href={XLSX_URL} title={XLSX_TITLE} className="mh-focus inline-flex min-h-[40px] items-center gap-2 rounded-md bg-primary px-3 py-2 text-[13px] font-semibold text-white hover:opacity-90">
-          Download the Excel workbook ({file.version})
-        </a>
-        <span className={`text-[12px] ${muted}`}>
-          Data as of {longDate(file.built)}. The Excel workbook does not contain the team&apos;s submissions.
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <DatabaseSwitch file={full} db={u.db} subs={subs} onChange={(db) => go({ db, q: '', sys: 'all', val: 'all', cid: '', bid: '', ...(u.view === 'analyse' ? { view: 'find' as const } : {}), ...(u.view === 'contribute' ? { task: 'home' as const } : {}) })} />
+        {!project && <a href={XLSX_URL} title={`${XLSX_TITLE} Data as of ${longDate(file.built)}, without the changes of the team.`} className={`${link} text-[12.5px] font-semibold`}>Excel workbook ({file.version}) ↓</a>}
       </div>
-      {(nPending > 0 || nPublished > 0) && (
-        <div className={`mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-[var(--mh-status-warning)] bg-[var(--mh-status-warning-bg)] px-3 py-2 text-[12.5px] ${strong}`}>
-          <span>
-            The page includes {[
-              nPublished > 0 ? `${plural(nPublished, 'published submission')} from the team` : '',
-              u.pend && nPending > 0 ? `${plural(nPending, 'submission')} marked “Pending review”, which a reviewer has not checked yet` : '',
-            ].filter(Boolean).join(' and ') || 'no submission that is pending review'}.
-          </span>
-          {nPending > 0 && (
-            <label className="flex min-h-6 cursor-pointer items-center gap-1.5">
-              <input type="checkbox" checked={u.pend} onChange={(e) => setU({ pend: e.target.checked })} className="mh-focus" /> Show submissions pending review
-            </label>
-          )}
-          <button type="button" className="mh-focus min-h-6 rounded-sm font-semibold underline" onClick={() => go({ view: 'contribute', task: 'review' })}>See the submissions</button>
-        </div>
-      )}
-      {/* Six modes do not fit in one row on a small screen: the strip wraps, so no tab is hidden. */}
-      <div ref={strip} className="mt-4">
+      <div ref={strip} className="mt-3 flex flex-wrap items-center justify-between gap-3">
         <ModeSwitcher
-          className="grid w-full grid-cols-2 sm:inline-flex sm:w-auto sm:max-w-full sm:flex-wrap [&>button]:min-w-0 [&>button]:overflow-hidden max-sm:[&>button>span:last-child]:max-w-full max-sm:[&>button>span:last-child]:whitespace-normal"
-          ariaLabel="What do you want to do?"
-          value={u.view as View}
+          className="max-w-full flex-wrap"
+          size="compact"
+          ariaLabel="View"
+          // The page of one indicator belongs to the list it was opened from.
+          value={(u.view === 'analyse' ? 'find' : u.view) as View}
           onChange={(v) => {
-            if (v === u.view) return;
-            // The Benchmarks tab starts with all indicators, and the entry tab never reopens an edit or a deletion.
-            const clear = v === 'benchmarks' || (v === 'contribute' && /^(edit|delete)/.test(u.task));
-            go({ view: v, ...(clear ? { cid: '', bid: '' } : {}), ...(clear && v === 'contribute' ? { task: 'home' } : {}) });
+            if (v === u.view && !(v === 'contribute' && u.task !== 'home')) return;
+            // The Benchmarks tab starts with all indicators, and “Add data” with the choice of tasks.
+            go({ view: v, ...(v === 'benchmarks' || v === 'contribute' ? { cid: '', bid: '' } : {}), ...(v === 'contribute' ? { task: 'home' as const } : {}) });
           }}
-          modes={[
-            { id: 'find', label: VIEW_LABEL.find, subtitle: 'Search and filter all indicators' },
-            { id: 'analyse', label: VIEW_LABEL.analyse, subtitle: 'Chart, benchmarks and score' },
-            { id: 'overview', label: VIEW_LABEL.overview, subtitle: 'The six systems at a glance' },
-            { id: 'compare', label: VIEW_LABEL.compare, subtitle: 'All scores in one table' },
-            { id: 'benchmarks', label: VIEW_LABEL.benchmarks, subtitle: 'Points, targets and scenarios' },
-            { id: 'contribute', label: VIEW_LABEL.contribute, subtitle: 'Paste from Excel, check, submit' },
-          ]}
+          modes={(['find', 'overview', 'compare', 'benchmarks', 'contribute'] as View[]).filter((v) => v !== 'overview' || hasSystems || u.view === 'overview').map((id) => ({ id, label: VIEW_LABEL[id] }))}
         />
+        <button type="button" data-guide="add-button" onClick={() => go({ view: 'contribute', task: 'new', cid: '' })} className="mh-focus inline-flex min-h-9 items-center gap-2 rounded-md bg-secondary px-4 py-1.5 text-[13.5px] font-bold text-white hover:opacity-90">
+          <span aria-hidden="true" className="text-[17px] leading-none">+</span> New indicator
+        </button>
       </div>
-      {changedSettings && (u.view === 'find' || u.view === 'overview' || u.view === 'compare') && (
-        <p role="status" className={`mt-3 rounded-md border border-[var(--mh-status-warning)] bg-[var(--mh-status-warning-bg)] px-3 py-2 text-[12.5px] ${strong}`}>
-          The scores on this page do not use the standard settings. {settingsSentences(u.method as Method, u.mode as RequiredMode).join(' ')}{' '}
-          <button type="button" className="mh-focus min-h-6 rounded-sm font-semibold underline" onClick={() => setU({ method: 'endpoints', mode: 'chained' })}>Reset to the standard settings</button>
+      {/* Without the team's changes the page would show old data as if they were the present ones: it says so. */}
+      {(st.state === 'error' || st.state === 'not-configured') && u.view !== 'contribute' && (
+        <p role="alert" className={`mt-3 rounded-md border border-[var(--mh-status-danger)] bg-[var(--mh-status-danger-bg)] px-3 py-2 text-[12.5px] ${strong}`}>
+          <b>The changes of the team could not be loaded.</b> You see the original data without them, and no validation marks.{' '}
+          {st.state === 'error' && <button type="button" className="mh-focus min-h-6 rounded-sm font-semibold underline" onClick={subs.reload}>Try again</button>}
         </p>
       )}
-      <div className="mt-5">
-        {u.view === 'find' && <FindView file={file} u={u} setU={setU} go={go} defaults={defaults} open={open} />}
-        {u.view === 'analyse' && (byId.get(u.id) ? (
-          <AnalyseView file={file} ind={byId.get(u.id)!} byId={byId} u={u} setU={setU} go={go} open={open} team={team} back={back} backLabel={backTo === 'find' ? '← Back to the list' : `← Back to “${VIEW_LABEL[backTo]}”`} />
-        ) : (
+      {st.state === 'signed-out' && u.view !== 'contribute' && !emptyProject && (
+        <p className={`mt-3 text-[12.5px] ${strong}`}>
+          <button type="button" className="mh-focus min-h-6 rounded-sm font-semibold underline" onClick={() => void requireAuth('Sign in to see the changes of the team.')}>Sign in</button> to see the changes, validation marks and project databases of the team.
+        </p>
+      )}
+      {changedSettings && (u.view === 'find' || u.view === 'overview' || u.view === 'compare') && (
+        <p role="status" className={`mt-3 rounded-md border border-[var(--mh-status-warning)] bg-[var(--mh-status-warning-bg)] px-3 py-2 text-[12.5px] ${strong}`}>
+          The scores do not use the standard settings.{' '}
+          <button type="button" className="mh-focus min-h-6 rounded-sm font-semibold underline" onClick={() => setU({ method: 'endpoints', mode: 'chained' })}>Reset</button>
+        </p>
+      )}
+      <div className="mt-4">
+        {emptyProject && (st.state === 'loading' ? <LoadingState label="Loading the project…" /> : st.state === 'signed-out' ? (
+          <EmptyState title="Sign in to open the project" body="Project databases are only for signed-in members of the team." primaryAction={{ label: 'Sign in', onClick: () => void requireAuth('Sign in to open the project.') }} />
+        ) : st.state === 'ready' && (
+          <div data-guide="project-empty">
+            <EmptyState
+              title={`“${project!.name}” has no indicators yet`}
+              body="Choose the ones you need from the general database, or create new ones."
+              primaryAction={{ label: 'Add from the general database', onClick: () => go({ view: 'contribute', task: 'pick', cid: '' }) }}
+              secondaryActions={[{ label: 'New indicator', onClick: () => go({ view: 'contribute', task: 'new', cid: '' }) }]}
+            />
+          </div>
+        ))}
+        {!emptyProject && u.view === 'find' && <FindView file={file} u={u} setU={setU} go={go} defaults={defaults} open={open} project={!!project} unpick={unpick} />}
+        {u.view === 'analyse' && (inspected ? (
+          <AnalyseView ind={inspected} full={full} u={u} setU={setU} go={go} open={open} team={team} subs={subs} back={back} backLabel={`← ${VIEW_LABEL[backTo === 'analyse' ? 'find' : backTo]}`} unpick={project && !inspected.home ? unpick : undefined} />
+        ) : st.state === 'loading' ? <LoadingState label="Loading the indicator…" /> : (
           <EmptyState
-            title="This indicator is not in the database"
-            body="The link may be old, or the indicator was a submission that has been withdrawn or rejected."
-            primaryAction={{ label: 'Find an indicator', onClick: () => go({ view: 'find' }) }}
+            title={elsewhere ? `“${elsewhere.name}” is not in this database` : 'This indicator is not in the database'}
+            body={elsewhere ? 'It is in another one.' : 'The link may be old, or the indicator has been deleted.'}
+            primaryAction={elsewhere ? { label: 'Open it there', onClick: () => open(elsewhere.id) } : { label: 'See all indicators', onClick: () => go({ view: 'find' }) }}
           />
         ))}
-        {u.view === 'overview' && <OverviewView file={file} u={u} setU={setU} open={open} />}
-        {u.view === 'compare' && <CompareView file={file} defaults={defaults} open={open} u={u} setU={setU} nWithBenchmark={stats.withBm} />}
-        {u.view === 'benchmarks' && (
+        {!emptyProject && u.view === 'overview' && (hasSystems ? <OverviewView file={file} u={u} setU={setU} open={open} />
+          : <EmptyState title="No system indicators in this project" body="This view shows the greenhouse gas emissions of the six systems. Add them from the general database." primaryAction={{ label: 'Add from the general database', onClick: () => go({ view: 'contribute', task: 'pick', cid: '' }) }} />)}
+        {!emptyProject && u.view === 'compare' && <CompareView file={file} defaults={defaults} open={open} u={u} setU={setU} />}
+        {!emptyProject && u.view === 'benchmarks' && (
           <BenchmarksView
             file={file} cat={u.cat as BenchmarkCategory | 'all'} sys={u.sys} q={u.q} only={u.cid}
             set={({ only, ...x }) => setU({ ...x, ...(only != null ? { cid: only } : {}) })}
@@ -510,43 +481,20 @@ function Explorer({ file: built }: { file: IndicatorDatabaseFile }) {
           />
         )}
         {u.view === 'contribute' && (
-          <ContributeView file={file} subs={subs} task={u.task as Task} setTask={(t) => setU({ task: t, cid: '', bid: '' })} focusId={u.cid} benchmarkId={u.bid}
-            prefill={prefill} onPrefilled={() => setPrefill(null)} openIndicator={open} toBenchmarks={() => go({ view: 'benchmarks', bid: '' })} />
+          <ContributeView file={full} shown={file.indicators} project={project} subs={subs} task={u.task as Task} setTask={(t) => setU({ task: t, cid: '', bid: '' })} focusId={u.cid} benchmarkId={u.bid}
+            prefill={prefill} onPrefilled={() => setPrefill(null)} openIndicator={open} toBenchmarks={() => go({ view: 'benchmarks', bid: '' })} toList={() => go({ view: 'find', cid: '', bid: '' })} />
         )}
       </div>
-      {u.view !== 'contribute' && (
-        <section aria-label="The database in numbers" className="mt-8">
-          <h2 className={`mb-2 text-[11px] font-bold uppercase tracking-[0.08em] ${muted}`}>The database in numbers</h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-            <Stat value={stats.n} label="indicators" />
-            <Stat value={stats.withBm} label="with at least one benchmark" />
-            <Stat value={stats.inFw} label="in an assessment framework" />
-            <Stat value={stats.ww} label="with projections (WEM/WAM)" />
-            <Stat value={stats.points.toLocaleString('en-GB')} label="yearly values" />
-          </div>
-        </section>
-      )}
     </>
   );
 }
 
-function Stat({ value, label }: { value: number | string; label: string }) {
+function SystemSelect({ u, setU, counts }: { u: U; setU: SetU; counts: Map<string, number> }) {
   return (
-    <div className="rounded-md border border-grey-200 bg-grey-50 px-3 py-2 dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)]">
-      <b className={`block font-mono text-[18px] font-bold tabular-nums ${strong}`}>{value}</b>
-      <span className={`text-[11.5px] ${muted}`}>{label}</span>
-    </div>
-  );
-}
-
-function SystemPills({ u, setU, counts }: { u: U; setU: SetU; counts: Map<string, number> }) {
-  return (
-    <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by system">
-      <FilterPill label="All systems" active={u.sys === 'all'} onClick={() => setU({ sys: 'all' })} count={[...counts.values()].reduce((a, b) => a + b, 0)} />
-      {SYSTEMS.map((s) => (
-        <FilterPill key={s.id} label={s.name} active={u.sys === s.id} count={counts.get(s.id) ?? 0} onClick={() => setU({ sys: u.sys === s.id ? 'all' : s.id })} />
-      ))}
-    </div>
+    <select value={u.sys} onChange={(e) => setU({ sys: e.target.value })} aria-label="System" className={field}>
+      <option value="all">All systems ({[...counts.values()].reduce((a, b) => a + b, 0)})</option>
+      {SYSTEMS.map((s) => <option key={s.id} value={s.id}>{s.name} ({counts.get(s.id) ?? 0})</option>)}
+    </select>
   );
 }
 
@@ -578,14 +526,19 @@ function Rate({ d, a, pct, abs }: { d: DbIndicator; a: Analysis; pct: number | n
   return <>{t}</>;
 }
 
-/** The five scores with their marks and colours. */
-function ScoreLegend({ capped = false }: { capped?: boolean }) {
+/** How to read the scores and changes: folded, below the table. */
+function HowToRead({ u, children }: { u: U; children?: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center gap-2 text-[11px]">
-      <span className={muted}>Scores:</span>
-      {CATEGORIES.map((c) => <ScoreChip key={c.id} compact category={c.id} />)}
-      {capped && <span className={muted}>{CAP_NOTE}</span>}
-    </div>
+    <Disclosure className="mt-3" summary="How to read this">
+      <div className={`mt-1 max-w-4xl space-y-1.5 text-[12px] leading-relaxed ${muted}`}>
+        {children}
+        <p><ScoreRule /></p>
+        <p>
+          Changes run from 2005, or the first year with a value, to the latest year, and are in % of the first year&apos;s value. pp = percentage points. n/m = not meaningful
+          (the starting value is too small). {CAP_NOTE} {settingsSentences(u.method as Method, u.mode as RequiredMode).join(' ')}
+        </p>
+      </div>
+    </Disclosure>
   );
 }
 
@@ -629,9 +582,13 @@ function SortHeader({ label, sortBy, hint, sort, first, second, setU, rowSpan, c
   );
 }
 
-function FindView({ file, u, setU, go, defaults, open }: { file: IndicatorDatabaseFile; u: U; setU: SetU; go: (patch: Partial<U>) => void; defaults: Map<string, Analysis>; open: (id: string) => void }) {
+function FindView({ file, u, setU, go, defaults, open, project, unpick }: { project: boolean; unpick: (id: string) => void; file: IndicatorDatabaseFile; u: U; setU: SetU; go: (patch: Partial<U>) => void; defaults: Map<string, Analysis>; open: (id: string) => void }) {
   const words = u.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const base = file.indicators.filter((d) => (!u.bmOnly || d.benchmarks.length) && matchesSearch(d, words));
+  const found = file.indicators.filter((d) => (!u.bmOnly || d.benchmarks.length) && matchesSearch(d, words));
+  const base = found.filter((d) => u.val === 'all' || !!d.validation === (u.val === 'yes'));
+  const inSys = found.filter((d) => u.sys === 'all' || d.system === u.sys);
+  const nValid = inSys.filter((d) => d.validation).length;
+  const clear = { q: '', sys: 'all', bmOnly: false, val: 'all' as const };
   const counts = new Map<string, number>();
   for (const d of base) counts.set(d.system, (counts.get(d.system) ?? 0) + 1);
   const sort = u.sort as Sort;
@@ -655,31 +612,21 @@ function FindView({ file, u, setU, go, defaults, open }: { file: IndicatorDataba
       : byNumber(score, 1);
     return [...list].sort(cmp);
   })();
-  const anyCapped = rows.some((d) => [...yearScores(defaults.get(d.id)).values()].some((r) => r.capped));
-  const anyProjections = rows.some((d) => d.projections.length > 0);
   const thBase = 'bg-grey-50 dark:bg-[var(--mh-card)]';
 
   return (
     <section aria-label="Find an indicator">
-      <h2 className="sr-only">Find an indicator</h2>
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="flex min-w-[260px] flex-1 items-center gap-2">
-            <span className="sr-only">Search the indicators</span>
-            <input
-              type="search"
-              value={u.q}
-              onChange={(e) => setU({ q: e.target.value })}
-              placeholder="Search by name, code or keyword, e.g. transport emissions, heat pumps, T1"
-              className="mh-focus w-full rounded-md border border-grey-300 px-3 py-2 text-[13px] placeholder:text-tertiary-light dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)] dark:placeholder:text-[var(--mh-muted)]"
-            />
-          </label>
-          <label className={`flex min-h-6 cursor-pointer items-center gap-2 text-[12.5px] ${strong}`}>
-            <input type="checkbox" checked={u.bmOnly} onChange={(e) => setU({ bmOnly: e.target.checked })} className="mh-focus" />
-            Only indicators with benchmarks
-          </label>
+      <h2 className="sr-only">Indicators</h2>
+      <div className="flex flex-wrap items-center gap-2">
+        <input type="search" value={u.q} onChange={(e) => setU({ q: e.target.value })} aria-label="Search the indicators" placeholder="Search by name, code or keyword"
+          className={`${field} min-w-[220px] flex-1 placeholder:text-tertiary-light dark:placeholder:text-[var(--mh-muted)]`} />
+        <SystemSelect u={u} setU={setU} counts={counts} />
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter">
+          <FilterPill label="Validated" icon="✓" active={u.val === 'yes'} count={nValid} onClick={() => setU({ val: u.val === 'yes' ? 'all' : 'yes' })} />
+          <FilterPill label="Not validated" active={u.val === 'no'} count={inSys.length - nValid} onClick={() => setU({ val: u.val === 'no' ? 'all' : 'no' })} />
+          <FilterPill label="With benchmarks" active={u.bmOnly} onClick={() => setU({ bmOnly: !u.bmOnly })} />
         </div>
-        <SystemPills u={u} setU={setU} counts={counts} />
+        {project && <button type="button" className={outlineBtn} onClick={() => go({ view: 'contribute', task: 'pick', cid: '' })}>+ From the general database</button>}
       </div>
       {rows.length === 0 ? (
         <div className="mt-4">
@@ -688,46 +635,34 @@ function FindView({ file, u, setU, go, defaults, open }: { file: IndicatorDataba
               title={`No match in ${SYSTEM_BY_ID[u.sys as keyof typeof SYSTEM_BY_ID]?.name ?? 'this system'}`}
               body={`${plural(base.length, 'indicator')} in other systems ${base.length === 1 ? 'matches' : 'match'} your search.`}
               primaryAction={{ label: 'Show all systems', onClick: () => setU({ sys: 'all' }) }}
-              secondaryActions={[{ label: 'Clear all filters', onClick: () => setU({ q: '', sys: 'all', bmOnly: false }) }]}
+              secondaryActions={[{ label: 'Clear all filters', onClick: () => setU(clear) }]}
             />
           ) : (
             <EmptyState
               title="No indicator matches"
-              body="Try fewer or other words, or clear the filters. If the indicator is not in the database yet, you can add it."
-              primaryAction={{ label: 'Clear filters', onClick: () => setU({ q: '', sys: 'all', bmOnly: false }) }}
-              secondaryActions={[{ label: '+ Add a new indicator', onClick: () => go({ view: 'contribute', task: 'new', cid: '' }) }]}
+              body="Try other words, or clear the filters."
+              primaryAction={{ label: 'Clear filters', onClick: () => setU(clear) }}
+              secondaryActions={[{ label: 'New indicator', onClick: () => go({ view: 'contribute', task: 'new', cid: '' }) }]}
             />
           )}
         </div>
       ) : (
         <>
-          <div className={`mt-4 space-y-1.5 text-[12px] ${muted}`}>
-            <p className="max-w-4xl" role="status">
-              <b className={strong}>{rows.length} of {file.indicators.length} indicators shown.</b> Click a name to open the indicator.
-              The score compares the change so far with the change needed to reach the pre-selected benchmark. The change
-              so far runs from 2005, or the first year with a value, to the latest year.
-            </p>
-            <ScoreLegend capped={anyCapped} />
-            <p className="max-w-4xl">
-              pp = percentage points. n/m = not meaningful (the starting value is too small for a change in %). “No trend
-              yet” = fewer than two yearly values, so no score.
-              {anyProjections ? ` ${PROJECTIONS_NOTE}` : ''}
-            </p>
-          </div>
+          <p className="sr-only" role="status">{plural(rows.length, 'indicator')} shown</p>
           <div className="relative mt-3 rounded-lg border border-grey-200 dark:border-[var(--mh-border)] md:overflow-x-auto lg:overflow-visible">
-            <table className="w-full text-left text-[12.5px] md:min-w-[980px]">
+            <table className="w-full text-left text-[12.5px] md:min-w-[860px]">
               <caption className="sr-only">Indicators with their latest value, change so far and scores against the pre-selected benchmarks for 2030, 2040 and 2050</caption>
               <thead className={`hidden text-[11px] uppercase tracking-[0.06em] md:table-header-group lg:sticky lg:top-[73px] lg:z-10 ${thBase} ${muted}`}>
                 <tr>
+                  <th scope="col" rowSpan={2} className="w-[92px] px-3 py-2 text-center align-bottom">Validated</th>
                   <SortHeader label="Indicator" sortBy="name" sort={sort} first="name" second="name-desc" setU={setU} rowSpan={2} />
-                  <th scope="col" rowSpan={2} className="px-3 py-2 align-bottom">System</th>
                   <th scope="col" rowSpan={2} className="px-3 py-2 align-bottom">Trend</th>
                   <SortHeader label="Latest value" sortBy="latest year" sort={sort} first="latest" second="latest-asc" setU={setU} rowSpan={2} className="text-right [&>button]:justify-end" />
                   <th scope="col" rowSpan={2} className="px-3 py-2 text-right align-bottom">
                     Change so far
-                    <span className="block text-[10.5px] font-normal normal-case tracking-normal">per year, in % of the first year&apos;s value</span>
+                    <span className="block text-[10.5px] font-normal normal-case tracking-normal">per year</span>
                   </th>
-                  <th scope="colgroup" colSpan={3} className="border-b border-grey-200 px-3 pb-1 pt-2 text-left dark:border-[var(--mh-border)]">Score against the benchmark for</th>
+                  <th scope="colgroup" colSpan={3} className="border-b border-grey-200 px-3 pb-1 pt-2 text-left dark:border-[var(--mh-border)]">Score</th>
                 </tr>
                 <tr>
                   <SortHeader label="2030" sortBy="2030 score" sort={sort} first="score" second="score-best" setU={setU} className="!py-1.5" />
@@ -743,23 +678,21 @@ function FindView({ file, u, setU, go, defaults, open }: { file: IndicatorDataba
                   const noTrend = <span title="A change per year needs at least two yearly values from 2005 on." className={`text-[11.5px] ${muted}`}>no trend yet</span>;
                   return (
                     <tr key={d.id} className="group block border-t border-grey-200 px-3 py-2.5 first:border-t-0 hover:bg-grey-50 dark:border-[var(--mh-border)] dark:hover:bg-[var(--mh-card)] md:table-row md:p-0 md:align-top">
+                      <td className="float-left mr-2.5 block md:float-none md:mr-0 md:table-cell md:px-3 md:py-2 md:text-center"><ValidatedIcon ind={d} size={22} /></td>
                       <td className="block md:table-cell md:px-3 md:py-2">
-                        <button type="button" onClick={() => open(d.id)} className={`${link} min-h-6 text-left font-semibold`}>
-                          {d.code ? <span className={`mr-1.5 font-mono text-[11px] font-normal ${muted}`}>{d.code}{' '}</span> : null}
-                          {d.name}
-                        </button>
-                        <div className={`text-[11px] ${muted}`}>
-                          {GROUP_LABEL[d.group] ?? d.group}
-                          {d.provisional && !/provisional/i.test(GROUP_LABEL[d.group] ?? d.group) ? ' · provisional' : ''} · {plural(d.benchmarks.length, 'benchmark')}
-                          {d.projections.length > 0 && (
-                            <span title={PROJECTIONS_NOTE} className="ml-1.5 inline-block rounded border border-grey-300 px-1 text-[10.5px] dark:border-[var(--mh-border)]">
-                              projections ({d.projections.map((p) => p.id).join('/')})
+                        <div>
+                          <div className="min-w-0">
+                            <button type="button" onClick={() => open(d.id)} className={`${link} min-h-6 text-left font-semibold`}>
+                              {d.code ? <span className={`mr-1.5 font-mono text-[11px] font-normal ${muted}`}>{d.code}{' '}</span> : null}
+                              {d.name}
+                            </button>
+                            <span className={`block text-[11px] ${muted}`}>
+                              {SYSTEM_BY_ID[d.system].name}
+                              {project && !d.home && <> · <button type="button" className="mh-focus rounded-sm underline-offset-2 hover:underline" onClick={() => unpick(d.id)} aria-label={`Take ${d.name} out of this project`}>take out</button></>}
                             </span>
-                          )}
-                          {d.team && <span className="ml-1.5"><StatusBadge s={d.team.status} /></span>}
+                          </div>
                         </div>
                       </td>
-                      <td className={`inline-block pr-3 text-[11.5px] md:table-cell md:px-3 md:py-2 md:text-[12.5px] ${strong}`}>{SYSTEM_BY_ID[d.system].name}</td>
                       <td className="inline-block pr-3 align-middle md:table-cell md:px-3 md:py-2 md:align-top"><Sparkline ind={d} /></td>
                       <td className="block font-mono tabular-nums md:table-cell md:px-3 md:py-2 md:text-right">
                         <span className={`mr-1 font-sans text-[11px] md:hidden ${muted}`}>Latest value:</span>
@@ -799,6 +732,7 @@ function FindView({ file, u, setU, go, defaults, open }: { file: IndicatorDataba
               </tbody>
             </table>
           </div>
+          <HowToRead u={u} />
         </>
       )}
     </section>
@@ -832,10 +766,39 @@ function noTrendReason(ind: DbIndicator, a: Analysis, custom: boolean): { text: 
     : { text: `Fewer than two yearly values lie between ${a.from} and ${a.to}. Choose an earlier first year.`, reset: false };
 }
 
-/**
- * The answer in plain sentences, under the indicator title. Every number is
- * one the page already computes (`analyse`); the box adds words only.
- */
+/** The four figures of the indicator. Every number is one the page already computes (`analyse`). */
+function KeyFigures({ ind, a }: { ind: DbIndicator; a: Analysis }) {
+  const last = ind.series[ind.series.length - 1];
+  const r = a.req[0];
+  const unit = ind.isShare ? 'percentage points per year' : `${ind.unit} per year`;
+  const tile = (label: string, value: React.ReactNode, sub: React.ReactNode) => (
+    <div className="min-w-0 rounded-md bg-grey-50 px-3 py-2 dark:bg-[var(--mh-card)]">
+      <dt className={`text-[11.5px] ${muted}`}>{label}</dt>
+      <dd className={`font-mono text-[19px] font-bold tabular-nums ${strong}`}>{value}</dd>
+      <dd className={`text-[11.5px] ${muted}`}>{sub}</dd>
+    </div>
+  );
+  return (
+    <dl data-guide="analyse-answer" className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+      {tile('Latest value', last ? fmt(last.value, 2) : '–', last ? `${ind.unit}, ${last.year}` : 'no yearly values')}
+      {tile('Change so far', a.hist ? fmtSigned(a.hist.abs, 2) : '–', a.hist ? `${unit}, ${a.hist.fromYear}–${a.hist.toYear}` : 'needs two yearly values')}
+      {tile('Change needed', r ? (isMet(r, ind) ? 'none' : fmtSigned(r.abs, 2)) : '–', r ? `${isMet(r, ind) ? 'already met' : unit}: ${r.benchmark.label}` : 'no benchmark to reach')}
+      {tile('Score', a.req.length ? (
+        <span className="flex flex-wrap gap-1 pt-1 font-sans text-[12px] font-normal">
+          {a.req.slice(0, 4).map((q) => <ScoreChip key={q.benchmark.id} compact category={q.category} title={`${q.benchmark.label}: ${CATEGORIES[q.category].label}`}>{`${q.benchmark.year}: ${CATEGORIES[q.category].label}${q.capped ? ' *' : ''}`}</ScoreChip>)}
+        </span>
+      ) : '–', a.req.length ? '' : 'needs a trend and a benchmark')}
+    </dl>
+  );
+}
+
+/** Met, but the values head towards the benchmark: the direction may have been entered the wrong way round. */
+const directionDoubt = (ind: DbIndicator, a: Analysis) => {
+  const r = a.req[0], h = a.hist;
+  return !!r && !!h && isMet(r, ind) && r.fromValue !== r.benchmark.value && (r.benchmark.value - r.fromValue) * h.abs > 0;
+};
+
+/** The same in plain sentences, for the reader who opens "In words". */
 function AnswerBox({ ind, a, noTrend, onResetYears }: { ind: DbIndicator; a: Analysis; noTrend: { text: string; reset: boolean } | null; onResetYears: () => void }) {
   const last = ind.series[ind.series.length - 1];
   const unit = ind.unit;
@@ -881,15 +844,6 @@ function AnswerBox({ ind, a, noTrend, onResetYears }: { ind: DbIndicator; a: Ana
             benchmark for {b.year} ({b.label}: {target}), because for this indicator {ind.direction === 'down' ? 'lower' : 'higher'} is better.
           </>,
         );
-        // Met, but the values head towards the benchmark: the direction may have been entered the wrong way round.
-        if (r.fromValue !== b.value && (b.value - r.fromValue) * h.abs > 0) {
-          lines.push(
-            <span className="font-semibold text-[var(--mh-status-warning)]">
-              Check the direction: the values {h.abs < 0 ? 'fall' : 'rise'} towards the benchmark. If {ind.direction === 'down' ? 'higher' : 'lower'} is
-              better for this indicator, the score would be different. The direction is set when the indicator is added.
-            </span>,
-          );
-        }
       } else if (r.ratio == null) {
         lines.push(
           <>
@@ -941,21 +895,16 @@ function AnswerBox({ ind, a, noTrend, onResetYears }: { ind: DbIndicator; a: Ana
   }
 
   return (
-    <div data-guide="analyse-answer" className="mt-3 max-w-4xl rounded-md border border-grey-200 bg-grey-50 px-3 py-2.5 dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)]">
-      <h3 className={`text-[11px] font-bold uppercase tracking-[0.08em] ${muted}`}>In short</h3>
-      <ul className={`mt-1 space-y-1 text-[13px] leading-relaxed ${strong}`}>
-        {lines.map((l, i) => <li key={i}>{l}</li>)}
-      </ul>
-      <p className={`mt-1.5 text-[11.5px] ${muted}`}>
-        This summary is an aid to judgement, not a finding. It is built from the numbers below, which have not been
-        fact-checked yet. It says nothing about causes.
-      </p>
-    </div>
+    <ul className={`mt-1 max-w-4xl space-y-1 text-[13px] leading-relaxed ${strong}`}>
+      {lines.map((l, i) => <li key={i}>{l}</li>)}
+    </ul>
   );
 }
 
-function AnalyseView({ file, ind, byId, u, setU, go, open, team, back, backLabel }: {
-  file: IndicatorDatabaseFile; ind: DbIndicator; byId: Map<string, DbIndicator>; u: U; setU: SetU; go: (patch: Partial<U>) => void; open: (id: string) => void; team: Submission[]; back: () => void; backLabel: string;
+function AnalyseView({ ind, full, u, setU, go, open, team, subs, back, backLabel, unpick }: {
+  ind: DbIndicator; full: IndicatorDatabaseFile; u: U; setU: SetU; go: (patch: Partial<U>) => void; open: (id: string) => void; team: Submission[]; subs: ReturnType<typeof useSubmissions>; back: () => void; backLabel: string;
+  /** Set in a project, for an indicator that is taken from the general database. */
+  unpick?: (id: string) => void;
 }) {
   const tableId = useId();
   const bm = u.bm.length === 1 && u.bm[0] === 'none' ? [] : u.bm;
@@ -970,7 +919,6 @@ function AnalyseView({ file, ind, byId, u, setU, go, open, team, back, backLabel
   for (const b of ind.benchmarks) byYear.set(b.year, [...(byYear.get(b.year) ?? []), b]);
   const last = ind.series[ind.series.length - 1];
   const pctOk = pctMeaningful(a.hist, last?.value);
-  const grouped = SYSTEMS.map((s) => ({ s, items: file.indicators.filter((d) => d.system === s.id) })).filter((g) => g.items.length);
   const noTrend = noTrendReason(ind, a, u.from !== 0 || u.to !== 0);
   const resetYears = () => setU({ from: 0, to: 0 });
   const chartMode = u.chart as ChartMode;
@@ -978,7 +926,7 @@ function AnalyseView({ file, ind, byId, u, setU, go, open, team, back, backLabel
   const layers = chartLayers(layerInput);
   const usesSets = ind.benchmarks.some((b) => b.kind === 'scenario-median') || ind.scenarioPoints.length > 0;
   const changedSettings = u.method !== 'endpoints' || u.mode !== 'chained';
-  const duplicate = ind.duplicateOf ? byId.get(ind.duplicateOf) : undefined;
+  const duplicate = ind.duplicateOf ? full.indicators.find((d) => d.id === ind.duplicateOf) : undefined;
   const projectionIds = ind.projections.map((p) => p.id).join('/');
   const rateHead = ind.isShare ? 'Percentage points per year' : `${ind.unit} per year`;
   const pctBase = a.hist ? (a.hist.method === 'regression' ? `of the trend-line value in ${a.hist.fromYear}, ${fmt(a.hist.base, 2)}` : `of the ${a.hist.fromYear} value, ${fmt(a.hist.base, 2)}`) : '';
@@ -988,11 +936,10 @@ function AnalyseView({ file, ind, byId, u, setU, go, open, team, back, backLabel
       <input type="checkbox" checked={selIds.has(b.id)} onChange={() => toggle(b.id)} className="mh-focus mt-0.5" />
       <span>
         <span className="block font-semibold">{b.label}</span>
-        <span className="block font-mono tabular-nums">
+        <span className="block font-mono tabular-nums" title={KIND_LABEL[b.kind]}>
           {fmt(b.value, 2)} {ind.unit}
           {b.low != null && <span className={`font-sans text-[11px] ${muted}`}> (range {fmt(b.low)}{b.low < 0 || (b.high ?? 0) < 0 ? ' to ' : '–'}{fmt(b.high)}, {plural(b.n ?? 0, 'pathway')})</span>}
         </span>
-        <span className={`block text-[11px] ${muted}`}>{KIND_LABEL[b.kind]}{b.team ? ` · submitted by the team${b.team.status === 'pending' ? ', pending review' : ''}` : ''}</span>
       </span>
     </label>
   );
@@ -1001,86 +948,61 @@ function AnalyseView({ file, ind, byId, u, setU, go, open, team, back, backLabel
     <div data-guide="analyse-top">
       <button type="button" data-guide="analyse-back" onClick={back} className={`${link} mb-2 inline-flex min-h-6 items-center text-[13px] font-semibold`}>{backLabel}</button>
       <header data-guide="analyse-head" className={card}>
-        <p className={`text-[11px] uppercase tracking-[0.1em] ${muted}`}>
-          {SYSTEM_BY_ID[ind.system].name} · {GROUP_LABEL[ind.group] ?? ind.group}{ind.code ? ` · ${ind.code}` : ''}{ind.provisional && !/provisional/i.test(GROUP_LABEL[ind.group] ?? ind.group) ? ' · provisional' : ''}
-        </p>
-        <h2 id="idb-analyse-title" tabIndex={-1} className={`mh-focus mt-1 rounded-sm text-xl font-bold ${strong}`}>{ind.name} {ind.team && <StatusBadge s={ind.team.status} />} {ind.request && <RequestBadge r={ind.request} />}</h2>
-        <p className={`mt-1 text-[12.5px] ${muted}`}>
-          Unit: {ind.unit} · {ind.direction === 'down' ? '↓ lower is better' : '↑ higher is better'} · {ind.series.length ? `${ind.series[0].year}–${last.year}, ${plural(ind.series.length, 'yearly value')}` : 'no yearly values'}
-        </p>
-        {(() => {
-          const tp = ind.series.filter((p) => p.team);
-          const tb = ind.benchmarks.filter((b) => b.team);
-          return tp.length || tb.length ? (
-            <p className="mt-1 text-[12px] text-[var(--mh-status-warning)]">
-              Submitted by the team: {tp.length ? `${plural(tp.length, 'value')} (${tp.map((p) => p.year).join(', ')})` : ''}{tp.length && tb.length ? ' · ' : ''}{tb.length ? plural(tb.length, 'benchmark') : ''}.
-              {[...tp.map((p) => p.team!), ...tb.map((b) => b.team!)].some((t) => t.status === 'pending') ? ' Some are pending review.' : ''}
-            </p>
-          ) : null;
-        })()}
-        <AnswerBox ind={ind} a={a} noTrend={noTrend} onResetYears={resetYears} />
-        <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" onClick={() => go({ view: 'contribute', task: 'values', cid: ind.id })} className={outlineBtn}>+ Add or update values</button>
-          <button type="button" onClick={() => go({ view: 'contribute', task: 'benchmark', cid: ind.id })} className={outlineBtn}>+ Add a benchmark</button>
-          <button type="button" onClick={() => go({ view: 'contribute', task: 'edit', cid: ind.id })} className={outlineBtn}>Edit this indicator</button>
-          {ind.benchmarks.length > 0 && <button type="button" onClick={() => go({ view: 'benchmarks', cid: ind.id, cat: 'all', q: '' })} className={outlineBtn}>Edit its benchmarks</button>}
-          <button type="button" onClick={() => go({ view: 'contribute', task: 'delete', cid: ind.id })} className={outlineBtn}>Delete this indicator</button>
+        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+          <div className="min-w-0 flex-1 basis-[380px]">
+            <h2 id="idb-analyse-title" tabIndex={-1} className={`mh-focus rounded-sm text-xl font-bold ${strong}`}>{ind.code ? <span className={`mr-1.5 font-mono text-[15px] font-normal ${muted}`}>{ind.code}</span> : null}{ind.name}</h2>
+            <p className={`mt-0.5 text-[12.5px] ${muted}`}>{SYSTEM_BY_ID[ind.system].name} · {ind.unit} · {ind.direction === 'down' ? '↓ lower is better' : '↑ higher is better'}</p>
+            <p className={`mt-1.5 max-w-3xl text-[13px] leading-relaxed ${strong}`}>{ind.description}</p>
+            <p className={`mt-1 text-[12px] ${muted}`}>Source: {ind.sourceUrl ? <a className={link} href={ind.sourceUrl} target="_blank" rel="noreferrer">{ind.source} ↗</a> : ind.source}</p>
+          </div>
+          <ValidationControl key={ind.id} ind={ind} subs={subs} />
+        </div>
+        {ind.derivation && (
+          <div data-guide="derivation" className={`mt-3 rounded-md border border-grey-200 px-3 py-2 text-[12.5px] dark:border-[var(--mh-border)] ${strong}`}>
+            <b>How it is calculated:</b> <DerivationText d={ind.derivation} />
+            <Disclosure summary="Raw data"><DerivationTable ind={ind} /></Disclosure>
+          </div>
+        )}
+        <KeyFigures ind={ind} a={a} />
+        {directionDoubt(ind, a) && (
+          <p role="status" className="mt-2 text-[12.5px] font-semibold text-[var(--mh-status-warning)]">
+            Check the direction: the values {a.hist!.abs < 0 ? 'fall' : 'rise'} towards the benchmark. If {ind.direction === 'down' ? 'higher' : 'lower'} is better, correct it with “Edit”.
+          </p>
+        )}
+        {a.hist?.note && <p className="mt-2 text-[12.5px] text-[var(--mh-status-warning)]">{a.hist.note}</p>}
+        {noTrend?.reset && <p className={`mt-2 text-[12.5px] ${strong}`}>{noTrend.text} <button type="button" className={`${link} font-semibold`} onClick={resetYears}>Reset the years</button></p>}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => go({ view: 'contribute', task: 'edit', cid: ind.id })} className={outlineBtn}>Edit</button>
+          <button type="button" onClick={() => go({ view: 'contribute', task: 'values', cid: ind.id })} className={outlineBtn}>+ Values</button>
+          <button type="button" onClick={() => go({ view: 'contribute', task: 'benchmark', cid: ind.id })} className={outlineBtn}>+ Benchmark</button>
+          <span className="flex-1" />
+          <button type="button" onClick={() => downloadCsv(ind, a, u)} className={`${link} min-h-6 text-[12.5px]`}>Download (CSV)</button>
+          {unpick && <button type="button" onClick={() => unpick(ind.id)} className={`${link} ml-2 min-h-6 text-[12.5px]`}>Take out of this project</button>}
+          <button type="button" onClick={() => go({ view: 'contribute', task: 'delete', cid: ind.id })} className="mh-focus ml-2 min-h-6 rounded-sm text-[12.5px] text-[var(--mh-status-danger)] underline-offset-2 hover:underline">Delete</button>
         </div>
       </header>
 
       {/* On a small screen the chart comes first, then the settings, then the tables. */}
       <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-6">
         <aside className="order-2 space-y-5 self-start rounded-lg border border-grey-200 bg-white p-4 dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)] lg:order-none" aria-label="Settings">
-          <Field label="Indicator" htmlFor="idb-indicator">
-            <select id="idb-indicator" value={ind.id} onChange={(e) => setU({ id: e.target.value, bm: ['default'], from: 0, to: 0 })} className="mh-focus w-full rounded-md border border-grey-300 px-2 py-1.5 text-[12.5px] dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)]">
-              {grouped.map((g) => (
-                <optgroup key={g.s.id} label={g.s.name}>
-                  {g.items.map((d) => <option key={d.id} value={d.id}>{`${d.code ? d.code + ' · ' : ''}${d.name}${d.benchmarks.length ? '' : ' (no benchmark)'}`}</option>)}
-                </optgroup>
-              ))}
-            </select>
-          </Field>
-          <Field label="Years used for the change so far" group hint="The change so far is measured from the first to the last of these years. They are shaded in the chart.">
-            <div className="flex flex-wrap items-center gap-2">
-              <YearSelect years={years.filter((y) => y < a.to)} value={a.from} onChange={(v) => setU({ from: v })} label="First year" />
-              <span className={muted} aria-hidden="true">–</span>
-              <YearSelect years={years.filter((y) => y > a.from)} value={a.to} onChange={(v) => setU({ to: v })} label="Last year" />
-              {(u.from !== 0 || u.to !== 0) && <button type="button" className={`${link} min-h-6 text-[12px]`} onClick={resetYears}>Reset</button>}
-            </div>
-          </Field>
-          <Disclosure summary={`More options${changedSettings ? ' (changed)' : ''}`} defaultOpen={changedSettings}>
-            <div className="mt-2 space-y-4">
-              <p className={`text-[11.5px] ${muted}`}>
-                These two settings change the scores on all pages of the Indicator Database, not only here.
-                {changedSettings && <> <button type="button" className={`${link} font-semibold`} onClick={() => setU({ method: 'endpoints', mode: 'chained' })}>Reset to the standard settings</button></>}
-              </p>
-              <Field label="How the change so far is calculated" group>
-                <Radios name="method" value={u.method} standard="endpoints" options={(Object.keys(METHOD_LABEL) as Method[]).map((m) => [m, METHOD_LABEL[m]])} onChange={(v) => setU({ method: v as Method })} />
-              </Field>
-              <Field label="Where the change needed starts" group hint="The first option is the Advisory Board 2024 method.">
-                <Radios name="mode" value={u.mode} standard="chained" options={(Object.keys(REQUIRED_LABEL) as RequiredMode[]).map((m) => [m, REQUIRED_LABEL[m]])} onChange={(v) => setU({ mode: v as RequiredMode })} />
-              </Field>
-            </div>
-          </Disclosure>
-          <Field label={`Benchmarks (${a.selected.length} of ${ind.benchmarks.length} selected)`} group>
+          <Field label="Compare with" group>
             {ind.benchmarks.length === 0 ? (
-              <p className={`text-[12px] ${muted}`}>No benchmark is recorded for this indicator yet.{a.hist ? ' The change so far is still calculated.' : ''} A score needs a benchmark.</p>
+              <p className={`text-[12px] ${muted}`}>No benchmark yet.</p>
             ) : (
               <div>
                 <div className="flex flex-wrap gap-x-3 text-[12px]">
-                  <button type="button" className={`${link} min-h-6`} onClick={() => setU({ bm: ['default'] })}>Reset selection</button>
-                  <button type="button" className={`${link} min-h-6`} onClick={() => setU({ bm: ind.benchmarks.map((b) => b.id) })}>Select all</button>
-                  <button type="button" className={`${link} min-h-6`} onClick={() => setU({ bm: ['none'] })}>Select none</button>
+                  <button type="button" className={`${link} min-h-6`} onClick={() => setU({ bm: ['default'] })}>Standard</button>
+                  <button type="button" className={`${link} min-h-6`} onClick={() => setU({ bm: ind.benchmarks.map((b) => b.id) })}>All</button>
+                  <button type="button" className={`${link} min-h-6`} onClick={() => setU({ bm: ['none'] })}>None</button>
+                  <button type="button" className={`${link} ml-auto min-h-6`} onClick={() => go({ view: 'benchmarks', cid: ind.id, cat: 'all', q: '' })}>Edit</button>
                 </div>
-                <p className={`mt-1 text-[11.5px] ${muted}`}>Tick the benchmarks to compare with. The score in “In short” uses the earliest one ticked.</p>
-                {usesSets && <p className={`mt-1 text-[11.5px] ${muted}`}>{SETS_NOTE}</p>}
                 <div className="mt-2 space-y-3">
                   {[...byYear.entries()].map(([y, list]) => {
                     const main = list.filter((b) => b.kind !== 'scenario-pathway');
                     const single = list.filter((b) => b.kind === 'scenario-pathway');
                     return (
                       <div key={y}>
-                        <p className={`text-[11px] font-bold uppercase tracking-[0.08em] ${muted}`}>{y}{y <= (last?.year ?? 0) ? ' (not after the latest value: no score)' : ''}</p>
+                        <p className={`text-[11px] font-bold uppercase tracking-[0.08em] ${muted}`}>{y}{y <= (last?.year ?? 0) ? ' (reached: no score)' : ''}</p>
                         {(main.length ? main : single).map(benchmarkRow)}
                         {main.length > 0 && single.length > 0 && (
                           <Disclosure key={`${ind.id}-${y}`} className="mt-1.5" summary={`Single pathways for ${y} (${single.length})`} defaultOpen={single.some((b) => selIds.has(b.id))}>
@@ -1094,6 +1016,28 @@ function AnalyseView({ file, ind, byId, u, setU, go, open, team, back, backLabel
               </div>
             )}
           </Field>
+          <Disclosure summary={`Years and method${changedSettings || u.from !== 0 || u.to !== 0 ? ' (changed)' : ''}`} defaultOpen={changedSettings || u.from !== 0 || u.to !== 0}>
+            <div className="mt-2 space-y-4">
+              <Field label="Years used for the change so far" group>
+                <div className="flex flex-wrap items-center gap-2">
+                  <YearSelect years={years.filter((y) => y < a.to)} value={a.from} onChange={(v) => setU({ from: v })} label="First year" />
+                  <span className={muted} aria-hidden="true">–</span>
+                  <YearSelect years={years.filter((y) => y > a.from)} value={a.to} onChange={(v) => setU({ to: v })} label="Last year" />
+                  {(u.from !== 0 || u.to !== 0) && <button type="button" className={`${link} min-h-6 text-[12px]`} onClick={resetYears}>Reset</button>}
+                </div>
+              </Field>
+              <Field label="How the change so far is calculated" group>
+                <Radios name="method" value={u.method} standard="endpoints" options={(Object.keys(METHOD_LABEL) as Method[]).map((m) => [m, METHOD_LABEL[m]])} onChange={(v) => setU({ method: v as Method })} />
+              </Field>
+              <Field label="Where the change needed starts" group>
+                <Radios name="mode" value={u.mode} standard="chained" options={(Object.keys(REQUIRED_LABEL) as RequiredMode[]).map((m) => [m, REQUIRED_LABEL[m]])} onChange={(v) => setU({ mode: v as RequiredMode })} />
+              </Field>
+              <p className={`text-[11.5px] ${muted}`}>
+                The method applies to the scores on all pages.
+                {changedSettings && <> <button type="button" className={`${link} font-semibold`} onClick={() => setU({ method: 'endpoints', mode: 'chained' })}>Reset to the standard</button></>}
+              </p>
+            </div>
+          </Disclosure>
         </aside>
 
         <div className="contents lg:block lg:min-w-0 lg:space-y-5">
@@ -1108,13 +1052,13 @@ function AnalyseView({ file, ind, byId, u, setU, go, open, team, back, backLabel
                   ariaLabel="Chart"
                   value={chartMode}
                   onChange={(v) => setU({ chart: v })}
-                  modes={[{ id: 'levels', label: 'Show values' }, { id: 'index', label: `Show as index (${a.hist?.fromYear ?? ind.series[0].year} = 100)` }, { id: 'change', label: 'Show change per year' }]}
+                  modes={[{ id: 'levels', label: 'Values' }, { id: 'index', label: `Index (${a.hist?.fromYear ?? ind.series[0].year} = 100)` }, { id: 'change', label: 'Change per year' }]}
                 />
                 {chartMode !== 'change' && (
                   <div className={`flex flex-wrap gap-x-3 gap-y-1 text-[12px] ${strong}`}>
                     {layers.paceAvailable && <Toggle on={u.pace} label="Change so far, continued" onChange={(v) => setU({ pace: v })} />}
-                    {ind.benchmarks.some((b) => selIds.has(b.id) && b.low != null) && <Toggle on={u.rng} label="Range of the pathway set" onChange={(v) => setU({ rng: v })} />}
-                    {ind.scenarioPoints.length > 0 && <Toggle on={u.pts} label="Single pathways (dots)" onChange={(v) => setU({ pts: v })} />}
+                    {ind.benchmarks.some((b) => selIds.has(b.id) && b.low != null) && <Toggle on={u.rng} label="Range" onChange={(v) => setU({ rng: v })} />}
+                    {ind.scenarioPoints.length > 0 && <Toggle on={u.pts} label="Single pathways" onChange={(v) => setU({ pts: v })} />}
                     {ind.projections.length > 0 && <Toggle on={u.proj} label={`Projections (${projectionIds})`} onChange={(v) => setU({ proj: v })} />}
                   </div>
                 )}
@@ -1124,14 +1068,11 @@ function AnalyseView({ file, ind, byId, u, setU, go, open, team, back, backLabel
               </div>
               <ChartLegend ind={ind} mode={chartMode} layers={layers} hist={a.hist} firstRequired={a.req[0]} />
               <div className={`mt-2 space-y-1 text-[11.5px] ${muted}`}>
-                {noTrend && ind.series.length > 0 && <p role="status" className="text-[var(--mh-status-warning)]">{noTrend.text}</p>}
-                {a.hist && a.hist.n < 10 && <p>Short series: the change so far rests on {plural(a.hist.n, 'yearly value')}. Read it with care.</p>}
-                {chartMode !== 'change' && !layers.future && a.hist && <p>The chart ends at the latest value, because no benchmark after {last.year} is selected.</p>}
-                {(layers.scenarios || layers.ranges) && <p>{SETS_NOTE}</p>}
-                {layers.projections && <p>{PROJECTIONS_NOTE}</p>}
+                {noTrend && !noTrend.reset && <p role="status" className="text-[var(--mh-status-warning)]">{noTrend.text}</p>}
+                {a.hist && a.hist.n < 10 && <p>Short series: the change so far rests on {plural(a.hist.n, 'yearly value')}.</p>}
               </div>
               <details id={tableId} className="mt-2">
-                <summary className={summaryCls}>Show the values as a table</summary>
+                <summary className={summaryCls}>Values as a table</summary>
                 <div className="mt-2 grid gap-4 sm:grid-cols-2">
                   <table className="w-full text-[12px]">
                     <caption className={`pb-1 text-left text-[11px] font-bold uppercase tracking-[0.06em] ${muted}`}>Yearly values ({ind.unit})</caption>
@@ -1143,7 +1084,7 @@ function AnalyseView({ file, ind, byId, u, setU, go, open, team, back, backLabel
                         <tr key={p.year} className="border-t border-grey-200 dark:border-[var(--mh-border)]">
                           <td className="py-0.5 font-mono tabular-nums">{p.year}</td>
                           <td className="py-0.5 text-right font-mono tabular-nums">{fmt(p.value, 2)}</td>
-                          <td className={`py-0.5 pl-3 ${muted}`}>{[p.flag === 'after-report' ? 'added after the 2024 report' : p.flag === 'estimated' ? 'interpolated' : '', p.team ? `submitted by the team${p.team.status === 'pending' ? ', pending review' : ''}` : ''].filter(Boolean).join(' · ')}</td>
+                          <td className={`py-0.5 pl-3 ${muted}`}>{[p.flag === 'after-report' ? 'added after the 2024 report' : p.flag === 'estimated' ? 'interpolated' : '', p.team ? `entered by ${p.team.by || 'the team'}` : ''].filter(Boolean).join(' · ')}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1170,24 +1111,14 @@ function AnalyseView({ file, ind, byId, u, setU, go, open, team, back, backLabel
             </section>
           )}
 
-          {a.hist && (
-            <section className="order-3 grid min-w-0 grid-cols-1 gap-4 lg:order-none">
-              <div className={card}>
-                <h3 className={`text-[13px] font-bold ${strong}`}>Change so far, {a.hist.fromYear}–{a.hist.toYear}</h3>
-                <p className={`text-[11px] ${muted}`}>{METHOD_LABEL[a.hist.method]}, {plural(a.hist.n, 'value')}</p>
-                <dl className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 text-[12.5px]">
-                  <dt className={muted}>{ind.isShare ? 'Percentage points per year' : `Per year (${ind.unit})`}</dt><dd className="text-right font-mono tabular-nums">{fmtSigned(a.hist.abs, 2)}</dd>
-                  <dt className={muted}>{a.hist.method === 'cagr' ? 'Compound growth, % per year' : `% per year (${pctBase})`}</dt><dd className="text-right font-mono tabular-nums">{pctOk ? fmtSigned(a.hist.pct, 2) : <abbr title={NM_NOTE} className="no-underline">n/m</abbr>}</dd>
-                  <dt className={muted}>Value in {a.hist.fromYear} → {a.hist.toYear}</dt><dd className="text-right font-mono tabular-nums">{fmt(a.hist.fromValue, 2)} → {fmt(a.hist.toValue, 2)}</dd>
-                </dl>
-                {a.hist.note && <p className="mt-2 text-[11.5px] text-[var(--mh-status-warning)]">{a.hist.note}</p>}
-              </div>
-              <div className={card}>
-                <h3 className={`text-[13px] font-bold ${strong}`}>Change needed to reach the selected benchmarks</h3>
+          <section className={`order-3 min-w-0 divide-y divide-grey-200 rounded-lg border border-grey-200 px-4 dark:divide-[var(--mh-border)] dark:border-[var(--mh-border)] lg:order-none`} aria-label="More about this indicator">
+            {a.hist && (
+              <Part title="Change needed for each benchmark">
                 {a.req.length === 0 ? (
-                  <p className={`mt-2 text-[12px] ${muted}`}>Select at least one benchmark after {last?.year} to see the change needed and the score.</p>
+                  <p className={`text-[12px] ${muted}`}>Tick a benchmark after {last?.year} to see the change needed and the score.</p>
                 ) : (
                   <>
+                    <AnswerBox ind={ind} a={a} noTrend={noTrend} onResetYears={resetYears} />
                     <div className="relative mt-2 overflow-x-auto">
                       <table className="w-full min-w-[760px] text-[12px]">
                         <caption className="sr-only">Change needed per year, ratio and score for each selected benchmark</caption>
@@ -1220,78 +1151,58 @@ function AnalyseView({ file, ind, byId, u, setU, go, open, team, back, backLabel
                         </tbody>
                       </table>
                     </div>
-                    <div className={`mt-2 space-y-1 text-[11.5px] ${muted}`}>
-                      {!pctOk && (
-                        <p>
-                          n/m = not meaningful. The value at the start ({fmt(a.hist.base, 2)}) is very small compared with the latest
-                          value, so a change in % would mislead. Use the column in {ind.isShare ? 'percentage points' : ind.unit} instead.
-                        </p>
-                      )}
-                      {a.req.some((r) => r.capped) && <p>{CAP_NOTE}</p>}
-                      {a.req.some((r) => r.ratio == null) && <p>No ratio is shown where the benchmark is already met, or where the change so far goes the other way.</p>}
-                      <Disclosure summary="How is the score calculated?">
-                        <p className="mt-1 max-w-3xl leading-relaxed"><ScoreRule /></p>
-                        <p className="mt-1 max-w-3xl leading-relaxed">{settingsSentences(u.method as Method, u.mode as RequiredMode).join(' ')}</p>
-                      </Disclosure>
-                    </div>
+                    <p className={`mt-2 max-w-3xl text-[11.5px] leading-relaxed ${muted}`}><ScoreRule /> {settingsSentences(u.method as Method, u.mode as RequiredMode).join(' ')} In %: {pctBase}.{!pctOk ? ` ${NM_NOTE}` : ''}</p>
                   </>
                 )}
-              </div>
-            </section>
-          )}
-
-          <section className="order-3 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 lg:order-none">
-            <div className={`${card} text-[12.5px]`}>
-              <h3 className={`text-[13px] font-bold ${strong}`}>Description and source</h3>
-              <p className={`mt-1 leading-relaxed ${strong}`}>{ind.description}</p>
-              {ind.storyline && <p className={`mt-2 leading-relaxed ${muted}`}>{ind.storyline}</p>}
-              <p className={`mt-2 ${muted}`}>Source: {ind.sourceUrl ? <a className={link} href={ind.sourceUrl} target="_blank" rel="noreferrer">{ind.source} ↗</a> : ind.source}</p>
-              {duplicate && (
-                <p className={`mt-1 ${muted}`}>
-                  The same concept is also in the database as{' '}
-                  <button type="button" className={`${link} text-left font-semibold`} onClick={() => open(duplicate.id)}>
-                    “{duplicate.name}”{duplicate.code ? ` (${duplicate.code})` : ''}
-                  </button>. Its values or benchmarks can differ.
-                </p>
-              )}
-            </div>
-            <div className={`${card} text-[12.5px]`}>
-              <h3 className={`text-[13px] font-bold ${strong}`}>Place in the assessment frameworks</h3>
-              <FrameworkPlaces ind={ind} />
-            </div>
+              </Part>
+            )}
+            {(a.selected.length > 0 || ind.projections.length > 0) && (
+              <Part title="Sources of the benchmarks">
+                <ul className="space-y-2 text-[12px]">
+                  {groupBenchmarkNotes(a.selected).map((g) => (
+                    <li key={g.items[0].id} className={strong}>
+                      <span className="font-semibold">{g.items.map((b) => b.label).join(' · ')}</span> — {g.description}{' '}
+                      <span className={muted}>Source: {g.sourceUrl ? <a className={link} href={g.sourceUrl} target="_blank" rel="noreferrer">{g.source} ↗</a> : g.source}</span>
+                    </li>
+                  ))}
+                  {ind.projections.map((p) => (
+                    <li key={p.id} className={strong}>
+                      <span className="font-semibold">{p.label}</span> — {p.points.map((q) => `${q.year}: ${fmt(q.value)}`).join(' · ')} ({ind.unit}). {p.note} <span className={muted}>Source: {p.source}</span>
+                    </li>
+                  ))}
+                </ul>
+                {usesSets && <p className={`mt-2 text-[11.5px] ${muted}`}>{SETS_NOTE}</p>}
+                {ind.projections.length > 0 && <p className={`mt-1 text-[11.5px] ${muted}`}>{PROJECTIONS_NOTE}</p>}
+              </Part>
+            )}
+            {(ind.locations.length > 0 || ind.storyline || duplicate) && (
+              <Part title="Place in the assessment frameworks">
+                <div className="text-[12.5px]">
+                  {ind.storyline && <p className={`leading-relaxed ${muted}`}>{ind.storyline}</p>}
+                  <FrameworkPlaces ind={ind} />
+                  {duplicate && (
+                    <p className={`mt-2 ${muted}`}>
+                      The same concept is also in the database as <button type="button" className={`${link} text-left font-semibold`} onClick={() => open(duplicate.id)}>“{duplicate.name}”{duplicate.code ? ` (${duplicate.code})` : ''}</button>.
+                    </p>
+                  )}
+                </div>
+              </Part>
+            )}
+            {subs.st.state === 'ready' && <Part title="History"><TeamHistory list={team} id={ind.id} /></Part>}
           </section>
-
-          {(a.selected.length > 0 || ind.projections.length > 0) && (
-            <section className={`order-3 min-w-0 lg:order-none ${card} text-[12px]`}>
-              <h3 className={`text-[13px] font-bold ${strong}`}>Where the benchmarks and projections come from</h3>
-              <ul className="mt-2 space-y-2">
-                {groupBenchmarkNotes(a.selected).map((g) => (
-                  <li key={g.items[0].id} className={strong}>
-                    <span className="font-semibold">{g.items.map((b) => b.label).join(' · ')}</span> — {g.description}{' '}
-                    <span className={muted}>Source: {g.sourceUrl ? <a className={link} href={g.sourceUrl} target="_blank" rel="noreferrer">{g.source} ↗</a> : g.source}</span>
-                  </li>
-                ))}
-                {ind.projections.map((p) => (
-                  <li key={p.id} className={strong}>
-                    <span className="font-semibold">{p.label}</span> — {p.points.map((q) => `${q.year}: ${fmt(q.value)}`).join(' · ')} ({ind.unit}). {p.note} <span className={muted}>Source: {p.source}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          <div className="order-3 flex flex-wrap gap-3 lg:order-none">
-            <button type="button" onClick={() => downloadCsv(ind, a, u)} className={`mh-focus rounded-md border border-grey-300 px-3 py-2 text-[12.5px] font-semibold hover:border-primary dark:border-[var(--mh-border)] ${strong}`}>
-              Download this indicator (CSV)
-            </button>
-            <a href={XLSX_URL} title={XLSX_TITLE} className={`mh-focus rounded-md border border-grey-300 px-3 py-2 text-[12.5px] font-semibold hover:border-primary dark:border-[var(--mh-border)] ${strong}`}>
-              Download the Excel workbook ({file.version})
-            </a>
-          </div>
-          <div className="order-3 min-w-0 lg:order-none"><TeamHistory list={team} id={ind.id} /></div>
         </div>
       </div>
     </div>
+  );
+}
+
+/** One folded part below the chart. */
+function Part({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <details>
+      <summary className={`mh-focus cursor-pointer rounded-sm py-2.5 text-[13px] font-semibold ${strong}`}>{title}</summary>
+      <div className="pb-4">{children}</div>
+    </details>
   );
 }
 
@@ -1308,9 +1219,7 @@ function groupBenchmarkNotes(list: Benchmark[]) {
 
 /** Where the indicator sits in the frameworks: one line per place, with the framework versions that show it there. */
 function FrameworkPlaces({ ind }: { ind: DbIndicator }) {
-  if (ind.locations.length === 0) {
-    return <p className={`mt-1 ${muted}`}>This indicator is not part of an assessment framework. Its system was assigned from the group of data it came with.</p>;
-  }
+  if (ind.locations.length === 0) return null;
   const places: { key: string; l: DbIndicator['locations'][number]; boards: string[] }[] = [];
   for (const l of ind.locations) {
     const key = `${l.system}|${l.layer}|${l.node}|${l.chip ?? ''}`;
@@ -1391,43 +1300,31 @@ function downloadCsv(ind: DbIndicator, a: Analysis, u: U) {
 function OverviewView({ file, u, setU, open }: { file: IndicatorDatabaseFile; u: U; setU: SetU; open: (id: string, bm?: string[]) => void }) {
   const P = usePalette();
   const set = u.set as 'g1' | 'g2';
-  const setName = set === 'g1' ? '85–90 % set' : '90–95 % set';
   const tiles = SYSTEMS.filter((s) => s.core).map((s) => file.indicators.find((d) => d.group === 'system' && d.system === s.id)).filter(Boolean) as DbIndicator[];
   const analysed = tiles.map((d) => {
     const bm = d.benchmarks.filter((b) => b.id.startsWith(`${set}-median-`)).map((b) => b.id);
     return { d, bm, a: analyse(d, { method: u.method as Method, mode: u.mode as RequiredMode, bm }) };
   });
-  const anyCapped = analysed.some(({ a }) => a.req.some((r) => r.capped));
-  const firstHist = analysed.find(({ a }) => a.hist)?.a.hist ?? null;
   const unit = tiles[0]?.unit ?? '';
   const line = (c: string, dash?: string) => <svg width="22" height="8" aria-hidden="true"><line x1="0" x2="22" y1="4" y2="4" stroke={c} strokeWidth="2" strokeDasharray={dash} /></svg>;
   return (
     <section aria-label="Progress by system" aria-describedby="idb-overview-intro">
-      <h2 className="sr-only">See progress by system</h2>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div id="idb-overview-intro" className={`max-w-3xl space-y-1 text-[12.5px] leading-relaxed ${muted}`}>
-          <p>
-            Net greenhouse gas emissions of the six mitigation systems{unit ? `, in ${unit}` : ''}. Each chart shows the yearly
-            values so far, the change so far continued to 2050, and the benchmarks for 2030, 2040 and 2050. Click a system
-            to analyse it.
-          </p>
-          <p>
-            The benchmarks are the medians of the pathway set you choose here. {SETS_NOTE}
-          </p>
-        </div>
+      <h2 className="sr-only">Progress by system</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p id="idb-overview-intro" className={`text-[13px] ${strong}`}>Net greenhouse gas emissions{unit ? `, ${unit}` : ''}, compared with the median of these pathways:</p>
         <ModeSwitcher className="max-w-full flex-wrap" size="compact" ariaLabel="Pathway set used for the benchmarks" value={set} onChange={(v) => setU({ set: v })}
-          modes={[{ id: 'g1', label: 'Pathways with an 85–90 % cut by 2040' }, { id: 'g2', label: 'Pathways with a 90–95 % cut by 2040' }]} />
+          modes={[{ id: 'g1', label: '85–90 % cut by 2040' }, { id: 'g2', label: '90–95 % cut by 2040' }]} />
       </div>
       <div className={`mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] ${muted}`}>
         <span className="inline-flex items-center gap-1.5">{line(P.series)}Yearly values</span>
         <span className="inline-flex items-center gap-1.5">{line(P.pace, '4 3')}Change so far, continued</span>
         <span className="inline-flex items-center gap-1.5">
           <svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill={CATEGORIES[1].colour} stroke={P.bench} /></svg>
-          Benchmark (median of the {setName}), in the colour of its score
+          Benchmark, in the colour of its score
         </span>
         <span className="inline-flex items-center gap-1.5">
           <svg width="8" height="14" aria-hidden="true"><line x1="4" x2="4" y1="1" y2="13" stroke={set === 'g1' ? P.g1Dark : P.g2Dark} strokeWidth="3" strokeLinecap="round" opacity="0.45" /></svg>
-          Range of the pathway set
+          Range
         </span>
       </div>
       <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -1435,12 +1332,9 @@ function OverviewView({ file, u, setU, open }: { file: IndicatorDatabaseFile; u:
           const r30 = a.req.find((r) => r.benchmark.year === 2030);
           return (
             <button key={d.id} type="button" onClick={() => open(d.id, bm)} className="mh-focus flex flex-col items-stretch justify-start rounded-lg border border-grey-200 p-3 text-left hover:border-primary dark:border-[var(--mh-border)] dark:hover:border-secondary-lighter">
-              <span className={`text-[13.5px] font-bold ${strong}`}>{SYSTEM_BY_ID[d.system].name} <span className={`text-[11px] font-normal ${muted}`}>{d.unit}</span></span>
+              <span className={`text-[13.5px] font-bold ${strong}`}>{SYSTEM_BY_ID[d.system].name} <ValidatedIcon ind={d} size={16} /></span>
               <span className={`mt-0.5 block text-[11.5px] leading-snug ${muted}`}>
-                Change so far: <span className="font-mono tabular-nums">{fmtSigned(a.hist?.abs, 2)}</span> per year (<span className="font-mono tabular-nums">{fmtSigned(a.hist?.pct)} %</span>)
-              </span>
-              <span className={`block text-[11.5px] leading-snug ${muted}`}>
-                Change needed to 2030: <span className="font-mono tabular-nums">{fmtSigned(r30?.abs, 2)}</span> per year (<span className="font-mono tabular-nums">{fmtSigned(r30?.pct)} %</span>)
+                Per year: <span className="font-mono tabular-nums">{fmtSigned(a.hist?.abs, 1)}</span> so far, <span className="font-mono tabular-nums">{fmtSigned(r30?.abs, 1)}</span> needed to 2030
               </span>
               <SystemTile ind={d} hist={a.hist} required={a.req} set={set} />
               <span className="mt-1 flex flex-wrap gap-1.5">
@@ -1452,50 +1346,28 @@ function OverviewView({ file, u, setU, open }: { file: IndicatorDatabaseFile; u:
           );
         })}
       </div>
-      <div className="mt-3"><ScoreLegend capped={anyCapped} /></div>
-      <p className={`mt-2 max-w-4xl text-[11.5px] leading-relaxed ${muted}`}>
-        {settingsSentences(u.method as Method, u.mode as RequiredMode).join(' ')}
-        {firstHist ? ` The years used for the change so far are ${firstHist.fromYear}–${firstHist.toYear}. The changes in % are per year, as a share of the ${firstHist.method === 'regression' ? 'trend-line value' : 'value'} in ${firstHist.fromYear}${firstHist.method === 'cagr' ? ' (for the change so far: the compound rate)' : ''}.` : ''}
-        {' '}You can change the settings under “Analyse an indicator”, in “More options”.
-      </p>
+      <HowToRead u={u}><p>{SETS_NOTE}</p></HowToRead>
     </section>
   );
 }
 
 // ── Compare ──────────────────────────────────────────────────────────────
 
-function CompareView({ file, defaults, open, u, setU, nWithBenchmark }: { file: IndicatorDatabaseFile; defaults: Map<string, Analysis>; open: (id: string) => void; u: U; setU: SetU; nWithBenchmark: number }) {
+function CompareView({ file, defaults, open, u, setU }: { file: IndicatorDatabaseFile; defaults: Map<string, Analysis>; open: (id: string) => void; u: U; setU: SetU }) {
   const list = file.indicators.filter((d) => (defaults.get(d.id)?.req.length ?? 0) > 0);
   const counts = new Map<string, number>();
   for (const d of list) counts.set(d.system, (counts.get(d.system) ?? 0) + 1);
   const groups = SYSTEMS.filter((s) => u.sys === 'all' || s.id === u.sys).map((s) => ({ s, items: list.filter((d) => d.system === s.id) })).filter((g) => g.items.length);
-  const notListed = nWithBenchmark - list.length;
-  const shown = groups.flatMap((g) => g.items);
-  const anyCapped = shown.some((d) => [...yearScores(defaults.get(d.id)).values()].some((r) => r.capped));
+  const notListed = file.indicators.length - list.length;
   return (
     <section aria-label="Compare indicators">
       <h2 className="sr-only">Compare indicators</h2>
-      <div className={`mb-3 max-w-4xl space-y-1 text-[12.5px] leading-relaxed ${muted}`}>
-        <p>
-          All indicators that can be scored, in one table. The cells for 2030, 2040 and 2050 show the change needed per
-          year to reach the pre-selected benchmark. Their colour and mark give the score. “Met” means the benchmark is
-          already met.
-        </p>
-        <p>
-          Changes are in % of the first year&apos;s value per year, or in percentage points (pp) per year for indicators
-          measured in %. “n/m” (not meaningful) appears where the starting value is too small for a change in %.
-        </p>
-        {notListed > 0 && (
-          <p>
-            {plural(notListed, 'indicator')} with a benchmark {notListed === 1 ? 'is' : 'are'} not listed, because no score can be
-            calculated: fewer than two yearly values, or the year of the benchmark has been reached. You find {notListed === 1 ? 'it' : 'them'} under “Find an indicator”.
-          </p>
-        )}
+      <div className="flex flex-wrap items-center gap-3">
+        <SystemSelect u={u} setU={setU} counts={counts} />
+        <span className={`text-[12.5px] ${muted}`}>Change needed per year, in the colour of the score{notListed > 0 ? `. ${notListed} without a score are not listed.` : '.'}</span>
       </div>
-      <SystemPills u={u} setU={setU} counts={counts} />
-      <div className="mt-3"><ScoreLegend capped={anyCapped} /></div>
       {groups.length === 0 ? (
-        <div className="mt-4"><EmptyState title="No indicator with a score in this system" body="Choose another system." primaryAction={{ label: 'Show all systems', onClick: () => setU({ sys: 'all' }) }} /></div>
+        <div className="mt-4"><EmptyState title="No indicator with a score" body="A score needs at least two yearly values and a later benchmark." primaryAction={{ label: 'Show all systems', onClick: () => setU({ sys: 'all' }) }} /></div>
       ) : (
         <div className="mt-4 space-y-5">
           {groups.map(({ s, items }) => (
@@ -1526,10 +1398,10 @@ function CompareView({ file, defaults, open, u, setU, nWithBenchmark }: { file: 
                       return (
                         <tr key={d.id} className="border-t border-grey-200 dark:border-[var(--mh-border)]">
                           <th scope="row" className="px-3 py-1.5 text-left font-normal">
+                            <ValidatedIcon ind={d} size={16} />{' '}
                             <button type="button" onClick={() => open(d.id)} className={`${link} min-h-6 text-left`}>
                               {d.code ? <span className={`mr-1 font-mono text-[11px] ${muted}`}>{d.code}{' '}</span> : null}{d.name}
                             </button>
-                            <span className={`block text-[11px] ${muted}`}>{d.direction === 'down' ? '↓ lower is better' : '↑ higher is better'} · {d.unit}</span>
                           </th>
                           <td className="px-3 py-1.5"><Sparkline ind={d} width={70} height={18} /></td>
                           <td className="px-3 py-1.5 text-right font-mono tabular-nums"><Rate d={d} a={a} pct={a.hist?.pct ?? null} abs={a.hist?.abs ?? null} /></td>
@@ -1560,10 +1432,7 @@ function CompareView({ file, defaults, open, u, setU, nWithBenchmark }: { file: 
           ))}
         </div>
       )}
-      <p className={`mt-3 max-w-4xl text-[11.5px] leading-relaxed ${muted}`}>
-        The change so far runs from 2005, or the first year with a value, to the latest year. {settingsSentences(u.method as Method, u.mode as RequiredMode).join(' ')}{' '}
-        You can change the settings under “Analyse an indicator”, in “More options”.
-      </p>
+      <HowToRead u={u} />
     </section>
   );
 }

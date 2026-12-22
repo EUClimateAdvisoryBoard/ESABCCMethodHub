@@ -61,15 +61,18 @@ back as unreadable with its text, never as a number and never dropped.
 
 It also covers `readScenarioTable`, which reads tables of scenarios for benchmarks.
 
-## Edits, deletions and medians
+## Changes by the team, formulas and medians
 
 ```bash
 npx tsx scripts/indicator-database/check_submissions.ts
 ```
 
-checks that a request to edit or delete changes nothing before a reviewer
-agrees, that it can be undone, and that the medians offered as benchmarks are
-those of the Scenarios module (M·55).
+checks that edits and deletions take effect and can be undone, that a
+validation mark lapses when the data change, that a project database starts
+empty and shares its indicators with the general one, that values calculated
+from raw data are right and never pass over a missing value, that every kind of
+change fits the table of migration 092, and that the medians offered as
+benchmarks are those of the Scenarios module (M·55).
 
 ## Teaching guide
 
