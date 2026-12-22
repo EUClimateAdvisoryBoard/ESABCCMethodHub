@@ -8,7 +8,10 @@
  *   2. Yearly values — pick an indicator, paste into the same table (or
  *      type), see row by row what is new and what replaces a value in the
  *      database, give the source, submit.
- *   3. Benchmark — one form for a 2030/2040/2050 value with its source.
+ *   3. Benchmark — one or several benchmarks for an indicator, typed, pasted
+ *      from Excel, or taken from a scenario (ScenarioSource.tsx).
+ *   Edit or delete — an indicator or a benchmark that is already there. These
+ *      are requests: nothing changes until a reviewer agrees.
  *   4. Review — reviewers publish or reject pending submissions and can
  *      withdraw a published one; authors withdraw their own pending ones
  *      (the rules are those of the API route).
@@ -35,41 +38,29 @@ import { useAuth } from '@/lib/auth-context';
 import { showToast } from '@/components/ui/ToastHost';
 import { FilterPill } from '@/components/ui/FilterPill';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/StateView';
-import { KIND_LABEL, SYSTEMS, SYSTEM_BY_ID, type BenchmarkKind, type DbIndicator, type IndicatorDatabaseFile, type SeriesPoint } from '@/lib/indicator-database/types';
+import { CATEGORY_LABEL, CATEGORY_OF, KIND_LABEL, SYSTEMS, SYSTEM_BY_ID, type Benchmark, type BenchmarkCategory, type BenchmarkKind, type ChangeRequest, type DbIndicator, type IndicatorDatabaseFile, type SeriesPoint } from '@/lib/indicator-database/types';
 import {
-  KIND_TEXT, MIN_EXPLANATION, STATUS_LABEL, UNIT_SUGGESTIONS, blocking, readCell, sameNameIndicator, seriesBefore, similarIndicators, slugId, today,
+  KIND_TEXT, MIN_EXPLANATION, STATUS_LABEL, UNIT_SUGGESTIONS, benchmarkInputOf, benchmarksOf, blocking, indicatorBefore, isDeletion, isRequest, metaChanges, metaOf,
+  needsSource, openRequest, readCell, sameNameIndicator, similarIndicators, slugId, subjectOf, today, yearList,
   validateBenchmark, validateSubmission, warningKey,
   type AcceptedWarning, type BenchmarkInput, type IndicatorMeta, type Issue, type SourceRef, type Submission,
   type SubmissionInput, type SubmissionKind, type SubmissionStatus, type YearValue,
 } from '@/lib/indicator-database/submissions';
 import { canonical, splitBlock } from '@/lib/indicator-database/paste';
 import DataGrid, { PasteLayouts, rowsToPoints, tallyRows, tallyText, type PasteInfo, type Row } from './DataGrid';
+import ScenarioSource, { type PickedBenchmarks } from './ScenarioSource';
 import { SubmitError, type useSubmissions } from './useSubmissions';
+import { input, btnPrimary, btnSecondary, card, h2, h3, muted, ink, link, picked, unpicked } from './styles';
 
 export type { Row };
 
-export type Task = 'home' | 'new' | 'values' | 'benchmark' | 'review';
+export type Task = 'home' | 'new' | 'values' | 'benchmark' | 'review' | 'edit' | 'delete' | 'edit-bm' | 'delete-bm';
 type Subs = ReturnType<typeof useSubmissions>;
 
 // Chart series colours (Okabe–Ito based, distinguishable with colour-vision deficiency):
 // grey for the values in the database, vermilion for what this submission adds, bluish green for benchmarks.
 // Each series also has its own mark (line, dot, diamond), so colour is never the only difference.
 const C = { stored: '#7A8793', added: '#D55E00', bench: '#007B6C' };
-
-const input =
-  'mh-focus w-full rounded-md border border-grey-300 bg-white px-3 py-2 text-[13.5px] text-tertiary-dark placeholder:text-grey-600 dark:border-[var(--mh-border)] dark:bg-[var(--mh-bg)] dark:text-[var(--mh-fg)] dark:placeholder:text-[var(--mh-muted)]';
-const btn = 'mh-focus inline-flex items-center gap-2 rounded-md px-4 py-2 text-[13.5px] font-semibold disabled:cursor-not-allowed disabled:opacity-50';
-const btnPrimary = `${btn} bg-primary text-white hover:opacity-90`;
-const btnSecondary = `${btn} border border-grey-300 bg-white text-tertiary-dark hover:bg-grey-50 dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)] dark:text-[var(--mh-fg)]`;
-const card = 'rounded-lg border border-grey-200 bg-white p-4 dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)] sm:p-5';
-const h2 = 'text-[15px] font-bold text-tertiary-dark dark:text-[var(--mh-fg)]';
-const h3 = 'mh-focus w-fit rounded-sm text-[13.5px] font-semibold text-tertiary-dark dark:text-[var(--mh-fg)]';
-const muted = 'text-[12.5px] text-tertiary dark:text-[var(--mh-muted)]';
-const ink = 'text-tertiary-dark dark:text-[var(--mh-fg)]';
-/** A text link or link-like button: at least 24 px high, readable in dark mode. */
-const link = 'mh-focus inline-flex min-h-6 items-center font-semibold text-primary underline dark:text-secondary-lighter';
-const picked = 'border-primary bg-primary/10 text-primary dark:border-secondary-lighter dark:bg-secondary-lighter/10 dark:text-secondary-lighter';
-const unpicked = 'border-grey-300 text-tertiary-dark dark:border-[var(--mh-border)] dark:text-[var(--mh-fg)]';
 
 const s = (n: number) => (n === 1 ? '' : 's');
 const DISCARD_QUESTION = 'Discard this draft? Everything you entered here is removed.';
@@ -112,6 +103,9 @@ interface ToFix {
 }
 
 // ── drafts (per-browser convenience; never the store of record) ──────────
+
+/** The banner's title already says that the submissions could not be loaded: do not say it a second time in the text below. */
+const sayOnce = (message: string) => message.replace(/^The submissions could not be loaded\.\s*/, '');
 
 const draftKey = (key: string) => `mh-idb-draft:${key}`;
 
@@ -322,10 +316,10 @@ type Mark = { year: number; value: number };
  * = benchmarks already there (green diamonds), `adding` = benchmarks being
  * added (orange diamonds). The legend lists only what is drawn.
  */
-function PreviewChart({ existing, points, benchmarks, adding = [], unit }: { existing: SeriesPoint[]; points: YearValue[]; benchmarks: Mark[]; adding?: Mark[]; unit: string }) {
+function PreviewChart({ existing, points, benchmarks, adding = [], unit, addingText }: { /** Replaces “the benchmark you are adding”. */ addingText?: string; existing: SeriesPoint[]; points: YearValue[]; benchmarks: Mark[]; adding?: Mark[]; unit: string }) {
   const all = [...existing, ...points, ...benchmarks, ...adding];
   if (all.length < 1) return <p className={`rounded-md border border-dashed border-grey-300 px-3 py-8 text-center dark:border-[var(--mh-border)] ${muted}`}>The chart appears as soon as there are values.</p>;
-  const W = 640, H = 230, M = { l: 54, r: 12, t: 12, b: 28 };
+  const W = 640, H = 230, M = { l: 54, r: 18, t: 12, b: 28 };
   const xs = all.map((p) => p.year), vs = all.map((p) => p.value);
   const x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 1);
   let lo = Math.min(...vs), hi = Math.max(...vs);
@@ -351,7 +345,7 @@ function PreviewChart({ existing, points, benchmarks, adding = [], unit }: { exi
   const diamond = (b: Mark) => `M${X(b.year)},${Y(b.value) - 6}l6,6l-6,6l-6,-6z`;
   const shown = [
     existing.length ? 'the values in the database' : '', points.length ? 'the values of this submission' : '',
-    benchmarks.length ? 'benchmarks in the database' : '', adding.length ? 'the benchmarks you are adding' : '',
+    benchmarks.length ? 'benchmarks in the database' : '', adding.length ? (addingText ?? 'the benchmarks you are adding').toLowerCase() : '',
   ].filter(Boolean).join(', ');
   return (
     <figure>
@@ -375,7 +369,7 @@ function PreviewChart({ existing, points, benchmarks, adding = [], unit }: { exi
         {existing.length > 0 && <span><span className="mr-1 inline-block h-0.5 w-4 align-middle" style={{ background: C.stored }} />Values in the database</span>}
         {points.length > 0 && <span><span className="mr-1 inline-block h-2 w-2 rounded-full align-middle" style={{ background: C.added }} />Values in this submission</span>}
         {benchmarks.length > 0 && <span><span className="mr-1 inline-block h-2 w-2 rotate-45 align-middle" style={{ background: C.bench }} />{adding.length ? 'Benchmarks in the database' : 'Benchmarks'}</span>}
-        {adding.length > 0 && <span><span className="mr-1 inline-block h-2 w-2 rotate-45 align-middle" style={{ background: C.added }} />{adding.length > 1 ? 'The benchmarks you are adding' : 'The benchmark you are adding'}</span>}
+        {adding.length > 0 && <span><span className="mr-1 inline-block h-2 w-2 rotate-45 align-middle" style={{ background: C.added }} />{addingText ?? (adding.length > 1 ? 'The benchmarks you are adding' : 'The benchmark you are adding')}</span>}
         {unit && <span>Unit: {unit}</span>}
       </figcaption>
     </figure>
@@ -470,6 +464,10 @@ const REASON: Record<SubmissionKind, { label: string; help: string }> = {
   indicator: { label: 'Why should this indicator be added?', help: 'One line for the reviewer and the history, e.g. “It is used in the assessment of the buildings system”.' },
   values: { label: 'Why are you making this change?', help: 'One line for the reviewer and the history, e.g. “Eurostat published the 2024 values on 3 December 2026”.' },
   benchmark: { label: 'Why should this benchmark be added?', help: 'One line for the reviewer and the history, e.g. “The target was adopted in a new directive”.' },
+  'indicator-edit': { label: 'Why should the indicator be changed?', help: 'One line for the reviewer and the history, e.g. “The direction was entered the wrong way round”.' },
+  'indicator-delete': { label: 'Why should the indicator be deleted?', help: 'One line for the reviewer and the history, e.g. “It was only a test”.' },
+  'benchmark-edit': { label: 'Why should the benchmark be changed?', help: 'One line for the reviewer and the history, e.g. “The target was raised when the directive was revised”.' },
+  'benchmark-delete': { label: 'Why should the benchmark be deleted?', help: 'One line for the reviewer and the history, e.g. “The target was repealed”.' },
 };
 
 interface Failure {
@@ -505,6 +503,8 @@ function SubmitPanel({ kind, heading, issues, explain, setExplain, reason, setRe
     : noReason ? 'Fill in the reason, in the field above.'
     : errors.length ? `${things(errors.length)} to fix.`
     : unexplained.length ? `Explain the ${unexplained.length === 1 ? 'point' : `${unexplained.length} points`} in the yellow box above.`
+    : isDeletion(kind) ? 'Ready. Nothing is deleted until a reviewer agrees.'
+    : isRequest(kind) ? 'Ready. Nothing changes until a reviewer agrees.'
     : 'Ready. It shows on the page as “Pending review” until a reviewer publishes it.';
   return (
     <div className={`${card} space-y-4`}>
@@ -555,7 +555,7 @@ function SubmitPanel({ kind, heading, issues, explain, setExplain, reason, setRe
         <>
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" className={btnPrimary} onClick={onSubmit} disabled={busy || !ready || gate?.kind === 'loading'} data-guide="submit">
-              {busy ? 'Submitting…' : 'Submit for review'}
+              {busy ? 'Submitting…' : isDeletion(kind) ? 'Ask for deletion' : 'Submit for review'}
             </button>
             <span className={muted} data-guide="submit-note">
               {gate?.kind === 'loading' ? 'Checking your sign-in…' : note}
@@ -587,12 +587,12 @@ function SummaryList({ items }: { items: [string, ReactNode][] }) {
   );
 }
 
-const sourceLine = (src: SourceRef) => (
+const sourceLine = (src: SourceRef) => (!src?.producer ? null : (
   <>
     {src.producer} — {src.title} ({src.locator}; consulted {fmtDate(src.accessed)}){' '}
     {src.url && <a href={src.url} target="_blank" rel="noreferrer" className={link}>Open the source ↗</a>}
   </>
-);
+));
 
 const pointsLine = (pts: YearValue[]) =>
   pts.length ? `${pts.length} value${s(pts.length)}, ${pts.length > 1 ? `${pts[0].year}–${pts.at(-1)!.year}` : pts[0].year}` : '';
@@ -607,7 +607,7 @@ function useSubmitter(subs: Subs) {
     setFailure(null);
     try {
       const x = await subs.submit(input_);
-      showToast({ tone: 'success', message: 'Submitted for review', description: 'It now shows on the page as “Pending review”.' });
+      showToast({ tone: 'success', message: 'Submitted for review', description: isRequest(x.kind) ? 'Nothing changes until a reviewer agrees.' : 'It now shows on the page as “Pending review”.' });
       onDone(x);
     } catch (e) {
       // No toast here: a toast disappears. The reason stays beside the button, with a way to try again.
@@ -622,7 +622,6 @@ function useSubmitter(subs: Subs) {
 }
 
 function Done({ sub, file, onAnother, openIndicator, toReview }: { sub: Submission; file: IndicatorDatabaseFile; onAnother: () => void; openIndicator: (id: string) => void; toReview: () => void }) {
-  const ind = file.indicators.find((d) => d.id === sub.indicatorId);
   const box = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLHeadingElement>(null);
   // The form was long and the button at its end: bring the confirmation into view and tell assistive technology.
@@ -635,8 +634,9 @@ function Done({ sub, file, onAnother, openIndicator, toReview }: { sub: Submissi
       <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-secondary dark:text-secondary-lighter">Submitted</p>
       <h2 ref={head} tabIndex={-1} className={`mh-focus mt-1 w-fit rounded-sm text-[18px] font-bold ${ink}`}>Thank you — your submission is waiting for review</h2>
       <p className={`mt-2 max-w-3xl ${muted}`}>
-        {KIND_TEXT[sub.kind]} for “{ind?.name ?? (sub.kind === 'indicator' ? sub.payload.meta.name : sub.indicatorId)}”. It already shows on the page, marked “Pending review”.
-        It becomes part of the database when a reviewer publishes it.
+        {isRequest(sub.kind)
+          ? <>{KIND_TEXT[sub.kind]}: “{subjectOf(sub, file)}”. Nothing has changed yet: it is {isDeletion(sub.kind) ? 'deleted' : 'changed'} when a reviewer agrees.</>
+          : <>{KIND_TEXT[sub.kind]} for “{subjectOf(sub, file)}”. It already shows on the page, marked “Pending review”. It becomes part of the database when a reviewer publishes it.</>}
       </p>
       <p className={`mt-1 max-w-3xl ${muted}`}>
         You get no e-mail about the result: look under “Submissions and review”. There you can also withdraw the submission, as long as it is pending review.
@@ -653,6 +653,7 @@ function Done({ sub, file, onAnother, openIndicator, toReview }: { sub: Submissi
 const previousSources = (subs: Submission[]): SourceRef[] => {
   const m = new Map<string, SourceRef>();
   for (const x of [...subs].reverse()) {
+    if (!x.source?.producer) continue; // a deletion or a new wording has no source
     const k = `${x.source.producer}|${x.source.title}|${x.source.locator}`;
     if (!m.has(k)) m.set(k, x.source);
   }
@@ -692,7 +693,30 @@ const bmOut = (b: BmDraft): BenchmarkInput => {
   const c = readCell(b.value);
   return { year: Number(b.year), value: c.ok ? c.value : NaN, label: b.label.trim(), kind: b.kind as BenchmarkKind, description: b.description.trim(), defaultOn: b.defaultOn };
 };
-const BM_KINDS = (Object.keys(KIND_LABEL) as BenchmarkKind[]).filter((k) => k !== 'scenario-pathway');
+const BM_KINDS = Object.keys(KIND_LABEL) as BenchmarkKind[];
+/** The types of the list, in the three groups in which the page shows benchmarks. */
+const KindOptions = () => (
+  <>
+    <option value="">Choose…</option>
+    {(Object.keys(CATEGORY_LABEL) as BenchmarkCategory[]).map((c) => (
+      <optgroup key={c} label={CATEGORY_LABEL[c]}>
+        {BM_KINDS.filter((k) => CATEGORY_OF[k] === c).map((k) => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
+      </optgroup>
+    ))}
+  </>
+);
+const bmDraft = (b: BenchmarkInput): BmDraft => ({ ...b, year: String(b.year), value: canonical(b.value) });
+/** Put benchmarks into the table: each takes the empty row of its year if there is one, else a new row. */
+function addToTable(rows: BmDraft[], add: BenchmarkInput[]): BmDraft[] {
+  const out = [...rows];
+  for (const b of add.map(bmDraft)) {
+    if (out.some((r) => r.year === b.year && r.value === b.value && r.label === b.label)) continue; // added before
+    const i = out.findIndex((r) => !bmStarted(r) && r.year === b.year);
+    if (i >= 0) out[i] = b;
+    else out.push(b);
+  }
+  return out;
+}
 /** The type that a pasted text names: the label of the list, with or without its bracket, in any letter case. */
 function kindOf(text: string): BenchmarkKind | null {
   const t = text.trim().toLowerCase();
@@ -710,7 +734,7 @@ const PRESELECT_HELP = 'A pre-selected benchmark is ticked when someone opens th
 /** Headings that say nothing about the indicator, so they are not offered as its name. */
 const GENERIC_HEADING = /^(values?|wert|werte|valeurs?|total|data|daten|amount|number|figures?|obs_value|obs value|%|year|time)$/i;
 
-function MetaFields({ meta, set, issues, all, hint, addValuesTo }: { meta: IndicatorMeta; set: (m: IndicatorMeta) => void; issues: Issue[]; all: DbIndicator[]; hint: PasteInfo | null; addValuesTo: (id: string) => void }) {
+function MetaFields({ meta, set, issues, all, hint, addValuesTo }: { meta: IndicatorMeta; set: (m: IndicatorMeta) => void; issues: Issue[]; all: DbIndicator[]; hint: PasteInfo | null; /** Null while an existing indicator is edited. */ addValuesTo: ((id: string) => void) | null }) {
   const f = (k: keyof IndicatorMeta) => (e: { target: { value: string } }) => set({ ...meta, [k]: e.target.value });
   const same = useMemo(() => (meta.name.trim() ? sameNameIndicator(meta.name, all) : undefined), [meta.name, all]);
   const sim = useMemo(() => (meta.name.trim().length > 6 ? similarIndicators(meta.name, all).filter((d) => d.id !== same?.id) : []), [meta.name, all, same]);
@@ -744,14 +768,14 @@ function MetaFields({ meta, set, issues, all, hint, addValuesTo }: { meta: Indic
       </Field>
       {same && (
         <div role="alert" className={`rounded-md border border-[var(--mh-status-danger)] bg-[var(--mh-status-danger-bg)] px-3 py-2 text-[13px] ${ink}`} data-guide="same-name">
-          <p><b>An indicator with exactly this name already exists.</b> You cannot add it a second time. Add your values to it, or give your indicator a different name.</p>
+          <p><b>An indicator with exactly this name already exists.</b> {addValuesTo ? 'You cannot add it a second time. Add your values to it, or give your indicator a different name.' : 'Choose a different name.'}</p>
           <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <button type="button" className={offer} onClick={() => addValuesTo(same.id)}>Add values to “{same.name}” instead</button>
+            {addValuesTo && <button type="button" className={offer} onClick={() => addValuesTo(same.id)}>Add values to “{same.name}” instead</button>}
             {open(same)}
           </p>
         </div>
       )}
-      {sim.length > 0 && (
+      {addValuesTo && sim.length > 0 && (
         <div className={`rounded-md border border-[var(--mh-status-warning)] bg-[var(--mh-status-warning-bg)] px-3 py-2 text-[12.5px] ${ink}`} data-guide="similar">
           <p className="font-semibold">Similar indicators already exist. Is yours one of them?</p>
           <ul className="mt-1 space-y-1">
@@ -776,7 +800,7 @@ function MetaFields({ meta, set, issues, all, hint, addValuesTo }: { meta: Indic
           <input className={input} list="idb-units" value={meta.unit} onChange={f('unit')} placeholder="e.g. Mt CO₂e or %" />
           <datalist id="idb-units">{UNIT_SUGGESTIONS.map((u) => <option key={u} value={u} />)}</datalist>
         </Field>
-        <Field group label="Which way is progress?" error={issueFor(issues, 'meta.direction')}>
+        <Field group label="Which way is progress?" error={issueFor(issues, 'meta.direction')} warn={issueFor(issues, 'meta.direction', 'warning')}>
           <div className="flex gap-2" role="radiogroup" aria-label="Which way is progress?">
             {([['down', 'Lower is better'], ['up', 'Higher is better']] as const).map(([v, l]) => (
               <button key={v} type="button" role="radio" aria-checked={meta.direction === v} onClick={() => set({ ...meta, direction: v })}
@@ -833,8 +857,7 @@ function BenchmarkFields({ b, set, issues, unit, prefix = 'bm' }: { b: BmDraft; 
         </Field>
         <Field label="Type of benchmark" error={e('kind')}>
           <select className={input} value={b.kind} onChange={f('kind')}>
-            <option value="">Choose…</option>
-            {BM_KINDS.map((k) => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
+            <KindOptions />
           </select>
         </Field>
       </div>
@@ -965,8 +988,7 @@ function BenchmarkTable({ rows, setRows, unit, isShare, lastYear }: { rows: BmDr
                   </td>
                   <td className={`${td} ${mark('kind')}`}>
                     <select className={`${cellCls} cursor-pointer`} value={b.kind} aria-label={`Type of benchmark, ${name}`} aria-invalid={bad('kind')} aria-describedby={msg} onChange={(e) => patch(i, { kind: e.target.value as BenchmarkKind | '' })}>
-                      <option value="">Choose…</option>
-                      {BM_KINDS.map((k) => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
+                      <KindOptions />
                     </select>
                   </td>
                   <td className={`${td} ${mark('description')}`}>
@@ -999,6 +1021,28 @@ function BenchmarkTable({ rows, setRows, unit, isShare, lastYear }: { rows: BmDr
         </span>
       </div>
       <p className={`max-w-4xl ${muted}`}><b className="font-semibold">Pre-selected:</b> {PRESELECT_HELP}</p>
+    </div>
+  );
+}
+
+/** The way from a scenario into the benchmark table: closed at first, since most benchmarks are typed or pasted. */
+function ScenarioDrawer({ unit, onUse, startOpen = false }: { unit: string; onUse: (x: PickedBenchmarks) => void; startOpen?: boolean }) {
+  const [open, setOpen] = useState(startOpen);
+  return (
+    <div className="rounded-lg border border-grey-200 p-3 dark:border-[var(--mh-border)]" data-guide="scenario-drawer">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <button type="button" className={btnSecondary} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Close the scenarios' : '+ Add from a scenario'}</button>
+        <span className={muted}>Take the median or one pathway from our Scenarios page, or paste or upload your own scenarios.</span>
+      </div>
+      {open && (
+        <div className="mt-4">
+          <ScenarioSource targetUnit={unit} useLabel="Put into the table" onUse={(x) => {
+            onUse(x);
+            setOpen(false);
+            showToast({ tone: 'success', message: `${x.rows.length} benchmark${s(x.rows.length)} put into the table`, description: 'Check them there. You can still change every cell.' });
+          }} />
+        </div>
+      )}
     </div>
   );
 }
@@ -1138,6 +1182,7 @@ function NewIndicator({ file, subs, done, addValuesTo }: { file: IndicatorDataba
                 You can also paste rows from Excel, in the order of the columns: year, value, short label, type of benchmark, description.
                 If a benchmark comes from another source than the yearly values, name that source in its description.
               </p>
+              <ScenarioDrawer unit={d.meta.unit} onUse={(x) => setD((p) => ({ ...p, benchmarks: addToTable(p.benchmarks, x.rows) }))} />
               <BenchmarkTable rows={d.benchmarks} setRows={(r) => set('benchmarks', r)} unit={d.meta.unit} isShare={d.meta.isShare} lastYear={lastYear} />
               {bmChart.length > 0 && <PreviewChart existing={[]} points={points} benchmarks={[]} adding={bmChart} unit={d.meta.unit} />}
             </div>
@@ -1383,22 +1428,38 @@ function AddValues({ file, subs, done, initialId, clearCid }: { file: IndicatorD
   );
 }
 
-// ── task 3: benchmark ────────────────────────────────────────────────────
+// ── task 3: benchmarks for an indicator ──────────────────────────────────
 
 interface BmTaskDraft {
   id: string;
-  b: BmDraft;
+  rows: BmDraft[];
   source: SourceRef;
   reason: string;
   explain: Record<string, string>;
 }
-const bmTaskStarted = (d: BmTaskDraft) => bmStarted(d.b) || sourceStarted(d.source) || !!d.reason.trim();
+const bmTaskStarted = (d: BmTaskDraft) => d.rows.some(bmStarted) || sourceStarted(d.source) || !!d.reason.trim();
+/** "2 benchmarks (2030, 2040)" */
+const bmCount = (rows: BmDraft[]) => {
+  const k = rows.filter(bmStarted);
+  return k.length ? `${k.length} benchmark${s(k.length)} (${k.map((b) => b.year || 'no year').join(', ')})` : '';
+};
 
-function AddBenchmark({ file, subs, done, initialId, clearCid }: { file: IndicatorDatabaseFile; subs: Subs; done: (x: Submission) => void; initialId: string; clearCid: () => void }) {
-  const [d, setD, clear, saved] = useDraft<BmTaskDraft>('benchmark', { id: initialId, b: EMPTY_BM, source: EMPTY_SOURCE, reason: '', explain: {} }, bmTaskStarted);
+function AddBenchmark({ file, subs, done, initialId, clearCid, prefill, onPrefilled }: {
+  file: IndicatorDatabaseFile; subs: Subs; done: (x: Submission) => void; initialId: string; clearCid: () => void; prefill: PickedBenchmarks | null; onPrefilled: () => void;
+}) {
+  const [d, setD, clear, saved] = useDraft<BmTaskDraft>('benchmark2', { id: initialId, rows: SEED_BMS, source: EMPTY_SOURCE, reason: '', explain: {} }, bmTaskStarted);
   const { busy, serverIssues, failure, run } = useSubmitter(subs);
   const [reveal, setReveal] = useState(false);
+  /** Benchmarks from a scenario go into the table; their source fills the source fields, unless the author has already filled those. */
+  const put = (x: PickedBenchmarks) => setD((p) => ({ ...p, rows: addToTable(p.rows, x.rows), source: x.source && !sourceStarted(p.source) ? x.source : p.source }));
+  useEffect(() => {
+    if (!prefill) return;
+    put(prefill);
+    onPrefilled();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefill]);
   // The same rule as for the values: a draft with entries is never shown under another indicator.
+  // A draft without an indicator (benchmarks brought from the "Benchmarks" page) belongs to the one chosen next.
   const other = !!initialId && !!d.id && initialId !== d.id;
   const conflict = other && bmTaskStarted(d);
   const curId = other && !conflict ? initialId : d.id || initialId;
@@ -1407,7 +1468,9 @@ function AddBenchmark({ file, subs, done, initialId, clearCid }: { file: Indicat
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialId, conflict]);
   const ind = file.indicators.find((x) => x.id === curId);
-  const input_: SubmissionInput = { kind: 'benchmark', indicatorId: curId, reason: d.reason, source: d.source, payload: { benchmark: bmOut(d.b) }, warnings: [] };
+  const filled = d.rows.filter(bmStarted);
+  const [first, ...more] = filled.map(bmOut);
+  const input_: SubmissionInput = { kind: 'benchmark', indicatorId: curId, reason: d.reason, source: d.source, payload: { benchmark: first, ...(more.length ? { more } : {}) }, warnings: [] };
   const issues = useMemo(() => {
     if (!ind) return [];
     const v = validateSubmission(input_, file.indicators);
@@ -1415,14 +1478,18 @@ function AddBenchmark({ file, subs, done, initialId, clearCid }: { file: Indicat
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(input_), file, serverIssues]);
   const set = <K extends keyof BmTaskDraft>(k: K, v: BmTaskDraft[K]) => setD((p) => ({ ...p, [k]: v }));
-  const bo = bmOut(d.b);
+  const lastYear = ind?.series.at(-1)?.year ?? null;
   const errorsOf = (test: (e: Issue) => boolean) => [...new Set(issues.filter((e) => e.level === 'error' && e.field !== 'reason' && test(e)).map((e) => e.message))];
-  const isBm = (e: Issue) => !!e.field?.startsWith('bm.');
+  const isBm = (e: Issue) => !!e.field?.startsWith('bm');
   const isSource = (e: Issue) => !!e.field?.startsWith('source');
+  const bmLines = filled.length ? filled.flatMap((b) => {
+    const need = bmNeeds(b, validateBenchmark(bmOut(b), { isShare: !!ind?.isShare, lastYear }).filter((x) => x.level === 'error'));
+    return need.length ? [`Benchmark ${b.year || '(no year)'}: still needs ${need.join(', ')}.`] : [];
+  }) : errorsOf(isBm);
   const jump = (id: string) => () => { setReveal(true); jumpTo(id)(); };
   const toFix: ToFix[] = [
-    { title: '2 · The benchmark', go: jump('idb-bm-form'), items: errorsOf(isBm) },
-    { title: '3 · Source of the benchmark', go: jump('idb-bm-source'), items: errorsOf(isSource) },
+    { title: '2 · The benchmarks', go: jump('idb-bm-form'), items: bmLines },
+    { title: '3 · Source of the benchmarks', go: jump('idb-bm-source'), items: errorsOf(isSource) },
     { title: 'Other', items: errorsOf((e) => !isBm(e) && !isSource(e)) },
   ];
   const formHead = useRef<HTMLHeadingElement>(null);
@@ -1433,22 +1500,23 @@ function AddBenchmark({ file, subs, done, initialId, clearCid }: { file: Indicat
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [curId]);
   const pick = (id: string) => {
-    if (id !== curId && bmStarted(d.b) && !window.confirm(`Choose another indicator? The benchmark you entered was meant for “${ind?.name ?? curId}” and will be removed.`)) return;
+    const moves = !!curId && id !== curId;
+    if (moves && filled.length && !window.confirm(`Choose another indicator? The benchmarks you entered were meant for “${ind?.name ?? curId}” and will be removed.`)) return;
     pickedNow.current = !!id;
-    setD((p) => ({ ...p, id, b: id === curId ? p.b : EMPTY_BM, explain: {} }));
+    setD((p) => ({ ...p, id, rows: moves ? SEED_BMS : p.rows, explain: {} }));
     if (initialId && id !== initialId) clearCid();
   };
-  const adding = Number.isFinite(bo.value) && Number.isInteger(bo.year) && bo.year > 0 ? [bo] : [];
+  const adding = filled.map(bmOut).filter((b) => Number.isFinite(b.value) && Number.isInteger(b.year) && b.year > 0);
   return (
     <section className="min-w-0 space-y-5" aria-label="Add a benchmark">
       <div className={card}>
         <h2 className={`text-[18px] font-bold ${ink}`}>Add a benchmark</h2>
         <p className={`mb-4 max-w-4xl ${muted}`}>
-          A benchmark is a value for 2030, 2040 or 2050 that the indicator is compared with, for example a policy target or a value from a pathway.
-          All fields are needed unless marked optional.
+          A benchmark is a value for 2030, 2040 or 2050 that the indicator is compared with, for example a policy target or the median of a set of scenarios.
         </p>
         {!conflict && (
           <>
+            {!ind && filled.length > 0 && <p role="status" className={`mb-3 rounded-md border border-secondary/50 bg-surface-teal px-3 py-2 text-[13px] dark:bg-[var(--mh-bg)] ${ink}`} data-guide="bm-waiting"><b>{bmCount(d.rows)} ready to add.</b> Now choose the indicator they belong to.</p>}
             <h3 className={`${h3} mb-2`}>1 · Which indicator?</h3>
             <IndicatorPicker all={file.indicators} value={ind ? curId : ''} onChange={pick} />
           </>
@@ -1457,42 +1525,38 @@ function AddBenchmark({ file, subs, done, initialId, clearCid }: { file: Indicat
       {conflict && (
         <DraftChoice
           draftFor={nameOf(file, d.id)} opened={nameOf(file, initialId)}
-          holds={[bmStarted(d.b) ? `a benchmark${d.b.year ? ` for ${d.b.year}` : ''}${d.b.value.trim() ? ` with the value ${d.b.value.trim()}` : ''}` : '', sourceStarted(d.source) ? 'a source' : '', d.reason.trim() ? 'a reason' : ''].filter(Boolean).join(', ')}
+          holds={[bmCount(d.rows), sourceStarted(d.source) ? 'a source' : '', d.reason.trim() ? 'a reason' : ''].filter(Boolean).join(', ')}
           onContinue={clearCid}
-          onDiscard={() => setD({ id: initialId, b: EMPTY_BM, source: EMPTY_SOURCE, reason: '', explain: {} })}
+          onDiscard={() => setD({ id: initialId, rows: SEED_BMS, source: EMPTY_SOURCE, reason: '', explain: {} })}
         />
       )}
       {!conflict && !ind && !!curId && <GoneNotice onDiscard={() => { clear(); clearCid(); }} />}
       {!conflict && ind && (
         <RevealContext.Provider value={reveal}>
-          <div className={`${card} min-w-0 scroll-mt-28`} id="idb-bm-form">
-            <h3 ref={formHead} tabIndex={-1} className={`${h3} mb-3`}>2 · The benchmark</h3>
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-              <BenchmarkFields b={d.b} set={(b) => set('b', b)} issues={issues} unit={ind.unit} />
-              <div className="min-w-0">
-                <h4 className={`mb-2 text-[13.5px] font-semibold ${ink}`}>Preview</h4>
-                <PreviewChart existing={ind.series} points={[]} benchmarks={ind.benchmarks.filter((b) => b.defaultOn)} adding={adding} unit={ind.unit} />
-                {ind.benchmarks.length > 0 && (
-                  <p className={`mt-2 ${muted}`}>Already in the database: {ind.benchmarks.map((b) => `${b.year} ${b.label} (${fmtNum(b.value)})`).join(' · ')}</p>
-                )}
-              </div>
-            </div>
+          <div className={`${card} min-w-0 scroll-mt-28 space-y-3`} id="idb-bm-form">
+            <h3 ref={formHead} tabIndex={-1} className={h3}>2 · The benchmarks</h3>
+            <p className={`max-w-4xl ${muted}`}>Type into the table, paste rows from Excel, or take them from a scenario. Rows left empty are ignored.</p>
+            <ScenarioDrawer unit={ind.unit} onUse={put} />
+            <BenchmarkTable rows={d.rows} setRows={(r) => set('rows', r)} unit={ind.unit} isShare={ind.isShare} lastYear={lastYear} />
+            <PreviewChart existing={ind.series} points={[]} benchmarks={ind.benchmarks.filter((b) => b.defaultOn)} adding={adding} unit={ind.unit} />
+            {ind.benchmarks.length > 0 && (
+              <p className={muted}>Already in the database: {ind.benchmarks.slice(0, 8).map((b) => `${b.year} ${b.label} (${fmtNum(b.value)})`).join(' · ')}{ind.benchmarks.length > 8 ? ` · and ${ind.benchmarks.length - 8} more` : ''}</p>
+            )}
           </div>
           <div className={`${card} scroll-mt-28`} id="idb-bm-source">
-            <h3 tabIndex={-1} className={`${h3} mb-3`}>3 · Source of the benchmark</h3>
+            <h3 tabIndex={-1} className={`${h3} mb-1`}>3 · Source of the benchmarks</h3>
+            <p className={`mb-3 ${muted}`}>One source for all benchmarks in the table. Submit benchmarks from another source separately.</p>
             <SourceFields of="benchmark" src={d.source} set={(x) => set('source', x)} issues={issues} previous={subs.st.state === 'ready' ? previousSources(subs.st.subs) : []} />
           </div>
           <SubmitPanel
             kind="benchmark" heading="4 · Check and submit"
             issues={issues} explain={d.explain} setExplain={(e) => set('explain', e)} reason={d.reason} setReason={(r) => set('reason', r)} busy={busy} failure={failure}
             toFix={toFix}
-            untouched={bmTaskStarted(d) ? undefined : { text: 'Nothing has been entered yet. Start with the value of the benchmark.', go: jumpTo('idb-bm-form'), label: 'Go to the benchmark' }}
+            untouched={bmTaskStarted(d) ? undefined : { text: 'Nothing has been entered yet. Start with the value of the benchmark.', go: jumpTo('idb-bm-form'), label: 'Go to the benchmarks' }}
             summary={
               <SummaryList items={[
                 ['Indicator', `${ind.code ? `${ind.code} · ` : ''}${ind.name}`],
-                ['Benchmark', bmStarted(d.b) ? `${d.b.year || 'no year'}: ${d.b.value || 'no value'} ${ind.unit}${d.b.label ? ` — ${d.b.label}` : ''}` : ''],
-                ['Type of benchmark', d.b.kind ? KIND_LABEL[d.b.kind as BenchmarkKind] : ''],
-                ['Pre-selected', d.b.defaultOn ? 'Yes' : 'No'],
+                ['Benchmarks', filled.length ? <ul>{filled.map((b, i) => <li key={i}>{b.year || 'no year'}: {b.value || 'no value'} {ind.unit}{b.label ? ` — ${b.label}` : ''}{b.kind ? ` (${KIND_LABEL[b.kind]})` : ''}{b.defaultOn ? ', pre-selected' : ''}</li>)}</ul> : ''],
                 ['Source', sourceStarted(d.source) ? sourceLine(d.source) : ''],
               ]} />
             }
@@ -1504,6 +1568,230 @@ function AddBenchmark({ file, subs, done, initialId, clearCid }: { file: Indicat
     </section>
   );
 }
+
+// ── tasks 4 and 5: edit or delete what is there ──────────────────────────
+
+const META_LABEL: Record<keyof IndicatorMeta, string> = {
+  name: 'Name', code: 'Short code', unit: 'Unit', system: 'System', direction: 'Which way is progress?', isShare: 'Measured in %', description: 'Description',
+};
+const BM_LABEL: Record<keyof BenchmarkInput, string> = {
+  year: 'Year', value: 'Value', label: 'Short label', kind: 'Type of benchmark', description: 'Description', defaultOn: 'Pre-selected',
+};
+const say = (k: string, v: unknown): string =>
+  v == null || v === '' ? '—'
+  : typeof v === 'boolean' ? (v ? 'Yes' : 'No')
+  : k === 'value' ? fmtNum(v as number)
+  : k === 'direction' ? (v === 'down' ? 'Lower is better' : 'Higher is better')
+  : k === 'system' ? SYSTEM_BY_ID[v as keyof typeof SYSTEM_BY_ID]?.name ?? String(v)
+  : k === 'kind' ? KIND_LABEL[v as BenchmarkKind] ?? String(v)
+  : String(v);
+type ChangeRow = [label: string, before: string, after: string];
+const metaRows = (now: Partial<IndicatorMeta>, changes: Partial<IndicatorMeta>): ChangeRow[] =>
+  (Object.keys(META_LABEL) as (keyof IndicatorMeta)[]).filter((k) => k in changes).map((k) => [META_LABEL[k], say(k, now[k]), say(k, changes[k])]);
+const bmRows = (now: Partial<BenchmarkInput>, next: BenchmarkInput): ChangeRow[] =>
+  (Object.keys(BM_LABEL) as (keyof BenchmarkInput)[]).filter((k) => now[k] !== next[k]).map((k) => [BM_LABEL[k], say(k, now[k]), say(k, next[k])]);
+
+function ChangeTable({ rows, head = 'Now' }: { rows: ChangeRow[]; head?: string }) {
+  if (!rows.length) return null;
+  return (
+    <div className="relative overflow-x-auto rounded-md border border-grey-200 dark:border-[var(--mh-border)]">
+      <table className="w-full min-w-[480px] border-collapse text-[12.5px]">
+        <caption className="sr-only">What changes</caption>
+        <thead><tr>{['', head, 'New'].map((h, i) => <th key={i} scope="col" className={headT}>{h || <span className="sr-only">Field</span>}</th>)}</tr></thead>
+        <tbody className={ink}>
+          {rows.map(([label, a, b]) => (
+            <tr key={label}>
+              <th scope="row" className={`${cellT} font-semibold`}>{label}</th>
+              <td className={`${cellT} text-tertiary dark:text-[var(--mh-muted)]`}>{a}</td>
+              <td className={`${cellT} font-semibold`}>{b}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** One line for the review list: "Name, direction · 2 values new or corrected · values for 2019 taken out" */
+const editLine = (p: { changes: Partial<IndicatorMeta>; points: YearValue[]; removeYears: number[] }) => [
+  (Object.keys(META_LABEL) as (keyof IndicatorMeta)[]).filter((k) => k in p.changes).map((k) => META_LABEL[k]).join(', '),
+  p.points.length ? `${p.points.length} value${s(p.points.length)} new or corrected (${yearList(p.points.map((x) => x.year))})` : '',
+  p.removeYears.length ? `value${s(p.removeYears.length)} for ${yearList(p.removeYears)} taken out` : '',
+].filter(Boolean).join(' · ');
+
+interface EditDraft {
+  meta: IndicatorMeta;
+  rows: Row[];
+  b: BmDraft;
+  source: SourceRef;
+  reason: string;
+  explain: Record<string, string>;
+}
+
+/** A short key of the record as it is now, so that a draft made for an older version is not laid over a newer one. */
+function version(x: unknown): string {
+  let h = 0;
+  for (const c of JSON.stringify(x)) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return (h >>> 0).toString(36);
+}
+
+/** Edit or delete an indicator or a benchmark. Finds the record and says why when it cannot be changed right now. */
+function ChangeRecord({ task, file, subs, done, id, benchmarkId, toReview, toBenchmarks }: {
+  task: 'edit' | 'delete' | 'edit-bm' | 'delete-bm'; file: IndicatorDatabaseFile; subs: Subs; done: (x: Submission) => void; id: string; benchmarkId: string; toReview: () => void; toBenchmarks: () => void;
+}) {
+  const ind = file.indicators.find((d) => d.id === id);
+  const forBm = task.endsWith('-bm');
+  const bm = forBm ? ind?.benchmarks.find((b) => b.id === benchmarkId) : undefined;
+  if (subs.st.state === 'loading') return <LoadingState label="Loading…" />;
+  if (!ind || (forBm && !bm)) {
+    return <EmptyState title={`This ${forBm ? 'benchmark' : 'indicator'} is not in the database`} body="The link may be old, or it has been deleted, withdrawn or rejected." primaryAction={{ label: 'See all benchmarks', onClick: toBenchmarks }} />;
+  }
+  const team = subs.st.state === 'ready' ? subs.st.subs : [];
+  const open = openRequest(team, id, forBm ? benchmarkId : undefined);
+  const mark = forBm ? bm!.team : ind.team;
+  const what = forBm ? `“${bm!.label}” (${bm!.year})` : `“${ind.name}”`;
+  const stop = open
+    ? { title: `There is already a request to ${isDeletion(open.kind) ? 'delete' : 'change'} this`, body: `${open.submittedByName || 'A colleague'} asked for it on ${fmtDate(open.createdAt)}. A reviewer has to decide on it first. The author can also withdraw it.` }
+    : mark?.status === 'pending'
+      ? { title: `This ${forBm ? 'benchmark' : 'indicator'} has not been reviewed yet`, body: `It is still a submission, by ${mark.by || 'a colleague'}. The author can withdraw it and submit it again, and a reviewer can reject it.` }
+      : null;
+  if (stop) {
+    return (
+      <div className={`${card} border-2 border-[var(--mh-status-warning)]`} data-guide="change-blocked">
+        <h2 className={`text-[16px] font-bold ${ink}`}>{stop.title}</h2>
+        <p className={`mt-1 max-w-3xl text-[13px] ${ink}`}>{what}. {stop.body}</p>
+        <button type="button" className={`${btnPrimary} mt-3`} onClick={toReview}>See the submissions</button>
+      </div>
+    );
+  }
+  return <ChangeForm task={task} file={file} subs={subs} done={done} ind={ind} bm={bm} />;
+}
+
+function ChangeForm({ task, file, subs, done, ind, bm }: { task: 'edit' | 'delete' | 'edit-bm' | 'delete-bm'; file: IndicatorDatabaseFile; subs: Subs; done: (x: Submission) => void; ind: DbIndicator; bm?: Benchmark }) {
+  const base = useMemo((): EditDraft => ({
+    meta: metaOf(ind),
+    rows: ind.series.map((p) => ({ year: String(p.year), value: canonical(p.value) })),
+    b: bm ? bmDraft(benchmarkInputOf(bm)) : EMPTY_BM,
+    source: EMPTY_SOURCE, reason: '', explain: {},
+  }), [ind, bm]);
+  const key = `${task}:${bm?.id ?? ind.id}:${version([base.meta, base.rows, base.b])}`;
+  const same = (d: EditDraft) => JSON.stringify([d.meta, d.rows, d.b]) === JSON.stringify([base.meta, base.rows, base.b]);
+  const started = (d: EditDraft) => !same(d) || sourceStarted(d.source) || !!d.reason.trim();
+  const [d, setD, clear, saved] = useDraft<EditDraft>(key, base, started);
+  const { busy, serverIssues, failure, run } = useSubmitter(subs);
+  const [reveal, setReveal] = useState(false);
+  const set = <K extends keyof EditDraft>(k: K, v: EditDraft[K]) => setD((p) => ({ ...p, [k]: v }));
+
+  const common = { indicatorId: ind.id, reason: d.reason, source: d.source, warnings: [] };
+  const { points: entered, toCorrect, noYear } = rowsToPoints(d.rows);
+  const now = new Map(ind.series.map((p) => [p.year, p.value]));
+  const inRows = new Set(d.rows.map((r) => Number(r.year.trim())));
+  const input_: SubmissionInput =
+    task === 'edit' ? {
+      ...common, kind: 'indicator-edit',
+      payload: { changes: metaChanges(ind, d.meta), points: entered.filter((p) => now.get(p.year) !== p.value), removeYears: ind.series.map((p) => p.year).filter((y) => !inRows.has(y)) },
+    }
+    : task === 'delete' ? { ...common, kind: 'indicator-delete', payload: { name: ind.name } }
+    : task === 'edit-bm' ? { ...common, kind: 'benchmark-edit', payload: { benchmarkId: bm!.id, benchmark: bmOut(d.b) } }
+    : { ...common, kind: 'benchmark-delete', payload: { benchmarkId: bm!.id, name: `${bm!.year}: ${bm!.label}` } };
+  const issues = useMemo(() => {
+    const v = validateSubmission(input_, file.indicators);
+    if (task === 'edit' && toCorrect) v.push({ code: 'cells', level: 'error', field: 'points', message: `${toCorrect} row${s(toCorrect)} in the table of values ${toCorrect > 1 ? 'need' : 'needs'} correcting (marked red).` });
+    if (task === 'edit' && noYear) v.push({ code: 'no-year', level: 'error', field: 'points', message: `${noYear} value${s(noYear)} in the table ${noYear > 1 ? 'have' : 'has'} no year yet.` });
+    return [...v, ...serverIssues.filter((x) => !v.some((y) => y.code === x.code))];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [JSON.stringify(input_), file, serverIssues, toCorrect, noYear]);
+  const withSource = needsSource(input_, file.indicators);
+  const changed = task === 'edit' || task === 'edit-bm' ? !same(d) : true;
+  const errors = (test: (f: string) => boolean) => [...new Set(issues.filter((e) => e.level === 'error' && e.field !== 'reason' && test(e.field ?? '')).map((e) => e.message))];
+  const isSource = (f: string) => f.startsWith('source');
+  const isPoints = (f: string) => f === 'points' || /^\d{4}$/.test(f);
+  const jump = (id: string) => () => { setReveal(true); jumpTo(id)(); };
+  const toFix: ToFix[] = [
+    { title: bm ? 'The benchmark' : 'The description', go: jump('idb-change-form'), items: errors((f) => !isSource(f) && !isPoints(f)) },
+    { title: 'The yearly values', go: jump('idb-change-values'), items: errors(isPoints) },
+    { title: 'Source of the new numbers', go: jump('idb-change-source'), items: errors(isSource) },
+  ];
+  const kind = input_.kind;
+  const deletion = isDeletion(kind);
+  const title = `${deletion ? 'Delete' : 'Edit'} ${bm ? 'a benchmark' : 'an indicator'}`;
+  const about: [string, ReactNode][] = bm
+    ? [['Indicator', ind.name], ['Benchmark', `${bm.year}: ${fmtNum(bm.value)} ${ind.unit} — ${bm.label}`], ['Type of benchmark', KIND_LABEL[bm.kind]], ['Description', bm.description]]
+    : [['Indicator', `${ind.code ? `${ind.code} · ` : ''}${ind.name}`], ['Yearly values', pointsLine(ind.series) || 'none'], ['Benchmarks', String(ind.benchmarks.length || 'none')]];
+  const rows = input_.kind === 'indicator-edit' ? metaRows(base.meta, input_.payload.changes) : input_.kind === 'benchmark-edit' ? bmRows(benchmarkInputOf(bm!), input_.payload.benchmark) : [];
+  const edit = input_.kind === 'indicator-edit' ? input_.payload : null;
+  return (
+    <RevealContext.Provider value={reveal}>
+      <section className="min-w-0 space-y-5" aria-label={title} data-guide="change-form">
+        <div className={card}>
+          <h2 className={`text-[18px] font-bold ${ink}`}>{title}</h2>
+          <p className={`mt-1 max-w-4xl text-[13px] ${ink}`}>
+            {deletion
+              ? <>You are asking for <b>{bm ? `“${bm.label}” (${bm.year})` : `“${ind.name}”`}</b> to be deleted. It stays on the page until a reviewer agrees. A deletion can be undone.</>
+              : <>Change what is wrong in <b>{bm ? `“${bm.label}” (${bm.year})` : `“${ind.name}”`}</b>. The page keeps showing the old version until a reviewer agrees.</>}
+          </p>
+          {task === 'delete' && file.indicators.some((x) => x.duplicateOf === ind.id) && <p className={`mt-2 ${muted}`}>Another indicator is marked as a duplicate of this one. It stays.</p>}
+        </div>
+        {task === 'edit' && (
+          <>
+            <div className={`${card} scroll-mt-28`} id="idb-change-form">
+              <h3 tabIndex={-1} className={`${h3} mb-3`}>1 · Description</h3>
+              <MetaFields meta={d.meta} set={(m) => set('meta', m)} issues={issues} all={file.indicators.filter((x) => x.id !== ind.id)} hint={null} addValuesTo={null} />
+            </div>
+            <div className={`${card} min-w-0 scroll-mt-28`} id="idb-change-values">
+              <h3 tabIndex={-1} className={`${h3} mb-1`}>2 · Yearly values <span className="font-normal text-tertiary dark:text-[var(--mh-muted)]">(in {d.meta.unit})</span></h3>
+              <p className={`mb-3 max-w-4xl ${muted}`}>Correct a value in its cell, add rows, or remove a row to take its year out.</p>
+              <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+                <DataGrid rows={d.rows} setRows={(r) => setD((p) => ({ ...p, rows: r }))} existing={ind.series} issues={issues} unit={d.meta.unit} isShare={d.meta.isShare} />
+                <PreviewChart existing={ind.series.filter((p) => inRows.has(p.year))} points={edit!.points} benchmarks={ind.benchmarks.filter((b) => b.defaultOn)} unit={d.meta.unit} />
+              </div>
+              <p className={`mt-3 ${muted}`}>The benchmarks of this indicator are edited one by one on the “Benchmarks” page.</p>
+            </div>
+          </>
+        )}
+        {task === 'edit-bm' && (
+          <div className={`${card} min-w-0 scroll-mt-28`} id="idb-change-form">
+            <h3 tabIndex={-1} className={`${h3} mb-3`}>The benchmark</h3>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <BenchmarkFields b={d.b} set={(b) => set('b', b)} issues={issues} unit={ind.unit} />
+              <PreviewChart existing={ind.series} points={[]} benchmarks={[bm!]} adding={bmOut(d.b).year > 0 && Number.isFinite(bmOut(d.b).value) && !same(d) ? [bmOut(d.b)] : []} addingText="New version" unit={ind.unit} />
+            </div>
+          </div>
+        )}
+        {withSource && changed && (
+          <div className={`${card} scroll-mt-28`} id="idb-change-source">
+            <h3 tabIndex={-1} className={`${h3} mb-1`}>Source of the new numbers</h3>
+            <p className={`mb-3 ${muted}`}>A changed number needs a source, so that the reviewer can check it.{bm ? <> The source until now: {bm.source}</> : ''}</p>
+            <SourceFields of={bm ? 'benchmark' : 'values'} src={d.source} set={(x) => set('source', x)} issues={issues} previous={subs.st.state === 'ready' ? previousSources(subs.st.subs) : []} />
+          </div>
+        )}
+        <SubmitPanel
+          kind={kind} heading="Check and submit" issues={issues} explain={d.explain} setExplain={(e) => set('explain', e)} reason={d.reason} setReason={(r) => set('reason', r)}
+          busy={busy} failure={failure} toFix={toFix}
+          untouched={changed ? undefined : { text: 'Nothing has been changed yet.', go: jumpTo('idb-change-form'), label: 'Go to the form' }}
+          summary={deletion ? <SummaryList items={about} /> : (
+            <div className={`space-y-2 text-[13px] ${ink}`}>
+              <ChangeTable rows={rows} />
+              {edit && (edit.points.length > 0 || edit.removeYears.length > 0) && <p>{editLine({ ...edit, changes: {} })}</p>}
+            </div>
+          )}
+          onSubmit={() => run({ ...input_, warnings: accepted(issues, d.explain) } as SubmissionInput, (x) => { clear(); done(x); })}
+        />
+        {!deletion && <DraftLine saved={saved} onDiscard={clear} />}
+      </section>
+    </RevealContext.Provider>
+  );
+}
+
+/** The mark on a record while a request to edit or delete it waits for a reviewer. */
+export function RequestBadge({ r }: { r: ChangeRequest }) {
+  return (
+    <span title={`Asked by ${r.by || 'a colleague'} on ${fmtDate(r.at)}`} className={`inline-block rounded-full border border-[var(--mh-status-warning)] bg-[var(--mh-status-warning-bg)] px-2 py-0.5 align-middle text-[11px] font-bold ${ink}`}>
+      {r.op === 'delete' ? 'Deletion' : 'Edit'} pending review
+    </span>
+  );
+}
+
 
 // ── review list and history ──────────────────────────────────────────────
 
@@ -1535,10 +1823,10 @@ const numT = 'font-mono tabular-nums';
 
 /** Everything a submission contains, for the reviewer to compare with the source. */
 function SubmissionData({ sub, file, list }: { sub: Submission; file: IndicatorDatabaseFile; list: Submission[] }) {
-  const ind = file.indicators.find((d) => d.id === sub.indicatorId);
-  const unit = sub.kind === 'indicator' ? sub.payload.meta.unit : ind?.unit ?? '';
   // What the database holds without this submission: the built data plus what was published before it.
-  const before = sub.kind === 'indicator' ? [] : seriesBefore(file, list, sub);
+  const old = indicatorBefore(file, list, sub) ?? file.indicators.find((d) => d.id === sub.indicatorId);
+  const unit = sub.kind === 'indicator' ? sub.payload.meta.unit : old?.unit ?? '';
+  const before = sub.kind === 'indicator' ? [] : old?.series ?? [];
   const was = new Map(before.map((p) => [p.year, p.value]));
   const wasHead = sub.status === 'pending' ? 'In the database now' : 'In the database before';
   const bmTable = (bms: BenchmarkInput[]) => (
@@ -1621,10 +1909,43 @@ function SubmissionData({ sub, file, list }: { sub: Submission; file: IndicatorD
       </div>
     );
   }
+  if (sub.kind === 'benchmark') {
+    return (
+      <div className="space-y-3">
+        {bmTable(benchmarksOf(sub.payload))}
+        <PreviewChart existing={before} points={[]} benchmarks={[]} adding={benchmarksOf(sub.payload)} unit={unit} />
+      </div>
+    );
+  }
+  if (sub.kind === 'indicator-edit') {
+    const { changes, points, removeYears } = sub.payload;
+    return (
+      <div className="space-y-3">
+        {Object.keys(changes).length > 0 && <ChangeTable rows={metaRows(old ? metaOf(old) : {}, changes)} head={wasHead} />}
+        {removeYears.length > 0 && <p className={`text-[12.5px] ${ink}`}><b>Values taken out:</b> {removeYears.map((y) => `${y}${was.has(y) ? ` (${fmtNum(was.get(y)!)})` : ''}`).join(', ')}</p>}
+        {points.length > 0 && (
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            {valueTable(points, true)}
+            <PreviewChart existing={before.filter((p) => !removeYears.includes(p.year))} points={points} benchmarks={[]} unit={unit} />
+          </div>
+        )}
+      </div>
+    );
+  }
+  if (sub.kind === 'indicator-delete') {
+    return (
+      <div className="space-y-3">
+        <p className={`text-[12.5px] ${ink}`}>What would go: {old ? `${old.series.length} yearly value${s(old.series.length)} and ${old.benchmarks.length} benchmark${s(old.benchmarks.length)}` : 'the indicator, which is not in the database now'}.</p>
+        {old && <PreviewChart existing={old.series} points={[]} benchmarks={old.benchmarks.filter((b) => b.defaultOn)} unit={unit} />}
+      </div>
+    );
+  }
+  const bm = old?.benchmarks.find((b) => b.id === sub.payload.benchmarkId);
+  if (sub.kind === 'benchmark-delete') return bm ? bmTable([benchmarkInputOf(bm)]) : <p className={muted}>This benchmark is not in the database now.</p>;
   return (
     <div className="space-y-3">
-      {bmTable([sub.payload.benchmark])}
-      <PreviewChart existing={before} points={[]} benchmarks={[]} adding={[sub.payload.benchmark]} unit={unit} />
+      <ChangeTable rows={bmRows(bm ? benchmarkInputOf(bm) : {}, sub.payload.benchmark)} head={wasHead} />
+      <PreviewChart existing={before} points={[]} benchmarks={bm ? [bm] : []} adding={[sub.payload.benchmark]} addingText="New version" unit={unit} />
     </div>
   );
 }
@@ -1638,7 +1959,8 @@ function SubmissionCard({ sub, file, list, me, act, openIndicator }: { sub: Subm
   const noteId = useId();
   const ind = file.indicators.find((d) => d.id === sub.indicatorId);
   const mine = sub.submittedBy === me.id;
-  const name = ind?.name ?? (sub.kind === 'indicator' ? sub.payload.meta.name : sub.indicatorId);
+  const name = subjectOf(sub, file, list);
+  const request = isRequest(sub.kind), deletion = isDeletion(sub.kind);
   // Who may do what follows the API route: a reviewer publishes or rejects a pending submission
   // (rejecting needs a note) and withdraws a published one (with a note); the author withdraws their
   // own while it is pending. A reviewer does not need "Withdraw" for someone else's pending
@@ -1654,13 +1976,16 @@ function SubmissionCard({ sub, file, list, me, act, openIndicator }: { sub: Subm
       return;
     }
     if (a === 'withdraw' && !window.confirm(published
-      ? 'Withdraw this published submission? Its data are taken out of the database again. The submission stays in the list as “Withdrawn”, with your note.'
+      ? request
+        ? `Undo this ${deletion ? 'deletion? The record comes back' : 'edit? The record goes back to what it was before'}. The request stays in the list as “Withdrawn”, with your note.`
+        : 'Withdraw this published submission? Its data are taken out of the database again. The submission stays in the list as “Withdrawn”, with your note.'
       : 'Withdraw this submission? It is taken off the page and will not be reviewed. It stays in the list as “Withdrawn”. You cannot take this back: to send the data again, you have to enter them again.')) return;
     setNoteError('');
     setBusy(true);
     try {
       await act(sub.id, a, note);
-      showToast({ tone: 'success', message: a === 'publish' ? 'Published' : a === 'reject' ? 'Rejected' : 'Withdrawn', description: a === 'publish' ? 'The data are now part of the database.' : a === 'reject' ? 'Nothing was added. The author sees your note.' : 'The submission is no longer shown on the page.' });
+      if (request) showToast({ tone: 'success', message: a === 'publish' ? (deletion ? 'Deleted' : 'Changed') : a === 'reject' ? 'Request rejected' : 'Withdrawn', description: a === 'publish' ? 'You can undo this in the list of submissions, with “Withdraw”.' : a === 'reject' ? 'Nothing was changed. The author sees your note.' : published ? 'The record is as it was before.' : 'Nothing was changed.' });
+      else showToast({ tone: 'success', message: a === 'publish' ? 'Published' : a === 'reject' ? 'Rejected' : 'Withdrawn', description: a === 'publish' ? 'The data are now part of the database.' : a === 'reject' ? 'Nothing was added. The author sees your note.' : 'The submission is no longer shown on the page.' });
     } catch (e) {
       const err = e as SubmitError;
       showToast({ tone: 'danger', message: 'The submission was not changed', description: `${err.message}${err.detail ? ` (${err.detail})` : ''}`, timeoutMs: 14000 });
@@ -1670,7 +1995,11 @@ function SubmissionCard({ sub, file, list, me, act, openIndicator }: { sub: Subm
   };
   const detail = (() => {
     if (sub.kind === 'values') return pointsLine(sub.payload.points);
-    if (sub.kind === 'benchmark') return `${sub.payload.benchmark.year}: ${fmtNum(sub.payload.benchmark.value)} — ${sub.payload.benchmark.label} (${KIND_LABEL[sub.payload.benchmark.kind] ?? sub.payload.benchmark.kind})`;
+    if (sub.kind === 'benchmark') return benchmarksOf(sub.payload).map((b) => `${b.year}: ${fmtNum(b.value)} — ${b.label} (${KIND_LABEL[b.kind] ?? b.kind})`).join(' · ');
+    if (sub.kind === 'benchmark-edit') return `New version: ${sub.payload.benchmark.year}: ${fmtNum(sub.payload.benchmark.value)} — ${sub.payload.benchmark.label}`;
+    if (sub.kind === 'benchmark-delete') return `Delete the benchmark “${sub.payload.name}”`;
+    if (sub.kind === 'indicator-delete') return 'Delete the whole indicator, with its values and benchmarks';
+    if (sub.kind === 'indicator-edit') return editLine(sub.payload);
     const m = sub.payload.meta;
     const nb = sub.payload.benchmarks.length;
     return `${SYSTEM_BY_ID[m.system as keyof typeof SYSTEM_BY_ID]?.name ?? m.system} · ${m.unit} · ${pointsLine(sub.payload.points)} · ${nb ? `${nb} benchmark${s(nb)}` : 'no benchmark'}`;
@@ -1685,7 +2014,7 @@ function SubmissionCard({ sub, file, list, me, act, openIndicator }: { sub: Subm
       </div>
       <p className={`mt-2 text-[13px] ${ink}`}>{detail}</p>
       <p className={`mt-1 ${muted}`}><b>Reason:</b> {sub.reason}</p>
-      <p className={`mt-1 ${muted}`}><b>Source:</b> {sourceLine(sub.source)}</p>
+      {sub.source?.producer && <p className={`mt-1 ${muted}`}><b>Source:</b> {sourceLine(sub.source)}</p>}
       {sub.warnings.length > 0 && (
         <ul className={`mt-2 space-y-1 rounded-md border border-[var(--mh-status-warning)] bg-[var(--mh-status-warning-bg)] p-2 text-[12.5px] ${ink}`}>
           {sub.warnings.map((w, i) => <li key={i}><span aria-hidden="true" className="font-bold text-[var(--mh-status-warning)]">△</span> {w.message} <b>Explanation of the author:</b> “{w.explanation}”</li>)}
@@ -1711,15 +2040,16 @@ function SubmissionCard({ sub, file, list, me, act, openIndicator }: { sub: Subm
               </span>
               <input ref={noteBox} className={`${input} mt-1`} value={note} onChange={(e) => { setNote(e.target.value); if (e.target.value.trim()) setNoteError(''); }} aria-invalid={noteError ? true : undefined} aria-describedby={noteError ? noteId : undefined} />
             </label>
-            {canDecide && <button type="button" className={btnPrimary} disabled={busy} onClick={() => doAct('publish')}>Publish</button>}
+            {canDecide && <button type="button" className={btnPrimary} disabled={busy} onClick={() => doAct('publish')}>{deletion ? 'Agree and delete' : request ? 'Agree and change' : 'Publish'}</button>}
             {canDecide && <button type="button" className={btnSecondary} disabled={busy} onClick={() => doAct('reject')}>Reject</button>}
             {canWithdraw && <button type="button" className={btnSecondary} disabled={busy} onClick={() => doAct('withdraw')}>Withdraw</button>}
           </div>
           <p id={noteId} className="mt-1 min-h-[19px] text-[12.5px] font-medium text-[var(--mh-status-danger)]" role={noteError ? 'alert' : undefined}>{noteError && <><span aria-hidden="true">⚠</span> {noteError}</>}</p>
           <p className={muted}>
-            {canDecide && <><b>Publish:</b> the data become part of the database and lose the “Pending review” mark. <b>Reject:</b> nothing is added, and the author sees your note. </>}
+            {canDecide && !request && <><b>Publish:</b> the data become part of the database and lose the “Pending review” mark. <b>Reject:</b> nothing is added, and the author sees your note. </>}
+            {canDecide && request && <><b>{deletion ? 'Agree and delete' : 'Agree and change'}:</b> it takes effect at once and can be undone here. <b>Reject:</b> everything stays as it is, and the author sees your note. </>}
             {canWithdraw && pending && <><b>Withdraw:</b> your submission is taken off the page and is not reviewed. This is possible while it is pending review. </>}
-            {canWithdraw && published && <><b>Withdraw:</b> the data of this published submission are taken out of the database again. </>}
+            {canWithdraw && published && <><b>Withdraw:</b> {request ? 'the record goes back to what it was before this request. ' : 'the data of this published submission are taken out of the database again. '}</>}
             {canDecide && mine && <>This is your own submission — ideally a colleague reviews it.</>}
           </p>
         </div>
@@ -1754,7 +2084,7 @@ function ReviewList({ file, list, me, act, openIndicator }: { file: IndicatorDat
         <h2 className={`text-[18px] font-bold ${ink}`}>Submissions and review</h2>
         <p className={`mb-3 max-w-4xl ${muted}`}>
           {me.isAdmin
-            ? 'You are a reviewer. For each submission pending review: open the source, choose “Show the data” and compare the numbers. Then publish it, or reject it with a note. Nothing is ever deleted. A published submission can be withdrawn later, with a note.'
+            ? 'You are a reviewer. For each submission pending review: open the source, choose “Show the data” and compare the numbers. Then publish it, or reject it with a note. Requests to edit or delete take effect only when you agree. Everything you publish can be withdrawn later, with a note.'
             : 'Everything the team has submitted. A reviewer checks each submission against its source and publishes or rejects it. You can withdraw your own submissions while they are pending review.'}
         </p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Which submissions to show">
@@ -1787,7 +2117,12 @@ export function TeamHistory({ list, id }: { list: Submission[]; id: string }) {
           <li key={x.id} className="flex flex-wrap items-baseline gap-2">
             <StatusBadge s={x.status} />
             <span className={`font-semibold ${ink}`}>{KIND_TEXT[x.kind]}</span>
-            <span className={muted}>{x.kind === 'values' ? pointsLine(x.payload.points) : x.kind === 'benchmark' ? `${x.payload.benchmark.year}: ${x.payload.benchmark.label}` : 'added to the database'} · {x.submittedByName}, {fmtDate(x.createdAt)} · “{x.reason}”</span>
+            <span className={muted}>{x.kind === 'values' ? pointsLine(x.payload.points)
+              : x.kind === 'benchmark' ? benchmarksOf(x.payload).map((b) => `${b.year}: ${b.label}`).join(', ')
+              : x.kind === 'benchmark-edit' ? `${x.payload.benchmark.year}: ${x.payload.benchmark.label}`
+              : x.kind === 'benchmark-delete' ? x.payload.name
+              : x.kind === 'indicator-edit' ? editLine(x.payload)
+              : x.kind === 'indicator-delete' ? 'the whole indicator' : 'added to the database'} · {x.submittedByName}, {fmtDate(x.createdAt)} · “{x.reason}”</span>
           </li>
         ))}
       </ul>
@@ -1825,15 +2160,20 @@ function useDraftNotes(file: IndicatorDatabaseFile, task: Task) {
       const k = rowsFilled(v.v.rows);
       out.values = `Unsent draft for “${nameOf(file, v.v.id)}”: ${k} row${s(k)} of values.`;
     }
-    const b = readDraft<BmTaskDraft>('benchmark');
-    if (b && b.v.b && bmTaskStarted({ ...b.v, source: b.v.source ?? EMPTY_SOURCE, reason: b.v.reason ?? '' })) out.benchmark = `Unsent draft for “${nameOf(file, b.v.id)}”.`;
+    const b = readDraft<BmTaskDraft>('benchmark2');
+    if (b && b.v.rows && bmTaskStarted({ ...b.v, source: b.v.source ?? EMPTY_SOURCE, reason: b.v.reason ?? '' })) out.benchmark = `Unsent draft for “${nameOf(file, b.v.id)}”.`;
     setNotes(out);
   }, [file, task]);
   return notes;
 }
 
-export default function ContributeView({ file, subs, task, setTask, focusId, openIndicator }: {
-  file: IndicatorDatabaseFile; subs: Subs; task: Task; setTask: (t: Task) => void; focusId: string; openIndicator: (id: string) => void;
+export default function ContributeView({ file, subs, task, setTask, focusId, benchmarkId, prefill, onPrefilled, openIndicator, toBenchmarks }: {
+  file: IndicatorDatabaseFile; subs: Subs; task: Task; setTask: (t: Task) => void; focusId: string;
+  /** The benchmark to edit or delete, within the indicator `focusId`. */
+  benchmarkId: string;
+  /** Benchmarks chosen on the "Benchmarks" page, on their way into the form. */
+  prefill: PickedBenchmarks | null; onPrefilled: () => void;
+  openIndicator: (id: string) => void; toBenchmarks: () => void;
 }) {
   const { requireAuth } = useAuth();
   const [done, setDone] = useState<Submission | null>(null);
@@ -1855,8 +2195,8 @@ export default function ContributeView({ file, subs, task, setTask, focusId, ope
     : st.state === 'loading' ? { kind: 'loading' }
     : st.state === 'signed-out' ? { kind: 'signed-out', signIn }
     : st.state === 'not-configured'
-      ? { kind: 'unavailable', title: 'Submitting is switched off on this copy of MethodHub', message: 'Please tell the MethodHub administrator.', detail: `${st.detail ?? st.message} To switch it on: apply migration 092 and set SUPABASE_SERVICE_ROLE_KEY.` }
-      : { kind: 'unavailable', title: 'The submissions could not be loaded', message: st.message, detail: st.detail, retry: subs.reload };
+      ? { kind: 'unavailable', title: 'Submitting is switched off on this copy of MethodHub', message: 'Please tell the MethodHub administrator.', detail: /092/.test(st.detail ?? '') ? st.detail : `${st.detail ?? st.message} To switch it on: apply migration 092 and set SUPABASE_SERVICE_ROLE_KEY.` }
+      : { kind: 'unavailable', title: 'The submissions could not be loaded', message: sayOnce(st.message), detail: st.detail, retry: subs.reload };
 
   const ready = st.state === 'ready' ? st : null;
   const pending = ready ? ready.subs.filter((x) => x.status === 'pending').length : 0;
@@ -1883,6 +2223,9 @@ export default function ContributeView({ file, subs, task, setTask, focusId, ope
   const back = task !== 'home' && (
     <button type="button" className={`${link} mb-3 text-[13px]`} onClick={() => setTask('home')}>← Back to “Add or update data”</button>
   );
+  const backToRecord = (
+    <button type="button" className={`${link} mb-3 text-[13px]`} onClick={() => (task.endsWith('-bm') ? toBenchmarks() : openIndicator(focusId))}>← Back to {task.endsWith('-bm') ? 'the benchmarks' : 'the indicator'}</button>
+  );
   /** Take the indicator out of the address, so that the address never names another indicator than the form. */
   const clearCid = () => { setHandoff(''); setTask(task); };
   const addValuesTo = (id: string) => { setHandoff(id); setTask('values'); };
@@ -1895,7 +2238,9 @@ export default function ContributeView({ file, subs, task, setTask, focusId, ope
   } else if (task === 'values') {
     body = <>{back}{banner}<AddValues file={file} subs={subs} done={setDone} initialId={focusId || handoff} clearCid={clearCid} /></>;
   } else if (task === 'benchmark') {
-    body = <>{back}{banner}<AddBenchmark file={file} subs={subs} done={setDone} initialId={focusId} clearCid={clearCid} /></>;
+    body = <>{back}{banner}<AddBenchmark file={file} subs={subs} done={setDone} initialId={focusId} clearCid={clearCid} prefill={prefill} onPrefilled={onPrefilled} /></>;
+  } else if (task === 'edit' || task === 'delete' || task === 'edit-bm' || task === 'delete-bm') {
+    body = <>{backToRecord}{banner}<ChangeRecord key={`${task}|${focusId}|${benchmarkId}`} task={task} file={file} subs={subs} done={setDone} id={focusId} benchmarkId={benchmarkId} toReview={() => setTask('review')} toBenchmarks={toBenchmarks} /></>;
   } else if (task === 'review') {
     // The review list is the submissions themselves: without them there is nothing to show, and the reason is stated.
     body = (
@@ -1913,7 +2258,7 @@ export default function ContributeView({ file, subs, task, setTask, focusId, ope
         )}
         {st.state === 'error' && (
           <>
-            <ErrorState title="The submissions could not be loaded" body={st.message} primaryAction={{ label: 'Try again', onClick: subs.reload }} />
+            <ErrorState title="The submissions could not be loaded" body={sayOnce(st.message)} primaryAction={{ label: 'Try again', onClick: subs.reload }} />
             <AdminDetails>{st.detail}</AdminDetails>
           </>
         )}
@@ -1924,7 +2269,7 @@ export default function ContributeView({ file, subs, task, setTask, focusId, ope
     const waiting = own.filter((x) => x.status === 'pending').length;
     const tiles: { t: Task; icon: string; title: string; body: string; draft?: string }[] = [
       { t: 'values', icon: '📈', title: 'Add or update yearly values', body: 'New years or corrections for an indicator that is already in the database. Paste from Excel or type.', draft: drafts.values },
-      { t: 'benchmark', icon: '🎯', title: 'Add a benchmark', body: 'A value for 2030, 2040 or 2050 that an existing indicator is compared with. You also give its source.', draft: drafts.benchmark },
+      { t: 'benchmark', icon: '🎯', title: 'Add a benchmark', body: 'Values for 2030, 2040 or 2050 that an existing indicator is compared with. Type or paste them, or take them from a scenario.', draft: drafts.benchmark },
       {
         t: 'review', icon: '✅', title: `Submissions and review${pending ? ` (${pending} pending review)` : ''}`,
         body: !ready ? 'See what is pending review and what has been published.'
@@ -1981,7 +2326,7 @@ export default function ContributeView({ file, subs, task, setTask, focusId, ope
             <li><b>1. Paste.</b> Copy from Excel and paste into the table. The page checks every number and shows what it understood.</li>
             <li><b>2. Source.</b> Say who produced the figures and where in the source they are.</li>
             <li><b>3. Submit.</b> It shows at once on the page, marked “Pending review”.</li>
-            <li><b>4. Review.</b> A reviewer publishes or rejects it. Nothing is ever deleted.</li>
+            <li><b>4. Review.</b> A reviewer publishes or rejects it. Edits and deletions wait for this step too.</li>
           </ol>
         </div>
       </section>

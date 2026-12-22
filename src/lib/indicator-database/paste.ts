@@ -465,3 +465,118 @@ export function readBlock(text: string): PastedBlock | { error: string } {
     error: 'No years were found in what you pasted. Copy the years together with the values, with the years in the first column or in the first row. Or copy only one row or one column of values and type the first year afterwards.',
   };
 }
+
+// ── a table of scenarios (benchmarks taken from pathways) ────────────────
+
+/** One scenario row of a pasted or uploaded table. */
+export interface PastedScenario {
+  /** Short label for the benchmark: "Model · Scenario" when those columns exist. */
+  label: string;
+  /** Every text cell of the row with its heading, in order ("Model: REMIND 3.2"). */
+  fields: { head: string; text: string }[];
+  /** The text of a "Unit" column, or ''. */
+  unit: string;
+  /** The values that could be read, by year. */
+  values: Record<number, number>;
+}
+
+export interface ScenarioTable {
+  /** Every year in the heading, in the order of the table. */
+  years: number[];
+  scenarios: PastedScenario[];
+  /** What was recognised and left out, in plain words. */
+  notes: string[];
+}
+
+/** Columns that describe the variable rather than name the scenario; left out of the short label. */
+const NOT_A_NAME = /^(region|variable|unit|units|area|geo|country)$/i;
+
+/**
+ * Read a table with one scenario per row and the years across the heading,
+ * as the IAMC/IIASA exports and most scenario workbooks are laid out:
+ *
+ *   Model | Scenario | Region | Variable | Unit | 2030 | 2040 | 2050
+ *
+ * Any number of text columns may stand before (or between) the years. A
+ * table with the years down the first column and one scenario per column is
+ * read too. Cells that are not numbers are reported, never guessed.
+ */
+export function readScenarioTable(text: string): ScenarioTable | { error: string } {
+  const m = splitBlock(text.includes('\t') ? text : csvToTabs(text));
+  if (!m.length) return { error: 'Nothing was pasted. Copy the rows in Excel first (Ctrl+C), then paste here.' };
+  const across = scenariosAcross(m);
+  if (across) return across;
+  const width = m[0].length;
+  const turned = Array.from({ length: width }, (_, j) => m.map((r) => r[j] ?? ''));
+  const down = scenariosAcross(turned);
+  if (down) return { ...down, notes: ['The years ran down the first column, so each column was read as one scenario.', ...down.notes] };
+  const period = m.slice(0, 4).flat().find(isSubAnnual);
+  if (period) return { error: `This looks like quarterly or monthly data (“${period}”). A benchmark takes one value per year.` };
+  return {
+    error: 'No row of years was found. Copy the heading row with the years (for example 2030, 2040, 2050) together with the scenario rows below it.',
+  };
+}
+
+/** Comma- or semicolon-separated text (a .csv file) as tab-separated text; quoted cells keep their separators. */
+export function csvToTabs(text: string): string {
+  const src = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  const first = src.split('\n').find((l) => l.trim()) ?? '';
+  const sep = first.includes(';') ? ';' : first.split(',').length > 2 || /^[^,]+,[^,]+$/.test(first) ? ',' : '';
+  if (!sep) return src;
+  let out = '', quoted = false;
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (ch === '"') {
+      if (quoted && src[i + 1] === '"') { out += "'"; i++; } else quoted = !quoted;
+    } else if (ch === sep && !quoted) out += '\t';
+    else out += quoted && ch === '\n' ? ' ' : ch;
+  }
+  return out;
+}
+
+function scenariosAcross(m: string[][]): ScenarioTable | null {
+  for (let t = 0; t < Math.min(5, m.length - 1); t++) {
+    const head = m[t];
+    const yearCols = head.map((c, j) => (yearOf(c) != null ? j : -1)).filter((j) => j >= 0);
+    if (!yearCols.length) continue;
+    const below = m.slice(t + 1);
+    if (!below.some((r) => yearCols.some((j) => readCell(r[j] ?? '').ok))) continue;
+    // The heading row must be mostly years and names, not a row of data with one year in it.
+    if (yearCols.length === 1 && head.filter((c) => readCell(c).ok).length > 1) continue;
+    const notes: string[] = [];
+    const seen = new Set<number>();
+    const cols = yearCols.filter((j) => {
+      const y = yearOf(head[j])!;
+      if (seen.has(y)) { notes.push(`The year ${y} appears twice in the heading; the first column was used.`); return false; }
+      seen.add(y);
+      return true;
+    });
+    const labelCols = head.map((_, j) => j).filter((j) => !yearCols.includes(j));
+    const { decimal, ambiguous, example } = inferDecimal(below.flatMap((r) => cols.map((j) => r[j] ?? '')));
+    if (ambiguous && example) notes.push(`Numbers such as “${example}” were read with “${decimal}” as the decimal sign. Check the values.`);
+    const bad: string[] = [];
+    let empty = 0;
+    const scenarios: PastedScenario[] = [];
+    below.forEach((r, k) => {
+      const values: Record<number, number> = {};
+      for (const j of cols) {
+        const c = readCell(r[j] ?? '', decimal);
+        if (c.ok) values[yearOf(head[j])!] = c.value;
+        else if (!c.missing) bad.push(r[j]);
+      }
+      if (!Object.keys(values).length) { empty++; return; }
+      const fields = labelCols.map((j) => ({ head: head[j] || `Column ${j + 1}`, text: (r[j] ?? '').trim() })).filter((f) => f.text);
+      const find = (re: RegExp) => fields.find((f) => re.test(f.head.trim()))?.text ?? '';
+      const model = find(/^model$/i), scen = find(/^scenario$/i);
+      const names = fields.filter((f) => !NOT_A_NAME.test(f.head.trim())).map((f) => f.text);
+      const label = model && scen ? `${model} · ${scen}` : names.slice(0, 2).join(' · ') || `Row ${t + k + 2}`;
+      scenarios.push({ label, fields, unit: find(/^units?$/i), values });
+    });
+    if (!scenarios.length) continue;
+    if (t > 0) notes.push(`The first ${t === 1 ? 'row was' : `${t} rows were`} read as a title and not as data.`);
+    if (empty) notes.push(`${empty} row${empty > 1 ? 's' : ''} without any number under the years ${empty > 1 ? 'were' : 'was'} left out.`);
+    if (bad.length) notes.push(`${bad.length} cell${bad.length > 1 ? 's' : ''} could not be read as a number and ${bad.length > 1 ? 'were' : 'was'} left empty (${quote(bad)}).`);
+    return { years: cols.map((j) => yearOf(head[j])!), scenarios, notes };
+  }
+  return null;
+}

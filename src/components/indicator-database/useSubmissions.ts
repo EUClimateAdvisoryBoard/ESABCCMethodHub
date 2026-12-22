@@ -77,7 +77,7 @@ async function call<T>(method: 'GET' | 'POST' | 'PATCH', body?: unknown): Promis
     let message: string, detail: string;
     if (code === 'not-configured') {
       message = 'Submitting is switched off on this copy of MethodHub.';
-      detail = `${raw || 'The submissions database is not configured.'} (${status})`;
+      detail = `${parts ? parts[2] : raw || 'The submissions database is not configured.'} (${status})`;
     } else if (res.status >= 500) {
       message = parts ? parts[1] : `The server could not do this. ${TELL_ADMIN}`;
       detail = `${parts ? parts[2] : raw || 'The server gave no message.'} (${status})`;

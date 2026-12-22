@@ -20,7 +20,8 @@
  *
  * Team submissions ("Add or update data", ContributeView.tsx): signed-in
  * users add indicators, yearly values and benchmarks by pasting from Excel
- * into an entry table on the page (DataGrid.tsx); they are stored
+ * into an entry table on the page (DataGrid.tsx), and ask to edit or delete
+ * an indicator or a benchmark; submissions are stored
  * append-only in Supabase (idb_submissions, migration 092) and laid over
  * the built data (published always, pending when shown, marked).
  *
@@ -46,14 +47,16 @@ import Skeleton from '@/components/ui/Skeleton';
 import { codecs, useUrlState } from '@/lib/useUrlState';
 import {
   GROUP_LABEL, KIND_LABEL, SYSTEMS, SYSTEM_BY_ID,
-  type Benchmark, type DbIndicator, type FrameworkLayer, type IndicatorDatabaseFile,
+  type Benchmark, type BenchmarkCategory, type DbIndicator, type FrameworkLayer, type IndicatorDatabaseFile,
 } from '@/lib/indicator-database/types';
 import {
   CATEGORIES, METHOD_LABEL, REQUIRED_LABEL, fmt, fmtSigned, historicRate, pctMeaningful, requiredChanges,
   type HistoricRate, type Method, type Required, type RequiredMode,
 } from '@/lib/indicator-database/calc';
 import { IndicatorChart, ScoreChip, Sparkline, SystemTile, chartLayers, usePalette, type ChartMode } from './charts';
-import ContributeView, { StatusBadge, TeamHistory, type Task } from './ContributeView';
+import BenchmarksView from './BenchmarksView';
+import type { PickedBenchmarks } from './ScenarioSource';
+import ContributeView, { RequestBadge, StatusBadge, TeamHistory, type Task } from './ContributeView';
 import { useSubmissions } from './useSubmissions';
 import { applySubmissions, type Submission } from '@/lib/indicator-database/submissions';
 
@@ -69,7 +72,7 @@ const SOURCES: { label: string; url: string }[] = [
   { label: 'EEA — EU greenhouse gas inventory', url: 'https://www.eea.europa.eu/en/datahub/datahubitem-view/3b7fe76c-524a-439a-bfd2-a6e4046302a2' },
 ];
 
-const VIEWS = ['find', 'analyse', 'overview', 'compare', 'scenarios', 'contribute'] as const;
+const VIEWS = ['find', 'analyse', 'overview', 'compare', 'benchmarks', 'contribute'] as const;
 type View = (typeof VIEWS)[number];
 const SORTS = ['default', 'name', 'name-desc', 'latest', 'latest-asc', 'score', 'score-best'] as const;
 type Sort = (typeof SORTS)[number];
@@ -91,11 +94,15 @@ const SCHEMA = {
   pts: codecs.boolean(false),
   rng: codecs.boolean(true),
   set: codecs.enum(['g1', 'g2'] as const, 'g1'),
-  task: codecs.enum(['home', 'new', 'values', 'benchmark', 'review'] as const, 'home'),
+  task: codecs.enum(['home', 'new', 'values', 'benchmark', 'review', 'edit', 'delete', 'edit-bm', 'delete-bm'] as const, 'home'),
   /** Show pending (not yet reviewed) team submissions, marked as such. */
   pend: codecs.boolean(true),
-  /** Indicator preselected in the Contribute tasks. */
+  /** Indicator preselected in the Contribute tasks, or the only one shown on the Benchmarks page. */
   cid: codecs.string(''),
+  /** Benchmark to edit or delete, within the indicator `cid`. */
+  bid: codecs.string(''),
+  /** Category on the Benchmarks page. */
+  cat: codecs.enum(['all', 'point', 'policy', 'scenario'] as const, 'all'),
   /** Order of the list in “Find an indicator”. */
   sort: codecs.enum(SORTS, 'default'),
 };
@@ -107,7 +114,7 @@ const VIEW_LABEL: Record<View, string> = {
   analyse: 'Analyse an indicator',
   overview: 'See progress by system',
   compare: 'Compare indicators',
-  scenarios: 'Check pathway data',
+  benchmarks: 'Benchmarks',
   contribute: 'Add or update data',
 };
 
@@ -252,26 +259,6 @@ function Hero() {
         Look up any progress indicator: its yearly values, its benchmarks for 2030, 2040 and 2050, and whether the change
         so far is enough to reach them. You can download everything as an Excel workbook, or add your own data.
       </p>
-      <div className="mt-3 rounded-lg border-2 border-accent-orange/60 bg-surface-orange px-4 py-3 dark:bg-[var(--mh-card)]">
-        <p className={`text-[11px] font-bold uppercase tracking-[0.1em] ${strong}`}>
-          AI-compiled — pending Secretariat verification · Internal only: the system indicators contain embargoed pathway data
-        </p>
-        <div className="mt-1 flex flex-wrap items-baseline gap-x-4">
-          <p className={`text-[12.5px] leading-relaxed ${strong}`}>
-            Scores are an aid to judgement, not a finding: they have not been fact-checked yet.
-          </p>
-          <details className="open:basis-full">
-            <summary className={summaryCls}>Where the data come from</summary>
-            <p className={`mt-1 max-w-4xl text-[12.5px] leading-relaxed ${strong}`}>
-              The indicators and their descriptions come from the Policy Gap 2.0 indicator database. The benchmarks come
-              from the data behind the Advisory Board&apos;s 2024 report. Each one was matched to its indicator, and every
-              value left out was recorded. For the seven system indicators the benchmarks come from two sets of pathways
-              screened in November 2026. The scoring follows the Advisory Board&apos;s 2024 method. With the standard
-              settings it reproduces the sector deck.
-            </p>
-          </details>
-        </div>
-      </div>
     </section>
   );
 }
@@ -281,6 +268,17 @@ function SourcesPanel() {
     <section className="mt-10 rounded-lg border border-grey-200 bg-grey-50 p-4 dark:border-[var(--mh-border)] dark:bg-[var(--mh-card)]">
       <h2 className={`text-[13px] font-bold uppercase tracking-[0.08em] ${strong}`}>Caveats &amp; sources</h2>
       <ul className={`mt-2 max-w-4xl space-y-1.5 text-[12px] leading-relaxed ${muted}`}>
+        <li>
+          Internal only: the system indicators contain embargoed pathway data. Scores are an aid to judgement, not a
+          finding: they have not been fact-checked yet.
+        </li>
+        <li>
+          The indicators and their descriptions come from the Policy Gap 2.0 indicator database. The benchmarks come
+          from the data behind the Advisory Board&apos;s 2024 report. Each one was matched to its indicator, and every
+          value left out was recorded. For the seven system indicators the benchmarks come from two sets of pathways
+          screened in November 2026. The scoring follows the Advisory Board&apos;s 2024 method. With the standard
+          settings it reproduces the sector deck.
+        </li>
         <li><ScoreRule /></li>
         <li>
           A change in % per year is the change per year divided by the value in the first of the years used. The same
@@ -352,6 +350,8 @@ function scrollBelowHeader(el: Element | null) {
 function Explorer({ file: built }: { file: IndicatorDatabaseFile }) {
   const [u, setU] = useUrlState(SCHEMA);
   const subs = useSubmissions();
+  // Benchmarks chosen from the scenarios on the Benchmarks page, on their way into the entry form.
+  const [prefill, setPrefill] = useState<PickedBenchmarks | null>(null);
   const team: Submission[] = subs.st.state === 'ready' ? subs.st.subs : [];
   // Team submissions overlay the built file: published always, pending when chosen (marked in the views).
   const file = useMemo(() => applySubmissions(built, team, u.pend), [built, team, u.pend]);
@@ -464,14 +464,19 @@ function Explorer({ file: built }: { file: IndicatorDatabaseFile }) {
           className="grid w-full grid-cols-2 sm:inline-flex sm:w-auto sm:max-w-full sm:flex-wrap [&>button]:min-w-0 [&>button]:overflow-hidden max-sm:[&>button>span:last-child]:max-w-full max-sm:[&>button>span:last-child]:whitespace-normal"
           ariaLabel="What do you want to do?"
           value={u.view as View}
-          onChange={(v) => { if (v !== u.view) go({ view: v }); }}
+          onChange={(v) => {
+            if (v === u.view) return;
+            // The Benchmarks tab starts with all indicators, and the entry tab never reopens an edit or a deletion.
+            const clear = v === 'benchmarks' || (v === 'contribute' && /^(edit|delete)/.test(u.task));
+            go({ view: v, ...(clear ? { cid: '', bid: '' } : {}), ...(clear && v === 'contribute' ? { task: 'home' } : {}) });
+          }}
           modes={[
             { id: 'find', label: VIEW_LABEL.find, subtitle: 'Search and filter all indicators' },
             { id: 'analyse', label: VIEW_LABEL.analyse, subtitle: 'Chart, benchmarks and score' },
             { id: 'overview', label: VIEW_LABEL.overview, subtitle: 'The six systems at a glance' },
             { id: 'compare', label: VIEW_LABEL.compare, subtitle: 'All scores in one table' },
-            { id: 'scenarios', label: VIEW_LABEL.scenarios, subtitle: 'Which variables the pathways contain' },
-            { id: 'contribute', label: VIEW_LABEL.contribute, subtitle: 'Paste from Excel into a table, check, submit' },
+            { id: 'benchmarks', label: VIEW_LABEL.benchmarks, subtitle: 'Points, targets and scenarios' },
+            { id: 'contribute', label: VIEW_LABEL.contribute, subtitle: 'Paste from Excel, check, submit' },
           ]}
         />
       </div>
@@ -494,9 +499,19 @@ function Explorer({ file: built }: { file: IndicatorDatabaseFile }) {
         ))}
         {u.view === 'overview' && <OverviewView file={file} u={u} setU={setU} open={open} />}
         {u.view === 'compare' && <CompareView file={file} defaults={defaults} open={open} u={u} setU={setU} nWithBenchmark={stats.withBm} />}
-        {u.view === 'scenarios' && <ScenarioView file={file} />}
+        {u.view === 'benchmarks' && (
+          <BenchmarksView
+            file={file} cat={u.cat as BenchmarkCategory | 'all'} sys={u.sys} q={u.q} only={u.cid}
+            set={({ only, ...x }) => setU({ ...x, ...(only != null ? { cid: only } : {}) })}
+            open={open}
+            change={(op, id, bm) => go({ view: 'contribute', task: op === 'edit' ? 'edit-bm' : 'delete-bm', cid: id, bid: bm })}
+            add={(id) => go({ view: 'contribute', task: 'benchmark', cid: id, bid: '' })}
+            usePicked={(x) => { setPrefill(x); go({ view: 'contribute', task: 'benchmark', bid: '' }); }}
+          />
+        )}
         {u.view === 'contribute' && (
-          <ContributeView file={file} subs={subs} task={u.task as Task} setTask={(t) => setU({ task: t, cid: '' })} focusId={u.cid} openIndicator={open} />
+          <ContributeView file={file} subs={subs} task={u.task as Task} setTask={(t) => setU({ task: t, cid: '', bid: '' })} focusId={u.cid} benchmarkId={u.bid}
+            prefill={prefill} onPrefilled={() => setPrefill(null)} openIndicator={open} toBenchmarks={() => go({ view: 'benchmarks', bid: '' })} />
         )}
       </div>
       {u.view !== 'contribute' && (
@@ -863,9 +878,18 @@ function AnswerBox({ ind, a, noTrend, onResetYears }: { ind: DbIndicator; a: Ana
         lines.push(
           <>
             <b>Change needed:</b> none. The latest value ({fmt(r.fromValue, 2)} {unit}, {r.fromYear}) already meets the
-            benchmark for {b.year} ({b.label}: {target}).
+            benchmark for {b.year} ({b.label}: {target}), because for this indicator {ind.direction === 'down' ? 'lower' : 'higher'} is better.
           </>,
         );
+        // Met, but the values head towards the benchmark: the direction may have been entered the wrong way round.
+        if (r.fromValue !== b.value && (b.value - r.fromValue) * h.abs > 0) {
+          lines.push(
+            <span className="font-semibold text-[var(--mh-status-warning)]">
+              Check the direction: the values {h.abs < 0 ? 'fall' : 'rise'} towards the benchmark. If {ind.direction === 'down' ? 'higher' : 'lower'} is
+              better for this indicator, the score would be different. The direction is set when the indicator is added.
+            </span>,
+          );
+        }
       } else if (r.ratio == null) {
         lines.push(
           <>
@@ -980,7 +1004,7 @@ function AnalyseView({ file, ind, byId, u, setU, go, open, team, back, backLabel
         <p className={`text-[11px] uppercase tracking-[0.1em] ${muted}`}>
           {SYSTEM_BY_ID[ind.system].name} · {GROUP_LABEL[ind.group] ?? ind.group}{ind.code ? ` · ${ind.code}` : ''}{ind.provisional && !/provisional/i.test(GROUP_LABEL[ind.group] ?? ind.group) ? ' · provisional' : ''}
         </p>
-        <h2 id="idb-analyse-title" tabIndex={-1} className={`mh-focus mt-1 rounded-sm text-xl font-bold ${strong}`}>{ind.name} {ind.team && <StatusBadge s={ind.team.status} />}</h2>
+        <h2 id="idb-analyse-title" tabIndex={-1} className={`mh-focus mt-1 rounded-sm text-xl font-bold ${strong}`}>{ind.name} {ind.team && <StatusBadge s={ind.team.status} />} {ind.request && <RequestBadge r={ind.request} />}</h2>
         <p className={`mt-1 text-[12.5px] ${muted}`}>
           Unit: {ind.unit} · {ind.direction === 'down' ? '↓ lower is better' : '↑ higher is better'} · {ind.series.length ? `${ind.series[0].year}–${last.year}, ${plural(ind.series.length, 'yearly value')}` : 'no yearly values'}
         </p>
@@ -998,6 +1022,9 @@ function AnalyseView({ file, ind, byId, u, setU, go, open, team, back, backLabel
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" onClick={() => go({ view: 'contribute', task: 'values', cid: ind.id })} className={outlineBtn}>+ Add or update values</button>
           <button type="button" onClick={() => go({ view: 'contribute', task: 'benchmark', cid: ind.id })} className={outlineBtn}>+ Add a benchmark</button>
+          <button type="button" onClick={() => go({ view: 'contribute', task: 'edit', cid: ind.id })} className={outlineBtn}>Edit this indicator</button>
+          {ind.benchmarks.length > 0 && <button type="button" onClick={() => go({ view: 'benchmarks', cid: ind.id, cat: 'all', q: '' })} className={outlineBtn}>Edit its benchmarks</button>}
+          <button type="button" onClick={() => go({ view: 'contribute', task: 'delete', cid: ind.id })} className={outlineBtn}>Delete this indicator</button>
         </div>
       </header>
 
@@ -1537,84 +1564,6 @@ function CompareView({ file, defaults, open, u, setU, nWithBenchmark }: { file: 
         The change so far runs from 2005, or the first year with a value, to the latest year. {settingsSentences(u.method as Method, u.mode as RequiredMode).join(' ')}{' '}
         You can change the settings under “Analyse an indicator”, in “More options”.
       </p>
-    </section>
-  );
-}
-
-// ── Pathway data (URL: view=scenarios) ───────────────────────────────────
-
-function ScenarioView({ file }: { file: IndicatorDatabaseFile }) {
-  const c = file.scenarioCoverage;
-  const sys = file.indicators.filter((d) => d.group === 'system');
-  const head = `bg-grey-50 text-[10.5px] uppercase tracking-[0.06em] dark:bg-[var(--mh-card)] ${muted}`;
-  return (
-    <section aria-label="Scenario coverage" className="space-y-5">
-      <h2 className="sr-only">Check pathway data</h2>
-      <div className={`max-w-3xl space-y-2 text-[12.5px] leading-relaxed ${strong}`}>
-        <p>
-          This view is for colleagues who work with the pathway data. It shows how many pathways of each pathway set
-          contain data for each system and variable. Where few pathways have data, a benchmark built on them rests on
-          fewer pathways.
-        </p>
-        <p>
-          The benchmarks of the system indicators use the same two pathway sets as the industry report: the {file.sets.g1} and
-          the {file.sets.g2}. {SETS_NOTE}
-        </p>
-        <p>Two kinds of data are available today:</p>
-        <ol className="list-decimal space-y-1 pl-5">
-          <li><b>System emissions</b> on the new system boundaries, for all seven system indicators (first table). They come from the full model output of each pathway.</li>
-          <li><b>Screening variables</b> collected for every pathway in the screening database (second table). More detailed variables, such as activity in a sub-sector, technology stocks or shares, would have to be collected separately for each variable and model.</li>
-        </ol>
-      </div>
-      <div className="relative overflow-x-auto rounded-lg border border-grey-200 dark:border-[var(--mh-border)]">
-        <table className="w-full min-w-[560px] text-[12.5px]">
-          <caption className="sr-only">System indicators: number of pathways with data in each pathway set, and projections</caption>
-          <thead className={head}>
-            <tr>
-              <th scope="col" className="px-3 py-2 text-left">System indicator</th>
-              <th scope="col" className="px-3 py-2 text-right">85–90 % set: pathways with data</th>
-              <th scope="col" className="px-3 py-2 text-right">90–95 % set: pathways with data</th>
-              <th scope="col" className="px-3 py-2 text-left" title={PROJECTIONS_NOTE}>Projections (WEM/WAM)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {sys.map((d) => (
-              <tr key={d.id} className="border-t border-grey-200 dark:border-[var(--mh-border)]">
-                <th scope="row" className="px-3 py-1.5 text-left font-normal">{SYSTEM_BY_ID[d.system].name}</th>
-                <td className="px-3 py-1.5 text-right font-mono tabular-nums">{new Set(d.scenarioPoints.filter((p) => p.set === 'g1').map((p) => p.id)).size}</td>
-                <td className="px-3 py-1.5 text-right font-mono tabular-nums">{new Set(d.scenarioPoints.filter((p) => p.set === 'g2').map((p) => p.id)).size}</td>
-                <td className="px-3 py-1.5">{d.projections.map((p) => p.id).join(', ') || 'none (not available on the new system boundaries)'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className={`max-w-3xl text-[11.5px] ${muted}`}>{PROJECTIONS_NOTE}</p>
-      <div className="relative overflow-x-auto rounded-lg border border-grey-200 dark:border-[var(--mh-border)]">
-        <table className="w-full min-w-[560px] text-[12.5px]">
-          <caption className="sr-only">Screening variables: number of pathways with data in each pathway set</caption>
-          <thead className={head}>
-            <tr>
-              <th scope="col" className="px-3 py-2 text-left">Screening variable</th>
-              <th scope="col" className="px-3 py-2 text-right">85–90 % set: pathways with data (of {c.nG1})</th>
-              <th scope="col" className="px-3 py-2 text-right">90–95 % set: pathways with data (of {c.nG2})</th>
-            </tr>
-          </thead>
-          <tbody>
-            {c.rows.map((r) => (
-              <tr key={r.role} className="border-t border-grey-200 dark:border-[var(--mh-border)]">
-                <th scope="row" className="px-3 py-1.5 text-left font-normal">{r.meaning} <span className={`font-mono text-[11px] ${muted}`} title="Short name of the variable in the screening data">({r.role})</span></th>
-                <td className="px-3 py-1.5 text-right font-mono tabular-nums">{r.g1}</td>
-                <td className="px-3 py-1.5 text-right font-mono tabular-nums">{r.g2}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <details className="max-w-3xl">
-        <summary className={summaryCls}>Technical note on how the pathways were counted</summary>
-        <p className={`mt-1 text-[11.5px] leading-relaxed ${muted}`}>{c.note}</p>
-      </details>
     </section>
   );
 }

@@ -26,7 +26,7 @@ import { createServerClient, getServerSupabase, hasServiceRole } from '@/lib/sup
 import { safeDisplayName } from '@/lib/display-name';
 import type { IndicatorDatabaseFile } from '@/lib/indicator-database/types';
 import {
-  applySubmissions, blocking, validateSubmission, warningKey,
+  SUBMISSION_KINDS, applySubmissions, blocking, fromStored, isDeletion, isRequest, needsSource, openRequest, toStored, validateSubmission, warningKey,
   type Submission, type SubmissionInput, type SubmissionStatus,
 } from '@/lib/indicator-database/submissions';
 
@@ -47,6 +47,19 @@ const NOT_CONFIGURED = withDetail(
   'Submissions are not switched on for this server yet.',
   'the Supabase service role is missing; apply migration 092 and set SUPABASE_SERVICE_ROLE_KEY',
 );
+/**
+ * The service role is there but the table is not: the migration was never run on this database.
+ * This is a set-up fault and not a passing one, so it is answered like a missing service role
+ * (503, "not-configured") with the one step that puts it right, and not as "try again in a minute".
+ */
+const NO_TABLE = withDetail(
+  'Submissions are not switched on for this server yet.',
+  `the table ${TABLE} does not exist in the database; run supabase/migrations/092_indicator_database_submissions.sql once (for example in the Supabase SQL Editor), then reload the page`,
+);
+class MissingTable extends Error {}
+/** PostgREST answers PGRST205 when a table is not in its schema cache; Postgres itself answers 42P01. */
+const tableMissing = (e: { code?: string; message?: string } | null | undefined) =>
+  !!e && (e.code === 'PGRST205' || e.code === '42P01' || (/could not find the table|does not exist/i.test(e.message ?? '') && (e.message ?? '').includes(TABLE)));
 const TRY_LATER = 'Try again in a minute. If it fails again, tell the MethodHub administrator.';
 const DONE: Record<SubmissionStatus, string> = { pending: 'pending review', published: 'published', rejected: 'rejected', withdrawn: 'withdrawn' };
 
@@ -68,13 +81,13 @@ async function who(req: NextRequest): Promise<Me | null> {
 }
 
 interface Row {
-  id: string; kind: Submission['kind']; indicator_id: string; payload: unknown; reason: string; source: unknown;
+  id: string; kind: string; indicator_id: string; payload: unknown; reason: string; source: unknown;
   warnings: unknown; status: SubmissionStatus; submitted_by: string | null; submitted_by_name: string; created_at: string;
   reviewed_by_name: string | null; reviewed_at: string | null; review_note: string | null;
 }
 
 const toSub = (r: Row): Submission => ({
-  id: r.id, kind: r.kind, indicatorId: r.indicator_id, payload: r.payload, reason: r.reason, source: r.source,
+  id: r.id, ...fromStored(r.kind, r.payload), indicatorId: r.indicator_id, reason: r.reason, source: r.source,
   warnings: r.warnings ?? [], status: r.status, submittedBy: r.submitted_by, submittedByName: r.submitted_by_name, createdAt: r.created_at,
   reviewedByName: r.reviewed_by_name, reviewedAt: r.reviewed_at, reviewNote: r.review_note,
 }) as Submission;
@@ -95,6 +108,7 @@ async function builtFile(req: NextRequest): Promise<IndicatorDatabaseFile> {
 
 async function allRows(sb: NonNullable<ReturnType<typeof db>>) {
   const { data, error } = await sb.from(TABLE).select('*').order('created_at', { ascending: true });
+  if (tableMissing(error)) throw new MissingTable(error!.message);
   if (error) throw new Error(`reading ${TABLE} failed: ${error.message}`);
   return (data as Row[]).map(toSub);
 }
@@ -107,6 +121,7 @@ export async function GET(req: NextRequest) {
   try {
     return NextResponse.json({ submissions: await allRows(sb), me });
   } catch (e) {
+    if (e instanceof MissingTable) return fail(503, NO_TABLE, { code: 'not-configured' });
     return fail(500, withDetail(`The submissions could not be loaded. ${TRY_LATER}`, (e as Error).message));
   }
 }
@@ -117,18 +132,23 @@ export async function POST(req: NextRequest) {
   const me = await who(req);
   if (!me) return fail(401, 'Sign in to submit.', { code: 'unauthorised' });
   const body = (await req.json().catch(() => null)) as SubmissionInput | null;
-  if (!body || !['indicator', 'values', 'benchmark'].includes(body.kind) || typeof body.indicatorId !== 'string') return fail(400, 'The submission could not be read. Reload the page and try again.');
+  if (!body || !SUBMISSION_KINDS.includes(body.kind) || typeof body.indicatorId !== 'string') return fail(400, 'The submission could not be read. Reload the page and try again.');
   try {
     const subs = await allRows(sb);
     // Validate against what the page shows: built data plus every non-rejected, non-withdrawn submission.
     const view = applySubmissions(await builtFile(req), subs, true).indicators;
+    if (isRequest(body.kind)) {
+      const bmId = body.kind === 'benchmark-edit' || body.kind === 'benchmark-delete' ? body.payload?.benchmarkId : undefined;
+      const open = openRequest(subs, body.indicatorId, bmId);
+      if (open) return fail(409, `${open.submittedByName || 'Someone'} has already asked to ${isDeletion(open.kind) ? 'delete' : 'change'} this. A reviewer has to decide on that request first.`);
+    }
     const issues = validateSubmission(body, view);
     const accepted = Array.isArray(body.warnings) ? body.warnings : [];
     const { errors, unexplained } = blocking(issues, accepted);
     if (errors.length || unexplained.length) return fail(422, 'Some points still need fixing. They are listed above the “Submit for review” button.', { issues: [...errors, ...unexplained] });
     const live = new Set(issues.filter((i) => i.level === 'warning').map(warningKey));
     const row = {
-      kind: body.kind, indicator_id: body.indicatorId, payload: body.payload, reason: body.reason.trim(), source: body.source,
+      ...toStored(body.kind, body.payload), indicator_id: body.indicatorId, reason: body.reason.trim(), source: needsSource(body, view) ? body.source : {},
       warnings: accepted.filter((a) => live.has(warningKey(a))).map((a) => ({ code: a.code, field: a.field, message: a.message, explanation: a.explanation.trim() })),
       submitted_by: me.id, submitted_by_name: me.name,
     };
@@ -136,6 +156,7 @@ export async function POST(req: NextRequest) {
     if (error) return fail(500, withDetail(`The submission could not be saved. ${TRY_LATER}`, error.message));
     return NextResponse.json({ submission: toSub(data as Row) }, { status: 201 });
   } catch (e) {
+    if (e instanceof MissingTable) return fail(503, NO_TABLE, { code: 'not-configured' });
     return fail(500, withDetail(`The submission could not be checked and saved. ${TRY_LATER}`, (e as Error).message));
   }
 }
@@ -148,6 +169,7 @@ export async function PATCH(req: NextRequest) {
   const { id, action, note } = ((await req.json().catch(() => ({}))) ?? {}) as { id?: string; action?: string; note?: string };
   if (!id || !['publish', 'reject', 'withdraw'].includes(action ?? '')) return fail(400, 'The request could not be read. Reload the page and try again.');
   const { data: cur, error: e1 } = await sb.from(TABLE).select('*').eq('id', id).maybeSingle();
+  if (tableMissing(e1)) return fail(503, NO_TABLE, { code: 'not-configured' });
   if (e1) return fail(500, withDetail(`The submission could not be opened. ${TRY_LATER}`, e1.message));
   if (!cur) return fail(404, 'This submission no longer exists. Reload the page.');
   const r = cur as Row;

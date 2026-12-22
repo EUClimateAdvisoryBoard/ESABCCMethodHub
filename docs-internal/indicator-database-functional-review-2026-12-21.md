@@ -277,3 +277,24 @@ Later work should not re-touch these without a new reason.
 - A check for values typed as fractions where percentages are meant (C-5).
 - The step of the new-indicator form in the URL, so that Back moves one step
   (B-26).
+
+## Addendum, same day: teaching deck v3
+
+After seeing guide v2 the steward asked for two changes to the deck, and
+both were made (`build-guide.mjs`, guide v3, 17 slides):
+
+- **The "AI-compiled — pending Secretariat verification" label was taken off
+  the slides** (title slide, footer of every slide, last slide). This is the
+  steward's explicit decision for this deck; the label stays in the script
+  header and in the README next to it. The slide of the module's front page
+  is now cropped to the menu, the title and the buttons, so the page's own
+  caveat box is no longer in the picture. The page itself is unchanged and
+  still carries its orange box.
+- **Less text.** One short line per numbered mark and at most one tip per
+  slide; the remaining text is set slightly larger.
+
+Kept on the last slide: the source of every figure of the worked example
+(Eurostat `sdg_11_60`; Directive 2008/98/EC, Article 11(2)(c) to (e),
+consolidated text of 16 October 2025) and the sentence that the example is
+an illustration, not an assessment. The 45 figures were verified against
+Eurostat again in this build, and every slide was looked at.

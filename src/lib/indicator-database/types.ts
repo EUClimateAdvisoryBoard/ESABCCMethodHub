@@ -75,7 +75,8 @@ export type BenchmarkKind =
   | 'advice-scenario'
   | 'industry-estimate'
   | 'scenario-median'
-  | 'scenario-pathway';
+  | 'scenario-pathway'
+  | 'point';
 
 export const KIND_LABEL: Record<BenchmarkKind, string> = {
   'policy-target': 'Policy target (law or strategy)',
@@ -84,6 +85,24 @@ export const KIND_LABEL: Record<BenchmarkKind, string> = {
   'industry-estimate': 'Industry estimate',
   'scenario-median': 'Median of a pathway set',
   'scenario-pathway': 'Single pathway',
+  point: 'Benchmark point (any other source)',
+};
+
+/** The three groups in which the page shows benchmarks. */
+export type BenchmarkCategory = 'point' | 'policy' | 'scenario';
+export const CATEGORY_LABEL: Record<BenchmarkCategory, string> = {
+  point: 'Benchmark points',
+  policy: 'Policy targets',
+  scenario: 'Scenario data',
+};
+export const CATEGORY_OF: Record<BenchmarkKind, BenchmarkCategory> = {
+  point: 'point',
+  'report-benchmark': 'point',
+  'industry-estimate': 'point',
+  'policy-target': 'policy',
+  'advice-scenario': 'scenario',
+  'scenario-median': 'scenario',
+  'scenario-pathway': 'scenario',
 };
 
 /** Set on records that come from a team submission (see submissions.ts), not from the build. */
@@ -92,6 +111,14 @@ export interface TeamMark {
   status: 'published' | 'pending';
   by: string;
   /** Date submitted, YYYY-MM-DD. */
+  at: string;
+}
+
+/** A request to edit or delete a record that a reviewer has not decided on yet. The record itself is unchanged until then. */
+export interface ChangeRequest {
+  op: 'edit' | 'delete';
+  submissionId: string;
+  by: string;
   at: string;
 }
 
@@ -115,6 +142,9 @@ export interface Benchmark {
   /** Selected when the indicator is first opened. */
   defaultOn: boolean;
   team?: TeamMark;
+  /** Set when a published edit changed the record. */
+  edited?: TeamMark;
+  request?: ChangeRequest;
 }
 
 export interface Projection {
@@ -170,6 +200,9 @@ export interface DbIndicator {
   scenarioPoints: ScenarioPoint[];
   duplicateOf?: string;
   team?: TeamMark;
+  /** Set when a published edit changed the record. */
+  edited?: TeamMark;
+  request?: ChangeRequest;
 }
 
 export interface ScenarioCoverageRow {

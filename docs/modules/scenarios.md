@@ -140,19 +140,12 @@ the eight core modules, so that it is reachable from M·02:
 
 | Section | Route | What it is |
 |---|---|---|
-| Explore data | `/scenarios` | The explorer described on this page. |
-| Screen EU pathways | `/scenario-pathways` | The [Scenarios module (M·55)](scenario-pathways.md): 1,328 pathways of the EEA export, every criterion movable. |
-| Pathway sets | `/scenarios/pathway-sets` | The stored result of the extended three-set screening for the industry report (2,161 pathways screened; ECL 6, ECL +10 % 14, ESABCC 2040 9), where each pathway stops, and the meeting, Board and sector decks. |
-| Indicators | `/indicator-database` | The [Indicator Database (M·57)](indicator-database.md). |
+| Eurostat data | `/scenarios` | The explorer described on this page. Only its Eurostat mode is shown: the modes for policy gaps and IIASA scenarios are switched off in `ScenarioExplorer.tsx` (`MODES_SHOWN`), because the two sections below cover them. |
+| Scenarios | `/scenario-pathways` | The [Scenarios module (M·55)](scenario-pathways.md): 1,328 pathways of the EEA export, every criterion movable. Also links to the submission page for modellers (`/scenarios/upload`) and its review page. |
+| Indicator data | `/indicator-database` | The [Indicator Database (M·57)](indicator-database.md). |
 
-!!! warning "Pathway sets: AI-compiled — pending Secretariat verification"
-    The page lists rows of `scripts/pathway-screening/screen-result-2026-11-24.csv`
-    and computes nothing. Its data file
-    (`public/data/pathway-screening/screening.json`) and the three HTML decks
-    are written by `scripts/pathway-screening/export_module_json.py` and are
-    served only behind the site login (embargoed Scenario Compass rows). The
-    PDF versions of the decks are deliberately not served: the site-auth
-    middleware does not gate `.pdf` files.
+The former section "Pathway sets" was removed in December 2026; its address
+leads to the Scenarios section.
 
 ## Known limits
 

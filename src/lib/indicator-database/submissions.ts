@@ -6,8 +6,17 @@
  * source (producer, title, URL, locator, date accessed) and the data
  * themselves. Submissions are append-only (table `idb_submissions`,
  * migration 092): pending → published or rejected by a reviewer, or withdrawn
- * by the author. Nothing is deleted, so every change stays visible and can be
- * undone by withdrawing it.
+ * by the author. No row is ever deleted, so every change stays visible and can
+ * be undone by withdrawing it.
+ *
+ * Besides adding, the team can ask to edit or delete an indicator or a
+ * benchmark. Such a request is a submission too, and it changes nothing until a
+ * reviewer publishes it: additions show at once as "Pending review", but a
+ * checked record must not change or vanish before someone has looked. A
+ * published deletion hides the record; withdrawing it brings the record back.
+ * In the table the four requests are stored under the kinds "indicator" and
+ * "benchmark" with `payload.op` = "edit" or "delete" (see `toStored`), so the
+ * table of migration 092 holds them as it is.
  *
  * The design follows patterns from data-entry platforms studied for this
  * module (December 2026): structured provenance per value (Our World in Data
@@ -26,7 +35,7 @@
  * AI-compiled — pending Secretariat verification.
  */
 import {
-  SYSTEMS, type Benchmark, type BenchmarkKind, type DbIndicator, type IndicatorDatabaseFile,
+  SYSTEMS, type Benchmark, type BenchmarkKind, type ChangeRequest, type DbIndicator, type IndicatorDatabaseFile,
   type SeriesPoint, type SystemId, type TeamMark,
 } from './types';
 import { YEAR_MAX, YEAR_MIN } from './paste';
@@ -88,7 +97,9 @@ export interface IndicatorMeta {
   description: string;
 }
 
-export type SubmissionKind = 'indicator' | 'values' | 'benchmark';
+export type SubmissionKind =
+  | 'indicator' | 'values' | 'benchmark'
+  | 'indicator-edit' | 'indicator-delete' | 'benchmark-edit' | 'benchmark-delete';
 export type SubmissionStatus = 'pending' | 'published' | 'rejected' | 'withdrawn';
 
 export interface IndicatorPayload {
@@ -101,12 +112,41 @@ export interface ValuesPayload {
 }
 export interface BenchmarkPayload {
   benchmark: BenchmarkInput;
+  /** Further benchmarks added in the same submission, for example 2040 and 2050 of the same scenario. */
+  more?: BenchmarkInput[];
+}
+/** Only what changes: a value published in the meantime by someone else is not overwritten. */
+export interface IndicatorEditPayload {
+  changes: Partial<IndicatorMeta>;
+  /** New and corrected yearly values. */
+  points: YearValue[];
+  /** Years whose value is taken out. */
+  removeYears: number[];
+}
+export interface IndicatorDeletePayload {
+  /** Kept so that the history can name the indicator once it is gone. */
+  name: string;
+}
+export interface BenchmarkEditPayload {
+  benchmarkId: string;
+  benchmark: BenchmarkInput;
+}
+export interface BenchmarkDeletePayload {
+  benchmarkId: string;
+  /** Kept so that the history can name the benchmark once it is gone. */
+  name: string;
 }
 
+interface Common { indicatorId: string; reason: string; source: SourceRef; warnings: AcceptedWarning[] }
+
 export type SubmissionInput =
-  | { kind: 'indicator'; indicatorId: string; payload: IndicatorPayload; reason: string; source: SourceRef; warnings: AcceptedWarning[] }
-  | { kind: 'values'; indicatorId: string; payload: ValuesPayload; reason: string; source: SourceRef; warnings: AcceptedWarning[] }
-  | { kind: 'benchmark'; indicatorId: string; payload: BenchmarkPayload; reason: string; source: SourceRef; warnings: AcceptedWarning[] };
+  | (Common & { kind: 'indicator'; payload: IndicatorPayload })
+  | (Common & { kind: 'values'; payload: ValuesPayload })
+  | (Common & { kind: 'benchmark'; payload: BenchmarkPayload })
+  | (Common & { kind: 'indicator-edit'; payload: IndicatorEditPayload })
+  | (Common & { kind: 'indicator-delete'; payload: IndicatorDeletePayload })
+  | (Common & { kind: 'benchmark-edit'; payload: BenchmarkEditPayload })
+  | (Common & { kind: 'benchmark-delete'; payload: BenchmarkDeletePayload });
 
 export type Submission = SubmissionInput & {
   id: string;
@@ -130,7 +170,40 @@ export const KIND_TEXT: Record<SubmissionKind, string> = {
   indicator: 'New indicator',
   values: 'Yearly values',
   benchmark: 'Benchmark',
+  'indicator-edit': 'Edit of an indicator',
+  'indicator-delete': 'Deletion of an indicator',
+  'benchmark-edit': 'Edit of a benchmark',
+  'benchmark-delete': 'Deletion of a benchmark',
 };
+
+export const SUBMISSION_KINDS = Object.keys(KIND_TEXT) as SubmissionKind[];
+/** Requests that change or remove what is there. They take effect only when a reviewer publishes them. */
+export const isRequest = (k: SubmissionKind) => k.endsWith('-edit') || k.endsWith('-delete');
+export const isDeletion = (k: SubmissionKind) => k.endsWith('-delete');
+
+/** Every benchmark of a "benchmark" submission. */
+export const benchmarksOf = (p: BenchmarkPayload): BenchmarkInput[] => [p.benchmark, ...(p.more ?? [])];
+
+/** How a submission lies in the table: the column `kind` knows three kinds, the operation sits in the payload. */
+export function toStored(kind: SubmissionKind, payload: object): { kind: string; payload: object } {
+  const [base, op] = kind.split('-');
+  return op ? { kind: base, payload: { ...payload, op } } : { kind, payload };
+}
+export function fromStored(kind: string, payload: unknown): { kind: SubmissionKind; payload: unknown } {
+  const op = (payload as { op?: unknown } | null)?.op;
+  if (op !== 'edit' && op !== 'delete') return { kind: kind as SubmissionKind, payload };
+  const { op: _op, ...rest } = payload as Record<string, unknown>;
+  return { kind: `${kind}-${op}` as SubmissionKind, payload: rest };
+}
+
+/** The request on the same record that a reviewer has not decided on yet, if any. Two at once would contradict each other. */
+export function openRequest(subs: Submission[], indicatorId: string, benchmarkId?: string): Submission | undefined {
+  return subs.find((s) => s.status === 'pending' && s.indicatorId === indicatorId && (
+    benchmarkId
+      ? (s.kind === 'benchmark-edit' || s.kind === 'benchmark-delete') && s.payload.benchmarkId === benchmarkId
+      : s.kind === 'indicator-edit' || s.kind === 'indicator-delete'
+  ));
+}
 
 export const UNIT_SUGGESTIONS = ['Mt CO₂e', '%', 'TWh', 'PJ', 'GW', 'GW/yr', 'g CO₂/kWh', 'g CO₂/km', 'million', 'thousand', 'kha', 'EUR billion', 'index (2005 = 100)'];
 
@@ -359,7 +432,42 @@ const REASON_ASK: Record<SubmissionKind, string> = {
   indicator: 'Say in one line why this indicator should be added.',
   values: 'Say in one line why you are making this change, e.g. “Eurostat published the 2024 values”.',
   benchmark: 'Say in one line why this benchmark should be added.',
+  'indicator-edit': 'Say in one line why the indicator should be changed.',
+  'indicator-delete': 'Say in one line why the indicator should be deleted.',
+  'benchmark-edit': 'Say in one line why the benchmark should be changed.',
+  'benchmark-delete': 'Say in one line why the benchmark should be deleted.',
 };
+
+/** The descriptive fields of an indicator, as the form holds them. */
+export const metaOf = (d: DbIndicator): IndicatorMeta => ({
+  name: d.name, code: d.code ?? '', unit: d.unit, system: d.system, direction: d.direction, isShare: d.isShare, description: d.description,
+});
+export const benchmarkInputOf = (b: Benchmark): BenchmarkInput => ({
+  year: b.year, value: b.value, label: b.label, kind: b.kind, description: b.description, defaultOn: b.defaultOn,
+});
+
+/** The fields of `next` that differ from the indicator as it is. */
+export function metaChanges(d: DbIndicator, next: IndicatorMeta): Partial<IndicatorMeta> {
+  const now = metaOf(d);
+  const tidy = (x: string | boolean) => (typeof x === 'string' ? x.trim() : x);
+  return Object.fromEntries((Object.keys(now) as (keyof IndicatorMeta)[])
+    .filter((k) => tidy(next[k]) !== tidy(now[k]))
+    .map((k) => [k, tidy(next[k])]));
+}
+
+/**
+ * Whether a submission needs a source. Everything that brings a number does.
+ * A deletion, a new wording or a corrected direction only needs its reason.
+ */
+export function needsSource(s: SubmissionInput, all: DbIndicator[]): boolean {
+  if (isDeletion(s.kind)) return false;
+  if (s.kind === 'indicator-edit') return (s.payload?.points ?? []).length > 0;
+  if (s.kind === 'benchmark-edit') {
+    const now = all.find((d) => d.id === s.indicatorId)?.benchmarks.find((b) => b.id === s.payload?.benchmarkId);
+    return !now || now.value !== s.payload?.benchmark?.value || now.year !== s.payload?.benchmark?.year;
+  }
+  return true;
+}
 
 /** Every issue for a submission. `all` = the indicators as currently shown (built + overlay). */
 export function validateSubmission(s: SubmissionInput, all: DbIndicator[]): Issue[] {
@@ -369,7 +477,7 @@ export function validateSubmission(s: SubmissionInput, all: DbIndicator[]): Issu
   for (const [t, name] of [[s.reason, 'The reason'], [s.source?.title, 'The title of the source'], [s.source?.locator, '“Where in the source”']] as const) {
     if (typeof t === 'string' && t.length > MAX_TEXT) v.push({ code: 'too-long', level: 'error', message: `${name} is longer than ${MAX_TEXT.toLocaleString('en-GB')} characters. Shorten it.` });
   }
-  v.push(...validateSource(s.source, s.kind === 'benchmark' ? 'benchmark' : 'values'));
+  if (needsSource(s, all)) v.push(...validateSource(s.source, s.kind.startsWith('benchmark') ? 'benchmark' : 'values'));
   if (s.kind === 'indicator') {
     const p = s.payload;
     v.push(...validateMeta(p?.meta ?? {}, all));
@@ -377,13 +485,85 @@ export function validateSubmission(s: SubmissionInput, all: DbIndicator[]): Issu
     if (p?.points?.length) v.push(...validatePoints(p.points, { isShare: !!p.meta?.isShare, existing: [] }));
     const last = p?.points?.length ? Math.max(...p.points.map((q) => q.year)) : null;
     for (const b of p?.benchmarks ?? []) v.push(...validateBenchmark(b, { isShare: !!p.meta?.isShare, lastYear: last }));
+    const latest = p?.points?.length ? [...p.points].sort((a, b) => a.year - b.year).at(-1)! : null;
+    v.push(...directionCheck(p?.meta?.direction, latest, p?.benchmarks ?? []));
   } else {
     const ind = all.find((d) => d.id === s.indicatorId);
     if (!ind) return [...v, { code: 'unknown-indicator', level: 'error', message: 'This indicator is not in the database. The link may be old, or the indicator was a submission that has been withdrawn or rejected.' }];
+    const latest = ind.series.at(-1) ?? null;
+    const ctx = { isShare: ind.isShare, lastYear: latest?.year ?? null };
     if (s.kind === 'values') v.push(...validatePoints(s.payload?.points ?? [], { isShare: ind.isShare, existing: ind.series }));
-    else v.push(...validateBenchmark(s.payload?.benchmark ?? {}, { isShare: ind.isShare, lastYear: ind.series.at(-1)?.year ?? null }));
+    else if (s.kind === 'benchmark') {
+      const list = s.payload?.benchmark ? benchmarksOf(s.payload) : [];
+      if (!list.length) v.push({ code: 'no-benchmark', level: 'error', field: 'bm', message: 'Fill in at least one benchmark.' });
+      for (const b of list) v.push(...validateBenchmark(b, ctx));
+      v.push(...directionCheck(ind.direction, latest, list));
+    } else if (s.kind === 'indicator-edit') v.push(...validateIndicatorEdit(s.payload, ind, all));
+    else if (s.kind === 'benchmark-edit' || s.kind === 'benchmark-delete') {
+      const b = ind.benchmarks.find((x) => x.id === s.payload?.benchmarkId);
+      if (!b) v.push({ code: 'unknown-benchmark', level: 'error', message: 'This benchmark is not in the database any more. Reload the page.' });
+      else if (s.kind === 'benchmark-edit') {
+        const next = s.payload.benchmark ?? {};
+        const now = benchmarkInputOf(b);
+        if ((Object.keys(now) as (keyof BenchmarkInput)[]).every((k) => now[k] === next[k])) v.push({ code: 'no-change', level: 'error', message: 'Nothing has been changed yet.' });
+        v.push(...validateBenchmark(next, ctx));
+        if (next.value !== now.value || next.year !== now.year) v.push(...directionCheck(ind.direction, latest, [next]));
+      }
+    }
   }
   return mergeWarnings(v);
+}
+
+/** An edit is checked where it changes something: an older record that would not pass today's rules can still be corrected. */
+function validateIndicatorEdit(p: IndicatorEditPayload | undefined, ind: DbIndicator, all: DbIndicator[]): Issue[] {
+  const changes = p?.changes ?? {}, points = p?.points ?? [], gone = new Set(p?.removeYears ?? []);
+  const v: Issue[] = [];
+  if (!Object.keys(changes).length && !points.length && !gone.size) return [{ code: 'no-change', level: 'error', message: 'Nothing has been changed yet.' }];
+  const next = { ...metaOf(ind), ...changes };
+  const touched = (f: string | undefined) => {
+    const k = (f ?? '').replace('meta.', '') as keyof IndicatorMeta;
+    return k in changes || (k === 'unit' && 'isShare' in changes);
+  };
+  v.push(...validateMeta(next, all, ind.id).filter((i) => touched(i.field)));
+  const kept = ind.series.filter((q) => !gone.has(q.year));
+  if (points.length) v.push(...validatePoints(points, { isShare: next.isShare, existing: kept }).filter((i) => i.code !== 'overwrite'));
+  const corrected = points.filter((q) => ind.series.some((o) => o.year === q.year && o.value !== q.value));
+  if (corrected.length) v.push({ code: 'overwrite', level: 'warning', field: 'points', message: `${corrected.length} value${corrected.length > 1 ? 's replace' : ' replaces'} a value in the database (${yearList(corrected.map((q) => q.year))}).` });
+  if (gone.size) v.push({ code: 'remove-years', level: 'warning', field: 'points', message: `The value${gone.size > 1 ? 's' : ''} for ${yearList([...gone])} will be taken out of the database.` });
+  const years = new Set([...kept.map((q) => q.year), ...points.map((q) => q.year)]);
+  if (years.size < 2 && ind.series.length >= 2) v.push({ code: 'few-values', level: 'error', field: 'points', message: 'Keep at least two yearly values, so that the change per year can be calculated. To remove the whole indicator, ask for its deletion instead.' });
+  if ('direction' in changes || points.length || gone.size) {
+    const at = new Map(kept.map((q) => [q.year, q.value]));
+    for (const q of points) at.set(q.year, q.value);
+    const y = Math.max(...at.keys());
+    if (at.size) v.push(...directionCheck(next.direction, { year: y, value: at.get(y)! }, ind.benchmarks.filter((b) => b.defaultOn)));
+  }
+  return v;
+}
+
+/**
+ * A benchmark after the latest value that this value already meets scores
+ * "On track" without any further change. When every such benchmark is met,
+ * the direction ("higher/lower is better") is often the wrong way round, so
+ * the author is asked to check it. A warning, not an error: a benchmark can
+ * be met already.
+ */
+export function directionCheck(
+  direction: 'up' | 'down' | '' | undefined,
+  latest: { year: number; value: number } | null,
+  benchmarks: Partial<BenchmarkInput>[],
+): Issue[] {
+  if ((direction !== 'up' && direction !== 'down') || !latest || !Number.isFinite(latest.value)) return [];
+  const later = benchmarks.filter((b) => Number.isInteger(b.year) && b.year! > latest.year && Number.isFinite(b.value));
+  if (!later.length) return [];
+  const met = (b: Partial<BenchmarkInput>) => (direction === 'down' ? b.value! >= latest.value : b.value! <= latest.value);
+  if (!later.every(met)) return [];
+  const better = direction === 'down' ? 'lower' : 'higher';
+  const one = later.length === 1;
+  return [{
+    code: 'direction', level: 'warning', field: 'meta.direction',
+    message: `${one ? 'The benchmark is' : 'Every benchmark is'} already met by the latest value (${latest.value} in ${latest.year}), because “${better} is better” was chosen. The indicator then scores “On track” without any further change. Check that ${better} is really better for this indicator.`,
+  }];
 }
 
 /** How short an explanation of a warning may be. */
@@ -413,11 +593,13 @@ export const builtFileOf = (file: IndicatorDatabaseFile): IndicatorDatabaseFile 
  */
 export function applySubmissions(file: IndicatorDatabaseFile, subs: Submission[], includePending: boolean): IndicatorDatabaseFile {
   const live = subs
-    .filter((s) => s.status === 'published' || (includePending && s.status === 'pending'))
+    .filter((s) => s.status === 'published' || (includePending && s.status === 'pending' && !isRequest(s.kind)))
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
-  if (!live.length) return file;
+  // Requests to edit or delete that wait for a reviewer only leave a mark on the record.
+  const waiting = includePending ? subs.filter((s) => s.status === 'pending' && isRequest(s.kind)) : [];
+  if (!live.length && !waiting.length) return file;
   const built = builtFileOf(file);
-  const ind = file.indicators.map((d) => ({ ...d, series: [...d.series], benchmarks: [...d.benchmarks] }));
+  let ind = file.indicators.map((d) => ({ ...d, series: [...d.series], benchmarks: [...d.benchmarks] }));
   const byId = new Map(ind.map((d) => [d.id, d]));
   const mark = (s: Submission): TeamMark => ({ submissionId: s.id, status: s.status === 'published' ? 'published' : 'pending', by: s.submittedByName, at: s.createdAt.slice(0, 10) });
   // A new indicator is submitted with one source, that of its yearly values. Its benchmarks may come
@@ -453,8 +635,41 @@ export function applySubmissions(file: IndicatorDatabaseFile, subs: Submission[]
       const d = byId.get(s.indicatorId);
       if (!d) continue;
       if (s.kind === 'values') setPoints(d, s.payload.points, s);
-      else addBench(d, s.payload.benchmark, s, 0);
+      else if (s.kind === 'benchmark') benchmarksOf(s.payload).forEach((b, i) => addBench(d, b, s, i));
+      else if (s.kind === 'indicator-delete') {
+        byId.delete(d.id);
+        ind = ind.filter((x) => x !== d);
+        // An indicator that pointed to the deleted one as its original no longer has one.
+        for (const x of ind) if (x.duplicateOf === d.id) x.duplicateOf = undefined;
+      } else if (s.kind === 'indicator-edit') {
+        const { changes, points, removeYears } = s.payload;
+        const m = { ...metaOf(d), ...changes };
+        Object.assign(d, { ...m, code: m.code || undefined, edited: mark(s) });
+        if (removeYears.length) d.series = d.series.filter((p) => !removeYears.includes(p.year));
+        setPoints(d, points, s);
+      } else {
+        const at = d.benchmarks.findIndex((b) => b.id === s.payload.benchmarkId);
+        if (at < 0) continue;
+        if (s.kind === 'benchmark-delete') { d.benchmarks.splice(at, 1); continue; }
+        const { low, high, n, ...old } = d.benchmarks[at];
+        const next = s.payload.benchmark;
+        const sameNumber = old.value === next.value && old.year === next.year;
+        d.benchmarks[at] = {
+          ...old, ...next, edited: mark(s),
+          // The range and the number of pathways described the old value; so did its source.
+          ...(sameNumber ? { low, high, n } : { source: sourceText(s.source), sourceUrl: s.source.url }),
+        };
+      }
     }
+  }
+  for (const s of waiting) {
+    const d = byId.get(s.indicatorId);
+    if (!d) continue;
+    const request: ChangeRequest = { op: isDeletion(s.kind) ? 'delete' : 'edit', submissionId: s.id, by: s.submittedByName, at: s.createdAt.slice(0, 10) };
+    if (s.kind === 'benchmark-edit' || s.kind === 'benchmark-delete') {
+      const { benchmarkId } = s.payload;
+      d.benchmarks = d.benchmarks.map((b) => (b.id === benchmarkId ? { ...b, request } : b));
+    } else d.request = request;
   }
   const out = { ...file, indicators: ind };
   BUILT.set(out, built);
@@ -462,13 +677,21 @@ export function applySubmissions(file: IndicatorDatabaseFile, subs: Submission[]
 }
 
 /**
- * The yearly values of an indicator as they are in the database without one
- * submission: the built data plus what was published before it. Used by the
- * review list to show "in the database now → new".
+ * An indicator as it is in the database without one submission: the built data
+ * plus what was published before it. Used by the review list to show "in the
+ * database now → new".
  */
-export function seriesBefore(file: IndicatorDatabaseFile, subs: Submission[], s: Submission): SeriesPoint[] {
+export function indicatorBefore(file: IndicatorDatabaseFile, subs: Submission[], s: Submission): DbIndicator | undefined {
   const others = subs.filter((t) => t.id !== s.id && t.status === 'published' && (s.status === 'pending' || t.createdAt < s.createdAt));
-  return applySubmissions(builtFileOf(file), others, false).indicators.find((d) => d.id === s.indicatorId)?.series ?? [];
+  return applySubmissions(builtFileOf(file), others, false).indicators.find((d) => d.id === s.indicatorId);
+}
+
+/** The name of the indicator a submission is about, also when the indicator is gone. */
+export function subjectOf(s: Submission, file: IndicatorDatabaseFile, subs: Submission[] = []): string {
+  if (s.kind === 'indicator') return s.payload.meta.name;
+  if (s.kind === 'indicator-delete') return s.payload.name;
+  const added = subs.find((x): x is Submission & { kind: 'indicator' } => x.kind === 'indicator' && x.indicatorId === s.indicatorId);
+  return file.indicators.find((d) => d.id === s.indicatorId)?.name ?? builtFileOf(file).indicators.find((d) => d.id === s.indicatorId)?.name ?? added?.payload.meta.name ?? s.indicatorId;
 }
 
 /** Submissions that concern one indicator, newest first (its history). */

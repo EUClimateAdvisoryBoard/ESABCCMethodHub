@@ -67,6 +67,8 @@ const nextConfig = {
       { source: '/policy-text', destination: '/policy-navigator/policy-text', permanent: true },
       { source: '/analytics', destination: '/policy-navigator/analytics', permanent: true },
       { source: '/guide', destination: '/policy-navigator/guide', permanent: true },
+      // The "Pathway sets" page was removed in December 2026; the pathways are on the Scenarios page.
+      { source: '/scenarios/pathway-sets', destination: '/scenario-pathways', permanent: true },
       // Summer Prep (ex M · 35) is retired: its pages moved into the Project
       // Workspace projects they belong to. Old bookmarks keep working.
       { source: '/beta/summer-prep', destination: '/project-workspace', permanent: true },

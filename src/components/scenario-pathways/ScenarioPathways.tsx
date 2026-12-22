@@ -25,6 +25,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ModeSwitcher from '@/components/ui/ModeSwitcher';
@@ -158,6 +159,10 @@ function Hero() {
         screened the way the Board screened them for its 2040 advice — but with every criterion on a slider. Set the 2050
         net-GHG tolerance, the 2040 window, the ESABCC feasibility filter and the risk levels; the funnel, the six sector
         charts, the settings comparison, the levers and the pathway list all recompute for the pathways that are left.
+      </p>
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+        <Link href="/scenarios/upload" title="The submission page for modellers. Share its address to collect scenario data." className="mh-focus font-semibold text-primary hover:underline dark:text-[#74CBC8]">Submit or request scenario data</Link>
+        <Link href="/scenarios/submissions" className="mh-focus font-semibold text-primary hover:underline dark:text-[#74CBC8]">Review submitted scenarios</Link>
       </p>
       <div className="mt-4 rounded-lg border-2 border-accent-orange/60 bg-surface-orange p-4 dark:bg-[var(--mh-card)]">
         <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-tertiary-dark dark:text-[var(--mh-fg)]">

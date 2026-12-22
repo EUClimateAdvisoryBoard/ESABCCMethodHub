@@ -36,7 +36,11 @@
  *   • The two names on the screens ("Anna Analyst", "Rita Reviewer") are not
  *     real people.
  *
- * AI-compiled — pending Secretariat verification.
+ * AI-compiled — pending Secretariat verification. The slides themselves do
+ * not print this label: the steward asked on 21 December 2026 for it to be
+ * taken off the deck and for less text on the slides (guide v3). The last
+ * slide still gives the source of every figure and says that the example is
+ * an illustration, not an assessment.
  */
 import { createRequire } from 'node:module';
 import crypto from 'node:crypto';
@@ -57,7 +61,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const BASE = (process.env.BASE || 'http://localhost:3000').replace(/\/$/, '');
 const OUT = path.join(ROOT, 'public/data/indicator-database/Adding_an_indicator_step_by_step.pdf');
 const SHOTS_DIR = process.env.SHOTS_DIR || ''; // optional: also write the slides as PNG files, for a visual check
-const GUIDE_VERSION = 'v2';
+const GUIDE_VERSION = 'v3';
 
 if (!/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) {
   console.error(`BASE is ${BASE}. The guide is built against a local development server only.`);
@@ -241,16 +245,24 @@ async function takeShots(browser) {
   // Slide: open the page
   await page.goto(`${BASE}/indicator-database`, { waitUntil: 'networkidle' });
   await g(page, 'add-button').waitFor();
-  // The strip of views is in the clip so that it spans the full width of the page.
-  shots.open = await capture(page, 'open', {
-    clip: ['main h1', page.locator('main .grid').first(), g(page, 'add-button'), page.getByRole('link', { name: 'Indicators', exact: true })],
-    pad: 14,
-    marks: [
-      { n: 1, at: page.getByRole('link', { name: 'Indicators', exact: true }), side: 'right' },
-      { n: 2, at: g(page, 'add-button') },
-      { n: 3, at: page.getByRole('button', { name: 'Add values or a benchmark' }), side: 'corner' },
-    ],
-  });
+  // Two pieces, so that the buttons are large enough to read: the menu with the title, and the buttons
+  // with the strip of views below them (the strip is in the clip so that it spans the full width).
+  const indicatorsLink = page.getByRole('link', { name: 'Indicator data', exact: true });
+  shots.open = [
+    await capture(page, 'open (menu)', {
+      clip: ['main h1', indicatorsLink],
+      pad: [14, 14, 14, 4], // a small bottom margin, so that the next line of the page is not cut in half
+      marks: [{ n: 1, at: indicatorsLink, side: 'right' }],
+    }),
+    await capture(page, 'open (buttons)', {
+      clip: [g(page, 'add-button'), page.locator('main .grid').first()],
+      pad: [38, 14, 14, 14],
+      marks: [
+        { n: 2, at: g(page, 'add-button') },
+        { n: 3, at: page.getByRole('button', { name: 'Add values or a benchmark' }), side: 'top' },
+      ],
+    }),
+  ];
 
   // Slide: the empty table
   await g(page, 'add-button').click();
@@ -502,7 +514,6 @@ async function takeShots(browser) {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const TODAY = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const CAVEAT = 'AI-compiled — pending Secretariat verification';
 const key = (k) => `<kbd>${k}</kbd>`;
 
 /** A screenshot with its numbered marks, fitted into a box of maxW × maxH slide pixels. */
@@ -551,193 +562,187 @@ function slides(s) {
   out.push(`<section class="slide title">
     <p class="kicker">ESABCC MethodHub · Indicator Database (M · 57)</p>
     <h1>Adding an indicator</h1>
-    <p class="sub">Step by step, with screenshots: paste your numbers from Excel, describe them, and submit them for review.</p>
+    <p class="sub">Paste your numbers from Excel, describe them, submit them for review.</p>
     <div class="five">${['Paste the values', 'Describe the indicator', 'Add benchmarks', 'Give the source', 'Check and submit'].map((t, i) => `<span><b>${i + 1}</b>${t}</span>`).join('<i>→</i>')}</div>
-    <div class="caveat"><b>${CAVEAT}.</b> The screens show a worked example entered with a test sign-in on a development copy of MethodHub. Nothing was added to the live database.</div>
-    <p class="meta">Guide ${GUIDE_VERSION} · screens captured on ${TODAY}</p>
+    <p class="meta">Guide ${GUIDE_VERSION} · screens from a test copy of MethodHub, ${TODAY}</p>
   </section>`);
 
   out.push(`<section class="slide"><div class="head"><p class="kicker">Before you start</p><h1>What you need</h1></div>
     <div class="body two">
       <div><h2>Have ready</h2>${steps([
-        '<b>Your numbers in Excel</b>: the years and one value for each year. At least two years.',
-        '<b>The source</b>: who produced the figures, the title, a link, and where in the source they are (table code, page or article).',
-        '<b>Benchmarks, if there are any</b>: a target or reference value for a later year, and where it comes from.',
-        '<b>Your MethodHub sign-in.</b> You only need it at the last step.',
+        '<b>Your numbers in Excel</b>: years and one value per year.',
+        '<b>The source</b>: who, title, link, table or page.',
+        '<b>Benchmarks</b>, if there are any.',
+        '<b>Your MethodHub sign-in.</b>',
       ])}</div>
       <div><h2>The five steps</h2><ol class="plan">
-        <li><b>Paste the values</b><span>Copy in Excel, paste into the table on the page.</span></li>
-        <li><b>Describe the indicator</b><span>Name, system, unit, which way is progress.</span></li>
-        <li><b>Add benchmarks (optional)</b><span>The values it is compared with.</span></li>
-        <li><b>Give the source</b><span>Where the numbers come from.</span></li>
-        <li><b>Check and submit</b><span>A reviewer publishes it.</span></li>
+        <li><b>Paste the values</b></li>
+        <li><b>Describe the indicator</b></li>
+        <li><b>Add benchmarks (optional)</b></li>
+        <li><b>Give the source</b></li>
+        <li><b>Check and submit</b></li>
       </ol></div>
     </div>
-    <p class="foot-note">It takes about five minutes. The page saves your draft in the browser as you go, so you can stop and come back.</p></section>`);
+    <p class="foot-note">About five minutes. Your draft is saved in the browser as you go.</p></section>`);
 
   out.push(stepSlide({
-    kicker: 'Getting there', title: 'Open the Indicator Database and click “+ Add a new indicator”', shots: s.open,
+    kicker: 'Getting there', title: 'Open the Indicator Database', shots: s.open,
     items: [
-      'In the menu open <b>Data</b>, then choose <b>Indicators</b>.',
+      'Open <b>Data</b>, then <b>Indicator data</b>.',
       'Click <b>+ Add a new indicator</b>.',
-      'To add years or a benchmark to an indicator that is already in the database, use <b>Add values or a benchmark</b> instead (see the last slides).',
+      'The indicator exists already? Use <b>Add values or a benchmark</b>.',
     ],
-    note: tip('Not sure whether the indicator exists already? Search for it under “Find an indicator”: a few words in any order are enough. If nothing matches, the page offers to add it.'),
   }));
 
-  out.push(`<section class="slide"><div class="head"><p class="kicker">In Excel</p><h1>Select the years and the values, and copy them</h1></div>
+  out.push(`<section class="slide"><div class="head"><p class="kicker">In Excel</p><h1>Copy the years and the values</h1></div>
     <div class="body"><div class="left">${steps([
-      'Select the cells with the years and the values. The heading row may be included.',
-      `Press ${key('Ctrl')} + ${key('C')} (${key('⌘')} + ${key('C')} on a Mac).`,
-    ])}${tip('Leave the numbers as they are. Decimal commas, thousands separators, % signs and empty cells are all understood by the page.')}</div>
-    <div class="right">${excelPicture()}<p class="caption">Drawing of an Excel sheet, not a screenshot. Figures: Eurostat, recycling rate of municipal waste (sdg_11_60), EU-27, in %.</p></div></div></section>`);
+      'Select the years and the values.',
+      `Press ${key('Ctrl')} + ${key('C')}.`,
+    ])}${tip('Leave the numbers as they are. Decimal commas and % signs are understood.')}</div>
+    <div class="right">${excelPicture()}<p class="caption">Drawing, not a screenshot. Figures: Eurostat sdg_11_60, EU-27, in %.</p></div></div></section>`);
 
   out.push(stepSlide({
-    kicker: 'Step 1 of 5 · Paste the values', title: 'Click the first cell of the table and paste', shots: s.empty,
+    kicker: 'Step 1 of 5 · Paste the values', title: 'Click the first cell and paste', shots: s.empty,
     items: [
       'Click the first cell under <b>Year</b>.',
-      `Press ${key('Ctrl')} + ${key('V')} (${key('⌘')} + ${key('V')} on a Mac), or click <b>Paste from Excel</b>.`,
-      'Your sheet looks different? All of these layouts can be pasted as they are.',
+      `Press ${key('Ctrl')} + ${key('V')}, or click <b>Paste from Excel</b>.`,
+      'All of these layouts work.',
     ],
-    note: tip(`You can also simply type: a year, ${key('Tab')}, the value, ${key('Enter')}.`),
   }));
 
   out.push(stepSlide({
     kicker: 'Step 1 of 5 · Paste the values', title: 'Check what the page understood', shots: s.pasted,
     items: [
-      'Every row that was read gets a green tick and “OK”. Numbers are shown with a decimal point: 38,9 became 38.9.',
-      'The line under the table counts the values that are ready.',
-      'This box says in words what was done with your paste, for example that the first row was taken as headings.',
-      'Look at the preview: does the line look like your values?',
+      'A green tick for every row that was read.',
+      'The number of values that are ready.',
+      'What the page did with your paste.',
+      'Does the line look right?',
     ],
-    note: tip('Not what you wanted? <b>Undo</b> takes the whole paste back.'),
+    note: tip('<b>Undo</b> takes the paste back.'),
   }));
 
   out.push(stepSlide({
-    kicker: 'Step 1 of 5 · When something is wrong', title: 'A cell that cannot be read is marked red, never dropped', shots: s.typo,
+    kicker: 'Step 1 of 5 · When something is wrong', title: 'A cell that cannot be read is marked red', shots: s.typo,
     items: [
-      'The row says what is wrong. Here a letter “o” was typed instead of the zero in 40,9.',
-      'The count under the table shows how many rows are left to correct. You cannot submit while a row is red.',
-      'Click the cell and type the right number, or remove the row with ✕. <b>Undo</b> and <b>Clear the table</b> start again.',
+      'The row says what is wrong. Here: a letter “o” instead of a zero.',
+      'You cannot submit while a row is red.',
+      'Correct the cell, or remove the row with ✕.',
     ],
-    note: tip('The page never guesses a number and never leaves one out silently. What the table shows is exactly what will be submitted. This holds for the years too: a row whose year cannot be read stays in the table, marked red.', 'Good to know'),
+    note: tip('Nothing is guessed. Nothing is left out silently.', 'Good to know'),
   }));
 
   out.push(stepSlide({
-    kicker: 'Step 1 of 5 · A whole Eurostat table', title: 'Copied a table with several countries? Choose your row', shots: s.chooser,
+    kicker: 'Step 1 of 5 · A whole Eurostat table', title: 'Several countries copied? Choose your row', shots: s.chooser,
     items: [
-      'The page found three rows of values in the copied block and asks which one belongs to this indicator. Tick it.',
-      'Click <b>Use “…”</b>. The other rows are not used.',
+      'Tick the row that belongs to this indicator.',
+      'Click <b>Use “…”</b>.',
     ],
-    note: tip('One indicator holds one value per year. Years that run across the top, as in Eurostat tables, are turned into one row per year for you.', 'Good to know'),
+    note: tip('Years across the top become one row per year.', 'Good to know'),
   }));
 
   out.push(stepSlide({
     kicker: 'Step 2 of 5 · Describe the indicator', title: 'Say what the numbers are', shots: s.describe,
     items: [
-      '<b>Name</b>: what the indicator measures, as a reader would say it.',
-      '<b>System</b> and <b>unit</b>.',
-      '<b>Which way is progress?</b> Is a higher or a lower value better?',
-      'Tick this if the indicator is measured in %. Type 25 % as 25, not as 0.25.',
-      '<b>Description</b>: one or two sentences with the definition and the geography.',
+      '<b>Name</b>',
+      '<b>System</b> and <b>unit</b>',
+      '<b>Which way is progress?</b>',
+      'Measured in %? Tick this, and type 25 % as 25.',
+      '<b>Description</b>: one or two sentences.',
     ],
-    note: tip('If an indicator with a similar name exists already, the page tells you here and links to it. A name that exists exactly cannot be added twice.'),
   }));
 
   out.push(stepSlide({
-    kicker: 'Step 3 of 5 · Add benchmarks (optional)', title: 'Add the values the indicator is compared with', shots: s.benchmarks,
+    kicker: 'Step 3 of 5 · Add benchmarks (optional)', title: 'Add the values it is compared with', shots: s.benchmarks,
     items: [
-      'One row for each target value: the year, the value and a short label.',
-      'Choose the <b>type of benchmark</b>, for example “Policy target (law or strategy)”.',
-      'Say what it is and where it comes from: the act and article, or the report and page.',
-      'The preview shows the benchmarks as diamonds next to your values.',
+      'Year, value and a short label.',
+      'The <b>type of benchmark</b>.',
+      'What it is and where it comes from.',
+      'The preview shows the benchmarks as diamonds.',
     ],
-    note: tip('No benchmark? Leave the rows empty and continue. A benchmark can also be added later with “Add a benchmark”.'),
+    note: tip('A benchmark from a scenario? Click <b>+ Add from a scenario</b>. No benchmark? Leave the rows empty.'),
   }));
 
   out.push(stepSlide({
     kicker: 'Step 4 of 5 · Give the source', title: 'Say where the numbers come from', shots: s.source,
     items: [
-      '<b>Who</b> produced the figures.',
-      'The <b>title</b> of the dataset, report or act.',
-      'A <b>link</b> the reviewer can open.',
-      '<b>Where in the source</b>: table code, page, article or CELEX number (the EUR-Lex document number).',
-      'The <b>date</b> you consulted it. “Today” fills it in.',
+      '<b>Who</b> produced the figures',
+      'The <b>title</b>',
+      'A <b>link</b>',
+      '<b>Where in the source</b>: table code, page or article',
+      'The <b>date</b> you consulted it',
     ],
-    note: tip('The reviewer uses these fields to check every number. A source you used before can be picked under “Reuse a source”.'),
   }));
 
   out.push(stepSlide({
     kicker: 'Step 5 of 5 · Check and submit', title: 'Read the summary, give a reason, submit', shots: s.check,
     items: [
-      'Read the summary. Is everything as you meant it? The links under the chart take you back to any step.',
+      'Read the summary.',
       'Say in one line why you add this.',
       'Click <b>Submit for review</b>.',
     ],
-    note: tip('Until then nothing is sent. You can go back to any step and change it.', 'Good to know'),
+    note: tip('Nothing is sent before that.', 'Good to know'),
   }));
 
   out.push(stepSlide({
-    kicker: 'Step 5 of 5 · When something is missing', title: 'Not ready yet? The page says what is missing', shots: s.tofix,
+    kicker: 'Step 5 of 5 · When something is missing', title: 'The page says what is missing', shots: s.tofix,
     items: [
-      'A red list names everything that is still missing, step by step. Here the source has not been filled in yet.',
-      'Click the name of the step to go straight to it. The step is also marked “missing” in the row of steps at the top.',
-      'The <b>Submit for review</b> button stays grey until nothing is missing.',
+      'The red list names what is missing.',
+      'Click the step to go there.',
+      'The button stays grey until nothing is missing.',
     ],
-    note: tip('Not signed in? The button then reads “Sign in to submit”. What you entered is kept while you sign in.'),
+    note: tip('Not signed in? The button reads “Sign in to submit”.'),
   }));
 
   out.push(stepSlide({
-    kicker: 'After you submit', title: 'Your indicator is on the page, marked “Pending review”', shots: [s.done, s.analyse],
+    kicker: 'After you submit', title: 'Your indicator is on the page, “Pending review”', shots: [s.done, s.analyse],
     items: [
-      'The page confirms that your indicator is waiting for review.',
-      'It is already shown on the page, marked <b>Pending review</b>, so colleagues can see it.',
-      'The box <b>In short</b> says in plain words how the change so far compares with the change needed. The chart and the tables follow below it.',
+      'The page confirms your submission.',
+      'The indicator is shown at once, marked <b>Pending review</b>.',
+      '<b>In short</b> compares the change so far with the change needed.',
     ],
-    note: tip('You get no e-mail about the result: look under “Submissions and review”. There you can also withdraw your submission while it is pending review. Nothing is ever deleted: the history keeps who did what.'),
+    note: tip('No e-mail is sent. Look under “Submissions and review”.'),
   }));
 
   out.push(stepSlide({
     kicker: 'The reviewer', title: 'A reviewer checks the source and publishes', shots: s.review,
     items: [
-      'The reviewer sees what was submitted, the reason and the source, can open the source, and can show the submitted numbers with <b>Show the data</b>.',
-      'A note for the author. It is needed to reject.',
-      '<b>Publish</b> makes the indicator part of the database. <b>Reject</b> sends it back with the note.',
+      'What was submitted, the reason and the source. <b>Show the data</b> shows the numbers.',
+      'A note for the author, needed to reject.',
+      '<b>Publish</b> or <b>Reject</b>.',
     ],
-    note: tip('Reviewers are colleagues with the administrator role. Ideally someone other than the author reviews a submission.', 'Good to know'),
+    note: tip('Reviewers have the administrator role.', 'Good to know'),
   }));
 
   out.push(stepSlide({
     kicker: 'Later · New years for an indicator that exists', title: 'Update the values the same way', shots: s.values,
     items: [
-      'Click <b>Add values or a benchmark</b>, choose <b>Add or update yearly values</b> and pick the indicator.',
-      'Paste as before. You can paste more than the new years: here 2021 to 2024, while the database holds values up to 2022.',
-      'The table shows what is in the database now and what each row does: a new year, or the same as in the database and therefore not submitted.',
+      'Click <b>Add values or a benchmark</b> and pick the indicator.',
+      'Paste as before. Years that are there already may be included.',
+      'Each row says what it does: a new year, or the same as in the database.',
     ],
-    note: tip('A row that would replace a value in the database is marked ↻ and needs a one-line explanation, which the reviewer sees. The old value stays in the history.', 'Good to know'),
+    note: tip('Replacing a value needs a one-line explanation.', 'Good to know'),
   }));
 
-  out.push(`<section class="slide"><div class="head"><p class="kicker">To take away</p><h1>Good to know, and where the example comes from</h1></div>
+  out.push(`<section class="slide"><div class="head"><p class="kicker">To take away</p><h1>Good to know</h1></div>
     <div class="body two">
-      <div><h2>Good to know</h2><ul class="bullets">
-        <li>Your draft is saved in the browser as you type. On the same computer it is still there when you come back.</li>
-        <li>You can fill in everything without being signed in. The page asks for the sign-in when you submit.</li>
-        <li>Nothing is published without a review, and nothing is ever deleted.</li>
-        <li>Indicators measured in % use the 0–100 scale: type 25 % as 25, not as 0.25.</li>
-        <li>One indicator holds one value per year. For another country or breakdown, add another indicator.</li>
-        <li>A new indicator has one source for its values. If a benchmark comes from somewhere else, name the act or report in the benchmark’s own row.</li>
+      <div><h2>Remember</h2><ul class="bullets">
+        <li>Your draft is saved in the browser.</li>
+        <li>You sign in only when you submit.</li>
+        <li>Nothing is published without a review.</li>
+        <li>To edit or delete something, use the buttons on the page of the indicator. A reviewer has to agree.</li>
+        <li>One indicator holds one value per year.</li>
+        <li>A benchmark from another source? Name it in the benchmark’s row.</li>
       </ul></div>
       <div><h2>The figures in this guide</h2><ul class="bullets small">
-        <li><b>Values.</b> Eurostat, “Recycling rate of municipal waste” (sdg_11_60), % of total waste generated, EU-27, Germany and France, 2010–2024. Dataset updated on 15 October 2026, consulted on 16 December 2026 and checked again on 21 December 2026.</li>
-        <li><b>Benchmarks.</b> Directive 2008/98/EC on waste, Article 11(2)(c), (d) and (e): preparing for re-use and recycling of municipal waste of at least 55 % by weight by 2025, 60 % by 2030 and 65 % by 2035. Consolidated text of 16 October 2025 (CELEX 02008L0098-20251016).</li>
-        <li><b>The example shows how the tool works. It is not an assessment.</b> The targets are set for each Member State and their attainment is calculated under Article 11a of the Directive. Whether the Eurostat indicator follows the same rules was not checked, so the EU-27 rate is placed next to them only as an illustration.</li>
-        <li>“Anna Analyst” and “Rita Reviewer” are not real people.</li>
-      </ul>
-      <div class="caveat"><b>${CAVEAT}.</b> Screens captured on ${TODAY} from a development copy of MethodHub with a test sign-in. Nothing was added to the live database.</div></div>
+        <li><b>Values.</b> Eurostat, “Recycling rate of municipal waste” (sdg_11_60), EU-27, Germany and France, 2010–2024. Dataset updated on 15 October 2026.</li>
+        <li><b>Benchmarks.</b> Directive 2008/98/EC, Article 11(2)(c) to (e): 55 % by 2025, 60 % by 2030, 65 % by 2035. Consolidated text of 16 October 2025 (CELEX 02008L0098-20251016).</li>
+        <li><b>The example is an illustration, not an assessment.</b> The targets apply to each Member State under the Directive’s own calculation rules (Article 11a). These were not compared with the Eurostat indicator.</li>
+        <li>The screens come from a test copy of MethodHub. Nothing was added to the live database. “Anna Analyst” and “Rita Reviewer” are not real people.</li>
+      </ul></div>
     </div></section>`);
 
   const n = out.length;
-  return out.map((html, i) => html.replace(/<\/section>$/, `<footer><span>Indicator Database (M · 57) · Adding an indicator, step by step</span><span>${CAVEAT}</span><span>${i + 1} / ${n}</span></footer></section>`));
+  return out.map((html, i) => html.replace(/<\/section>$/, `<footer><span>Indicator Database (M · 57) · Adding an indicator, step by step</span><span>${i + 1} / ${n}</span></footer></section>`));
 }
 
 // Colours of the MethodHub design system (tailwind.config.ts): primary, secondary, tertiary, grey, surface, accent orange.
@@ -756,8 +761,8 @@ h2 { font-size: 16px; font-weight: 800; color: #004B7F; margin-bottom: 12px; }
 .right { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .body.two { gap: 44px; }
 .body.two > div { flex: 1; }
-.steps { list-style: none; display: flex; flex-direction: column; gap: 13px; }
-.steps li { display: flex; gap: 11px; font-size: 15.5px; line-height: 1.42; }
+.steps { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.steps li { display: flex; gap: 11px; font-size: 17px; line-height: 1.4; }
 .num { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #B83230; color: #fff; font-size: 14px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 2.5px #fff, 0 2px 6px rgba(0,0,0,.35); z-index: 2; }
 .num.static { position: static; flex: none; margin-top: 0; box-shadow: none; }
 .frame { position: absolute; border: 2.5px solid #B83230; border-radius: 6px; z-index: 1; }
@@ -781,15 +786,15 @@ footer { position: absolute; left: 44px; right: 44px; bottom: 14px; display: fle
 .title .five b { width: 26px; height: 26px; border-radius: 50%; background: #004B7F; color: #fff; display: grid; place-items: center; font-size: 13.5px; }
 .title .five i { color: #7495B2; font-style: normal; font-size: 18px; }
 .title .caveat { margin-top: 50px; max-width: 900px; }
-.title .meta { margin-top: 14px; font-size: 13px; color: #54728C; }
+.title .meta { margin-top: 48px; font-size: 13px; color: #54728C; }
 .plan { list-style: none; counter-reset: p; display: flex; flex-direction: column; gap: 9px; }
 .plan li { counter-increment: p; display: grid; grid-template-columns: 34px 1fr; align-items: center; column-gap: 12px; border: 1px solid #DCDDDE; border-radius: 8px; padding: 9px 14px; background: #F9FAFB; }
-.plan li::before { content: counter(p); grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: #004B7F; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14.5px; }
-.plan b { font-size: 15.5px; }
+.plan li::before { content: counter(p); width: 30px; height: 30px; border-radius: 50%; background: #004B7F; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14.5px; }
+.plan b { font-size: 17px; }
 .plan span { font-size: 13.5px; color: #3D5265; }
 .foot-note { position: absolute; left: 44px; right: 44px; bottom: 58px; font-size: 15px; padding: 11px 14px; border-radius: 8px; background: #EDF1F2; border-left: 4px solid #007B6C; }
 .bullets { list-style: none; display: flex; flex-direction: column; gap: 11px; }
-.bullets li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.42; }
+.bullets li { position: relative; padding-left: 20px; font-size: 17px; line-height: 1.42; }
 .bullets li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: #007B6C; }
 .bullets.small { gap: 9px; margin-bottom: 16px; }
 .bullets.small li { font-size: 13.5px; }

@@ -62,21 +62,16 @@ export const CORE_MODULE_SECTIONS: CoreModuleSections[] = [
     core: '/scenarios',
     code: 'M·02',
     sections: [
-      { href: '/scenarios', label: 'Explore data', hint: 'Eurostat, IPCC AR6 and IIASA scenarios in one explorer.' },
+      { href: '/scenarios', label: 'Eurostat data', hint: 'Historical EU statistics from Eurostat.' },
       {
         href: '/scenario-pathways',
-        label: 'Screen EU pathways',
+        label: 'Scenarios',
         hint: 'EU scenario pathways under the 2040 screening, every criterion movable.',
         code: 'M·55',
       },
       {
-        href: '/scenarios/pathway-sets',
-        label: 'Pathway sets',
-        hint: 'The extended three-set screening for the industry report, with the meeting, Board and sector decks.',
-      },
-      {
         href: '/indicator-database',
-        label: 'Indicators',
+        label: 'Indicator data',
         hint: 'Progress indicators with 2030/2040/2050 benchmarks, WEM/WAM and scores.',
         code: 'M·57',
       },
@@ -105,8 +100,8 @@ function matches(pathname: string, href: string): boolean {
 /**
  * The core module a route belongs to and the active section, or null when
  * the route is not part of a core module that has sections. The longest
- * matching section wins, so `/scenarios/pathway-sets` is not mistaken for
- * `/scenarios`.
+ * matching section wins, so a sub-route such as `/scenarios/upload` is matched to
+ * its own section before `/scenarios`, when it has one.
  */
 export function resolveModuleSection(
   pathname: string | null | undefined,

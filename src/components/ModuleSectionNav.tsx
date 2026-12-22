@@ -5,8 +5,8 @@
  *
  * Shown on every route that belongs to a core module with more than one
  * section (see `src/lib/module-sections.ts`). It is how work outside the
- * eight core modules stays reachable from them: Scenarios (M·55), the
- * pathway sets and the Indicator Database (M·57) under Data & Scenarios,
+ * eight core modules stays reachable from them: Scenarios (M·55) and the
+ * Indicator Database (M·57) under Data & Scenarios,
  * the ESABCC publication archive under the Reference Manager, and the
  * competitiveness dashboard (M·56, beta) under the Policy Navigator.
  *

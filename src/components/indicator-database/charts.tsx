@@ -17,7 +17,7 @@
 
 import { useId } from 'react';
 import { usePreferences } from '@/lib/preferences-context';
-import type { Benchmark, DbIndicator, Projection, ScenarioPoint } from '@/lib/indicator-database/types';
+import type { Benchmark, BenchmarkCategory, DbIndicator, Projection, ScenarioPoint } from '@/lib/indicator-database/types';
 import { CATEGORIES, METHOD_LABEL, extrapolate, fmt, type HistoricRate, type Required } from '@/lib/indicator-database/calc';
 
 export const PALETTE = {
@@ -65,6 +65,20 @@ export const PALETTE_DARK: Palette = {
 };
 
 /** The chart colours of the current theme. */
+/**
+ * One colour per benchmark category. Checked for deuteranopia, protanopia and
+ * tritanopia on the light and the dark card (every pair at least ΔE 10, every
+ * colour at least 3:1); each category also has its own shape.
+ */
+export const CATEGORY_COLOUR: Record<'light' | 'dark', Record<BenchmarkCategory, string>> = {
+  light: { point: '#C25A00', policy: '#8A3FA8', scenario: '#00866F' },
+  dark: { point: '#D9731A', policy: '#B07BE0', scenario: '#199C82' },
+};
+export function useCategoryColour() {
+  const { resolvedTheme } = usePreferences();
+  return CATEGORY_COLOUR[resolvedTheme === 'dark' ? 'dark' : 'light'];
+}
+
 export function usePalette(): Palette {
   const { resolvedTheme } = usePreferences();
   return resolvedTheme === 'dark' ? PALETTE_DARK : PALETTE;

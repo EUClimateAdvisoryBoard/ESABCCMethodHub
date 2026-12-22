@@ -39,7 +39,7 @@ change.
 | Core module | Sections |
 |---|---|
 | M·01 Reference Manager | Library · ESABCC publications (`/esabcc-archive`) |
-| M·02 Data & Scenarios | Explore data · Screen EU pathways (M·55) · Pathway sets (`/scenarios/pathway-sets`) · Indicators (M·57) |
+| M·02 Data & Scenarios | Eurostat data · Scenarios (M·55) · Indicator data (M·57) |
 | M·04 EU Policy Navigator | Policy map · Competitiveness × climate policy (M·56, beta) |
 | M·07 Project Workspace | The Scenario database is a tab of the Industry Project (no section bar needed). |
 
