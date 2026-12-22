@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T12:07:46.921Z",
+  "generatedAt": "2026-12-22T11:54:03.047Z",
   "windowDays": 60,
   "journals": [
     "Nature Climate Change",
@@ -20,6 +20,51 @@
     "Mitigation and Adaptation Strategies for Global Change"
   ],
   "suggestions": [
+    {
+      "doi": "10.1007/s10584-026-04356-5",
+      "title": "Advancing global decarbonization through bilateral channels",
+      "journal": "Climatic Change",
+      "authors": "Ishana Ratan, Paula Prakash, Jonas Meckling, Karsten Neuhoff",
+      "published": "2026-12-21",
+      "url": "https://doi.org/10.1007/s10584-026-04356-5",
+      "abstract": "International decarbonization efforts are not on track to prevent catastrophic climate change, and action lags behind Paris Agreement commitments. This has renewed attention to alternative pathways for advancing global climate action. Beyond climate clubs, bilateral mechanisms have emerged as a promising complement, exemplified by the European Union’s Carbon Border Adjustment Mechanism. Yet bilateral tools extend beyond carbon tariffs. This article reviews political science and economics scholarship to identify key bilateral channels—ranging from trade and investment agreements to standards and financial instruments—that can incentivize decarbonization in follower states and firms. We assess the scope conditions under which these mechanisms are most effective, drawing on evidence across climate and broader environmental issue areas. By mapping the range of available bilateral instruments and evaluating their empirical foundations, we aim to expand the toolkit for climate leaders seeking to promote decarbonization in an era of weakened multilateral cooperation.",
+      "suggestedOn": "2026-12-22",
+      "projects": [
+        {
+          "projectId": "policy-gap-2-0",
+          "score": 8.5,
+          "matched": [
+            "decarbonization",
+            "european union",
+            "paris agreement"
+          ]
+        }
+      ]
+    },
+    {
+      "doi": "10.1088/1748-9326/aed177",
+      "title": "Decarbonization pathways and equity implications of Pakistan's climate ambition",
+      "journal": "Environmental Research Letters",
+      "authors": "Arfa Yaseen, Muhammad Awais, Hassan Niazi et al.",
+      "published": "2026-12-21",
+      "url": "https://doi.org/10.1088/1748-9326/aed177",
+      "abstract": "Without well-defined technology pathways and investment timelines risks climate commitments being inactionable, a challenge shared by many developing economy signatories to the Paris Agreement, including Pakistan. This study presents the first multi-model assessment of Pakistan's energy transition, using MESSAGEix-Pakistan (cost-optimisation) and GCAM-Pakistan (market-equilibrium) to evaluate technology pathways, investment requirements, and equity implications across four scenarios: Current Measures, NDC Unconditional, NDC Conditional, and Net Zero. Both models indicate that under Current Measures, Pakistan's energy system becomes increasingly fossil dependent, with fossil fuel use in primary energy increasing 2.1-3.6 times by 2050. Meeting the unconditional NDC requires only 6% more than Current Measures in energy supply investment, making it a no-regrets pathway. Net Zero requires a 160% increase in cumulative energy supply investment above Current Measures. The conditional NDC requires higher near-term investment than Net Zero, primarily due to solar, grid and storage requirements. Under Net Zero, the power sector fully decarbonizes in MESSAGEix-Pakistan by 2050, while GCAM-Pakistan retains small residual emissions that are offset by bioenergy with carbon capture and storage. In both models, Net Zero require steep electrification of transport and buildings. When NDC reduction targets are applied to modelled baseline emissions rather than official projections, the uncondit",
+      "suggestedOn": "2026-12-22",
+      "projects": [
+        {
+          "projectId": "policy-gap-2-0",
+          "score": 11,
+          "matched": [
+            "carbon budget",
+            "net-zero",
+            "net zero",
+            "decarbonization",
+            "paris agreement",
+            "energy transition"
+          ]
+        }
+      ]
+    },
     {
       "doi": "10.1038/s44168-026-00456-1",
       "title": "UNFCCC Climate Data Hub enables comprehensive greenhouse gas emissions tracking for the Paris Agreement",
@@ -186,27 +231,6 @@
             "net-zero",
             "net zero",
             "climate assessment"
-          ]
-        }
-      ]
-    },
-    {
-      "doi": "10.1088/1748-9326/aeb70d",
-      "title": "Global organic chemicals industry under the CBAM: Changes in output, carbon emissions and cross-country inequality",
-      "journal": "Environmental Research Letters",
-      "authors": "Chenchen Wang, Laijun Zhao, Juntao Zhen, George N Papageorgiou",
-      "published": "2026-10-21",
-      "url": "https://doi.org/10.1088/1748-9326/aeb70d",
-      "abstract": "The European Union’s Carbon Border Adjustment Mechanism (CBAM) is poised to potentially cover the organic‑chemical industry after 2026, carrying far‑reaching consequences for global production, emissions and international fairness. This study assesses CBAM impacts across 42 major economies by combining an input‑output‑based emission intensity approach, a Two‑Stage Armington partial‑equilibrium model, and a sector‑level weighted inequality index. Simulations are implemented under a no‑CBAM baseline and a counterfactual CBAM policy setting, with two further emissions‑accounting scenarios: direct‑emission‑only (Scenario 1), and direct plus electricity‑related indirect emissions (Scenario 2). Going beyond prior work focused largely on output and emission shifts, this paper incorporates cross‑country inequality metrics to unpack policy distributional consequences. Results show that CBAM expands domestic output within the EU while contracting output in non‑EU regions, with larger effects under Scenario 2. All EU sub‑regions, particularly Western Europe, experience rising carbon emissions, whereas most non‑EU regions see emission reductions. CBAM widens cross‑country inequality, more sharply outside than inside the EU; the greatest inequality occurs in Central and Eastern Europe, as well as Russia, the Middle East and Norway. These findings expose sector‑level asymmetric and distributional harms of CBAM and offer empirical evidence for global chemical decarbonization, climate‑policy",
-      "suggestedOn": "2026-10-22",
-      "projects": [
-        {
-          "projectId": "industry-project",
-          "score": 10.5,
-          "matched": [
-            "chemical industry",
-            "cbam",
-            "carbon border adjustment"
           ]
         }
       ]
