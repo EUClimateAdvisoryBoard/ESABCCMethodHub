@@ -9,7 +9,7 @@
  * a line break after each row) and what the entry table must make of it.
  * AI-compiled — pending Secretariat verification.
  */
-import { canonical, inferDecimal, isSubAnnual, readBlock, readCell, yearOf, type PastedBlock } from '../../src/lib/indicator-database/paste';
+import { canonical, inferDecimal, isSubAnnual, readBlock, readCell, readScenarioTable, yearOf, type PastedBlock } from '../../src/lib/indicator-database/paste';
 
 let failed = 0, passed = 0;
 function check(name: string, got: unknown, want: unknown) {
@@ -201,6 +201,27 @@ check('one stray year in a table of text is not a heading of years', block('Name
 check('comma-separated text with a heading line', block('year,value\n2019,412.5\n2020,398.1\n'), {
   layout: 'columns', years: [2019, 2020], series: [{ label: 'value', values: [412.5, 398.1] }],
 });
+
+// ── tables of scenarios (benchmarks from a scenario) ─────────────────────
+const table = (text: string) => {
+  const r = readScenarioTable(text);
+  return 'error' in r ? 'error' : { years: r.years, scenarios: r.scenarios.map((x) => ({ label: x.label, unit: x.unit, values: x.values })) };
+};
+const twoScenarios = {
+  years: [2030, 2040, 2050],
+  scenarios: [
+    { label: 'Model A · Low', unit: 'Mt CO2/yr', values: { 2030: 1200.5, 2040: 300, 2050: -20 } },
+    { label: 'Model B · High', unit: 'Mt CO2/yr', values: { 2030: 1500, 2040: 420, 2050: 15 } },
+  ],
+};
+check('the layout of scenario databases', table('Model\tScenario\tRegion\tVariable\tUnit\t2030\t2040\t2050\nModel A\tLow\tEU27\tEmissions\tMt CO2/yr\t1200.5\t300\t-20\nModel B\tHigh\tEU27\tEmissions\tMt CO2/yr\t1500\t420\t15\n'), twoScenarios);
+check('the same table as a .csv file with quoted cells', table('"Model","Scenario","Region","Variable","Unit","2030","2040","2050"\r\n"Model A","Low","EU27","Emissions","Mt CO2/yr",1200.5,300,-20\r\n"Model B","High","EU27","Emissions","Mt CO2/yr",1500,420,15\r\n'), twoScenarios);
+check('the same table as a .csv file with semicolons and decimal commas', table('Model;Scenario;Region;Variable;Unit;2030;2040;2050\nModel A;Low;EU27;Emissions;Mt CO2/yr;1200,5;300;-20\nModel B;High;EU27;Emissions;Mt CO2/yr;1500;420;15\n'), twoScenarios);
+check('years down, scenarios across', table('Year\tLow\tHigh\n2030\t1200.5\t1500\n2040\t300\t420\n'), {
+  years: [2030, 2040], scenarios: [{ label: 'Low', unit: '', values: { 2030: 1200.5, 2040: 300 } }, { label: 'High', unit: '', values: { 2030: 1500, 2040: 420 } }],
+});
+check('an empty cell stays empty, not zero', table('Scenario\t2030\t2040\nLow\t10\t\n'), { years: [2030, 2040], scenarios: [{ label: 'Low', unit: '', values: { 2030: 10 } }] });
+check('a table without years is an error', table('Scenario\tValue\nLow\t10\n'), 'error');
 
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -38,8 +38,8 @@ the eight core modules, and again with M·55 and M·57 on the `/beta`
 "Other modules" page, linked from the footer; both read the registry in
 `src/lib/beta-modules.ts`. Recent work is also attached to
 the core module it belongs to and shown in a section bar under the
-header: Scenarios (M·55), the pathway sets (`/scenarios/pathway-sets`)
-and the Indicator Database (M·57) under Data & Scenarios; the ESABCC
+header: Scenarios (M·55) and the Indicator Database (M·57) under
+Data & Scenarios, next to the Eurostat data; the ESABCC
 publication archive under the Reference Manager; the EU Competitiveness
 Dashboard (M·56, beta) under the EU Policy Navigator. The registry is
 [`src/lib/module-sections.ts`](src/lib/module-sections.ts).

@@ -413,7 +413,7 @@ function systemIndicator(k: string): DbIndicator {
 
 // Benchmarks are kept in year order, defaults first within a year: the
 // workbook's chain (first selected per year) reads them in this order.
-const KIND_ORDER: Record<Benchmark['kind'], number> = { 'policy-target': 0, 'report-benchmark': 1, 'scenario-median': 2, 'advice-scenario': 3, 'scenario-pathway': 4, 'industry-estimate': 5 };
+const KIND_ORDER: Record<Benchmark['kind'], number> = { 'policy-target': 0, 'report-benchmark': 1, 'scenario-median': 2, 'advice-scenario': 3, 'scenario-pathway': 4, 'industry-estimate': 5, point: 6 };
 function sortBenchmarks(d: DbIndicator) {
   d.benchmarks.sort((a, b) => a.year - b.year || Number(b.defaultOn) - Number(a.defaultOn) || KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
 }

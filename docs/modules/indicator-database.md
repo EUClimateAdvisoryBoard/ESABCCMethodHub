@@ -36,7 +36,8 @@ workbook keep their older names; this table maps them.
 | Ratio | Change needed ÷ change so far. | ratio required/historic |
 | Score | The label that follows from the ratio (on track … wrong direction). | category |
 | Benchmark | A value for a later year that the indicator is compared with. | benchmark, target |
-| Type of benchmark | Policy target (law or strategy), benchmark from the 2024 report, 2040 advice scenario, industry estimate, median of a pathway set, single pathway. | kind |
+| Type of benchmark | Policy target (law or strategy), benchmark from the 2024 report, 2040 advice scenario, industry estimate, median of a pathway set, single pathway, benchmark point (any other source). | kind |
+| Category of benchmark | The three groups on the *Benchmarks* page. Benchmark points: report benchmarks, industry estimates and other single values. Policy targets. Scenario data: medians, single pathways and the 2040 advice scenarios. | `CATEGORY_OF` in `types.ts` |
 | Pre-selected benchmark | A benchmark that is ticked when the indicator is opened, and used for the scores in the lists. | default |
 | Pathway set | A group of modelled EU pathways that reach net zero by 2050 (the 85–90 % set and the 90–95 % set, named after their cut in 2040 against 1990). Its benchmark is the median of its pathways. | scenario set |
 | Projections (WEM/WAM) | The Member States' own greenhouse gas projections: with existing measures, with additional measures. | WEM/WAM |
@@ -94,7 +95,7 @@ Where that base is below 5 % of the latest value the per-cent rate is shown as
 | Analyse an indicator | The *In short* box, all choices above, the chart, the tables of the change so far and the change needed, sources, framework locations and a CSV download. If no trend can be calculated (one value, years the wrong way round), the page says why instead of showing nothing. |
 | See progress by system | Six small charts of the mitigation systems for the main-report progress overview. |
 | Compare indicators | A compact scoreboard of the underlying indicators per system for the technical report: the change needed per year with the score, or "met" where the benchmark is already met. |
-| Check pathway data | Which scenario variables are available for how many pathways in each set — the answer to the disaggregation question. |
+| Benchmarks | Every benchmark in the database, by category, with a chart per indicator; each can be edited or deleted. Under *Scenario data* also the pathways themselves and the median of a set, per sector (below). |
 | Add or update data | The team adds indicators, yearly values and benchmarks in the browser by pasting from Excel into a table — no code (below). |
 
 ## Adding data from the page (team submissions)
@@ -102,13 +103,16 @@ Where that base is below 5 % of the latest value the per-cent rate is shown as
 The **Add or update data** view lets any signed-in team member change the
 database without code. The **+ Add a new indicator** button at the top of the
 module opens the first task directly; **Add values or a benchmark** opens the
-view. There are four tasks:
+view. These are the tasks:
 
 | Task | How it works |
 |---|---|
 | Add a new indicator | Five steps, data first: paste the values → describe the indicator → add benchmarks (optional) → give the source → check and submit. A name that exists exactly is refused with a link to the existing indicator; similar names are flagged. Errors appear under their field once a step is left, the row of steps shows how many points are missing in each, and the last step lists them grouped by step. |
 | Add or update yearly values | Pick the indicator and paste into the same table. Each row shows the value in the database now and what the row does: a new year, a replacement, or the same as in the database and therefore not submitted. Give the source, submit. |
-| Add a benchmark | A 2030/2040/2050 value (or another year) with its type, a short label and description, and its source. |
+| Add a benchmark | One or several values for 2030, 2040, 2050 or another year, each with its type, a short label and a description, and one source for all. Type them, paste rows from Excel, or take them from a scenario. |
+| Edit an indicator | From the indicator's page: its name, unit, direction, description and yearly values. The form shows "now → new" before it is sent. |
+| Edit a benchmark | From the *Benchmarks* page. |
+| Delete an indicator or a benchmark | From the same places, with a reason. |
 | Submissions and review | Everything submitted, filterable by status. Reviewers (admin role) open the source, choose *Show the data* to see the submitted numbers next to what is in the database now, and publish or reject with a note; authors withdraw their own pending submissions (the page asks first). There is no e-mail: the view's home shows a notice when a submission was rejected. |
 
 A slide deck for teaching colleagues, made of screenshots of the page with a
@@ -118,6 +122,55 @@ It is rebuilt from the page itself by
 `scripts/indicator-database/guide/build-guide.mjs`. PDF files are served
 without the site login, so the guide contains no embargoed data: only the
 add-data screens and a worked example from public Eurostat figures.
+
+### Edits and deletions go to review first
+
+A new indicator, value or benchmark shows at once as "Pending review". A
+request to **edit or delete** what is already there does not: the record
+stays as it is, with the mark "Edit pending review" or "Deletion pending
+review", until a reviewer agrees.
+
+- A reviewer sees "now → new" for an edit, and what would go for a deletion.
+- A published edit or deletion can be undone: *Withdraw* in the list of
+  submissions brings the old record back. Nothing is erased from the table of
+  submissions, and `indicators.json` and the Excel workbook do not change.
+- An edit stores only what changes. A changed number needs a source; a new
+  wording or direction and a deletion need only a reason.
+- When the value or year of a median changes, its range and its number of
+  pathways are dropped, because they described the old value.
+- One open request per record at a time. A record that is itself still
+  pending review cannot be edited: its author withdraws it instead.
+
+The requests need no change to the database table. They are stored under the
+kinds `indicator` and `benchmark` with `op` in the payload (`toStored` and
+`fromStored` in `submissions.ts`).
+
+### Benchmarks from a scenario
+
+The *Benchmarks* page (category *Scenario data*) and both forms that add
+benchmarks offer the same chooser (`ScenarioSource.tsx`):
+
+- **From the Scenarios page (M·55).** Choose a sector, a variable and a
+  scenario set. The chart shows every pathway and the median; the table gives
+  the median, its 5–95 % range and each pathway for 2030, 2040 and 2050. The
+  sets are the six standard settings of M·55, plus all pathways without
+  screening. Screening, the rule that a pathway must report every year, and
+  the calculation of the median are those of M·55;
+  `scripts/indicator-database/check_submissions.ts` compares the two for every
+  set and sector.
+- **From Excel or a file.** Paste a table or upload `.xlsx`, `.csv` or
+  `.tsv`: one scenario per row with the years across (also with the columns
+  Model, Scenario, Region, Variable, Unit), or years down. The file is read in
+  the browser and not stored. Rows of different variables, regions or units
+  are kept apart, so that no median mixes them.
+
+The median or one pathway then goes into the benchmark table, where every cell
+can still be changed. Nothing is converted: the page warns when the unit
+differs from that of the indicator. The sectors of M·55 follow the boundaries
+of the EEA export, and the seven system indicators follow the new system
+boundaries, so a median from one is not automatically comparable with the
+other. Benchmarks taken from Scenario Compass pathways say in their
+description that the data are under embargo.
 
 ### The paste table
 
@@ -173,7 +226,8 @@ validation, Flatfile/OneSchema importers, GOV.UK form patterns):
   missing source, a name that exists already) must be fixed. Warnings — a
   change of more than 50 % from one year to the next, values outside 0–100
   for an indicator measured in %, replacing a value in the database, a
-  similar indicator name, a benchmark not after the latest value — can be
+  similar indicator name, a benchmark not after the latest value, a benchmark
+  that the latest value already meets (often the wrong direction) — can be
   accepted with an explanation, which the reviewer sees. Each warning is
   raised once and names the years it is about, so one explanation is enough;
   the rows concerned are marked in the table.

@@ -4,7 +4,6 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { exportToExcel, exportChartAsPng, exportChartAsSvg, exportChartAsCsv, buildProvenance } from '@/components/charts/exportUtils';
 import SiteHeader from '@/components/SiteHeader';
@@ -23,6 +22,16 @@ const BoxPlot = dynamic(() => import('@/components/charts/BoxPlot'), { ssr: fals
 const WorldMap = dynamic(() => import('@/components/charts/WorldMap'), { ssr: false });
 const DifferenceChart = dynamic(() => import('@/components/charts/DifferenceChart'), { ssr: false });
 const EurostatExplorer = dynamic(() => import('@/components/EurostatExplorer'), { ssr: false });
+
+type TopMode = 'statistics' | 'scenarios' | 'policy-gap';
+/**
+ * The modes the page offers. Since 22 December 2026 it shows Eurostat data
+ * only, at the steward's request: the scenarios are in M·55
+ * (/scenario-pathways) and the indicators in M·57 (/indicator-database). The
+ * other two modes stay in the code, switched off, so that adding them back
+ * here is enough to restore them.
+ */
+const MODES_SHOWN: readonly TopMode[] = ['statistics'];
 const PolicyGapExplorer = dynamic(() => import('@/components/PolicyGapExplorer'), { ssr: false });
 const ScenarioPolicyAlignment = dynamic(() => import('@/components/ScenarioPolicyAlignment'), { ssr: false });
 
@@ -534,7 +543,7 @@ export default function ScenarioExplorer() {
   // Top-level mode: 'statistics' shows the Eurostat-style picker, 'scenarios'
   // shows the IIASA scenario projection workflow. Default to 'statistics' so
   // newcomers see open EU historical data first.
-  const [topMode, setTopMode] = useState<'statistics' | 'scenarios' | 'policy-gap'>('statistics');
+  const [topMode, setTopMode] = useState<TopMode>('statistics');
 
   // Database — used only in 'scenarios' mode. Default to the EU Climate
   // Advisory Board database since Eurostat now lives in 'statistics' mode.
@@ -1284,8 +1293,8 @@ ${chartImages.map((src, i) => `<div class="chart"><img src="${src}" alt="Chart $
     const setBool = (v: unknown, fn: (x: boolean) => void) => {
       if (typeof v === 'boolean') fn(v);
     };
-    if (s.topMode === 'statistics' || s.topMode === 'scenarios' || s.topMode === 'policy-gap') {
-      setTopMode(s.topMode);
+    if (MODES_SHOWN.includes(s.topMode as TopMode)) {
+      setTopMode(s.topMode as TopMode);
     }
     setStr(s.activeDb, setActiveDb);
     setStr(s.activePreset, setActivePreset);
@@ -1317,7 +1326,7 @@ ${chartImages.map((src, i) => `<div class="chart"><img src="${src}" alt="Chart $
     // ?gap=<indicatorId> deep-links into the policy-gap tab from Recommendations
     const gap = params.get('gap');
     if (gap) {
-      setTopMode('policy-gap');
+      if (MODES_SHOWN.includes('policy-gap')) setTopMode('policy-gap');
       const url = new URL(window.location.href);
       url.searchParams.delete('gap');
       window.history.replaceState({}, '', url.toString());
@@ -1337,13 +1346,12 @@ ${chartImages.map((src, i) => `<div class="chart"><img src="${src}" alt="Chart $
       <OnboardingTour
         moduleKey="scenarios"
         steps={[
-          { title: 'Three modes', body: 'Toggle between Eurostat statistics, IPCC AR6 / IIASA scenarios, and the ESABCC policy-gap charts.' },
+          { title: 'Eurostat data', body: 'Pick variables, grouped by topic, and regions, then load the data. Scenarios are under “Scenarios” and indicators under “Indicator data” in the bar above.' },
           { title: 'Saved views', body: 'Save filter snapshots and share via URL — your team will see the same chart on click.' },
-          { title: 'Scenario × Policy alignment', body: 'In Policy Gap mode, scroll past the chart to see the EU policies addressing each sector.' },
         ]}
       />
       <PageHero
-        title="Data & Scenario Explorer"
+        title={MODES_SHOWN.length > 1 ? 'Data & Scenario Explorer' : 'Eurostat data'}
         subtitle={
           topMode === 'statistics' ? (
             <>
@@ -1389,24 +1397,7 @@ ${chartImages.map((src, i) => `<div class="chart"><img src="${src}" alt="Chart $
             </svg>
             Export Figure Report (PDF)
           </button>
-          <Link
-            href="/scenarios/upload"
-            title="Open the public submission portal — share this URL with modellers to collect scenario data directly into our database"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition border border-accent-orange text-accent-orange hover:bg-surface-orange">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/>
-            </svg>
-            Submit / Request Scenario Data
-          </Link>
-          <Link
-            href="/scenarios/submissions"
-            title="Secretariat review — screen and analyse incoming scenario submissions"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition border border-grey-300 text-tertiary-dark hover:border-primary hover:text-primary">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/>
-            </svg>
-            Review Submissions
-          </Link>
+          {/* The links to the submission pages for modellers are on the Scenarios page (M·55). */}
           <ScenarioViewsMenu
             getState={getViewState}
             applyState={applyViewState}
@@ -1423,7 +1414,7 @@ ${chartImages.map((src, i) => `<div class="chart"><img src="${src}" alt="Chart $
       </div>
 
       {/* Top-level mode toggle: Statistics vs Policy Gap vs Scenarios */}
-      <div className="flex items-center gap-2 mb-4 border-b border-grey-200 overflow-x-auto scroll-x">
+      {MODES_SHOWN.length > 1 && <div className="flex items-center gap-2 mb-4 border-b border-grey-200 overflow-x-auto scroll-x">
         <button
           onClick={() => setTopMode('statistics')}
           className={`px-3 sm:px-4 py-2.5 sm:py-2 text-[13px] sm:text-sm font-medium border-b-2 transition -mb-px whitespace-nowrap touch-target ${
@@ -1458,7 +1449,7 @@ ${chartImages.map((src, i) => `<div class="chart"><img src="${src}" alt="Chart $
             ? 'ESABCC progress indicators — auto-updated from Eurostat & EEA, with policy benchmarks.'
             : 'Model projection scenarios — pick a database, then a preset or single variable.'}
         </span>
-      </div>
+      </div>}
 
       {/* ── Statistics mode ─────────────────────────────────────────── */}
       {topMode === 'statistics' && <EurostatExplorer />}

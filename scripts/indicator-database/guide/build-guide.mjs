@@ -247,7 +247,7 @@ async function takeShots(browser) {
   await g(page, 'add-button').waitFor();
   // Two pieces, so that the buttons are large enough to read: the menu with the title, and the buttons
   // with the strip of views below them (the strip is in the clip so that it spans the full width).
-  const indicatorsLink = page.getByRole('link', { name: 'Indicators', exact: true });
+  const indicatorsLink = page.getByRole('link', { name: 'Indicator data', exact: true });
   shots.open = [
     await capture(page, 'open (menu)', {
       clip: ['main h1', indicatorsLink],
@@ -588,7 +588,7 @@ function slides(s) {
   out.push(stepSlide({
     kicker: 'Getting there', title: 'Open the Indicator Database', shots: s.open,
     items: [
-      'Open <b>Data</b>, then <b>Indicators</b>.',
+      'Open <b>Data</b>, then <b>Indicator data</b>.',
       'Click <b>+ Add a new indicator</b>.',
       'The indicator exists already? Use <b>Add values or a benchmark</b>.',
     ],
@@ -659,7 +659,7 @@ function slides(s) {
       'What it is and where it comes from.',
       'The preview shows the benchmarks as diamonds.',
     ],
-    note: tip('No benchmark? Leave the rows empty.'),
+    note: tip('A benchmark from a scenario? Click <b>+ Add from a scenario</b>. No benchmark? Leave the rows empty.'),
   }));
 
   out.push(stepSlide({
@@ -728,7 +728,8 @@ function slides(s) {
       <div><h2>Remember</h2><ul class="bullets">
         <li>Your draft is saved in the browser.</li>
         <li>You sign in only when you submit.</li>
-        <li>Nothing is published without a review. Nothing is deleted.</li>
+        <li>Nothing is published without a review.</li>
+        <li>To edit or delete something, use the buttons on the page of the indicator. A reviewer has to agree.</li>
         <li>One indicator holds one value per year.</li>
         <li>A benchmark from another source? Name it in the benchmark’s row.</li>
       </ul></div>

@@ -23,14 +23,9 @@ python3 -I scripts/pathway-screening/screen_three_sets.py --out scripts/pathway-
 the main-run selection). The full run adds every file in [`additions/`](additions/) and applies
 [`pathway-screening-overrides.json`](pathway-screening-overrides.json).
 
-## In the app
-
-The result is shown at `/scenarios/pathway-sets` (section "Pathway sets" of M·02 Data & Scenarios). After a new
-screening run, refresh the page's data and decks:
-
-```bash
-python3 -I scripts/pathway-screening/export_module_json.py
-```
+The result is not shown in the app. The page "Pathway sets" that listed it was removed in December 2026, with
+its data file and its export script; the pathways of the EEA export are on the Scenarios page (M·55,
+`/scenario-pathways`). The decks built from this screening are at the root of the repository.
 
 ## Files
 

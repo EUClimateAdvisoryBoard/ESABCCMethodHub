@@ -59,6 +59,18 @@ npx tsx scripts/indicator-database/check_paste.ts
 Run it after any change to `paste.ts`. A cell that cannot be read must come
 back as unreadable with its text, never as a number and never dropped.
 
+It also covers `readScenarioTable`, which reads tables of scenarios for benchmarks.
+
+## Edits, deletions and medians
+
+```bash
+npx tsx scripts/indicator-database/check_submissions.ts
+```
+
+checks that a request to edit or delete changes nothing before a reviewer
+agrees, that it can be undone, and that the medians offered as benchmarks are
+those of the Scenarios module (M·55).
+
 ## Teaching guide
 
 [`guide/`](guide/README.md) builds the slide deck "Adding an indicator — step
