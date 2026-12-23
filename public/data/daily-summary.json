@@ -1,12 +1,12 @@
 {
   "date": "2026-12-23",
-  "generatedAt": "2026-12-23T03:12:07.889Z",
+  "generatedAt": "2026-12-23T12:04:57.634Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Wednesday, 23 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Trump confirms deal to sell historic property near White House to his library foundation",
-      "summary": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.",
+      "headline": "What happened when one of Scotland’s most deprived towns built a community-owned wind turbine?",
+      "summary": "&lt;p&gt;After a decade of hurdles, Kilbirnie in North Ayrshire has built the country’s first subsidy-free turbine, forecast to earn £15m over 25 years&lt;/p&gt;&lt;p&gt;Wind turbines line the green hills beyond the ​North Ayrshire town of Kilbirnie. But some of the poorest people in Britain, struggling with the latest surge in energy prices, see no benefit from these multinational enterprises.&lt;/p&gt;&lt;p&gt;Almost out of sight, on moorland above the former steelworks, stands another single ",
       "tag": "ENERGY",
       "color": "#E87722"
     },
@@ -15,6 +15,12 @@
       "summary": "A push for clean energy is raising concerns over the future of forests and communities in the Western Ghats.",
       "tag": "CLIMATE",
       "color": "#2E8B57"
+    },
+    {
+      "headline": "Japan raises FY2027 growth outlook, banking on food tax cut, investment push - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxQN21jUWJnODJDMEdjR2tqaEJINXVod01nMzZQSThHR0dQOHdsZm9pV2xIbVNrcWtyaWo4cFRkVzRCcC1EckxvSGRLV1IzLWZ4c05nbE1heG9LMm4ybE93T2phelZ3b1MtU1VVMDBieVlBbHBkbzlqT1V4QlAwTzVBNDNXYWpLMTRzTG9oRXlTTDVWaUpwV0I4MEcxekF3c3hmY3BRdDBPSktZWC0yVnRFUm8tWQ?oc=5\" target=\"_blank\"&gt;Japan raises FY2027 growth outlook, banking on food tax cut, investment push&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "tag": "FINANCE",
+      "color": "#7C3AED"
     }
   ],
   "sections": [
@@ -28,19 +34,19 @@
       "title": "Energy Transition",
       "items": [
         {
-          "title": "Trump confirms deal to sell historic property near White House to his library foundation",
-          "link": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.",
-          "published": "2026-12-23T01:08:35.000Z",
-          "score": 8
+          "title": "What happened when one of Scotland’s most deprived towns built a community-owned wind turbine?",
+          "link": "https://www.theguardian.com/environment/2026/dec/23/wind-turbine-kilbirnie-scotland",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;After a decade of hurdles, Kilbirnie in North Ayrshire has built the country’s first subsidy-free turbine, forecast to earn £15m over 25 years&lt;/p&gt;&lt;p&gt;Wind turbines line the green hills beyond the ​North Ayrshire town of Kilbirnie. But some of the poorest people in Britain, struggling with the latest surge in energy prices, see no benefit from these multinational enterprises.&lt;/p&gt;&lt;p&gt;Almost out of sight, on moorland above the former steelworks, stands another single ",
+          "published": "2026-12-23T07:00:28.000Z",
+          "score": 7
         },
         {
-          "title": "QatarEnergy to supply KOGAS with LNG from 2028 under 3-year deal - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOOEluYnRMTWhtUmlKM290QjgycjltWEVad2M1bzN4UVVmYVBFM1J5cG5uV1FSSDJLS2IxeUZ3YzFXVmw4a0hsRUFscFRJa0d3MUNNQWVZWTZEVzdJNWF6d0N0WDc2ZnBFTGx6SWFVWm9jWm1hOHBhd0RCUmYtSnllczdqQ1ZWaVRZbmEycHE0QUdPdGs4SE1pQ080dTVkTjhMN0FpNjlUMkJMbjc3?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirAFBVV95cUxOOEluYnRMTWhtUmlKM290QjgycjltWEVad2M1bzN4UVVmYVBFM1J5cG5uV1FSSDJLS2IxeUZ3YzFXVmw4a0hsRUFscFRJa0d3MUNNQWVZWTZEVzdJNWF6d0N0WDc2ZnBFTGx6SWFVWm9jWm1hOHBhd0RCUmYtSnllczdqQ1ZWaVRZbmEycHE0QUdPdGs4SE1pQ080dTVkTjhMN0FpNjlUMkJMbjc3?oc=5\" target=\"_blank\"&gt;QatarEnergy to supply KOGAS with LNG from 2028 under 3-year deal&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-22T07:36:14.000Z",
+          "title": "Inside Trump's $25m deal to buy American Red Cross building",
+          "link": "https://www.bbc.co.uk/news/videos/cmd66qw0wdjdo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "The Trump administration has agreed to sell the historic American Red Cross headquarters in Washington to the Trump presidential library foundation. BBC's Daniel Bush explains what this means and the pushback Trump is receiving.",
+          "published": "2026-12-22T23:17:10.000Z",
           "score": 7
         },
         {
@@ -48,7 +54,7 @@
           "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdkd5cU5felJqejViclphWlRCd3RjM3p4VG11TXZ6X2lMNU01bktQeWFKZ0paSDYwZHJGaWZvdnpJMG5hYWUxblpJQ19pekU5bTlPUHRUVkV0MHg1RjcwRTMybnZDRWJZMkhrbmdlN0plQ1NKRnJCSkNUdmhlWERXalZZMEx2WmZEWW1vM2p1bEIwdkgtMnJQelZ2dlJlek9vN2JZRy14bmx1aGQtTXZwWXUySHgxVUZaOFc4?oc=5",
           "source": "Reuters World (via Google News)",
           "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdkd5cU5felJqejViclphWlRCd3RjM3p4VG11TXZ6X2lMNU01bktQeWFKZ0paSDYwZHJGaWZvdnpJMG5hYWUxblpJQ19pekU5bTlPUHRUVkV0MHg1RjcwRTMybnZDRWJZMkhrbmdlN0plQ1NKRnJCSkNUdmhlWERXalZZMEx2WmZEWW1vM2p1bEIwdkgtMnJQelZ2dlJlek9vN2JZRy14bmx1aGQtTXZwWXUySHgxVUZaOFc4?oc=5\" target=\"_blank\"&gt;Trump announces sale of Red Cross HQ in Washington to his presidential library foundation&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-23T01:09:12.000Z",
+          "published": "2026-12-23T07:59:34.000Z",
           "score": 7
         },
         {
@@ -82,35 +88,35 @@
           "score": 7
         },
         {
-          "title": "Guardian readers raise more than £400,000 for charity appeal",
-          "link": "https://www.theguardian.com/society/2026/dec/22/guardian-charity-appeal-2026-climate-disasters",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Donations from thousands of people will help emergency responses to climate-related disasters around the world&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://guardian.ctdonate.org/\"&gt;&lt;strong&gt;Donate to the 2026 Guardian charity appeal here&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;More than £400,000 has been raised so far by generous readers for this year’s &lt;a href=\"https://www.theguardian.com/society/2026/dec/04/climate-crisis-charity-appeal-",
-          "published": "2026-12-22T08:14:35.000Z",
+          "title": "El Niño drought deepens in Pacific islands, prompting Australia, NZ to send aid - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQYXBPYUR1bW5OQ1BkQlV5dUNXRUg2VzJkTzMxWmVSdTBXSmpRTFo1a19FRHJUVVA1MVlFenN3dm9YWVA0YjBPd3RtOEdZakx4OE8zaVJmSEtvTUwySFpQdERUSk5Odm5Ya0dVTnZObXY2b0tGLVF3Yy00OVJKa1VweVhzRTZlVkJxbmZJblRrOXNHaENNOWlrSTlVeDNFLWx1anZsVkx6OFJiQmZBbkljRGNBRV9oMXl0TVRtTEd4YWdSQ0ZIeFE?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMixgFBVV95cUxQYXBPYUR1bW5OQ1BkQlV5dUNXRUg2VzJkTzMxWmVSdTBXSmpRTFo1a19FRHJUVVA1MVlFenN3dm9YWVA0YjBPd3RtOEdZakx4OE8zaVJmSEtvTUwySFpQdERUSk5Odm5Ya0dVTnZObXY2b0tGLVF3Yy00OVJKa1VweVhzRTZlVkJxbmZJblRrOXNHaENNOWlrSTlVeDNFLWx1anZsVkx6OFJiQmZBbkljRGNBRV9oMXl0TVRtTEd4YWdSQ0ZIeFE?oc=5\" target=\"_blank\"&gt;El Niño drought deepens in Pacific islands, prompting Australia, NZ to send aid&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&",
+          "published": "2026-12-23T06:33:42.000Z",
+          "score": 7
+        },
+        {
+          "title": "Mistletoe claims world record for its super-sized genome",
+          "link": "https://www.bbc.co.uk/news/articles/c8r4gyq79eygo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "European mistletoe has the largest genome of any organism to be sequenced and assembled into order.",
+          "published": "2026-12-23T06:00:05.000Z",
           "score": 4
         },
         {
-          "title": "Cool change brings relief to firefighters as Australia’s Christmas Day weather forecast comes into focus",
+          "title": "‘Feisty little things’: chiffchaffs adapt to warmer winters – by moving to Scotland",
+          "link": "https://www.theguardian.com/environment/2026/dec/23/chiffchaffs-scotland-warmer-winters-climate-crisis",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Songbird’s numbers have risen 1,400% in past 30 years, in what RSPB says is nonetheless a concerning trend&lt;/p&gt;&lt;p&gt;Chiffchaff populations have increased by more than 1,400% in Scotland over the past 30 years, in a boom that experts say is changing the sound of the country’s spring.&lt;/p&gt;&lt;p&gt;The chiffchaff is a small, migratory, olive-brown bird, named for its distinctive onomatopoetic “chiff chaff, chiff chaff” song.&lt;/p&gt; &lt;a href=\"https://www.theguardian.com/e",
+          "published": "2026-12-23T08:00:28.000Z",
+          "score": 2
+        },
+        {
+          "title": "After the heatwave came the storms: Sydney battered by damaging winds and heavy rain",
           "link": "https://www.theguardian.com/australia-news/2026/dec/23/australia-heatwave-cool-change-christmas-day-weather",
           "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Rainfall has helped calm bushfires burning out of control in Victoria, South Australia and Tasmania as temperatures dropped as much as 20C on &lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;Get our &lt;a href=\"https://www.theguardian.com/email-newsletters?CMP=cvau_sfl\"&gt;breaking news email&lt;/a&gt;, &lt;a href=\"https://app.adjust.com/w4u7jx3\"&gt;free app&lt;/a&gt; or &lt;a href=\"https://www.theguardian.com/australia-news/series/full-story?CMP=cvau_sfl\"&gt;daily news podcast&lt;/a&gt;&lt;/p&gt",
-          "published": "2026-12-22T22:52:59.000Z",
-          "score": 2
-        },
-        {
-          "title": "Emergency bushfire warning near Ballarat as bushwalkers rescued from Tasman national park",
-          "link": "https://www.theguardian.com/australia-news/2026/dec/22/australia-weather-fire-ban-summer-heatwave-bushfires",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Operation under way to relocate more than 170 hikers and staff from fire-threatened park, while Launceston sresidents told to take shelter &lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;Get our &lt;a href=\"https://www.theguardian.com/email-newsletters?CMP=cvau_sfl\"&gt;breaking news email&lt;/a&gt;, &lt;a href=\"https://app.adjust.com/w4u7jx3\"&gt;free app&lt;/a&gt; or &lt;a href=\"https://www.theguardian.com/australia-news/series/full-story?CMP=cvau_sfl\"&gt;daily news podcast&lt;/a&gt;&lt;/p&gt;&l",
-          "published": "2026-12-22T15:19:34.000Z",
-          "score": 2
-        },
-        {
-          "title": "SpaceX completes first full recovery of Starship rocket",
-          "link": "https://www.bbc.co.uk/news/videos/cqe88v2gn5nmo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
-          "published": "2026-12-23T01:19:18.000Z",
+          "description": "&lt;p&gt;Rainfall helps calm bushfires in Victoria, South Australia and Tasmania as temperatures drop by up to 20C&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;Get our &lt;a href=\"https://www.theguardian.com/email-newsletters?CMP=cvau_sfl\"&gt;breaking news email&lt;/a&gt;, &lt;a href=\"https://app.adjust.com/w4u7jx3\"&gt;free app&lt;/a&gt; or &lt;a href=\"https://www.theguardian.com/australia-news/series/full-story?CMP=cvau_sfl\"&gt;daily news podcast&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Sydne",
+          "published": "2026-12-23T06:42:29.000Z",
           "score": 2
         }
       ]
@@ -118,37 +124,21 @@
     {
       "id": "finance",
       "title": "Green Finance & Investment",
-      "items": []
+      "items": [
+        {
+          "title": "Japan raises FY2027 growth outlook, banking on food tax cut, investment push - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQN21jUWJnODJDMEdjR2tqaEJINXVod01nMzZQSThHR0dQOHdsZm9pV2xIbVNrcWtyaWo4cFRkVzRCcC1EckxvSGRLV1IzLWZ4c05nbE1heG9LMm4ybE93T2phelZ3b1MtU1VVMDBieVlBbHBkbzlqT1V4QlAwTzVBNDNXYWpLMTRzTG9oRXlTTDVWaUpwV0I4MEcxekF3c3hmY3BRdDBPSktZWC0yVnRFUm8tWQ?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxQN21jUWJnODJDMEdjR2tqaEJINXVod01nMzZQSThHR0dQOHdsZm9pV2xIbVNrcWtyaWo4cFRkVzRCcC1EckxvSGRLV1IzLWZ4c05nbE1heG9LMm4ybE93T2phelZ3b1MtU1VVMDBieVlBbHBkbzlqT1V4QlAwTzVBNDNXYWpLMTRzTG9oRXlTTDVWaUpwV0I4MEcxekF3c3hmY3BRdDBPSktZWC0yVnRFUm8tWQ?oc=5\" target=\"_blank\"&gt;Japan raises FY2027 growth outlook, banking on food tax cut, investment push&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-23T06:28:13.000Z",
+          "score": 2
+        }
+      ]
     },
     {
       "id": "eu_general",
       "title": "Beyond Climate — Other Major EU News",
-      "items": [
-        {
-          "title": "Minutes - Monday, 5 October 2026 - PE796.514v01-00 - Committee on the Environment, Public Health and Food Safety",
-          "link": "https://www.europarl.europa.eu/doceo/document/ENVI-PV-2026-10-05-1_EN.pdf",
-          "source": "EU Parliament ENVI Committee",
-          "description": "Source : &lt;a href=\"https://www.europarl.europa.eu/privacy-policy/en\"&gt;© European Union, 2026 - EP&lt;/a&gt;",
-          "published": "2026-12-22T11:45:58.000Z",
-          "score": 18
-        },
-        {
-          "title": "US Federal Trade Commission sues Roblox and its CEO for 'empty promises' over child safety claims",
-          "link": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "The US federal agency is accusing the gaming platform of prioritising revenue over child safety.",
-          "published": "2026-12-22T11:56:42.000Z",
-          "score": 8
-        },
-        {
-          "title": "Syrian mother, daughter stuck at Munich Airport amid asylum dispute",
-          "link": "https://www.dw.com/en/syrian-mother-daughter-stuck-at-munich-airport-amid-asylum-dispute/a-80279246?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "The Munich Administrative Court says the mother and her child arrived without valid papers and should not have been allowed in the country. The Bavarian Refugee Council has criticized their living conditions.",
-          "published": "2026-12-22T15:24:00.000Z",
-          "score": 4
-        }
-      ]
+      "items": []
     },
     {
       "id": "other_world",
@@ -163,27 +153,27 @@
           "score": 12
         },
         {
-          "title": "China and EU criticise US move to restrict AI chip exports",
-          "link": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "Beijing's Commerce Ministry has warned it will take countermeasures if the US presses ahead after passing new laws.",
-          "published": "2026-12-22T14:38:28.000Z",
-          "score": 8
-        },
-        {
-          "title": "UN Security Council taps first interim secretary-general in 65 years",
-          "link": "https://www.dw.com/en/un-security-council-taps-first-interim-secretary-general-in-65-years/a-80279936?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "The United Nations Security Council has recommended Guyanese official Catherine Pollard as its first interim leader in more than 60 years. She would become the first woman to lead the world body, even if briefly.",
-          "published": "2026-12-22T16:16:00.000Z",
-          "score": 8
-        },
-        {
           "title": "FIE relocates events from EU countries amid Russia, Belarus eligibility dispute - Reuters",
           "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNmR0QXlvRElwMTljb0tKLUtORm1IUmdCeGhSZG0zZTY2MjR5elRueThLZVdPTWNmVzRMb3RRYTdLUnB2bzY3d3E2Y3oyXzJCZDk4ckJIZUdnVU10NmRaTzdkeWM3dk5KQldBZUlnbWFGOFlEdmNjZjRzUl8tX3JCdDZjRW1LNW0yTmVvUUdjTlFtanRNTi1WMmVrdF9vNTI0bjlYSFZ2MzhWZHdQR2g1V2JKc2FCM1U?oc=5",
           "source": "Reuters World (via Google News)",
           "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxQNmR0QXlvRElwMTljb0tKLUtORm1IUmdCeGhSZG0zZTY2MjR5elRueThLZVdPTWNmVzRMb3RRYTdLUnB2bzY3d3E2Y3oyXzJCZDk4ckJIZUdnVU10NmRaTzdkeWM3dk5KQldBZUlnbWFGOFlEdmNjZjRzUl8tX3JCdDZjRW1LNW0yTmVvUUdjTlFtanRNTi1WMmVrdF9vNTI0bjlYSFZ2MzhWZHdQR2g1V2JKc2FCM1U?oc=5\" target=\"_blank\"&gt;FIE relocates events from EU countries amid Russia, Belarus eligibility dispute&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
           "published": "2026-12-22T22:32:24.000Z",
+          "score": 8
+        },
+        {
+          "title": "Europe bets on factory know-how in AI robot race against US, China - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdUFtdDZUR1M1WTJlVGJNWnhWTGthenhpTE5Bc2EwazlxWHZJRW81VnNiaGJOZV9paU5vVnFXczA2TzBRQU9NaDkyTmN4U2g2ZHBVUy1qaFIzdFhfX3dkb2NZZEJtWGxFMlFPTWVHV1VKUjd4cVJna2pYMHdEc0YzYks4ak9BX21tUWk3UE5LWGNzbnJRTVo0enpMbmlxeHJqNFlNaU1vQnhDd2c?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdUFtdDZUR1M1WTJlVGJNWnhWTGthenhpTE5Bc2EwazlxWHZJRW81VnNiaGJOZV9paU5vVnFXczA2TzBRQU9NaDkyTmN4U2g2ZHBVUy1qaFIzdFhfX3dkb2NZZEJtWGxFMlFPTWVHV1VKUjd4cVJna2pYMHdEc0YzYks4ak9BX21tUWk3UE5LWGNzbnJRTVo0enpMbmlxeHJqNFlNaU1vQnhDd2c?oc=5\" target=\"_blank\"&gt;Europe bets on factory know-how in AI robot race against US, China&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-23T08:57:58.000Z",
+          "score": 8
+        },
+        {
+          "title": "German minister urges TikTok to open European ownership talks - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNDRESDd5eUV0R2doUlJ1Wm15aHRFSUtyanFJNzJhWG1wLXNBSXc5a0o0b2JpOHlVOTZVbURIbVlTdm12bldXdWdqckFZNVM1TmhfV09YcFNDYlhhM0pIOEZrdXNEQlkyY0l6RHFtdmlQcmp3OHppWm8zRDBwOGMtU3E2X01rQy15WkdCN1dPXy0wNmV4NUhjMmVxck1YQmpDY2wzUS1VRGdGZw?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNDRESDd5eUV0R2doUlJ1Wm15aHRFSUtyanFJNzJhWG1wLXNBSXc5a0o0b2JpOHlVOTZVbURIbVlTdm12bldXdWdqckFZNVM1TmhfV09YcFNDYlhhM0pIOEZrdXNEQlkyY0l6RHFtdmlQcmp3OHppWm8zRDBwOGMtU3E2X01rQy15WkdCN1dPXy0wNmV4NUhjMmVxck1YQmpDY2wzUS1VRGdGZw?oc=5\" target=\"_blank\"&gt;German minister urges TikTok to open European ownership talks&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-23T07:33:09.000Z",
           "score": 8
         },
         {
@@ -198,9 +188,9 @@
     }
   ],
   "stats": {
-    "totalArticlesScanned": 386,
-    "articlesLast24h": 168,
-    "afterDedup": 150,
+    "totalArticlesScanned": 380,
+    "articlesLast24h": 163,
+    "afterDedup": 147,
     "feedsQueried": 19
   }
 }
