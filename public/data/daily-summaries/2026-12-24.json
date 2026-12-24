@@ -1,18 +1,18 @@
 {
   "date": "2026-12-24",
-  "generatedAt": "2026-12-24T12:13:25.543Z",
+  "generatedAt": "2026-12-24T21:52:32.435Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Thursday, 24 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Russia strikes Kyiv offices of International Committee of the Red Cross, Ukrainian minister says - Reuters",
-      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMivwFBVV95cUxNdmpkNmVHUDV1Q0hwZVFaTGRBNXNsU3pFdXItWnNabld4a213UGhoN2twZGhtZEdGeFhieFJPVVpnd1p6ZzRJSVNUXzlSQ1h0SG42cWt5T3hDY2N0TFVjMHpGVmNmQkFDU2lER3VRRU1sOXcwd2JweFpLNzJQNGNHdzlOUkNVUks5QjB1WFM1WnhkWmREWmRiSk1wN2xYZmUzbVdUeG9sTHZEQjVvNDI2WXRtZHlYVmlWOGUwbnVmSQ?oc=5\" target=\"_blank\"&gt;Russia strikes Kyiv offices of International Committee of the Red Cross, Ukrainian minister says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&l",
+      "headline": "Could placing datacenters at sea avoid the environmental harms they pose on land?",
+      "summary": "&lt;p&gt;Ocean-powered AI datacenters may threaten whales and birds, and regulations are unclear. Some experts say it is worth the costs&lt;/p&gt;&lt;p&gt;Sending &lt;a href=\"https://www.theguardian.com/us-news/datacenters--us-\"&gt;datacenters&lt;/a&gt; out to sea could be the solution to environmental harms they pose on land, according to the companies that are building them.&lt;/p&gt;&lt;p&gt;Datacenters on US soil are largely powered by methane gas and guzzle huge amounts of fresh water for c",
       "tag": "ENERGY",
       "color": "#E87722"
     },
     {
-      "headline": "Nepal flood death toll reaches 4,568 as hundreds missing declared dead - Reuters",
-      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxPcHEtQzhkRFNrY1lZTWE0cXZidll5eWFvRUFoaUp6T3JDRlUzMS1LWVB6c2FEREY2cEZZR2pobWt2OEVBdlRyd1Q0VXdRWGt0VE51STYtVmdwUjlrLXdjWXBqb1FDYmt4Ymp1UDg2anJ5QlFuNW8tajBFMFh5Z0xfdnc4UnhBbENyQnc5UlY5VlhtSFFySEx6SS1mZjhUamZ5QTVvb2ZYM0xPSjdvdVROLVRiV0tSRHNsTWxoSUdfSHE?oc=5\" target=\"_blank\"&gt;Nepal flood death toll reaches 4,568 as hundreds missing declared dead&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "headline": "‘Taking control back’: the local communities prepping for climate catastrophe",
+      "summary": "&lt;p&gt;From first aid lessons to food sharing, people across the UK are joining forces to build resilience in face of climate breakdown&lt;/p&gt;&lt;p&gt;When Polly Kemp heard that a local charity wanted people in her area to revive the street WhatsApp groups and community spirit of the Covid lockdowns, it was exactly what she had been looking for.&lt;/p&gt;&lt;p&gt;In 2020 she helped to run a mutual aid group for her road in Henley-on-Thames, Oxfordshire, collecting shopping and prescriptions",
       "tag": "CLIMATE",
       "color": "#2E8B57"
     }
@@ -28,20 +28,20 @@
       "title": "Energy Transition",
       "items": [
         {
-          "title": "Russia strikes Kyiv offices of International Committee of the Red Cross, Ukrainian minister says - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdmpkNmVHUDV1Q0hwZVFaTGRBNXNsU3pFdXItWnNabld4a213UGhoN2twZGhtZEdGeFhieFJPVVpnd1p6ZzRJSVNUXzlSQ1h0SG42cWt5T3hDY2N0TFVjMHpGVmNmQkFDU2lER3VRRU1sOXcwd2JweFpLNzJQNGNHdzlOUkNVUks5QjB1WFM1WnhkWmREWmRiSk1wN2xYZmUzbVdUeG9sTHZEQjVvNDI2WXRtZHlYVmlWOGUwbnVmSQ?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMivwFBVV95cUxNdmpkNmVHUDV1Q0hwZVFaTGRBNXNsU3pFdXItWnNabld4a213UGhoN2twZGhtZEdGeFhieFJPVVpnd1p6ZzRJSVNUXzlSQ1h0SG42cWt5T3hDY2N0TFVjMHpGVmNmQkFDU2lER3VRRU1sOXcwd2JweFpLNzJQNGNHdzlOUkNVUks5QjB1WFM1WnhkWmREWmRiSk1wN2xYZmUzbVdUeG9sTHZEQjVvNDI2WXRtZHlYVmlWOGUwbnVmSQ?oc=5\" target=\"_blank\"&gt;Russia strikes Kyiv offices of International Committee of the Red Cross, Ukrainian minister says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&l",
-          "published": "2026-12-23T19:15:43.000Z",
-          "score": 11
-        },
-        {
-          "title": "Could placing datacenters to sea avoid the environmental harms they pose on land?",
+          "title": "Could placing datacenters at sea avoid the environmental harms they pose on land?",
           "link": "https://www.theguardian.com/us-news/2026/dec/24/ocean-powered-ai-datacenters-land-harms",
-          "source": "The Guardian - Energy",
+          "source": "The Guardian - Climate",
           "description": "&lt;p&gt;Ocean-powered AI datacenters may threaten whales and birds, and regulations are unclear. Some experts say it is worth the costs&lt;/p&gt;&lt;p&gt;Sending &lt;a href=\"https://www.theguardian.com/us-news/datacenters--us-\"&gt;datacenters&lt;/a&gt; out to sea could be the solution to environmental harms they pose on land, according to the companies that are building them.&lt;/p&gt;&lt;p&gt;Datacenters on US soil are largely powered by methane gas and guzzle huge amounts of fresh water for c",
           "published": "2026-12-24T12:00:22.000Z",
           "score": 4
+        },
+        {
+          "title": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+          "link": "https://www.bbc.co.uk/news/articles/cr200g58l81yo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "The stars, resembling coloured, twinkling ornaments, were detected shining through a gas and dust cloud by the Chandra Observatory.",
+          "published": "2026-12-24T14:22:48.000Z",
+          "score": 2
         },
         {
           "title": "India rights panel calls for details of coal mine recovery efforts - Reuters",
@@ -49,6 +49,22 @@
           "source": "Reuters World (via Google News)",
           "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxQeEotT1BRV0MtbC1ad2ZQUmdFYWFPSGxVVGRzNlNnT0ViRHlxdGNjTmVoMXRGejRJdkx5TUlJS0MxcW5QUS03UzhuWlo1VkVhTTRzdnVjU1dIckR6V0NnOGZuaWNUOVlZVEVJWmZweTFXVWNxbnc4cFpwaDdvWHdVemNxNUw1SXo2Q1U4dlVya3ZXS09sYkpjWkFRMlNvVDBRM1dZ?oc=5\" target=\"_blank\"&gt;India rights panel calls for details of coal mine recovery efforts&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
           "published": "2026-12-24T10:44:34.000Z",
+          "score": 2
+        },
+        {
+          "title": "Abu Dhabi's XRG deepens Australian gas investments with Woodside Browse stake deal - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZGlnMjhra2hDR0xUN1E5d3lySmNuUC04OXg1Yl9tYmNvQ254V0c5M05uWEh4clhDaEhBY2d6MmMwVUg2RU5QQTZfTG04bDRjbjhTUEMxSTBaRVdQcUhjYjBBUjlUckxXUzBVVXFjNC1OZmpPc2xxdlhzNTA0ZHFhbXMwazh3TkRCaGFDRmhDYkVqVE82VFJGUFUxUnBvNmYxbEFJVDlDVENlMmdwZjU1emd5Zy1EZXc?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxOZGlnMjhra2hDR0xUN1E5d3lySmNuUC04OXg1Yl9tYmNvQ254V0c5M05uWEh4clhDaEhBY2d6MmMwVUg2RU5QQTZfTG04bDRjbjhTUEMxSTBaRVdQcUhjYjBBUjlUckxXUzBVVXFjNC1OZmpPc2xxdlhzNTA0ZHFhbXMwazh3TkRCaGFDRmhDYkVqVE82VFJGUFUxUnBvNmYxbEFJVDlDVENlMmdwZjU1emd5Zy1EZXc?oc=5\" target=\"_blank\"&gt;Abu Dhabi's XRG deepens Australian gas investments with Woodside Browse stake deal&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-24T05:45:32.000Z",
+          "score": 2
+        },
+        {
+          "title": "Uzbek president fires state oil and gas company head as fuel runs short - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQMFZGUXNRX0xYbjRhT3ZhY2xsejlrdG1oZ2drNXVUX045djN3QjNjZ3ljY1NLRG13YldpWjd1NXY2YmVzenp0MHJEOEstdHdRWHRzOEdmdV8zbUVKVDl1dVVPWHA2U3RPVDZWNWtZWGo0Rjd3YXktME4ybWlLWGxhZFZkOXdrZUItczdfVWwzdVIxTnhMcndRYjRlclFpbWpNNDlUSVRHRm44Q0pkeU15V0FINkRqemc?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxQMFZGUXNRX0xYbjRhT3ZhY2xsejlrdG1oZ2drNXVUX045djN3QjNjZ3ljY1NLRG13YldpWjd1NXY2YmVzenp0MHJEOEstdHdRWHRzOEdmdV8zbUVKVDl1dVVPWHA2U3RPVDZWNWtZWGo0Rjd3YXktME4ybWlLWGxhZFZkOXdrZUItczdfVWwzdVIxTnhMcndRYjRlclFpbWpNNDlUSVRHRm44Q0pkeU15V0FINkRqemc?oc=5\" target=\"_blank\"&gt;Uzbek president fires state oil and gas company head as fuel runs short&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-24T13:42:20.000Z",
           "score": 2
         }
       ]
@@ -58,6 +74,30 @@
       "title": "Climate & Environment",
       "items": [
         {
+          "title": "‘Taking control back’: the local communities prepping for climate catastrophe",
+          "link": "https://www.theguardian.com/environment/2026/dec/24/community-resilience-prepping-nature-climate-breakdown",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;From first aid lessons to food sharing, people across the UK are joining forces to build resilience in face of climate breakdown&lt;/p&gt;&lt;p&gt;When Polly Kemp heard that a local charity wanted people in her area to revive the street WhatsApp groups and community spirit of the Covid lockdowns, it was exactly what she had been looking for.&lt;/p&gt;&lt;p&gt;In 2020 she helped to run a mutual aid group for her road in Henley-on-Thames, Oxfordshire, collecting shopping and prescriptions",
+          "published": "2026-12-24T15:10:04.000Z",
+          "score": 7
+        },
+        {
+          "title": "Christmas Eve storms bring flight chaos and flood warnings to US",
+          "link": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "Alongside travel disruption, flood warnings were in place for coastal areas of the US and Canada, including parts of Connecticut.",
+          "published": "2026-12-24T21:22:33.000Z",
+          "score": 7
+        },
+        {
+          "title": "Couple told to move caravan parked outside their flood-wrecked home",
+          "link": "https://www.bbc.co.uk/news/articles/c64ggv8gkwxzo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "Mike Dowling and Lindsey Jenkins moved into the caravan after flooding caused by a quarry blast.",
+          "published": "2026-12-24T18:33:42.000Z",
+          "score": 7
+        },
+        {
           "title": "Nepal flood death toll reaches 4,568 as hundreds missing declared dead - Reuters",
           "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPcHEtQzhkRFNrY1lZTWE0cXZidll5eWFvRUFoaUp6T3JDRlUzMS1LWVB6c2FEREY2cEZZR2pobWt2OEVBdlRyd1Q0VXdRWGt0VE51STYtVmdwUjlrLXdjWXBqb1FDYmt4Ymp1UDg2anJ5QlFuNW8tajBFMFh5Z0xfdnc4UnhBbENyQnc5UlY5VlhtSFFySEx6SS1mZjhUamZ5QTVvb2ZYM0xPSjdvdVROLVRiV0tSRHNsTWxoSUdfSHE?oc=5",
           "source": "Reuters World (via Google News)",
@@ -66,36 +106,12 @@
           "score": 7
         },
         {
-          "title": "Denmark’s ‘aggressive’ green targets not holding back economy, says minister",
-          "link": "https://www.theguardian.com/world/2026/dec/24/denmark-aggressive-green-targets-economy-minister-lars-aagaard",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Lars Aagaard says fears about climate goals proven wrong amid near-record employment, growth and low public debt&lt;/p&gt;&lt;p&gt;The pursuit of the world’s “most aggressive” national climate target is not holding back Denmark’s economy, according to the country’s growth minister.&lt;/p&gt;&lt;p&gt;Lars Aagaard, the former climate minister who helped devise a &lt;a href=\"https://www.theguardian.com/environment/2025/jan/31/more-carrot-less-stick-how-meat-loving-danes-were-sold-a-plant-l",
-          "published": "2026-12-24T06:00:54.000Z",
-          "score": 4
-        },
-        {
-          "title": "A stormy Christmas Eve and more travel disruption ahead for millions of Americans",
-          "link": "https://www.bbc.co.uk/news/articles/ckgjj77x61neo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "The US North East and North West will wake up to heavy rain and flood warnings as hundreds more flights are delayed or cancelled.",
-          "published": "2026-12-24T11:15:33.000Z",
-          "score": 4
-        },
-        {
-          "title": "Final supermoon of 2026 lights up sky across Scotland",
-          "link": "https://www.bbc.co.uk/news/articles/c3zxxrypp5j7o?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "BBC Weather Watchers caught a glimpse of the Cold Moon between the clouds on Wednesday.",
-          "published": "2026-12-24T11:02:29.000Z",
-          "score": 2
-        },
-        {
-          "title": "Final and biggest supermoon of 2026 brightens night sky around the world",
-          "link": "https://www.bbc.co.uk/news/articles/c84gg2ew9rdgo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "December's supermoon, known as the Cold Moon, was the biggest of the year and the largest since 2018.",
-          "published": "2026-12-24T02:24:17.000Z",
-          "score": 2
+          "title": "Brazil Amazon lakes are drying amid El Niño-fueled drought, researchers say - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOY3lwc0xtZm05S0hVZXVWQ1BacHROdklSYVpQdU1vVmlmMFlPUmF2UjlrWnpLZmNtU2I3Z1BKdlVSckJRa3B0c0NlcG8tcXBPc0RIYV9QRkdiWnJmY09Wbm04ajVnU3FIaDA4ZkZsM1pMcjRaOFBXLW1XV1NWUVVBVmNRZFB0OHZ2RHU2M1JSN0F2U1ZfZEZpcGlLaHRJWWNiLXI3a1RsQmQ1c0k3UjQzSzE4aDdEZGtpWVVxSUZlaFRNRGdOS1dCUGd3?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiygFBVV95cUxOY3lwc0xtZm05S0hVZXVWQ1BacHROdklSYVpQdU1vVmlmMFlPUmF2UjlrWnpLZmNtU2I3Z1BKdlVSckJRa3B0c0NlcG8tcXBPc0RIYV9QRkdiWnJmY09Wbm04ajVnU3FIaDA4ZkZsM1pMcjRaOFBXLW1XV1NWUVVBVmNRZFB0OHZ2RHU2M1JSN0F2U1ZfZEZpcGlLaHRJWWNiLXI3a1RsQmQ1c0k3UjQzSzE4aDdEZGtpWVVxSUZlaFRNRGdOS1dCUGd3?oc=5\" target=\"_blank\"&gt;Brazil Amazon lakes are drying amid El Niño-fueled drought, researchers say&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font",
+          "published": "2026-12-24T20:27:20.000Z",
+          "score": 7
         }
       ]
     },
@@ -107,27 +123,18 @@
     {
       "id": "eu_general",
       "title": "Beyond Climate — Other Major EU News",
-      "items": [
-        {
-          "title": "Ukraine and European allies call for 48-hour truce to extend into January",
-          "link": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "Kyiv, along with several nations including the UK and France, propose a current ceasefire is extended for two weeks - if not longer.",
-          "published": "2026-12-24T10:53:36.000Z",
-          "score": 8
-        }
-      ]
+      "items": []
     },
     {
       "id": "other_world",
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
-          "title": "Europe bets on factory know-how in AI robot race against US, China - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdUFtdDZUR1M1WTJlVGJNWnhWTGthenhpTE5Bc2EwazlxWHZJRW81VnNiaGJOZV9paU5vVnFXczA2TzBRQU9NaDkyTmN4U2g2ZHBVUy1qaFIzdFhfX3dkb2NZZEJtWGxFMlFPTWVHV1VKUjd4cVJna2pYMHdEc0YzYks4ak9BX21tUWk3UE5LWGNzbnJRTVo0enpMbmlxeHJqNFlNaU1vQnhDd2c?oc=5",
+          "title": "European shares scale five-week peak in Christmas Eve rally - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbXdIS3BPSHJ3dzlfMWNyUmE0eS0tcmVqTHlSczY2UUdpUVowNzY4ZUtZandqejVjOUJPVGhtTUgtNklFTGd6Y1BKT2dQVENCbDVGRHBrcWlUMVVHRDR3aEVUUnQwaENKemtoMjNSNF9rNjAxSWwyV2JhbzdsakhtdnhXV1kxMER1UDlNMUdIMVZvLXRTRk9tenVoOEx0YVViM1J3Q3dmWFNzYjhJ?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdUFtdDZUR1M1WTJlVGJNWnhWTGthenhpTE5Bc2EwazlxWHZJRW81VnNiaGJOZV9paU5vVnFXczA2TzBRQU9NaDkyTmN4U2g2ZHBVUy1qaFIzdFhfX3dkb2NZZEJtWGxFMlFPTWVHV1VKUjd4cVJna2pYMHdEc0YzYks4ak9BX21tUWk3UE5LWGNzbnJRTVo0enpMbmlxeHJqNFlNaU1vQnhDd2c?oc=5\" target=\"_blank\"&gt;Europe bets on factory know-how in AI robot race against US, China&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-23T17:16:50.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirAFBVV95cUxPbXdIS3BPSHJ3dzlfMWNyUmE0eS0tcmVqTHlSczY2UUdpUVowNzY4ZUtZandqejVjOUJPVGhtTUgtNklFTGd6Y1BKT2dQVENCbDVGRHBrcWlUMVVHRDR3aEVUUnQwaENKemtoMjNSNF9rNjAxSWwyV2JhbzdsakhtdnhXV1kxMER1UDlNMUdIMVZvLXRTRk9tenVoOEx0YVViM1J3Q3dmWFNzYjhJ?oc=5\" target=\"_blank\"&gt;European shares scale five-week peak in Christmas Eve rally&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-24T13:34:16.000Z",
           "score": 8
         },
         {
@@ -139,36 +146,36 @@
           "score": 8
         },
         {
-          "title": "Serbia's parliament speaker gives ex-central bank chief Soskic mandate to form government - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNXBrcDJBSzhMd1pxSnd2RXItbTlERWNHcWVNTlltc0Z1SU92QllkbGJwTGpta3BOTnoxWmcxNWw2SUVRRnZ4SzFJcVl0d1Z1NGxuc1pWUTQyYm9Nc014Ui1DNTRyS181VWtvWE54RmpNMVNpU0p5S1g1NWV0aDBVSEJsQ2NhaEZZUWRhaUpjODVjbHJIaTR1dEZlRDRSY2hhYnNfakxxQk5ZTlpoOXBHS1FraDJFczA?oc=5",
+          "title": "AGL Energy teams up with Morrison, Australian Retirement Trust for $3 billion renewables platform - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxORXRPMXhUOHdwWFEwVERlVWNmT29EWGJDbWt2MTVzYzN5aU5JUEY3SGxnc3hiX1ZfMVFJZzNBVWJ0X25lR3JUakg5d2FZLWlMN3cwUl9hVXRZTkZzNjRpeS1rTXIyallzc3hkRk9oaHdTYU5qUDFVWTZiMFJ0cFRMNWhVSTdXR1NWN2Z6a3d1UGVJVF9zNmtsVzVlTHBQMTZKckRMc3VkOGNaQUZGZm5iZ1dHN1lmZUo4WUM3OHlMM24?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxNNXBrcDJBSzhMd1pxSnd2RXItbTlERWNHcWVNTlltc0Z1SU92QllkbGJwTGpta3BOTnoxWmcxNWw2SUVRRnZ4SzFJcVl0d1Z1NGxuc1pWUTQyYm9Nc014Ui1DNTRyS181VWtvWE54RmpNMVNpU0p5S1g1NWV0aDBVSEJsQ2NhaEZZUWRhaUpjODVjbHJIaTR1dEZlRDRSY2hhYnNfakxxQk5ZTlpoOXBHS1FraDJFczA?oc=5\" target=\"_blank\"&gt;Serbia's parliament speaker gives ex-central bank chief Soskic mandate to form government&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-23T19:37:31.000Z",
-          "score": 8
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxORXRPMXhUOHdwWFEwVERlVWNmT29EWGJDbWt2MTVzYzN5aU5JUEY3SGxnc3hiX1ZfMVFJZzNBVWJ0X25lR3JUakg5d2FZLWlMN3cwUl9hVXRZTkZzNjRpeS1rTXIyallzc3hkRk9oaHdTYU5qUDFVWTZiMFJ0cFRMNWhVSTdXR1NWN2Z6a3d1UGVJVF9zNmtsVzVlTHBQMTZKckRMc3VkOGNaQUZGZm5iZ1dHN1lmZUo4WUM3OHlMM24?oc=5\" target=\"_blank\"&gt;AGL Energy teams up with Morrison, Australian Retirement Trust for $3 billion renewables platform&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters",
+          "published": "2026-12-23T22:13:18.000Z",
+          "score": 7
         },
         {
-          "title": "Spain's right takes charge of both houses of new parliament - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQOUs2eXlrSFFRcXk4Y2JoNU1ReHo2TTJfdE9UQXA5LWp4V2N0QzctekRycEN5S0pELWI1SmtzaHdJYkVrX3dVZmI3VEhHS0ptRjBaSTBZQ2RGaUxSNUZFZGJrZUZZNTlEVmV1djl0dGNmbzFXWHRfaE92eXQ2cmVSMEhQbjNIbWI4czF5X1NCckZSUnhkTTA2MGJn?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxQOUs2eXlrSFFRcXk4Y2JoNU1ReHo2TTJfdE9UQXA5LWp4V2N0QzctekRycEN5S0pELWI1SmtzaHdJYkVrX3dVZmI3VEhHS0ptRjBaSTBZQ2RGaUxSNUZFZGJrZUZZNTlEVmV1djl0dGNmbzFXWHRfaE92eXQ2cmVSMEhQbjNIbWI4czF5X1NCckZSUnhkTTA2MGJn?oc=5\" target=\"_blank\"&gt;Spain's right takes charge of both houses of new parliament&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-23T14:29:47.000Z",
-          "score": 8
+          "title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
+          "link": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "The Ukrainian leader said the situation was \"calm in most sectors\" while his Russian counterpart said \"minor violations\" were of \"no significant consequence\".",
+          "published": "2026-12-24T17:14:35.000Z",
+          "score": 2
         },
         {
-          "title": "German minister urges TikTok to enter European ownership talks - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNDRESDd5eUV0R2doUlJ1Wm15aHRFSUtyanFJNzJhWG1wLXNBSXc5a0o0b2JpOHlVOTZVbURIbVlTdm12bldXdWdqckFZNVM1TmhfV09YcFNDYlhhM0pIOEZrdXNEQlkyY0l6RHFtdmlQcmp3OHppWm8zRDBwOGMtU3E2X01rQy15WkdCN1dPXy0wNmV4NUhjMmVxck1YQmpDY2wzUS1VRGdGZw?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNDRESDd5eUV0R2doUlJ1Wm15aHRFSUtyanFJNzJhWG1wLXNBSXc5a0o0b2JpOHlVOTZVbURIbVlTdm12bldXdWdqckFZNVM1TmhfV09YcFNDYlhhM0pIOEZrdXNEQlkyY0l6RHFtdmlQcmp3OHppWm8zRDBwOGMtU3E2X01rQy15WkdCN1dPXy0wNmV4NUhjMmVxck1YQmpDY2wzUS1VRGdGZw?oc=5\" target=\"_blank\"&gt;German minister urges TikTok to enter European ownership talks&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-23T13:00:53.000Z",
-          "score": 8
+          "title": "'We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins",
+          "link": "https://www.bbc.co.uk/news/articles/cmd77n2q87qno?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "Troops near Sumy tell the BBC they won't hesitate to act if Russian forces appear to be preparing to attack.",
+          "published": "2026-12-24T20:56:02.000Z",
+          "score": 2
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 379,
-    "articlesLast24h": 147,
-    "afterDedup": 133,
+    "totalArticlesScanned": 378,
+    "articlesLast24h": 158,
+    "afterDedup": 144,
     "feedsQueried": 19
   }
 }
