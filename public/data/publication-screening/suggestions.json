@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T11:42:18.673Z",
+  "generatedAt": "2026-12-24T11:47:34.369Z",
   "windowDays": 60,
   "journals": [
     "Nature Climate Change",
@@ -20,6 +20,26 @@
     "Mitigation and Adaptation Strategies for Global Change"
   ],
   "suggestions": [
+    {
+      "doi": "10.1016/j.erss.2026.105150",
+      "title": "Balancing the climate ledger: Net zero, who pays, and the problem of climate governance",
+      "journal": "Energy Research &amp; Social Science",
+      "authors": "Sean Field, Mette High",
+      "published": "2027-01",
+      "url": "https://doi.org/10.1016/j.erss.2026.105150",
+      "abstract": "",
+      "suggestedOn": "2026-12-24",
+      "projects": [
+        {
+          "projectId": "policy-gap-2-0",
+          "score": 6,
+          "matched": [
+            "climate governance",
+            "net zero"
+          ]
+        }
+      ]
+    },
     {
       "doi": "10.1007/s10584-026-04356-5",
       "title": "Advancing global decarbonization through bilateral channels",
