@@ -1,12 +1,18 @@
 {
   "date": "2026-12-27",
-  "generatedAt": "2026-12-27T11:41:42.469Z",
+  "generatedAt": "2026-12-27T21:20:11.555Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Sunday, 27 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "Flood warnings announced after one of UK’s warmest Christmas Days on record",
-      "summary": "&lt;p&gt;Met Office says cold front will ‘sweep south-eastwards��� on Boxing Day bringing heavy rain and blustery conditions&lt;/p&gt;&lt;p&gt;Several flood warnings are in place after one of the mildest Christmases on record gave way to heavy rain and blustery conditions on Boxing Day.&lt;/p&gt;&lt;p&gt;Four flood warnings were in place on Saturday in areas including New Brighton in Merseyside, the Mersey Estuary in Warrington and South Hayling and South Eastoke seafront in Hampshire, according",
+      "headline": "Iran says it will continue nuclear activities 'stronger than before' - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxOeGRtWG5YV1FyaTNFcHMxOHd6VUF2Sk51cDk5Rkcxb2ZZTVNsX2FvWmVETmRITGVudG1EMFVEQ1QtdGhjVzVhS05hNy1KdXR4bUppR0ZyVDNpT0JGa1pFdERlbWtNRlJhUFdKS01wRzJZWTFvb1ZKOG9JZWJUQng2V3Rma3FxRzFzamNhUEdsVGVOQVlucGJnRFpqT0xuYXIyc0hrTVlCSVlScHZpSUJCWDM2Q1BfazRabDFzWA?oc=5\" target=\"_blank\"&gt;Iran says it will continue nuclear activities 'stronger than before'&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "tag": "ENERGY",
+      "color": "#E87722"
+    },
+    {
+      "headline": "Rise in rare bird sightings part of climate change",
+      "summary": "Egrets, waxwings and spoonbills have been seen in the North East this year.",
       "tag": "CLIMATE",
       "color": "#2E8B57"
     }
@@ -20,20 +26,29 @@
     {
       "id": "energy",
       "title": "Energy Transition",
-      "items": []
+      "items": [
+        {
+          "title": "Iran says it will continue nuclear activities 'stronger than before' - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOeGRtWG5YV1FyaTNFcHMxOHd6VUF2Sk51cDk5Rkcxb2ZZTVNsX2FvWmVETmRITGVudG1EMFVEQ1QtdGhjVzVhS05hNy1KdXR4bUppR0ZyVDNpT0JGa1pFdERlbWtNRlJhUFdKS01wRzJZWTFvb1ZKOG9JZWJUQng2V3Rma3FxRzFzamNhUEdsVGVOQVlucGJnRFpqT0xuYXIyc0hrTVlCSVlScHZpSUJCWDM2Q1BfazRabDFzWA?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxOeGRtWG5YV1FyaTNFcHMxOHd6VUF2Sk51cDk5Rkcxb2ZZTVNsX2FvWmVETmRITGVudG1EMFVEQ1QtdGhjVzVhS05hNy1KdXR4bUppR0ZyVDNpT0JGa1pFdERlbWtNRlJhUFdKS01wRzJZWTFvb1ZKOG9JZWJUQng2V3Rma3FxRzFzamNhUEdsVGVOQVlucGJnRFpqT0xuYXIyc0hrTVlCSVlScHZpSUJCWDM2Q1BfazRabDFzWA?oc=5\" target=\"_blank\"&gt;Iran says it will continue nuclear activities 'stronger than before'&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-27T14:09:41.000Z",
+          "score": 7
+        },
+        {
+          "title": "Australia’s electricity pylons are unpopular. Could a radical redesign change that?",
+          "link": "https://www.theguardian.com/environment/2026/dec/28/australias-electricity-pylons-are-unpopular-could-a-radical-redesign-change-that",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;With new transmission lines facing growing opposition in rural Australia, some architects argue it’s time to rethink the look of the electricity grid&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;Get our &lt;a href=\"https://www.theguardian.com/email-newsletters?CMP=cvau_sfl\"&gt;breaking news email&lt;/a&gt;, &lt;a href=\"https://app.adjust.com/w4u7jx3\"&gt;free app&lt;/a&gt; or &lt;a href=\"https://www.theguardian.com/australia-news/series/full-story?CMP=cvau_sfl\"&gt;daily news podcast&lt;/a&gt;&l",
+          "published": "2026-12-27T14:00:55.000Z",
+          "score": 2
+        }
+      ]
     },
     {
       "id": "climate",
       "title": "Climate & Environment",
       "items": [
-        {
-          "title": "Flood warnings announced after one of UK’s warmest Christmas Days on record",
-          "link": "https://www.theguardian.com/uk-news/2026/dec/26/heavy-rain-forecast-weather-boxing-day-one-of-warmest-christmas-days-on-record",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Met Office says cold front will ‘sweep south-eastwards��� on Boxing Day bringing heavy rain and blustery conditions&lt;/p&gt;&lt;p&gt;Several flood warnings are in place after one of the mildest Christmases on record gave way to heavy rain and blustery conditions on Boxing Day.&lt;/p&gt;&lt;p&gt;Four flood warnings were in place on Saturday in areas including New Brighton in Merseyside, the Mersey Estuary in Warrington and South Hayling and South Eastoke seafront in Hampshire, according",
-          "published": "2026-12-26T16:50:08.000Z",
-          "score": 7
-        },
         {
           "title": "Rise in rare bird sightings part of climate change",
           "link": "https://www.bbc.co.uk/news/articles/cwlyyn0jermzo?at_medium=RSS&amp;at_campaign=rss",
@@ -48,6 +63,14 @@
           "source": "The Guardian - Climate",
           "description": "&lt;p&gt;The fallout from a fractious summit and the fight over climate action&lt;/p&gt;&lt;p&gt;• &lt;a href=\"https://www.theguardian.com/global/2022/sep/20/sign-up-for-the-down-to-earth-newsletter-our-free-environmental-email\"&gt;Don’t get Down to Earth delivered to your inbox? Sign up here&lt;/a&gt;&lt;/p&gt;&lt;p&gt;By the time the gavel finally came down on Cop31 at 7.33pm on Sunday in Türkiye, the blame game for its failure had already begun. What happened in the final session of the two-w",
           "published": "2026-12-27T07:00:43.000Z",
+          "score": 4
+        },
+        {
+          "title": "US northeast braces for another powerful winter storm",
+          "link": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "Major cities including New York, Philadelphia and Washington are under flood watches ahead of a powerful nor'easter forecast to sweep through the region.",
+          "published": "2026-12-27T17:48:06.000Z",
           "score": 4
         },
         {
@@ -83,11 +106,19 @@
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
-          "title": "Germany deports Syrian mother, child stuck at Munich Airport for weeks",
-          "link": "https://www.dw.com/en/germany-deports-syrian-mother-child-stuck-at-munich-airport-for-weeks/a-80298655?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "A woman and her four-year-old daughter had been detained at Munich Airport since November. The case has attracted national attention and even an intervention from a UN committee.",
-          "published": "2026-12-26T20:30:00.000Z",
+          "title": "Alternative Energy Development Corp (ADEC.PK) | Stock Price &amp; Latest News - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE80UE1Rc0JFM2JBX0FwNDZsdFFuV1VyN2I4WEtUZ09HR09wNklwd0ViUXp5eTUzanZsNE9ET04xZlFIQWRUampsVDh1dTlhZjgxME0tSDFDS25vQU13bkdpbDlfN2dBVUlueUtsdTdMQQ?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMib0FVX3lxTE80UE1Rc0JFM2JBX0FwNDZsdFFuV1VyN2I4WEtUZ09HR09wNklwd0ViUXp5eTUzanZsNE9ET04xZlFIQWRUampsVDh1dTlhZjgxME0tSDFDS25vQU13bkdpbDlfN2dBVUlueUtsdTdMQQ?oc=5\" target=\"_blank\"&gt;Alternative Energy Development Corp (ADEC.PK) | Stock Price &amp; Latest News&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-26T23:00:16.000Z",
+          "score": 7
+        },
+        {
+          "title": "Serbia's student-led movement declares victory in presidential election",
+          "link": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "Student List candidate Radomir Saičić secured 83.7% of the vote, according to preliminary data from pollster CRTA.",
+          "published": "2026-12-27T21:08:48.000Z",
           "score": 6
         },
         {
@@ -95,23 +126,15 @@
           "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLXF0V0JjYld4V012UU9WWVpILWk4NS05R0FOaWhCaFd5ZmswMGh3amFHWFp5RTBIYWNZWkhVZWtmd3dpeFhvd25qN1VsVWcxa2NBVDBhZ0JJeXFJYjJCNndibE1jVXdwNW02cTNraW4tMUY2ZnZuRTZxN0FwZkgtOENzcFMycUczekRLTjBNcDBIdWUxNDNBNUFkT0oybXlIWEptU1ppMFYzbFh2eUxCSGN5SU94ejFXVVRR?oc=5",
           "source": "Reuters World (via Google News)",
           "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLXF0V0JjYld4V012UU9WWVpILWk4NS05R0FOaWhCaFd5ZmswMGh3amFHWFp5RTBIYWNZWkhVZWtmd3dpeFhvd25qN1VsVWcxa2NBVDBhZ0JJeXFJYjJCNndibE1jVXdwNW02cTNraW4tMUY2ZnZuRTZxN0FwZkgtOENzcFMycUczekRLTjBNcDBIdWUxNDNBNUFkT0oybXlIWEptU1ppMFYzbFh2eUxCSGN5SU94ejFXVVRR?oc=5\" target=\"_blank\"&gt;Serbia to choose a president in vote overshadowed by deadly munitions plant explosion&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-27T09:54:56.000Z",
+          "published": "2026-12-27T14:37:21.000Z",
           "score": 6
         },
         {
-          "title": "Hezbollah's top military commander killed in Israeli air strike",
+          "title": "Funeral held for Hezbollah commander killed in Israeli strike",
           "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC World News",
           "description": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
-          "published": "2026-12-27T06:48:17.000Z",
-          "score": 2
-        },
-        {
-          "title": "Scores injured as pro-Netanyahu protesters clash with Israeli police",
-          "link": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "Riot police use stun grenades as hundreds of demonstrators break through barricades onto Tel Aviv's main highway.",
-          "published": "2026-12-27T09:13:58.000Z",
+          "published": "2026-12-27T17:51:10.000Z",
           "score": 2
         },
         {
@@ -126,9 +149,9 @@
     }
   ],
   "stats": {
-    "totalArticlesScanned": 378,
-    "articlesLast24h": 142,
-    "afterDedup": 99,
+    "totalArticlesScanned": 369,
+    "articlesLast24h": 138,
+    "afterDedup": 110,
     "feedsQueried": 19
   }
 }
