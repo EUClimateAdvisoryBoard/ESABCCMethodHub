@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-26",
-  "generatedAt": "2026-12-26T20:43:54.989Z",
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T02:21:51.675Z",
   "title": "EU Climate & Energy Daily Briefing",
-  "subtitle": "Saturday, 26 December 2026 — Key developments from the last 24 hours",
+  "subtitle": "Sunday, 27 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
       "headline": "South Korea to begin work on nuclear-powered submarine, seeks US fuel - Reuters",
@@ -122,44 +122,44 @@
           "score": 8
         },
         {
-          "title": "Syrian mother and toddler daughter deported from Germany",
-          "link": "https://www.dw.com/en/syrian-mother-and-toddler-daughter-deported-from-germany/a-80298655?maca=en-rss-en-all-1573-xml-mrss",
+          "title": "Germany deports Syrian mother, child stuck at Munich Airport for weeks",
+          "link": "https://www.dw.com/en/germany-deports-syrian-mother-child-stuck-at-munich-airport-for-weeks/a-80298655?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
           "description": "A woman and her four-year-old daughter had been detained at Munich Airport since November. The case has attracted national attention and even an intervention from a UN committee.",
           "published": "2026-12-26T20:30:00.000Z",
           "score": 6
         },
         {
-          "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
-          "link": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&amp;at_campaign=rss",
+          "title": "Serbia to choose a president in vote overshadowed by deadly munitions plant explosion - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLXF0V0JjYld4V012UU9WWVpILWk4NS05R0FOaWhCaFd5ZmswMGh3amFHWFp5RTBIYWNZWkhVZWtmd3dpeFhvd25qN1VsVWcxa2NBVDBhZ0JJeXFJYjJCNndibE1jVXdwNW02cTNraW4tMUY2ZnZuRTZxN0FwZkgtOENzcFMycUczekRLTjBNcDBIdWUxNDNBNUFkT0oybXlIWEptU1ppMFYzbFh2eUxCSGN5SU94ejFXVVRR?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLXF0V0JjYld4V012UU9WWVpILWk4NS05R0FOaWhCaFd5ZmswMGh3amFHWFp5RTBIYWNZWkhVZWtmd3dpeFhvd25qN1VsVWcxa2NBVDBhZ0JJeXFJYjJCNndibE1jVXdwNW02cTNraW4tMUY2ZnZuRTZxN0FwZkgtOENzcFMycUczekRLTjBNcDBIdWUxNDNBNUFkT0oybXlIWEptU1ppMFYzbFh2eUxCSGN5SU94ejFXVVRR?oc=5\" target=\"_blank\"&gt;Serbia to choose a president in vote overshadowed by deadly munitions plant explosion&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-26T23:12:33.000Z",
+          "score": 6
+        },
+        {
+          "title": "Hezbollah's top military commander targeted in air strike, Israel says",
+          "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC World News",
-          "description": "His warning comes after one person was killed and 13 others injured in a strike in Kyiv, with attacks also reported in Zaporizhzhia and Odesa.",
-          "published": "2026-12-26T13:05:14.000Z",
+          "description": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
+          "published": "2026-12-27T00:38:41.000Z",
           "score": 2
         },
         {
-          "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
-          "link": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&amp;at_campaign=rss",
+          "title": "Scores injured as Pro-Netanyahu protesters clash with Israeli police",
+          "link": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC World News",
-          "description": "Finland's defence minister said it took the \"suspected territorial violation\" seriously and an investigation has been launched.",
-          "published": "2026-12-26T16:48:08.000Z",
-          "score": 2
-        },
-        {
-          "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
-          "link": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "The official claims Turkey told Khalil al-Hayya they had tracked secret messages indicating an Israeli plot to kill Hamas leaders there.",
-          "published": "2026-12-26T19:03:59.000Z",
+          "description": "Riot police use stun grenades as hundreds of demonstrators break through barricades onto Tel Aviv's main highway.",
+          "published": "2026-12-27T00:40:13.000Z",
           "score": 2
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 380,
-    "articlesLast24h": 140,
-    "afterDedup": 100,
+    "totalArticlesScanned": 377,
+    "articlesLast24h": 142,
+    "afterDedup": 105,
     "feedsQueried": 19
   }
 }
