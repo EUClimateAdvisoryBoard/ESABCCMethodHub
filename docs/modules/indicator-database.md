@@ -169,6 +169,12 @@ letter, a name and a unit, and the formula says how the final value of a year
 is calculated from them. The final values appear beside the raw data and in
 the preview while typing; they are what the page shows, plots and scores.
 
+The tab **Final values** always holds what the formula gives; nothing has to be
+copied over, and a later change of the raw data or the formula arrives there by
+itself. A final value can still be changed there by hand. The values are then
+saved as they stand, without the formula, and the page says so; *Use the
+formula again* or a change of the raw data brings the calculated values back.
+
 | In the formula | Meaning |
 |---|---|
 | `A`, `B`, … | The value of that column in the same year |

@@ -144,14 +144,15 @@ export function pasteRaw(raw: RawDraft, text: string, at: { r: number; c: number
 
 // ── the switch above the values ──────────────────────────────────────────
 
-export function ValuesMode({ raw, onFinal, onRaw }: { raw: boolean; onFinal: () => void; onRaw: () => void }) {
+/** `count`: how many final values the formula has put into “Final values”. */
+export function ValuesMode({ raw, count, onFinal, onRaw }: { raw: boolean; count: number; onFinal: () => void; onRaw: () => void }) {
   const item = (on: boolean, text: string, click: () => void, guide: string) => (
     <button type="button" role="radio" aria-checked={on} onClick={() => { if (!on) click(); }} data-guide={guide}
       className={`mh-focus min-h-8 rounded-md px-3 py-1.5 text-[13px] font-semibold ${on ? 'bg-primary text-white' : `${ink} hover:bg-grey-100 dark:hover:bg-[var(--mh-bg)]`}`}>{text}</button>
   );
   return (
     <div role="radiogroup" aria-label="What are you entering?" className="mb-3 inline-flex flex-wrap gap-1 rounded-lg border border-grey-300 p-1 dark:border-[var(--mh-border)]">
-      {item(!raw, 'Final values', onFinal, 'mode-final')}
+      {item(!raw, `Final values${count ? ` (${count})` : ''}`, onFinal, 'mode-final')}
       {item(raw, 'Raw data + formula', onRaw, 'mode-raw')}
     </div>
   );
@@ -342,7 +343,7 @@ export default function RawData({ raw, setRaw, calc, unit }: { raw: RawDraft; se
         </div>
         <p id="idb-formula-msg" className={`mt-2 min-h-[19px] text-[12.5px] ${ink}`} aria-live="polite">
           {error ? <span className="font-medium text-[var(--mh-status-danger)]"><span aria-hidden="true">⚠</span> {error}</span>
-            : calc.points.length ? <><b>{calc.points.length} final value{s(calc.points.length)}</b> ({yearList(calc.points.map((p) => p.year))}){calc.left.length ? `. No result for ${yearList(calc.left.map((x) => x.year))}: see the table.` : '.'}</>
+            : calc.points.length ? <><b>{calc.points.length} final value{s(calc.points.length)}</b> ({yearList(calc.points.map((p) => p.year))}){calc.left.length ? `. No result for ${yearList(calc.left.map((x) => x.year))}: see the table` : ''}. They are in the tab “Final values”.</>
             : ''}
         </p>
       </div>
