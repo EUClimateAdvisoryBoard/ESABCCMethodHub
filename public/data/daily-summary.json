@@ -1,14 +1,26 @@
 {
   "date": "2026-12-29",
-  "generatedAt": "2026-12-29T00:56:57.432Z",
+  "generatedAt": "2026-12-29T13:24:09.548Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Tuesday, 29 December 2026 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "‘Young people bring ideas’: how a UK climate and nature service could help solve Neets crisis",
-      "summary": "&lt;p&gt;Ministers urged to back scheme that would tackle climate crisis and provide jobs that cannot be filled by AI&lt;/p&gt;&lt;p&gt;When Nina Stubbington left school at 16 she feared she would never be able to hold down a job – especially one she loved. Suffering from chronic fatigue syndrome, she was unable to complete her A-levels and was unsure how her life would pan out. “It was quite a difficult time,” says Stubbington, now 24.&lt;/p&gt;&lt;p&gt;Living at home in Bournemouth, she was on",
+      "headline": "Experts predict about 8,350 US deaths and $129bn in damages from Trump methane plan",
+      "summary": "&lt;p&gt;Former government officials used modelling tools to calculate the human toll of a methane air pollution rollback&lt;/p&gt;&lt;p&gt;A new analysis finds that the Environmental Protection Agency (EPA) &lt;a href=\"https://www.epa.gov/newsreleases/epa-proposes-major-new-revisions-burdensome-unworkable-biden-era-oil-and-natural-gas\"&gt;plan to kill&lt;/a&gt; Biden-era methane air pollution limits would cause about 8,350 US deaths and about $159bn in economic damages – more than triple what D",
+      "tag": "ENERGY",
+      "color": "#E87722"
+    },
+    {
+      "headline": "‘It’s easy to take clean air for granted here’: how three Nordic capitals became the envy of Europe",
+      "summary": "&lt;p&gt;With air pollution killing about 300,000 EU residents every year, Copenhagen, Stockholm and Helsinki are leading the way in ‘freshening up’&lt;/p&gt;&lt;p&gt;It is a form of death that exacts a far greater toll in reality than those we fear in our imaginations. Every year, tiny particles and toxic gases kill about 300,000 people in the EU – a figure more than 10 times greater than deaths from car crashes, 100 times greater than murders and tens of thousands of times greater than terrori",
       "tag": "CLIMATE",
       "color": "#2E8B57"
+    },
+    {
+      "headline": "China extends loan interest subsidy plans through 2027 to boost demand, investment - Reuters",
+      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxPS0RSVFBvM1JiTjJpa3FIMUd4MUdtRmNqVmNocExKQ2RWSkFlczhkY2I0MXM4WEgwTHl4U1hHNEpVTnRDZ0pCV0o2QjhhOEZmYXRPdExOYU94dldPQkJsTnFENDZFZHdxRmxqdEZkaEI1NnpoMEVodkl1YTJEOTVmeEJSNjZER2RUSU9uYkdFM2JMUlI0VUJCYmtfdmptdkNyUnVnU3pES0pNdHZsY3FRNUNPdzk1ZUVUWHBZdg?oc=5\" target=\"_blank\"&gt;China extends loan interest subsidy plans through 2027 to boost demand, investment&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+      "tag": "FINANCE",
+      "color": "#7C3AED"
     }
   ],
   "sections": [
@@ -20,58 +32,100 @@
     {
       "id": "energy",
       "title": "Energy Transition",
-      "items": []
+      "items": [
+        {
+          "title": "Experts predict about 8,350 US deaths and $129bn in damages from Trump methane plan",
+          "link": "https://www.theguardian.com/us-news/2026/dec/29/trump-methane-epa-deaths",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Former government officials used modelling tools to calculate the human toll of a methane air pollution rollback&lt;/p&gt;&lt;p&gt;A new analysis finds that the Environmental Protection Agency (EPA) &lt;a href=\"https://www.epa.gov/newsreleases/epa-proposes-major-new-revisions-burdensome-unworkable-biden-era-oil-and-natural-gas\"&gt;plan to kill&lt;/a&gt; Biden-era methane air pollution limits would cause about 8,350 US deaths and about $159bn in economic damages – more than triple what D",
+          "published": "2026-12-29T11:00:51.000Z",
+          "score": 7
+        },
+        {
+          "title": "Ukraine on track to connect most renewable energy in almost five years",
+          "link": "https://www.theguardian.com/environment/2026/dec/29/ukraine-renewable-energy-wind-solar-power",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;Country expected to add enough new wind and solar projects to power the equivalent of nearly 2m homes&lt;/p&gt;&lt;p&gt;Ukraine is on track to connect more renewable energy capacity in 2026 than in any year since Russia’s full-scale invasion almost five years ago, according to industry figures.&lt;/p&gt;&lt;p&gt;The war-torn country is expected to add enough new wind and solar projects to power the equivalent of almost 2m Ukrainian homes this year as it races to replace the energy infra",
+          "published": "2026-12-29T06:00:42.000Z",
+          "score": 7
+        },
+        {
+          "title": "Great Britain’s grid operator to spend almost £5bn to keep lights on in 2026",
+          "link": "https://www.theguardian.com/business/2026/dec/29/great-britain-energy-operator-neso-spend-5bn-rebalance-grid",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;Households face record annual bill to cover firing up gas plants and turning off windfarms to rebalance network&lt;/p&gt;&lt;p&gt;The government’s &lt;a href=\"https://www.theguardian.com/business/2026/dec/03/neso-grid-operator-fintan-slye-resigns-concern-power-blackouts\"&gt;crisis-hit grid operator&lt;/a&gt; is poised to spend almost £5bn to keep the lights on this year after paying high-cost gas plants to take the place of renewable energy generation.&lt;/p&gt;&lt;p&gt;Households are l",
+          "published": "2026-12-29T10:36:47.000Z",
+          "score": 4
+        }
+      ]
     },
     {
       "id": "climate",
       "title": "Climate & Environment",
       "items": [
         {
-          "title": "‘Young people bring ideas’: how a UK climate and nature service could help solve Neets crisis",
-          "link": "https://www.theguardian.com/environment/2026/dec/28/campaign-uk-climate-and-nature-service-neets-youth-jobs",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Ministers urged to back scheme that would tackle climate crisis and provide jobs that cannot be filled by AI&lt;/p&gt;&lt;p&gt;When Nina Stubbington left school at 16 she feared she would never be able to hold down a job – especially one she loved. Suffering from chronic fatigue syndrome, she was unable to complete her A-levels and was unsure how her life would pan out. “It was quite a difficult time,” says Stubbington, now 24.&lt;/p&gt;&lt;p&gt;Living at home in Bournemouth, she was on",
-          "published": "2026-12-28T12:00:20.000Z",
-          "score": 7
-        },
-        {
-          "title": "Land of fire and drought: how extreme weather affected UK wildlife in 2026",
-          "link": "https://www.theguardian.com/environment/2026/dec/28/extreme-weather-uk-wildlife-2026-national-trust",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Report lays bare devastation of heat and storms in England, Wales and Northern Ireland, but it is not all bad news&lt;/p&gt;&lt;p&gt;It was a year of thrilling sightings in the parks and gardens of the UK, from hummingbird hawk-moths to &lt;a href=\"https://www.theguardian.com/environment/2026/jul/24/rare-night-heron-somerset-holnicote-river-reset\"&gt;black-crowned night herons&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;But the &lt;a href=\"https://www.theguardian.com/environment/2026/nov/24/summer-hea",
-          "published": "2026-12-28T06:00:13.000Z",
-          "score": 7
-        },
-        {
-          "title": "Reader donations pass £600,000 at halfway point of Guardian charity appeal",
-          "link": "https://www.theguardian.com/society/2026/dec/28/reader-donations-guardian-charity-appeal",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Donated funds from 2026 appeal will support communities devastated by climate crisis and extreme weather&lt;/p&gt;&lt;p&gt;• &lt;a href=\"https://guardian.ctdonate.org/\"&gt;Donate to the charity appeal here&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Readers’ donations to the Guardian’s 2026 charity appeal in support of communities devastated by the climate crisis and extreme weather have passed £600,000 as the campaign reaches its halfway point.&lt;/p&gt;&lt;p&gt;The Guardian has partnered with &lt;a h",
-          "published": "2026-12-28T11:08:02.000Z",
-          "score": 4
-        },
-        {
-          "title": "Choking fires, deadly heat and devastating floods: 2026 in extreme weather",
-          "link": "https://www.theguardian.com/world/2026/nov/14/fires-heat-floods-extreme-weather-2026",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;People around the world have contended with unprecedented weather events and their fatal effects caused by the climate catastrophe&lt;/p&gt;&lt;p&gt;After the world’s hottest summer since records began in 1850, the death toll from extreme weather in 2026 is already in the high tens of thousands. That is a conservative estimate and is certain to rise much higher.&lt;/p&gt;&lt;p&gt;As &lt;a href=\"https://www.theguardian.com/environment/2026/dec/10/truly-alarming-met-office-forecasts-2027-",
-          "published": "2026-12-28T09:56:40.000Z",
-          "score": 4
-        },
-        {
-          "title": "The Hotspot | Community cathedrals: The transformative potential hiding in our towns and cities",
-          "link": "https://www.theguardian.com/sport/2026/dec/28/stadiums-clean-renewable-energy-community-green-building-the-hotspot-newsletter",
+          "title": "‘It’s easy to take clean air for granted here’: how three Nordic capitals became the envy of Europe",
+          "link": "https://www.theguardian.com/environment/2026/dec/29/nordic-capitals-clean-air-copenhagen-stockholm-helsinki",
           "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;In today’s newsletter: how our sporting stadiums have the capacity to generate clean energy, provide jobs and boost public health&lt;/p&gt;&lt;p&gt;“We are a nation of venues,” according to Paul van Zyl, the social impact entrepreneur who recently brought together leaders across sport, business and local communities at Villa Park.&lt;/p&gt;&lt;p&gt;The challenge was to rethink how sports stadiums are used every day, not only on match days. There is an opportunity to go beyond the constr",
-          "published": "2026-12-28T10:29:28.000Z",
-          "score": 4
+          "description": "&lt;p&gt;With air pollution killing about 300,000 EU residents every year, Copenhagen, Stockholm and Helsinki are leading the way in ‘freshening up’&lt;/p&gt;&lt;p&gt;It is a form of death that exacts a far greater toll in reality than those we fear in our imaginations. Every year, tiny particles and toxic gases kill about 300,000 people in the EU – a figure more than 10 times greater than deaths from car crashes, 100 times greater than murders and tens of thousands of times greater than terrori",
+          "published": "2026-12-29T13:06:39.000Z",
+          "score": 10
+        },
+        {
+          "title": "UK must break reliance on fossil fuels, energy minister says ahead of Rosebank decision",
+          "link": "https://www.theguardian.com/uk-news/2026/dec/29/uk-must-break-rosebank-oilfield-reliance-on-fossil-fuels-says-energy-minister",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Michael Shanks says government is ‘facing a line in the sand’ as decision on Rosebank oilfield approaches&lt;/p&gt;&lt;p&gt;The government is determined to break Britain’s reliance on volatile fossil fuel markets “once and for all”, an energy minister has said, ahead of a policy-defining decision on the Rosebank oilfield.&lt;/p&gt;&lt;p&gt;In the face of pressure to roll back net zero targets and approve drilling at Rosebank, Michael Shanks told the Guardian the UK was facing a “line in",
+          "published": "2026-12-29T10:45:23.000Z",
+          "score": 7
+        },
+        {
+          "title": "The secret world of whales: how science is revealing the truth about these extraordinary creatures",
+          "link": "https://www.theguardian.com/environment/2026/dec/29/songs-midwifery-chat-technology-understanding-whales-cetaceans-conservation",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Sentient mammals with an age-old culture, 21st-century technology has shown how whales feel grief, share songs and work together&lt;/p&gt;&lt;p&gt;A “super-group” of humpback whales, sperm whales helping a mother give birth and beluga whales that click, whistle and squeal. New technology – drones and hydrophones, electronic tagging and the advent of AI – are enabling us to observe, track and even interact with cetaceans, allowing us to enter the extraordinary world of the whale as never",
+          "published": "2026-12-29T11:00:51.000Z",
+          "score": 2
+        },
+        {
+          "title": "Cushendun teenager joins project to save hometown coastline",
+          "link": "https://www.bbc.co.uk/news/videos/c6lyyl8rvnzgo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "Nineteen-year-old Xavier Logan says he worries about the change to the coast at Cushendun.",
+          "published": "2026-12-29T06:58:34.000Z",
+          "score": 2
+        },
+        {
+          "title": "'Fireball' meteor shower to end the year and start 2027",
+          "link": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "The Quadrantid meteor shower is active until 12 January 2027 with peak viewing expected between 3 and 4 January.",
+          "published": "2026-12-28T14:16:14.000Z",
+          "score": 2
         }
       ]
     },
     {
       "id": "finance",
       "title": "Green Finance & Investment",
-      "items": []
+      "items": [
+        {
+          "title": "China extends loan interest subsidy plans through 2027 to boost demand, investment - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPS0RSVFBvM1JiTjJpa3FIMUd4MUdtRmNqVmNocExKQ2RWSkFlczhkY2I0MXM4WEgwTHl4U1hHNEpVTnRDZ0pCV0o2QjhhOEZmYXRPdExOYU94dldPQkJsTnFENDZFZHdxRmxqdEZkaEI1NnpoMEVodkl1YTJEOTVmeEJSNjZER2RUSU9uYkdFM2JMUlI0VUJCYmtfdmptdkNyUnVnU3pES0pNdHZsY3FRNUNPdzk1ZUVUWHBZdg?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxPS0RSVFBvM1JiTjJpa3FIMUd4MUdtRmNqVmNocExKQ2RWSkFlczhkY2I0MXM4WEgwTHl4U1hHNEpVTnRDZ0pCV0o2QjhhOEZmYXRPdExOYU94dldPQkJsTnFENDZFZHdxRmxqdEZkaEI1NnpoMEVodkl1YTJEOTVmeEJSNjZER2RUSU9uYkdFM2JMUlI0VUJCYmtfdmptdkNyUnVnU3pES0pNdHZsY3FRNUNPdzk1ZUVUWHBZdg?oc=5\" target=\"_blank\"&gt;China extends loan interest subsidy plans through 2027 to boost demand, investment&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-29T09:03:26.000Z",
+          "score": 2
+        },
+        {
+          "title": "US judge closes Musk, Tesla fund created through SEC settlement - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONWxnWXVwQTJMRUtvV2VleU9vaGtPSTRPMGNDNFdWRXROcHI5NHhUenQ4V0NLTWs0Ql8wX3dlUVpTNmd0TEphSkRYRW82TmFsZjloTnJyeEdQU1RBT2kzYXk1WE9ncnRZOVl3Z2ZuNFBKLVk0aXA3amtNbkhrRDZ4RzF5YVlhX25FWkJXS1lBSmppdWZ6UkMxWlJ0YWlkdWJHcE42UnV2X2FxTmItckNpQjhacTdjUQ?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxONWxnWXVwQTJMRUtvV2VleU9vaGtPSTRPMGNDNFdWRXROcHI5NHhUenQ4V0NLTWs0Ql8wX3dlUVpTNmd0TEphSkRYRW82TmFsZjloTnJyeEdQU1RBT2kzYXk1WE9ncnRZOVl3Z2ZuNFBKLVk0aXA3amtNbkhrRDZ4RzF5YVlhX25FWkJXS1lBSmppdWZ6UkMxWlJ0YWlkdWJHcE42UnV2X2FxTmItckNpQjhacTdjUQ?oc=5\" target=\"_blank\"&gt;US judge closes Musk, Tesla fund created through SEC settlement&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-28T23:34:34.000Z",
+          "score": 2
+        }
+      ]
     },
     {
       "id": "eu_general",
@@ -92,19 +146,27 @@
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
+          "title": "European stocks starts final week of year higher as energy, defensives gain - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUU1oM2stLUhYYk1NRDd3MzNMdXNlNkN6RXZKeUlBcXhMbFlKcUJqOF8wbE1HY3BsOXFhZE5OWDVqanlqSXZEVlR3MVhvWFBtNHoxT3hrZHpRcGtkTWNXa3NWREtzbGIwano4X0lydHNiSHNnTjJkTDVDSzg4SGZqWEVzSWFYVDZncWFvZE9jaFFuZGh3VTNISzJlT0N5bXF6dzNIU1ZJWQ?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxNUU1oM2stLUhYYk1NRDd3MzNMdXNlNkN6RXZKeUlBcXhMbFlKcUJqOF8wbE1HY3BsOXFhZE5OWDVqanlqSXZEVlR3MVhvWFBtNHoxT3hrZHpRcGtkTWNXa3NWREtzbGIwano4X0lydHNiSHNnTjJkTDVDSzg4SGZqWEVzSWFYVDZncWFvZE9jaFFuZGh3VTNISzJlT0N5bXF6dzNIU1ZJWQ?oc=5\" target=\"_blank\"&gt;European stocks starts final week of year higher as energy, defensives gain&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-28T17:44:42.000Z",
+          "score": 13
+        },
+        {
+          "title": "European stocks steady, US futures weaken as AI fears linger - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQVzdtTGxvbzF3R25xM0d0MUgwSGgwNVdhYkcxQU1tdjJvN3pMMFFzNk5NbEJQUHlYbFI0aGRFMUdCQVJtRGw4eWJqMWNfSW1yTW1ONVl6ZzNQTGZ4ekNhcDdOMWN4RDktRDBvOWZVb293Y21ZQmZtMC1LZGRpdGFWN3VEOA?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMigwFBVV95cUxQVzdtTGxvbzF3R25xM0d0MUgwSGgwNVdhYkcxQU1tdjJvN3pMMFFzNk5NbEJQUHlYbFI0aGRFMUdCQVJtRGw4eWJqMWNfSW1yTW1ONVl6ZzNQTGZ4ekNhcDdOMWN4RDktRDBvOWZVb293Y21ZQmZtMC1LZGRpdGFWN3VEOA?oc=5\" target=\"_blank\"&gt;European stocks steady, US futures weaken as AI fears linger&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-29T12:51:43.000Z",
+          "score": 8
+        },
+        {
           "title": "Cuba calls for emergency meeting of UN Security Council after US strikes - Reuters",
           "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNb2hrd1dRSmM3bFBpaXJYLU9QR1BjTUZtUXhVOUs4bjRhNDh5eTBPVkhocU1oTGpSTUpnZzV6X1liSVVUZ3ZhREhYMGdqZzZtYW5YbTJ1Q1N3emFJeVUxQnhEamthUkxyLVFEVHpKUFJoLU1Qd2RFYWFYVmlMZldnWWFrbEdScXplUlI3OGFLNWtVc2w1dEg4clA0Z2pYdXFQU0pHM1lrdmp5WURJRldrQW1fYk1vQ2s?oc=5",
           "source": "Reuters World (via Google News)",
           "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxNb2hrd1dRSmM3bFBpaXJYLU9QR1BjTUZtUXhVOUs4bjRhNDh5eTBPVkhocU1oTGpSTUpnZzV6X1liSVVUZ3ZhREhYMGdqZzZtYW5YbTJ1Q1N3emFJeVUxQnhEamthUkxyLVFEVHpKUFJoLU1Qd2RFYWFYVmlMZldnWWFrbEdScXplUlI3OGFLNWtVc2w1dEg4clA0Z2pYdXFQU0pHM1lrdmp5WURJRldrQW1fYk1vQ2s?oc=5\" target=\"_blank\"&gt;Cuba calls for emergency meeting of UN Security Council after US strikes&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
           "published": "2026-12-28T17:05:47.000Z",
-          "score": 8
-        },
-        {
-          "title": "TIM drops board review of Italy's bid for EU-backed AI gigafactory, sources say - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPVDhsaVRmaDhHZnJuaFBEVUd3QXZKS09CZGdCSUd6T2lWdEViNUxfQnF0c1NFLTQ3TXdPd1QzU2w0ZXJVTFhqWGFXRmRfUjNxdlJCbU9xb2ZXU2J1Y3g2ZzVwcUhEeE80RmdRSG0yVDlxZUJCNERjX0JqZG0wcGpxV2NKbl9nOWdpaXdqRnV2RmtMQm5zSkp0LXc5ajROZG4zXy1LTkVtazBDUDNoaUlYaFZR?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxPVDhsaVRmaDhHZnJuaFBEVUd3QXZKS09CZGdCSUd6T2lWdEViNUxfQnF0c1NFLTQ3TXdPd1QzU2w0ZXJVTFhqWGFXRmRfUjNxdlJCbU9xb2ZXU2J1Y3g2ZzVwcUhEeE80RmdRSG0yVDlxZUJCNERjX0JqZG0wcGpxV2NKbl9nOWdpaXdqRnV2RmtMQm5zSkp0LXc5ajROZG4zXy1LTkVtazBDUDNoaUlYaFZR?oc=5\" target=\"_blank\"&gt;TIM drops board review of Italy's bid for EU-backed AI gigafactory, sources say&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-28T17:17:15.000Z",
           "score": 8
         },
         {
@@ -116,28 +178,20 @@
           "score": 8
         },
         {
-          "title": "Serbia's student-led movement declares victory in presidential election",
-          "link": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "Student List candidate Radomir Saičić secured 83.7% of the vote, according to preliminary data from pollster CRTA.",
-          "published": "2026-12-28T03:10:33.000Z",
-          "score": 6
-        },
-        {
-          "title": "US: Trump rejects export controls bill on AI chips, but allows passage",
-          "link": "https://www.dw.com/en/us-trump-rejects-export-controls-bill-on-ai-chips-but-allows-passage/a-80302566?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "Trump said the new legislation aimed at restricting China&#039;s access to advanced microchips was &quot;bad and dangerous&quot; for the US and its national security.",
-          "published": "2026-12-28T04:52:00.000Z",
-          "score": 6
+          "title": "Slovakia says EU statement on Cuba not strong enough - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZU9SdnFDSXhLUThydlAxeGZFekxJTHd6ckcyTlZQVDU1a0dsY3g3dTJDRjg2aGVOckxqUjNEUC14dkZWWXcyLXkyeTI1U25vX1c4MWZvckFyMm44LVNBRGt4QU9UY211dXlMRXd3ekJVU19ZMm9tRkhtby1Ob3lrZ2Vfa3hTbmpXU21VZzZqUFBOaVJqZHphQlczc3YxVVVoRnc?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiogFBVV95cUxNZU9SdnFDSXhLUThydlAxeGZFekxJTHd6ckcyTlZQVDU1a0dsY3g3dTJDRjg2aGVOckxqUjNEUC14dkZWWXcyLXkyeTI1U25vX1c4MWZvckFyMm44LVNBRGt4QU9UY211dXlMRXd3ekJVU19ZMm9tRkhtby1Ob3lrZ2Vfa3hTbmpXU21VZzZqUFBOaVJqZHphQlczc3YxVVVoRnc?oc=5\" target=\"_blank\"&gt;Slovakia says EU statement on Cuba not strong enough&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2026-12-29T10:52:10.000Z",
+          "score": 8
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 366,
-    "articlesLast24h": 136,
-    "afterDedup": 124,
+    "totalArticlesScanned": 367,
+    "articlesLast24h": 138,
+    "afterDedup": 128,
     "feedsQueried": 19
   }
 }
