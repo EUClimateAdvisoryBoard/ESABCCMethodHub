@@ -2,7 +2,7 @@
 %“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 9 0 R /F5 33 0 R
+/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 9 0 R /F5 80 0 R
 >>
 endobj
 2 0 obj
@@ -23,29 +23,29 @@ endobj
 5 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=PEC2020-2030&unit=MTOE)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 610.9554 442.4083 619.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=PEC_EED&unit=MTOE)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 620.1554 442.4083 629.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 6 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=PEC2020-2030&unit=MTOE)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 601.7554 440.3585 610.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=PEC_EED&unit=MTOE)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 610.9554 440.3585 619.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 7 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=PEC2020-2030&unit=MTOE)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 592.5554 440.1513 601.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=PEC_EED&unit=MTOE)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 601.7554 440.1513 610.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 8 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=PEC2020-2030&unit=MTOE)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 583.3554 402.3003 592.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=PEC_EED&unit=MTOE)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 592.5554 386.2497 601.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 9 0 obj
@@ -56,1140 +56,1000 @@ endobj
 10 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=FEC2020-2030&unit=MTOE)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 541.5554 442.4083 550.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=FEC_EED&unit=MTOE)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 559.9554 442.4083 568.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 11 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=FEC2020-2030&unit=MTOE)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 532.3554 440.3585 541.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=FEC_EED&unit=MTOE)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 550.7554 440.3585 559.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 12 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=FEC2020-2030&unit=MTOE)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 523.1554 444.6727 532.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=FEC_EED&unit=MTOE)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 541.5554 444.6727 550.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 13 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=FEC2020-2030&unit=MTOE)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 513.9554 397.3645 522.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?format=JSON&geo=EU27_2020&nrg_bal=FEC_EED&unit=MTOE)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 532.3554 381.3139 541.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 14 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&nrg_bal=FC_E&siec=E7000&unit=PC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 481.3554 442.4083 490.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&nrg_bal=FC_E&siec=E7000&unit=GWH)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 499.7554 442.4083 508.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 15 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&nrg_bal=FC_E&siec=E7000&unit=PC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 472.1554 441.9939 481.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&nrg_bal=FC_E&siec=E7000&unit=GWH)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 490.5554 441.9939 499.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 16 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&nrg_bal=FC_E&siec=E7000&unit=PC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 462.9554 443.8513 471.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&nrg_bal=FC_E&siec=E7000&unit=GWH)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 481.3554 443.8513 490.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 17 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&nrg_bal=FC_E&siec=E7000&unit=PC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 453.7554 393.4647 462.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&nrg_bal=FC_E&siec=E7000&unit=GWH)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 472.1554 401.2717 481.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 18 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&nrg_bal=FC_IND_E&siec=E7000&unit=PC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 421.1554 442.4083 430.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&nrg_bal=FC_IND_E&siec=E7000&unit=GWH)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 439.5554 442.4083 448.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 19 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&nrg_bal=FC_IND_E&siec=E7000&unit=PC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 411.9554 441.9939 420.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&nrg_bal=FC_IND_E&siec=E7000&unit=GWH)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 430.3554 441.9939 439.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 20 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&nrg_bal=FC_IND_E&siec=E7000&unit=PC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 402.7554 443.8513 411.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&nrg_bal=FC_IND_E&siec=E7000&unit=GWH)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 421.1554 443.8513 430.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 21 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&nrg_bal=FC_IND_E&siec=E7000&unit=PC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 393.5554 410.3219 402.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&nrg_bal=FC_IND_E&siec=E7000&unit=GWH)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 411.9554 418.1289 420.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 22 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/cei_srm030?format=JSON&geo=EU27_2020&unit=PC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 360.9554 442.4083 369.8354 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 379.3554 442.4083 388.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 23 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/cei_srm030?format=JSON&geo=EU27_2020&unit=PC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 351.7554 441.5795 360.6354 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 370.1554 441.5795 379.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 24 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/cei_srm030?format=JSON&geo=EU27_2020&unit=PC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 342.5554 437.6797 351.4354 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 360.9554 437.6797 369.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 25 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rd_e_gerdtot?format=JSON&geo=EU27_2020&sectperf=TOTAL&unit=PC_GDP)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 300.7554 442.4083 309.6354 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 319.1554 442.4083 328.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 26 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rd_e_gerdtot?format=JSON&geo=EU27_2020&sectperf=TOTAL&unit=PC_GDP)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 291.5554 442.8301 300.4354 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 309.9554 442.8301 318.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 27 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rd_e_gerdtot?format=JSON&geo=EU27_2020&sectperf=TOTAL&unit=PC_GDP)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 282.3554 444.2583 291.2354 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 300.7554 444.2583 309.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 28 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rd_e_gerdtot?format=JSON&geo=EU27_2020&sectperf=TOTAL&unit=PC_GDP)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 273.1554 384.6069 282.0354 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 291.5554 384.6069 300.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 29 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 240.5554 442.4083 249.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GIC&siec=TOTAL)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 258.9554 442.4083 267.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 30 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 231.3554 444.0585 240.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GIC&siec=TOTAL)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 249.7554 441.9939 258.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 31 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 222.1554 441.3797 231.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GIC&siec=TOTAL)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 240.5554 444.2583 249.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 32 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 212.9554 421.8141 221.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GIC&siec=TOTAL)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 231.3554 397.5643 240.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 33 0 obj
 <<
-/BaseFont /ZapfDingbats /Name /F5 /Subtype /Type1 /Type /Font
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_IND_E&siec=TOTAL)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 198.7554 442.4083 207.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 34 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A2)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 171.1554 442.4083 180.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_IND_E&siec=TOTAL)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 189.5554 441.9939 198.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 35 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A2)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 161.9554 444.0585 170.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_IND_E&siec=TOTAL)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 180.3554 444.2583 189.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 36 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A2)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 152.7554 441.3797 161.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_IND_E&siec=TOTAL)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 171.1554 420.1787 180.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 37 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A2)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 143.5554 421.8141 152.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_OTH_HH_E&siec=TOTAL)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 120.1554 442.4083 129.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 38 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A4)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 110.9554 442.4083 119.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_OTH_HH_E&siec=TOTAL)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 110.9554 441.9939 119.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 39 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A4)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 101.7554 444.0585 110.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_OTH_HH_E&siec=TOTAL)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 101.7554 444.2583 110.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 40 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A4)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 92.55543 441.3797 101.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_OTH_HH_E&siec=TOTAL)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 92.55543 437.8573 101.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 41 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A4)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 83.35543 421.8141 92.23543 ] /Subtype /Link /Type /Annot
->>
-endobj
-42 0 obj
-<<
 /Annots [ 5 0 R 6 0 R 7 0 R 8 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 
   16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 
-  26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 34 0 R 35 0 R 36 0 R 
-  37 0 R 38 0 R 39 0 R 40 0 R 41 0 R ] /Contents 173 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 172 0 R /Resources <<
+  26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 33 0 R 34 0 R 35 0 R 
+  36 0 R 37 0 R 38 0 R 39 0 R 40 0 R ] /Contents 293 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 292 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
 
 >> /Type /Page
+>>
+endobj
+42 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_OTH_HH_E)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 737.3554 442.4083 746.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 43 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 737.3554 442.4083 746.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_OTH_HH_E)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 728.1554 441.9939 737.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 44 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 728.1554 444.0585 737.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_OTH_HH_E)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 718.9554 444.2583 727.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 45 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 718.9554 441.3797 727.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_OTH_HH_E)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 709.7554 391.5925 718.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 46 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 709.7554 421.8141 718.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_OTH_CP_E)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 658.7554 442.4083 667.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 47 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 667.9554 442.4083 676.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_OTH_CP_E)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 649.5554 441.9939 658.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 48 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 658.7554 444.0585 667.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_OTH_CP_E)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 640.3554 444.2583 649.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 49 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 649.5554 441.3797 658.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_OTH_CP_E)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 631.1554 391.1855 640.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 50 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 640.3554 410.7067 649.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.industrytransition.org/green-steel-tracker/)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 580.1554 441.5647 589.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 51 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF1)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 607.7554 442.4083 616.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.industrytransition.org/green-steel-tracker/)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 570.9554 351.9063 579.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 52 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF1)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 598.5554 444.0585 607.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.cementeurope.eu/about-us/key-facts-figures/)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 483.1554 443.6367 492.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 53 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF1)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 589.3554 441.3797 598.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.cementeurope.eu/about-us/key-facts-figures/)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 473.9554 361.7779 482.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 54 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF1)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 580.1554 410.7067 589.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.cementeurope.eu/innovation-projects/)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 330.9554 442.8153 339.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 55 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 547.5554 442.4083 556.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.cementeurope.eu/innovation-projects/)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 321.7554 339.5705 330.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 56 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 538.3554 444.0585 547.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://cefic.org/solutions-explained/low-carbon-technologies-projects/)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 215.5554 444.0363 224.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 57 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 529.1554 441.3797 538.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://cefic.org/solutions-explained/low-carbon-technologies-projects/)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 206.3554 402.5001 215.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 58 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 519.9554 412.7639 528.8354 ] /Subtype /Link /Type /Annot
+/Annots [ 42 0 R 43 0 R 44 0 R 45 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 
+  52 0 R 53 0 R 54 0 R 55 0 R 56 0 R 57 0 R ] /Contents 294 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 292 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
 >>
 endobj
 59 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=TOTX4_MEMONIA)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 468.9554 442.4083 477.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://data-explorer.oecd.org/vis?df[ds]=dsDisseminate&df[id]=DSD_PAT_DEV%40DF_PAT_DEV)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 728.1554 443.4369 737.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 60 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=TOTX4_MEMONIA)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 459.7554 444.0585 468.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://data-explorer.oecd.org/vis?df[ds]=dsDisseminate&df[id]=DSD_PAT_DEV%40DF_PAT_DEV)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 718.9554 443.0003 727.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 61 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=TOTX4_MEMONIA)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 450.5554 441.3797 459.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://data-explorer.oecd.org/vis?df[ds]=dsDisseminate&df[id]=DSD_PAT_DEV%40DF_PAT_DEV)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 709.7554 365.0709 718.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 62 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=TOTX4_MEMONIA)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 441.3554 444.4285 450.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://data-explorer.oecd.org/vis?df[ds]=dsDisseminate&df[id]=DSD_AGR%40DF_OUTLOOK_2026_2035)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 566.7554 443.4369 575.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 63 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=TOTX4_MEMONIA)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 432.1554 321.4775 441.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://data-explorer.oecd.org/vis?df[ds]=dsDisseminate&df[id]=DSD_AGR%40DF_OUTLOOK_2026_2035)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 557.5554 443.4073 566.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 64 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 399.5554 442.4083 408.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://data-explorer.oecd.org/vis?df[ds]=dsDisseminate&df[id]=DSD_AGR%40DF_OUTLOOK_2026_2035)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 548.3554 390.5861 557.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 65 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 390.3554 444.4729 399.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.eurofer.eu/publications/brochures-booklets-and-factsheets/european-steel-in-figures-2026)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 359.3554 444.8651 368.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 66 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 381.1554 440.1439 390.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.eurofer.eu/publications/brochures-booklets-and-factsheets/european-steel-in-figures-2026)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 350.1554 444.0437 359.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 67 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 371.9554 364.0497 380.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.eurofer.eu/publications/brochures-booklets-and-factsheets/european-steel-in-figures-2026)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 340.9554 372.8853 349.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 68 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 330.1554 442.4083 339.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 225.5554 442.4083 234.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 69 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 320.9554 444.4729 329.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 216.3554 444.0585 225.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 70 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 311.7554 440.1439 320.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 207.1554 441.3797 216.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 71 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 302.5554 364.0497 311.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 197.9554 421.8141 206.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 72 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 260.7554 442.4083 269.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3B1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 165.3554 442.4083 174.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 73 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 251.5554 444.0585 260.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3B1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 156.1554 444.0585 165.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 74 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 242.3554 441.3797 251.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3B1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 146.9554 441.3797 155.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 75 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 233.1554 421.8141 242.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3B1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 137.7554 421.8141 146.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 76 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_hv_psmod?format=JSON&geo=EU27_2020&unit=PC&vehicle=CAR_BUS_TOT)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 191.3554 442.4083 200.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 95.95543 442.4083 104.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 77 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_hv_psmod?format=JSON&geo=EU27_2020&unit=PC&vehicle=CAR_BUS_TOT)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 182.1554 441.5869 191.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 86.75543 444.4581 95.63543 ] /Subtype /Link /Type /Annot
 >>
 endobj
 78 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_hv_psmod?format=JSON&geo=EU27_2020&unit=PC&vehicle=CAR_BUS_TOT)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 172.9554 440.1513 181.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 77.55543 444.4581 86.43543 ] /Subtype /Link /Type /Annot
 >>
 endobj
 79 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_hv_psmod?format=JSON&geo=EU27_2020&unit=PC&vehicle=CAR_BUS_TOT)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 163.7554 405.5711 172.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 68.35543 396.7355 77.23543 ] /Subtype /Link /Type /Annot
 >>
 endobj
 80 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_lormot?format=JSON&geo=EU27_2020&unit=NR&vehicle=LOR_HVY&mot_nrg=ELC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 121.9554 442.4083 130.8354 ] /Subtype /Link /Type /Annot
+/BaseFont /ZapfDingbats /Name /F5 /Subtype /Type1 /Type /Font
 >>
 endobj
 81 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_lormot?format=JSON&geo=EU27_2020&unit=NR&vehicle=LOR_HVY&mot_nrg=ELC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 112.7554 444.0511 121.6354 ] /Subtype /Link /Type /Annot
+/Annots [ 59 0 R 60 0 R 61 0 R 62 0 R 63 0 R 64 0 R 65 0 R 66 0 R 67 0 R 68 0 R 
+  69 0 R 70 0 R 71 0 R 72 0 R 73 0 R 74 0 R 75 0 R 76 0 R 77 0 R 78 0 R 
+  79 0 R ] /Contents 295 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 292 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
 >>
 endobj
 82 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_lormot?format=JSON&geo=EU27_2020&unit=NR&vehicle=LOR_HVY&mot_nrg=ELC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 103.5554 442.2085 112.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 737.3554 442.4083 746.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 83 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_lormot?format=JSON&geo=EU27_2020&unit=NR&vehicle=LOR_HVY&mot_nrg=ELC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 94.35543 437.4503 103.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 728.1554 444.4729 737.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 84 0 obj
 <<
-/Annots [ 43 0 R 44 0 R 45 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 52 0 R 
-  53 0 R 54 0 R 55 0 R 56 0 R 57 0 R 58 0 R 59 0 R 60 0 R 61 0 R 62 0 R 
-  63 0 R 64 0 R 65 0 R 66 0 R 67 0 R 68 0 R 69 0 R 70 0 R 71 0 R 72 0 R 
-  73 0 R 74 0 R 75 0 R 76 0 R 77 0 R 78 0 R 79 0 R 80 0 R 81 0 R 82 0 R 
-  83 0 R ] /Contents 174 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 172 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 718.9554 443.4369 727.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 85 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_TRA_E)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 746.5554 442.4083 755.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 709.7554 444.8577 718.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 86 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_TRA_E)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 737.3554 441.9939 746.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 677.1554 441.5869 686.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 87 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_TRA_E)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 728.1554 444.2583 737.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 667.9554 419.7939 676.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 88 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_TRA_E)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 718.9554 375.9711 727.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 607.7554 441.5869 616.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 89 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4A)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 686.3554 442.4083 695.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 598.5554 419.7939 607.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 90 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4A)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 677.1554 444.0585 686.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 538.3554 441.5869 547.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 91 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4A)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 667.9554 441.3797 676.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 529.1554 419.7939 538.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 92 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4A)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 658.7554 417.6997 667.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 468.9554 441.5869 477.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 93 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4B)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 616.9554 442.4083 625.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 459.7554 419.7939 468.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 94 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4B)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 607.7554 444.0585 616.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 399.5554 441.5869 408.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 95 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4B)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 598.5554 441.3797 607.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 390.3554 419.7939 399.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 96 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4B)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 589.3554 417.6997 598.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 330.1554 441.5869 339.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 97 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GIC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 547.5554 442.4083 556.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 320.9554 419.7939 329.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 98 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GIC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 538.3554 441.9939 547.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_urtd?format=JSON&geo=EU27_2020&nrg_bal=FC_TRA_E_RED&siec=R5280S&unit=KTOE)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 251.5554 442.4083 260.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 99 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GIC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 529.1554 444.2583 538.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_urtd?format=JSON&geo=EU27_2020&nrg_bal=FC_TRA_E_RED&siec=R5280S&unit=KTOE)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 242.3554 442.4157 251.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 100 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GIC)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 519.9554 351.2995 528.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_urtd?format=JSON&geo=EU27_2020&nrg_bal=FC_TRA_E_RED&siec=R5280S&unit=KTOE)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 233.1554 442.6155 242.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 101 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasfw?format=JSON&geo=EU27_2020&nace_r2=TOT&unit=KG_HAB)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 487.3554 442.4083 496.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_urtd?format=JSON&geo=EU27_2020&nrg_bal=FC_TRA_E_RED&siec=R5280S&unit=KTOE)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 223.9554 441.9791 232.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 102 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasfw?format=JSON&geo=EU27_2020&nace_r2=TOT&unit=KG_HAB)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 478.1554 439.9367 487.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_urtd?format=JSON&geo=EU27_2020&nrg_bal=FC_TRA_E_RED&siec=R5280S&unit=KTOE)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 214.7554 324.3561 223.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 103 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasfw?format=JSON&geo=EU27_2020&nace_r2=TOT&unit=KG_HAB)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 468.9554 442.2085 477.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF2C1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 172.9554 442.4083 181.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 104 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasfw?format=JSON&geo=EU27_2020&nace_r2=TOT&unit=KG_HAB)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 459.7554 375.1497 468.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF2C1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 163.7554 444.0585 172.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 105 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?format=JSON&geo=EU27_2020&indic_de=AVG)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 417.9554 442.4083 426.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF2C1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 154.5554 441.3797 163.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 106 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?format=JSON&geo=EU27_2020&indic_de=AVG)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 408.7554 439.9441 417.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF2C1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 145.3554 422.2211 154.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 107 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?format=JSON&geo=EU27_2020&indic_de=AVG)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 399.5554 443.0299 408.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF2A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 85.15543 442.4083 94.03543 ] /Subtype /Link /Type /Annot
 >>
 endobj
 108 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?format=JSON&geo=EU27_2020&indic_de=AVG)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 390.3554 324.7705 399.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF2A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 75.95543 444.0585 84.83543 ] /Subtype /Link /Type /Annot
 >>
 endobj
 109 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C241)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 348.5554 442.4083 357.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF2A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 66.75543 441.3797 75.63543 ] /Subtype /Link /Type /Annot
 >>
 endobj
 110 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C241)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 339.3554 443.6367 348.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF2A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 57.55543 421.8141 66.43543 ] /Subtype /Link /Type /Annot
 >>
 endobj
 111 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C241)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 330.1554 439.7443 339.0354 ] /Subtype /Link /Type /Annot
+/Annots [ 82 0 R 83 0 R 84 0 R 85 0 R 86 0 R 87 0 R 88 0 R 89 0 R 90 0 R 91 0 R 
+  92 0 R 93 0 R 94 0 R 95 0 R 96 0 R 97 0 R 98 0 R 99 0 R 100 0 R 101 0 R 
+  102 0 R 103 0 R 104 0 R 105 0 R 106 0 R 107 0 R 108 0 R 109 0 R 110 0 R ] /Contents 296 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 292 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
 >>
 endobj
 112 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C241)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 320.9554 442.2011 329.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?format=JSON&geo=EU27_2020&unit=PAS&tra_meas=PAS_CRD&tra_cov=INTL_IEU27_2020&schedule=TOT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 737.3554 442.4083 746.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 113 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C235)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 279.1554 442.4083 288.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?format=JSON&geo=EU27_2020&unit=PAS&tra_meas=PAS_CRD&tra_cov=INTL_IEU27_2020&schedule=TOT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 728.1554 443.2297 737.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 114 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C235)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 269.9554 443.6367 278.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?format=JSON&geo=EU27_2020&unit=PAS&tra_meas=PAS_CRD&tra_cov=INTL_IEU27_2020&schedule=TOT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 718.9554 443.0373 727.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 115 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C235)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 260.7554 439.7443 269.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?format=JSON&geo=EU27_2020&unit=PAS&tra_meas=PAS_CRD&tra_cov=INTL_IEU27_2020&schedule=TOT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 709.7554 443.2075 718.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 116 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C235)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 251.5554 442.2011 260.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?format=JSON&geo=EU27_2020&unit=PAS&tra_meas=PAS_CRD&tra_cov=INTL_IEU27_2020&schedule=TOT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 700.5554 391.6147 709.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 117 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C201)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 209.7554 442.4083 218.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 594.3554 442.4083 603.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 118 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C201)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 200.5554 443.6367 209.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 585.1554 444.0585 594.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 119 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C201)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 191.3554 439.7443 200.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 575.9554 441.3797 584.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 120 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C201)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 182.1554 442.2011 191.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 566.7554 421.8141 575.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 121 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 149.5554 442.4083 158.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A2)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 524.9554 442.4083 533.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 122 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 140.3554 444.4729 149.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A2)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 515.7554 444.0585 524.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 123 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 131.1554 443.4369 140.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A2)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 506.5554 441.3797 515.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 124 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 121.9554 444.8577 130.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A2)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 497.3554 421.8141 506.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 125 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 89.35543 442.4083 98.23543 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A4)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 464.7554 442.4083 473.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 126 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 80.15543 444.4729 89.03543 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A4)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 455.5554 444.0585 464.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 127 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 70.95543 443.4369 79.83543 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A4)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 446.3554 441.3797 455.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 128 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 61.75543 444.8577 70.63543 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A4)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 437.1554 421.8141 446.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 129 0 obj
 <<
-/Annots [ 85 0 R 86 0 R 87 0 R 88 0 R 89 0 R 90 0 R 91 0 R 92 0 R 93 0 R 94 0 R 
-  95 0 R 96 0 R 97 0 R 98 0 R 99 0 R 100 0 R 101 0 R 102 0 R 103 0 R 104 0 R 
-  105 0 R 106 0 R 107 0 R 108 0 R 109 0 R 110 0 R 111 0 R 112 0 R 113 0 R 114 0 R 
-  115 0 R 116 0 R 117 0 R 118 0 R 119 0 R 120 0 R 121 0 R 122 0 R 123 0 R 124 0 R 
-  125 0 R 126 0 R 127 0 R 128 0 R ] /Contents 175 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 172 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 395.3554 442.4083 404.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 130 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 746.5554 442.4083 755.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 386.1554 444.0585 395.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 131 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 737.3554 444.4729 746.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 376.9554 441.3797 385.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 132 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 728.1554 443.4369 737.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 367.7554 421.8141 376.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 133 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 718.9554 444.8577 727.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 325.9554 442.4083 334.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 134 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 686.3554 442.4083 695.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 316.7554 444.0585 325.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 135 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 677.1554 444.4729 686.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 307.5554 441.3797 316.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 136 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 667.9554 443.4369 676.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 298.3554 410.7067 307.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 137 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 658.7554 444.8577 667.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 265.7554 442.4083 274.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 138 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 626.1554 442.4083 635.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 256.5554 444.0585 265.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 139 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 616.9554 444.4581 625.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 247.3554 441.3797 256.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 140 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 607.7554 444.4581 616.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=CH4&src_crf=CRF1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 238.1554 410.7067 247.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 141 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 598.5554 396.7355 607.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 205.5554 442.4083 214.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 142 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 565.9554 442.4083 574.8354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 196.3554 444.0585 205.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 143 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 556.7554 444.4581 565.6354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 187.1554 441.3797 196.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 144 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 547.5554 444.4581 556.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 177.9554 412.7639 186.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 145 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 538.3554 396.7355 547.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=TOTXMEMO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 126.9554 442.4083 135.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 146 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2000&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 496.5554 442.4083 505.4354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=TOTXMEMO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 117.7554 444.0585 126.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 147 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2000&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 487.3554 444.8725 496.2354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=TOTXMEMO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 108.5554 441.3797 117.4354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 148 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2000&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 478.1554 443.2223 487.0354 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=TOTXMEMO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 99.35543 436.1997 108.2354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 149 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2000&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 468.9554 443.0225 477.8354 ] /Subtype /Link /Type /Annot
->>
-endobj
-150 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2000&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 459.7554 314.4845 468.6354 ] /Subtype /Link /Type /Annot
->>
-endobj
-151 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2300F&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 427.1554 442.4083 436.0354 ] /Subtype /Link /Type /Annot
->>
-endobj
-152 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2300F&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 417.9554 444.8725 426.8354 ] /Subtype /Link /Type /Annot
->>
-endobj
-153 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2300F&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 408.7554 443.2223 417.6354 ] /Subtype /Link /Type /Annot
->>
-endobj
-154 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2300F&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 399.5554 442.2011 408.4354 ] /Subtype /Link /Type /Annot
->>
-endobj
-155 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2300F&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 390.3554 319.8273 399.2354 ] /Subtype /Link /Type /Annot
->>
-endobj
-156 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lspig?format=JSON&geo=EU27_2020&animals=A3100&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 357.7554 442.4083 366.6354 ] /Subtype /Link /Type /Annot
->>
-endobj
-157 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lspig?format=JSON&geo=EU27_2020&animals=A3100&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 348.5554 443.2297 357.4354 ] /Subtype /Link /Type /Annot
->>
-endobj
-158 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lspig?format=JSON&geo=EU27_2020&animals=A3100&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 339.3554 443.2223 348.2354 ] /Subtype /Link /Type /Annot
->>
-endobj
-159 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lspig?format=JSON&geo=EU27_2020&animals=A3100&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 330.1554 443.0225 339.0354 ] /Subtype /Link /Type /Annot
->>
-endobj
-160 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lspig?format=JSON&geo=EU27_2020&animals=A3100&month=M11_M12&unit=THS_HD)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 320.9554 314.4845 329.8354 ] /Subtype /Link /Type /Annot
->>
-endobj
-161 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3A3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 279.1554 442.4083 288.0354 ] /Subtype /Link /Type /Annot
->>
-endobj
-162 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3A3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 269.9554 444.0585 278.8354 ] /Subtype /Link /Type /Annot
->>
-endobj
-163 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3A3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 260.7554 441.3797 269.6354 ] /Subtype /Link /Type /Annot
->>
-endobj
-164 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3A3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 251.5554 421.8141 260.4354 ] /Subtype /Link /Type /Annot
->>
-endobj
-165 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3B3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 209.7554 442.4083 218.6354 ] /Subtype /Link /Type /Annot
->>
-endobj
-166 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3B3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 200.5554 444.0585 209.4354 ] /Subtype /Link /Type /Annot
->>
-endobj
-167 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3B3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 191.3554 441.3797 200.2354 ] /Subtype /Link /Type /Annot
->>
-endobj
-168 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3B3)
->> /Border [ 0 0 0 ] /Rect [ 309.1417 182.1554 421.8141 191.0354 ] /Subtype /Link /Type /Annot
->>
-endobj
-169 0 obj
-<<
-/Annots [ 130 0 R 131 0 R 132 0 R 133 0 R 134 0 R 135 0 R 136 0 R 137 0 R 138 0 R 139 0 R 
-  140 0 R 141 0 R 142 0 R 143 0 R 144 0 R 145 0 R 146 0 R 147 0 R 148 0 R 149 0 R 
-  150 0 R 151 0 R 152 0 R 153 0 R 154 0 R 155 0 R 156 0 R 157 0 R 158 0 R 159 0 R 
-  160 0 R 161 0 R 162 0 R 163 0 R 164 0 R 165 0 R 166 0 R 167 0 R 168 0 R ] /Contents 176 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 172 0 R /Resources <<
+/Annots [ 112 0 R 113 0 R 114 0 R 115 0 R 116 0 R 117 0 R 118 0 R 119 0 R 120 0 R 121 0 R 
+  122 0 R 123 0 R 124 0 R 125 0 R 126 0 R 127 0 R 128 0 R 129 0 R 130 0 R 131 0 R 
+  132 0 R 133 0 R 134 0 R 135 0 R 136 0 R 137 0 R 138 0 R 139 0 R 140 0 R 141 0 R 
+  142 0 R 143 0 R 144 0 R 145 0 R 146 0 R 147 0 R 148 0 R ] /Contents 297 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 292 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -1197,239 +1057,1402 @@ endobj
 >> /Type /Page
 >>
 endobj
+150 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 746.5554 442.4083 755.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+151 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 737.3554 444.4729 746.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+152 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 728.1554 440.1439 737.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+153 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 718.9554 364.0497 727.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+154 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 667.9554 442.4083 676.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+155 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 658.7554 444.4729 667.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+156 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 649.5554 440.1439 658.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+157 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GEP)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 640.3554 364.0497 649.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+158 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 598.5554 442.4083 607.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+159 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 589.3554 444.0585 598.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+160 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 580.1554 441.3797 589.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+161 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF1A1)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 570.9554 421.8141 579.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+162 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_hv_psmod?format=JSON&geo=EU27_2020&unit=PC&vehicle=CAR)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 519.9554 442.4083 528.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+163 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_hv_psmod?format=JSON&geo=EU27_2020&unit=PC&vehicle=CAR)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 510.7554 441.5869 519.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+164 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_hv_psmod?format=JSON&geo=EU27_2020&unit=PC&vehicle=CAR)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 501.5554 440.1513 510.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+165 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_hv_psmod?format=JSON&geo=EU27_2020&unit=PC&vehicle=CAR)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 492.3554 367.3279 501.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+166 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_lormot?format=JSON&geo=EU27_2020&unit=NR&vehicle=LOR_GT3P5&mot_nrg=ELC)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 422.9554 442.4083 431.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+167 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_lormot?format=JSON&geo=EU27_2020&unit=NR&vehicle=LOR_GT3P5&mot_nrg=ELC)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 413.7554 444.0511 422.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+168 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_lormot?format=JSON&geo=EU27_2020&unit=NR&vehicle=LOR_GT3P5&mot_nrg=ELC)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 404.5554 442.2085 413.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+169 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_lormot?format=JSON&geo=EU27_2020&unit=NR&vehicle=LOR_GT3P5&mot_nrg=ELC)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 395.3554 440.3363 404.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
 170 0 obj
 <<
-/PageMode /UseNone /Pages 172 0 R /Type /Catalog
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_lormot?format=JSON&geo=EU27_2020&unit=NR&vehicle=LOR_GT3P5&mot_nrg=ELC)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 386.1554 314.4845 395.0354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 171 0 obj
 <<
-/Author (\(anonymous\)) /CreationDate (D:20260716111714+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20260716111714+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (ESABCC Indicator Database \204 automated refresh report) /Trapped /False
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_TRA_E)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 325.9554 442.4083 334.8354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 172 0 obj
 <<
-/Count 4 /Kids [ 42 0 R 84 0 R 129 0 R 169 0 R ] /Type /Pages
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_TRA_E)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 316.7554 441.9939 325.6354 ] /Subtype /Link /Type /Annot
 >>
 endobj
 173 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2935
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_TRA_E)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 307.5554 444.2583 316.4354 ] /Subtype /Link /Type /Annot
 >>
-stream
-Gb"/)D/\/g')nJ00jjA,DHASb8X.^K32EOCCXG&n`eO^-!=VDoCppY1Q/q#smrq<*06[8f`+cMZ>`?T5he#F)o*f8"$3WRmrs`T@mtT3h5_1[-7R1h>L>cb^%$1BIU<Ak2B0+Q*5.KB,*Qt^m+''%/)0NI0_6f$e&KA$t&WT=r!BAR;#A6;-2)q@GBL^Kb<7MN"cl65]]K891O3(LY6'5dK4t)$K+;]"9Qj^a)87t43`fQ$*'DW?Wk@mu0K&LnjrW:+)E2`MLpt;ITe^iQ`oFG^)H-C<EZn6%'f"Dr?e#DLqec3-ISsi)dYfP8*#R]e5?uQ2=73&)Bgk@-^$R;1!n-<3V.*Vn=6oGXB_E0SbNJ:XU\0e>U5]N]>Z-fHodk@%0-fHk=gHiC;&e<gENY4Lp$uFfWRDg%-`,N7m"&]NZfRUT0V8;G';mfGdWC?Zb/]q.q7J%ss5jqAl,1AWq#ic,/%EaHj^7igkMjp<ur"lO)5VH(9K2qX5j^BM!7G\i+E#j[fXK3]90?q=hZ?0^>kopL(DU,uZb5mpgHY,,Z>8C%-esaAk/IppB9T$L:V-YhsMfF5$+)?jg&2u[X+3Ln?7r%[C]AE=Se4bO90!9NreLM26L5%HA@1\)j\-_/K5i[^M>IY,_D-NsW=CRU@^&p6(.&I&TRJajXg([=85!m#UJhftV2<./`>EOJ-`d3dZ,\)Yi?o#R4X'0DI,di+f</BmF"254KN:YYIklm&W/53R0Ku.kt-BZMa+Op<%EP%`N0F;9Q(EeVUaus!=VOiIXN_Ce^Ie[l"D`1qB`)=Ob7l7l[*UKW\icpd2_'-8OE#dFo8n>G7&H.2G_c:\]>UJ4A5&.VJjH$==70tkhH?.HA-ZdA(qGGQt]uTe6Z>%VtRGI;^PAd!;3YD:S'WPFGd<s((3>;i@Q^WB2&Z,<)dL!m</W&(Z/h$kZe-#@^:Edb_Xb'H2eF%R:#eEDp/b89Q34:3KI>E]_LkLq9i2UuKJddZ4A6ch%.[P.uF?T@@\X+VnY'OM-_]Lsnfu-bWEY"UL>-*(cHAE<*E*Uk?S;="g8=;1K@0`Q@,ajZeWJ`%[G^'?Vk2RcZFdKe/)b"Ki5LI;H%M2=c"mbd-@Lbg64/Fk?6^2f/n%'+s-t,,P92J"B[>.>ZaU"Hm846=#g6lSo(1_W^SGVBMVJYDkHnh*,1/6-</dA6;o*M#=/:u_RF_n_?J!`;q[CSa@+Z!=d-S@.bf>fYK_R(`Rq3uh?KVh"OjoKr(`DWmg0UMaCb]>M&of0W1;"FL`J]nK>k'_!-^2d!Iei`qcrhaZo6#lheo),O@kl%jcRY^T\<R%O5%<EQ.a*%FU9NPCM&m63()4h@"5clgPm[;"[+r+/pF7H?SX2BdBhejE?HgnGSiU>7_Y1>pPl^?=t&<47dZmFs^+aSt&_]ap#'U(^86mJ*&nSWl+pq$Y#6Sk:N!SSOtcOWk;4k<=\!@f'V`#*,t1/c.Dgn,'aD59?O=:Ysj3*7c!<ROr9@CMKK)6RYHUV$`qEpZ4sgd++5n6heV[I(Db>W.'lE,(pY1hTP,r&AA]ecUj8.kPcj_W-2?a9JGHS9D[s+k:jN1DlL:>rEY>AYB0G:slbfUN06La^TFQ;07r/\Hnt`_<KQm(bb$VJkHce@^Ku'Ej6+O?/W,,J%*.Vm`)Ej.RUM_MsP=]DQQnT1g?"718j/""?upU.BB7/)4IV^BZ%F<M\=lr7i6aRqYl>FCtW@.bPdi*hMeGi=D#:V#KuuaZ*]HdB&OpD1'?'*A?m;h/[6WKeE7N>g\6NcfBKGn?rpu*pB-b-I^M6Vpo4Nn/\lJON07m0a%">GPH?DVm>Jfc9"*L?8"e_B9t%>W_WI/!c:iQ!H)::>#J9?<p/;%QF<`)6T#j&m67CnCcXqFY/?rMu.]Cr;R1/*/c>\P)A]S5A',k]u3HfVd207DfQrNGL&6paNY;KDWki!iK\C;_Sl1@[1@1YA@h9uULK%ncOrIT[M*FkuH?+kQbPM'[*DTR%E13X7++B;lWAZp_3S@7"LI/bF/:n(]:TePI(435k)jon+!Jlkb\m!a?f1HESLScEc$S[;iH)Lt>t6t@;NV_(KdaWukq9g_.08ea3,ddKV'>H#ImS(mh.Jbj2XSe!k5A/O0`e8>t7;.BN@nEmnEk^Ts8rFbRP?BPoS=s>=N#5g_]aO,2U:no@?2EW(QI,;d\,FicZm\'RI=SEtO!aK\0WAXBq(Q7T]k#7suq@3OU,E\OZ%pAs6YJQB:=:Y1U[EdZ:okn;<";>eJC);o0lW&5%a2[An-j)a[?d.^'SM?O-p7o2FpDHh&\[O:iIba`aJ_IMO6JYLED]6Z[$LIh3Meu/*4UBmg\JYQ+)bhYPO+-rm"0UbmNr0g1h_e`:[g_NESQmN"?3osNXUdSrI//$D"9l].H5&)0j5[IqT<48E(61`B#[Aj*Z@/K_%VT"rmZ@5c")*(;0McUUet3<)YLa=;-F/^lXWW(I.u,X?^P1/.V/86Y,:2)bFb]Ynq;=oNLC0u,@*26m-LC3@!fb:aA-(\,4AA&3"ZY7]mbc=lFa10T"o.55^]SWI>:G)r[BUJJ1l6gI$!tM391+97c2S^XpqI@lC_,;>>3LpEH_C=O34BDm#[C<gH6M=R9I>$DSD,]Z%'Z<Y(SFTB>OJ86]knA1h2h-On&1j<e(ZI1A(W6NGgaNd+5n6;ZPf>sn_sN9IYmCXN8/aNee(86+4d(Rp\U*;PujbDN^#.FX4sG9\p:8nB/]M+B$HU?Z9V^5XDV[6Q*RtEg"i^ZXt"Ve26M*U>u4UdeKIN5;h8LKbHde@[Tp+!E*6"=l^Mh[C0aY9X6XW)9(c:dPrI?!Q"<6eXfn_3X*$^.c.Bo)7Ok688V0QVrQnk>b3b@sFGoFXh1FU1RNkdiqOu`^<`a%#Aa2pseO.gF2uS<&565oi'at~>endstream
 endobj
 174 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 3034
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=FC_TRA_E)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 298.3554 375.9711 307.2354 ] /Subtype /Link /Type /Annot
 >>
-stream
-Gb"/)Df=Ag'7ZWM_,h/;AWfL\=,UHWZS^p.-=,Up>CcbY/^lTs=`Qsa=n_*PUL[5dj&iT-A-;DPBOp^*hN<$ViuN7Z)=YK<hf+J"LE>`0`!Dj22aZ0JD:H0cB>&p>#C+qNG'(p4/IM_aGJlEW#@mr$-?`YO7Cm%5^1!dYHk=1$2[GLTfXg+S!Rb@J';ZD&IQGi.!(M3(%r;J?^sd7Mhj!/K>PFDFD?.P\)i5U!]$!XbG1CS%>?Ph#WQX"EV!7(m:Z$e]>)fm?Db$CrkLFgch]L>:J]ZW.?o.;'I\d2c\HSBsm)K1PHFgI%nL6q9Bo3`CesjN5-LufnN_lD3'6QLX6Pbh98J)m_U>C+Dqao$24+&Lf(q[B@48qF&DDRI#q=?.Bk\gUt4tNl#".CMec8`E$4Aq?:A$dB+SDG8MbL^hfh=J=nptd@h1o.oCN*(>>JXL@7\q:*'Y=0cU?""kRW7ci:l$,-&P`nBMC)PU.Pf.s8UmX-4N*DZ>`Dae]%U=s7)kb@],aPj)@Qk`oN,C=ABe^@SF]0sV;`NuIiIe^Q3];e[rt=gY3i6=h?o<LdocWEK4E!6]o.sQ.adGPH>P'k6()DWf4]ipVTS"_kjB&>jFjB,`_SL^5N>I#[df+J"k%;1G3kb=plT>2X3^R6L;(4qh//ZK2&pIj\2U9'hJR\RZ*UBL_\3%pTbO0"M9s5(c.@)-Gi:sPYfC/dG>hd,]QV0*UZ5J/DmF"h/+Ol@cUJ$s5FifSbLQ$:8ATFA;>f\'L0V5P2GHl%-6+<Yj/E`?sP"KGc,Wl"mpA-7Wkkq?'N+m<;(UKp]A!S-brcBa4pNnbYYa?`anbL.LXdQ(q5>4SfY_W"lC>lOc]@gmM+&7CBR.1iGQiT%jiB+huiD+&O3/q#K>-uLG$`\NLl_/7=2q]FGOBC_\Z^cf+a\9Q;LW*[Y+&X^bJYpE+PKG65P]qoZZc`O50Yh)j64ST)1/=5Q-ZPN@/T@KEpklT?"E<Y/_[X7/CfjH:%;\SS=H9/'blHbUr`XmI"V>DFS^WLnW6X\2`iI94#tJ'$&%MoA4oaQ#p-@;U!igR)@!$^'56jY0TZHZYc%in[ilD<P;H4j9^"^L1"GiI0*'l[=69`tC^]rBK*"Yca4MBTtEfL'[1R<j/$2GRahDHig+s1qb)Uig+W.bns)>Fo#Y6fT<,-;<AFoji@JBrq^enk_@Q3)Gq@N!H,EL,YL?43F5ID=Rgg&c,0,p_80ej>(:pHd#4[Pn\:\-9r^Vi6t7!BH:82h9]3)`\?rNk<!5MTt*bTG)X/8sLF`KMJHT.bUE,B-nF'/Xf3$E2:H0CITV(i@CXc_Y'bR3";\6\%rm*[%95#$=6DUXebj3M[bfrjk%\ZV]VsDKF[54m6J[G,jkF!<'l<k!pL^KisN5_ZhPRrNaaJ9jos;_m<nCDYbT@7&kK/@1^5d^e/"-Y&^XlW(Q?92a^,@8Z3aNp4XBHj2L7Bl2PXQQQR>njdV)dH<B8q@-a3<YVNVsBWM#U#\M-_12YO'q?)D?$/\KoFNO?TUk7f*5DVgt#$.6N).QoF)+,M7,^WSq)*KCc&pTAjmgAT?1T<GF^SNtD(h"mZm8Qj'1<9[Ojoop7UD]1^;9p67+mPUbr'f]d=]mBa")DP>GeLnsr<kkc)V9*)*9lWUk!5UE0ZGG\1`RI?`k:G%naTG6p4sB1U/b9kh;&I%lL026?h*($e(o#dI%M0iDJ//E"qSrO)6Ca)5!tt9>FAd@*TeJ0h&l#0(@i3&pNSrSa=idm="K")ILW(S/5DKHc')"eIo0;=*M]-`[jS8Z>9='DCJ`#DENV=hL'aoHqJK%B/2D!C!<4P!mm2_l')SrO"])7#1`e4_A[Zm775cU$kT3hX59ZM"[`5R^tOA`7#aTn,rW$!C"#7m]tqu\*sZLSf`#7(;<]E::K)"sX,4CD[$^ft(04opGNcK&u4-Ai[m5=%i/:5L[<#8Rj/!>\>VV%#%%OrQRET`8Lm$Od%Qh_RkQ0dKM'D86d(h]O4<BhTVi+JQMF;[!c&/kaqa"?>IS_4/=H9,jdFW.g)-M-!G,#=E4F"blIsiW?:>\\A\.LuJk^#@%h'4J0hi>egD*?LDr3q5P:`NuSlq)?U4)l7JnIq>9.epQsM=2BTc[mu($ImQX*.V>r+^[gJB1c;'Jn3r$-7jE[r!dP:OZKSK5WN!YDf[Q7`abm+j@'B#)kb+OLrXjTqL+=n/PZOoX+WeT=2NQ`SMRZLs?FD*H15=L;]9j7UTl,c'+"W/u1C[L,l%B<,?#>5CO/[.WfITqOGn=SUEfaKe=Y!_2f!rC0LFa*UUY+Om3J<j_Sap>rH/=,BW*>ZOY/h2sO+iV@r<hP6eK)T<.TCHVN/-:BaUdp%t8%#.tPDm:&,9j3Jf-i%FWG2,DJ4XT(;AOg6]>08ni6,ho\=aKN7eHKJjJMt9lYR`(mq1VdN;X,YUrHeb,gq>d<>e2R&KqM4QE"0YeJpqQZA1gM5_/Gk"GoK()UYo!9R%gh*Cl1Z?Qrbf0D>)i<c\K!hfPP\8X_EU>BlHepW^cVn^SX!TZfj9j+G>(@!LVTGe6L7b7[N;,L$4o#N)FthbDbpq$[=L[#oX!E9pdt,2g%.J+,Ygp,#qBjoNRZRQbIt(kF#u/0<2:0`VRVebCPeoNqV$osI>!ZFthIl=MUZ>[H=[0E1jN7Y<kj6QC8sG'Vg$<moX2o]'#=Jkf.0biA%Q;NI@5]Ub7.aQmi_aiA16_)84kqDIE+4N/F6/<A0N'kY4ss6g3(?W9Ah0)Y>!l'muKTptWUOS1u+\5002B^mlF[n7D4FP3X022[]i<jYkZQNPg_-C]r4?(&Z61L))5CmB_%7B`^W1;T\EU8Vm7p5ofiO6IQo'lq^"C63j[_^p_$M`t.Yb!mf&P,lYSpsiC*%4,/Akpo0lZQp9Np^49>OQ=(0?7"bD-+TtR=3*ft8M1A5'lq\Eaa&$A9$SAJ159kS2L3[mf,UkC3KPbWC,0Nb;`.c/af&oIkoj&;eF]U0O:!aXg6+UJcTgXOIohq>=9~>endstream
 endobj
 175 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 3350
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4A)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 265.7554 442.4083 274.6354 ] /Subtype /Link /Type /Annot
 >>
-stream
-Gb"/jD3*F0&qIacYMc=ql)eN[H;@o_S*bB_?CP3+mKEb&(pluk8n:L@ah*mhIm_VXkd>6KG3T'_e7e41gQ7ra_\l&l#fDF^rrt!,?B<Ik(P2o]UH'Na@A2(ek\bM8T.@2rC"\5T>Gd6ncg\n,W!Cum)3id6k9.[\^5";)/ZrQ]iL7](OGtj0FrVUsTi$\&NoiQ4)86W(>\*Vq%<^SJgR^o8:#^d&\u(+leoY^EMOm_pp0GA'%isk7O1JPjlsA.mGs&44-7#-+dA5WUIAOBeh:Kq0M<>hUop/F%WYOH?'+5!S+"10X4"edKmMNPB7d(e?A`D\oCD!sl#`NQ+Jn?DDjpLL33J*!3DrXt;YTh1c3.$3GT?udldJ=sSW?i,8(oCqmk6QA^=L$0GMf>=Op8rC(]]2d99u=E]dCAq)ZO@;j,E(-#r*lj7lBm=l\S'$48CgqZ6"U[^_<1p;/8Q7`J^o+m+HqCA';1f@D8Pf`_`fK#m#f))2@Y7eiNW;Dan%4O(E&/&1s(W(^8tl>=SBBL9a1\EG%E<8Jr/q-A6;*'doRsc54itY@g,))VNhU)@rE4TVE%A$iQ=#lR+/R;BB<K0F$MmG.0VNu9uA0O@'LD)eU#h\PGD@pj\7R2PN5Z[mon&#EerIfX:?r0D&Ar-b/mRL<&,sC5eXdPQK57e;4K3b;\i)8[8=n4;V,Su_XAZt=JQ.pe;ra#bTau8Sh7[t>'GHoG64>UASG!]2HeLQYR@CN/<cH=.<Sc-C&W-,i.8_<""Al+!T/!1^s[0U$hKml6IegaAjr**"&U2bM_N3W`4uI/!B*b[s(S'8X4ehWiNEd\hj&]cIZRnESd`(i=llaFYSc5HI%r'TEb4:K?Z%6d%l]]ap>tYNSj<jg2(Ed4d\t7t4Ap\6T:nr;p*HrXSEN(+;RO/`@2q]$):&o!/OIp/r0_3n[E=dU7C*+h`(BJ+rK[;W14pm2(B>hH\lIchQLcM`\Zp?hJ.HUm%c_'f1>VFEEW@1!cN+qmr4*g_R`%jn_?BC9'bqEdFAG.*[I)94"=bhpA7dnQCu9/AiDHQ3n`,:Vfjl6W8M'bn&&071\3X$1C((]4BA\j[>!E0.<52H]OQ#rCmoB>.BIb/mUe*DUIriAiS7fY`aQ>jW*:'Jm)Ob9,QWU)YrR@ck;$]U`@Tc&cX?+:?`5!bC_]jKhBZ1`@1*DE'2"!fk@i-lG1e^q$cVY<F?cFbGdkZmI;O+[Xi!WnrZE9K1TP:DaWuf?J&47mgKkHIP5FW_F4A+U'*X`Du_N4*;L3XhhgjYd3)ZiIoBH>=O)5N,&+G4L^WO@kk`$"9U5u1l"+f=3?_'"?A&BMeL_h4WG9`D[/"*?*S:,D&5(a:AMN><DaZi'X;$h6U=136b9&RU)4k$[T6M$:hDh18[gF#\!0,(+5Q<Z`:5nu:fId8TH)jQdOQjs;?^Z1bYN'3l;)[hOWpq'*pISmMlg#"b_i<r8$)ND8b<_lnqM?6=tP*T?uYmgoe>1,"J"lnenRB;!3gUba7(f]%MUR)d"]FXi7hjGW-X`\AONQY3#=!g88D/Sn5?\A2?JZ''gcK)4YG*p)T-@!OJV@T.-]Ht%B;s6g&cqmX'%bcj4un4qg`2A2Aop[16u2l:%I00#i;oA$XO][=d]pr+c%<;5PaHlH`Uj8k/56?kB`k:fUjlkEY6<%37Ue$*PXA5ha?7/W2!d;^q6_esK#2jW!;'[qdU-=Wrbeh?EjSMckO$aRc-h6.Yf&O?EN'f:#>l)NLM?rH(s_Zf(QiKMpG*7#kk^=Lu(!Bn`#,Tk1((*p8F9'or[c\q020]a0gJ8&,iDsaKfh*/kRM-7VA)6GiOdJM<DErL>KH#qHN*O1FPif<@qbNRWdUO&4`Dj!O$H?XFW#EW:>Yg"hbBEesA>3rp-[c0i">!uQB"*oT4@E*pdS"oTe*DFd>1XqgrrA7*t;5q3O3bSRJ8-]fWp^IV1EZ%[4K7Rag,87)h,#I_6(IlJ#4*rSPMQF:n0C>`O90$$7P"_(0)c+`R.[_j)lEH"+nr,kJ[;/48#+u\10C5#s>U5Su9ej)3cs,UKDh9B;mFs<e%I5!'L#RsAAB&D+\bYuJ4,ckfX1ZeXrLB4NQP$?N7\X\+f=%HG]dLJcJI@.N<'>-bBiRfSFpaF,dLtuUOt!2T?n7<7BpQuo5t=,h@P>eMl?eL0rMb/o4VG)J`3U1.;>[k5)!VuF=3g#W;Y:M$LI)u(Aq6-_q':pJCpNS>C4#//K#OpX;_.bpi.PU+Y)fs?EQS)$_0Gn;>40G?e0;ba_Z5BnD,eqlq>ljNpFX(THG&DD?kPoW@e_V,^k\Pk%r`k3p1\buZg1#mV52N3&i8-71[=f!7VsfT(2<t8=1KT=b-0-6[N8HUeZ1G?[D4&D9juHL?>/1t"2ZJ]l0!b,J?Y\/-p3AqRbUOk%(+ID)4\Z"f/i/9(3+;+-C#"GU$nm5b]\sU:X"Yk)hZVSK40P>A_)9rAi5C]'d'66#XYicaD+1F4_sqWV.mGbWCp55!nLtWc]V9FlRT-IX1U?ZNAp.iM[+!.<J$N14J1O%O\sECWA_94cg[i)Bc'6!r]FrF]kPA,EEXRJ[[2OJ"d`Ug!K1t%_YOP>!te-'Nl2*X8G9\EEt/eu3U7[8D*?f)L1MGo7,RLFH@]9g"@mY8HDu`lBk'DWBd2Pr,H&L:)ajKt_e'hH%LsJ`nR9J9MZ[&GV-`qHQRbQH_m<NP3J(H:m.OA"g7K^Q+S.!_:6U#jE;@#k>rh)T$t^B$I49]4jW/-GGh)JAA$U-l\cY]qJn*G>K;?3$A0@ef@mPmAs,&'(6^b$58]p$pdRY8f>&dRbn;_k!!GT>+PXfQ'=Fqb6`f"bm0>6C1W>Aof5dKDM-H8&F8+A_sban[9i2bhSD`<1&^M,[O+2)sP]Sg`j=1,^`qdr._@;F;Hg+N"iFhA:+pYno!U9^eoSfn0*J5bIX=K1N\!Pm%C=[-H&3*7Mq?lX:An3'F+mkE-?n(bs8egWkb`Er-1^\JnCml]p[1OB%9SDS=0.@ceXa(JDb[0ne\5Z%`>ifTtt\^[C'[c3bfo.0b=l,rMVPp=V+s'5?m+:^9VL\iS5qP;qp>Lcf:A3tqj[-MQZ<No*919JccBlsNI.ZH$[7(cMdCIc$h\@HB#gSkjnG)0X.f7c,Z<.\/.MDp1KjW7R):=)U9Qr^\:A>qV`E@r0ANOME2<O0:"Ve*u'.U1]idk\n7.]^4bVe;;%<OTQ(Ve+&).U-/jdk\n7.]^3dVe;;%<OTP*Ve+&).U1bme$<P:atBm7l.KX"RL]732R$q".2m,=?+5eca`pJ==p_$5]VTJIKMjGZd^1Lo8,5GPrrX?\1p[~>endstream
 endobj
 176 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 3154
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4A)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 256.5554 444.0585 265.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+177 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4A)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 247.3554 441.3797 256.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+178 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4A)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 238.1554 417.6997 247.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+179 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4B)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 196.3554 442.4083 205.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+180 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4B)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 187.1554 444.0585 196.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+181 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4B)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 177.9554 441.3797 186.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+182 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF4B)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 168.7554 417.6997 177.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+183 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GIC)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 126.9554 442.4083 135.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+184 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GIC)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 117.7554 441.9939 126.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+185 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GIC)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 108.5554 444.2583 117.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+186 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_s?format=JSON&geo=EU27_2020&unit=GWH&nrg_bal=GIC)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 99.35543 351.2995 108.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+187 0 obj
+<<
+/Annots [ 150 0 R 151 0 R 152 0 R 153 0 R 154 0 R 155 0 R 156 0 R 157 0 R 158 0 R 159 0 R 
+  160 0 R 161 0 R 162 0 R 163 0 R 164 0 R 165 0 R 166 0 R 167 0 R 168 0 R 169 0 R 
+  170 0 R 171 0 R 172 0 R 173 0 R 174 0 R 175 0 R 176 0 R 177 0 R 178 0 R 179 0 R 
+  180 0 R 181 0 R 182 0 R 183 0 R 184 0 R 185 0 R 186 0 R ] /Contents 298 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 292 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+188 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasfw?format=JSON&geo=EU27_2020&nace_r2=TOT&unit=KG_HAB)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 746.5554 442.4083 755.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+189 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasfw?format=JSON&geo=EU27_2020&nace_r2=TOT&unit=KG_HAB)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 737.3554 439.9367 746.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+190 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasfw?format=JSON&geo=EU27_2020&nace_r2=TOT&unit=KG_HAB)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 728.1554 442.2085 737.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+191 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasfw?format=JSON&geo=EU27_2020&nace_r2=TOT&unit=KG_HAB)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 718.9554 375.1497 727.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+192 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?format=JSON&geo=EU27_2020&indic_de=AVG)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 677.1554 442.4083 686.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+193 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?format=JSON&geo=EU27_2020&indic_de=AVG)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 667.9554 439.9441 676.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+194 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?format=JSON&geo=EU27_2020&indic_de=AVG)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 658.7554 443.0299 667.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+195 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?format=JSON&geo=EU27_2020&indic_de=AVG)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 649.5554 324.7705 658.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+196 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C241)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 607.7554 442.4083 616.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+197 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C241)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 598.5554 443.6367 607.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+198 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C241)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 589.3554 439.7443 598.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+199 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C241)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 580.1554 442.2011 589.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+200 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C235)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 538.3554 442.4083 547.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+201 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C235)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 529.1554 443.6367 538.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+202 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C235)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 519.9554 439.7443 528.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+203 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&geo=EU27_2020&indic_bt=PRD&s_adj=CA&unit=I21&nace_r2=C235)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 510.7554 442.2011 519.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+204 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=PRODQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 459.7554 443.2371 468.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+205 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=PRODQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 450.5554 444.4581 459.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+206 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=PRODQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 441.3554 441.3797 450.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+207 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=PRODQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 432.1554 441.4093 441.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+208 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=PRODQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 422.9554 440.8025 431.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+209 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=PRODQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 413.7554 427.7933 422.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+210 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=PRODQNT,IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 362.7554 443.2371 371.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+211 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=PRODQNT,IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 353.5554 444.4581 362.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+212 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=PRODQNT,IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 344.3554 441.3797 353.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+213 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=PRODQNT,IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 335.1554 441.4093 344.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+214 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=PRODQNT,IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 325.9554 440.8025 334.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+215 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=PRODQNT,IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 316.7554 443.0077 325.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+216 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=PRODQNT,IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 307.5554 357.2491 316.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+217 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 256.5554 443.2371 265.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+218 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 247.3554 444.4581 256.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+219 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 238.1554 441.3797 247.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+220 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 228.9554 441.4093 237.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+221 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 219.7554 440.8025 228.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+222 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 210.5554 442.1937 219.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+223 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059358/1.0?c[reporter]=EU27_2020&c[product]=20141130,20141140,20141223,20141225,20141243,20141245,20141247&c[indicators]=IMPQNT,EXPQNT)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 201.3554 319.0059 210.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+224 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059366/1.0?c[reporter]=EU27_2020&c[partner]=EXT_EU27_2020&c[product]=2410&c[indicators]=QUANTITY_KG)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 159.5554 443.2371 168.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+225 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059366/1.0?c[reporter]=EU27_2020&c[partner]=EXT_EU27_2020&c[product]=2410&c[indicators]=QUANTITY_KG)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 150.3554 444.4581 159.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+226 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059366/1.0?c[reporter]=EU27_2020&c[partner]=EXT_EU27_2020&c[product]=2410&c[indicators]=QUANTITY_KG)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 141.1554 441.3797 150.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+227 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059366/1.0?c[reporter]=EU27_2020&c[partner]=EXT_EU27_2020&c[product]=2410&c[indicators]=QUANTITY_KG)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 131.9554 440.9727 140.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+228 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059366/1.0?c[reporter]=EU27_2020&c[partner]=EXT_EU27_2020&c[product]=2410&c[indicators]=QUANTITY_KG)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 122.7554 441.1651 131.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+229 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/3.0/data/dataflow/ESTAT/ds-059366/1.0?c[reporter]=EU27_2020&c[partner]=EXT_EU27_2020&c[product]=2410&c[indicators]=QUANTITY_KG)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 113.5554 314.8989 122.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+230 0 obj
+<<
+/Annots [ 188 0 R 189 0 R 190 0 R 191 0 R 192 0 R 193 0 R 194 0 R 195 0 R 196 0 R 197 0 R 
+  198 0 R 199 0 R 200 0 R 201 0 R 202 0 R 203 0 R 204 0 R 205 0 R 206 0 R 207 0 R 
+  208 0 R 209 0 R 210 0 R 211 0 R 212 0 R 213 0 R 214 0 R 215 0 R 216 0 R 217 0 R 
+  218 0 R 219 0 R 220 0 R 221 0 R 222 0 R 223 0 R 224 0 R 225 0 R 226 0 R 227 0 R 
+  228 0 R 229 0 R ] /Contents 299 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 292 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+231 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 746.5554 442.4083 755.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+232 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 737.3554 444.4729 746.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+233 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 728.1554 443.4369 737.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+234 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 718.9554 444.8577 727.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+235 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 686.3554 442.4083 695.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+236 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 677.1554 444.4729 686.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+237 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 667.9554 443.4369 676.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+238 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B1000&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 658.7554 444.8577 667.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+239 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 626.1554 442.4083 635.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+240 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 616.9554 444.4729 625.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+241 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 607.7554 443.4369 616.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+242 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 598.5554 444.8577 607.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+243 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 565.9554 442.4083 574.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+244 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 556.7554 444.4729 565.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+245 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 547.5554 443.4369 556.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+246 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_pann?format=JSON&geo=EU27_2020&meat=B3100&meatitem=SLAUGHT&unit=THS_T)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 538.3554 444.8577 547.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+247 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 505.7554 442.4083 514.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+248 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 496.5554 444.4581 505.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+249 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 487.3554 444.4581 496.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+250 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 478.1554 396.7355 487.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+251 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 445.5554 442.4083 454.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+252 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 436.3554 444.4581 445.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+253 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 427.1554 444.4581 436.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+254 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 417.9554 396.7355 426.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+255 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2000&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 376.1554 442.4083 385.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+256 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2000&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 366.9554 444.8725 375.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+257 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2000&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 357.7554 443.2223 366.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+258 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2000&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 348.5554 443.0225 357.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+259 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2000&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 339.3554 314.4845 348.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+260 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2300F&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 306.7554 442.4083 315.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+261 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2300F&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 297.5554 444.8725 306.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+262 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2300F&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 288.3554 443.2223 297.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+263 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2300F&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 279.1554 442.2011 288.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+264 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lscatl?format=JSON&geo=EU27_2020&animals=A2300F&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 269.9554 319.8273 278.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+265 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lspig?format=JSON&geo=EU27_2020&animals=A3100&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 237.3554 442.4083 246.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+266 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lspig?format=JSON&geo=EU27_2020&animals=A3100&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 228.1554 443.2297 237.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+267 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lspig?format=JSON&geo=EU27_2020&animals=A3100&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 218.9554 443.2223 227.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+268 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lspig?format=JSON&geo=EU27_2020&animals=A3100&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 209.7554 443.0225 218.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+269 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mt_lspig?format=JSON&geo=EU27_2020&animals=A3100&month=M11_M12&unit=THS_HD)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 200.5554 314.4845 209.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+270 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3A3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 158.7554 442.4083 167.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+271 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3A3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 149.5554 444.0585 158.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+272 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3A3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 140.3554 441.3797 149.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+273 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3A3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 131.1554 421.8141 140.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+274 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3B3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 89.35543 442.4083 98.23543 ] /Subtype /Link /Type /Annot
+>>
+endobj
+275 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3B3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 80.15543 444.0585 89.03543 ] /Subtype /Link /Type /Annot
+>>
+endobj
+276 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3B3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 70.95543 441.3797 79.83543 ] /Subtype /Link /Type /Annot
+>>
+endobj
+277 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&geo=EU27_2020&unit=MIO_T&airpol=GHG&src_crf=CRF3B3)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 61.75543 421.8141 70.63543 ] /Subtype /Link /Type /Annot
+>>
+endobj
+278 0 obj
+<<
+/Annots [ 231 0 R 232 0 R 233 0 R 234 0 R 235 0 R 236 0 R 237 0 R 238 0 R 239 0 R 240 0 R 
+  241 0 R 242 0 R 243 0 R 244 0 R 245 0 R 246 0 R 247 0 R 248 0 R 249 0 R 250 0 R 
+  251 0 R 252 0 R 253 0 R 254 0 R 255 0 R 256 0 R 257 0 R 258 0 R 259 0 R 260 0 R 
+  261 0 R 262 0 R 263 0 R 264 0 R 265 0 R 266 0 R 267 0 R 268 0 R 269 0 R 270 0 R 
+  271 0 R 272 0 R 273 0 R 274 0 R 275 0 R 276 0 R 277 0 R ] /Contents 300 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 292 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+279 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_inf_epcrw?format=JSON&geo=EU27_2020&unit=MW&plant_tec=CAP_NET_ELC&siec=RA420)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 737.3554 442.4083 746.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+280 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_inf_epcrw?format=JSON&geo=EU27_2020&unit=MW&plant_tec=CAP_NET_ELC&siec=RA420)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 728.1554 443.2297 737.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+281 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_inf_epcrw?format=JSON&geo=EU27_2020&unit=MW&plant_tec=CAP_NET_ELC&siec=RA420)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 718.9554 440.1439 727.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+282 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_inf_epcrw?format=JSON&geo=EU27_2020&unit=MW&plant_tec=CAP_NET_ELC&siec=RA420)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 709.7554 444.8577 718.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+283 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_inf_epcrw?format=JSON&geo=EU27_2020&unit=MW&plant_tec=CAP_NET_ELC&siec=RA420)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 700.5554 317.3705 709.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+284 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_inf_epcrw?format=JSON&geo=EU27_2020&unit=MW&plant_tec=CAP_NET_ELC&siec=RA300)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 621.9554 442.4083 630.8354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+285 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_inf_epcrw?format=JSON&geo=EU27_2020&unit=MW&plant_tec=CAP_NET_ELC&siec=RA300)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 612.7554 443.2297 621.6354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+286 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_inf_epcrw?format=JSON&geo=EU27_2020&unit=MW&plant_tec=CAP_NET_ELC&siec=RA300)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 603.5554 440.1439 612.4354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+287 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_inf_epcrw?format=JSON&geo=EU27_2020&unit=MW&plant_tec=CAP_NET_ELC&siec=RA300)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 594.3554 444.8577 603.2354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+288 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_inf_epcrw?format=JSON&geo=EU27_2020&unit=MW&plant_tec=CAP_NET_ELC&siec=RA300)
+>> /Border [ 0 0 0 ] /Rect [ 309.1417 585.1554 317.3705 594.0354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+289 0 obj
+<<
+/Annots [ 279 0 R 280 0 R 281 0 R 282 0 R 283 0 R 284 0 R 285 0 R 286 0 R 287 0 R 288 0 R ] /Contents 301 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 292 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+290 0 obj
+<<
+/PageMode /UseNone /Pages 292 0 R /Type /Catalog
+>>
+endobj
+291 0 obj
+<<
+/Author (\(anonymous\)) /CreationDate (D:20270101143258+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20270101143258+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (ESABCC Indicator Database \204 automated refresh report) /Trapped /False
+>>
+endobj
+292 0 obj
+<<
+/Count 9 /Kids [ 41 0 R 58 0 R 81 0 R 111 0 R 149 0 R 187 0 R 230 0 R 278 0 R 289 0 R ] /Type /Pages
+>>
+endobj
+293 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3330
 >>
 stream
-Gb"/jlYkN;'#;9FYF&)jB/c.Pd'H0F8=K1UfKQ`8&(lMc5`obbXXn`D3Sj%/Im_AQkX;jj]9hpdXjO^,3Lg['5L,?)"bIhrrf(LikLVD48V&Y,*Wrf%)m4[CbNkofO6EmFm9&/K3="gQ(<?HL*+fkg(j0*@"cJS[-T:%LUD,"Z8hC5WYq="="6a6k$uuC/T8ouq5T(*6^iiNY^PV"JXHmr0c]E3>B0#B`ra(brk?@;&P17IZg..;fmRmA$5+9hiP'Poa[/l`C9p59%3kJ$_m]X'9B1Z+/<=jp)I]up;pkTi9m*X2?3$\RKW<\sk<)Q\V@Z&`Bc`e;lSfGCQ#V8tQmnGj#UThs_Le#L)r>DbfP-t=MT1/q%DWJOl+/7u!%*M)E?A4=!8RNX7igoiOo.3Y[!f"C8&a"$>G@@cg_rJ.NREI2.pC>VuPqDPtT["sBUG!RNfu1-8.d-7$&"/^BJHB,rb*_[\8Gf@t7<fb?rK-^8nYACqZdBsHj"0RO4rU75,rBQi=>jWL#F^;$bui1[@4=*n8j-]if*X"0.oeAs)m"BhTqT?oW_$lDk1F@:qBaf'4[p:-EPo<*"/T2H]qnj""I;Wj-<ZqVBl.CA0oL8sjg`f-/D';lhUYk,N`r6ZI1E4H^>335n=]3bQ):q%Wge*/C7Y%UK&5T5cO-3(&E8e^R?]`&0MPus>RtcnbsYZKqhMk+:'hdZ6]m%[ag;b-S5+sAnDu%[h4WFh'pn$%($1!>4J\ljF36YBDd&Iuin7]^,"nToH&,f0Yr#o$cJu_h/da=kFZmDpPiI!2$cGIO8&YItEIbqX*104q1=hb'q(+'mJ%^1.:*oT4<IIS0G.MF$SKjcuoN]S_a*a*nQXY,ap"S/t=0Jf/1)FY0SmK1G]".7E&BD,i9bX&=[7!_@qJ^1tLaNaF,6=e`OBcL#_RWC,[T5bsQjPPi9X:lRL<%W6S7[['9LkbfEU_D*=RhJ5m__n)kJ>p$Jr;T);2H4/1n*F(UYAT0,]^.0EomglXgJUgBOd&k%mui"45(UL:Ph!het)^@D24h07`V%u5hl;Bg8Iq'k\DM)>m%O9E$h6n-5Qi=g=olud;5P9mFkd'khn^c_Do<fM)0n?-fg5']<t$&brA'rAj'<+3cIR2q)`PMar.nuB.13qgOU<nDtPaWi5V+QEL>'%']e4SR)R/`.'k[&Zru?n(an9Z+s9NEQMq,NUGD]XEi<]&Fm0f6V\^';EOO"#C_"FF%j0\ILP3qMc!CC:>6\js0ulgZN1S-tkY&=3h<s"8,0K$L7e(^SncE5@,Kl9t)!BQ\IA*NC0'6;C_Rc/l]?M,U.*V/3q`I'GI%KL<j.eP6eg#BOmqNN\LqVJGm,Bhg6*j&J'@Mj:DJKsXK4_n>^X]%U6*p#Q1EJM[G(fR4Gok8b9pjkI^$is?K8J@L/l"ib.e6HOM#Vq6?.FN56g[f]K"7uq_',1b!mBh'$';Ku-.ZcSlplH=W'BLi#?fo#1MDaLV\3AX5f.osg3BdtT^fUH;b7RTAQ#cVM=1RH6`As7)UH8gDX3lK,(lp0GaI4q)07H!"N;S"'DG+&975VfX*U@)(peVL#4Uoo<rnM]jn/0sV)N<ACQGl0C\`ku#U3J2Pe&hRb04T8!,R;9E2_bQ8erYIPQK8><0!1$-RifO+;,q\+@_r2hqf-cN38L2'Xa=KC:C2!RaT0P+rp"573T&Pls5]1C]Yo([tUcOrM^esBkVo]:,6o$^3+BCAa)CJ:h7%0-lQ2R=$8)%'L!5c@1s!k'@q`'PdJ#/Ncu$jeNe^7qcXgmjc"1G?ERr&GM\>UT.j/,nZIu'nuk,?d[1DXG28LKU'3.c\sJB3F:"CJ2*M"@bH:HXW0HZREbjLa^9rtl3SaXuHYbc/c-Z9>:nsW^c(.)A&^NO`J!B?_qbcKup+C2<#";%kCCI4N-6;.60V^OC%C>e\)%IS&s!tgPmN8a9g/J$lU("1([Np44\c.T%4c5BE^>>GD5#a/'3^Z#Fc4IAaB9%#]+)l*>QV>u=b.4@P$.p@p#eo)J]+#.1i6]l@D9X')Lu%$+;,4@ucPEQKL<4Pc!I]s9VaMX">'I?S/V[QI-UGb"MfeWt\EV6]Qb%KG174>3o!a7nUTMkO".)E%GCushc"&"J^aL=6Z96Ej$o#Bip_()ZB(=h7r!]nc?0$%q<QXDRq:4e4NPP:@Q17D[N/`\!,H;GphS.BA>.pEUF$<PXc]ZcRU$Lb`O)C\>I#8BNchMZGq/l3bXS45(`M-Mh=$)XHhlUufn&>1c(ipaUVsE-?^A&@go8i5KLo+T1#6rUe.tFGmV:SVUgWtHtL#@ZBO"j='jn4O9j6-N9TS+0X#%gh^f.7Ju_]PfI,QbaKE+!;RrPhJD>Cu_m\CO0n6s@OjrH?%8C7fNVYPf*_6*;5s]?d;[P]OGX)t6Hqd'`dD]P91XJW-ZfOP^_1H=#Q<<t*UPr2ej9j9WD`>8-<U9`0Dc_XY8@*%B]+QaajEEnM5SbV%trm\t<JRfe<+O=k-tO[qc%?dgq'?]n]W8;`j(&rru(*Q@ZV1q?\5AM2DG;f@[STF$AI-M*Q(eSNV]2+C3&Tt5N[#SS6/Ek:,,q\B-[5-k+OijJ77*tQ,7`Z5O2?QES(Ho5g%c^KdE<C-agqTAb1(TUJk8s=O#MAE@P\(7AhM-6RPK</[HAMU*p^47f9ej%EZjT4<1#.5pZs"qnQQdiL8AJtHq/7T>o?W*2$oZsrmBmkTu70>>E-.LVugB9uhQ(YJ6.g'Cl8uT(spB$<?.\Y.j0)lmD<J&Ls2uLp:Pu)*pfD(?l.\Y-gQh/I^%CBQT7u5h]9rmL7+D04^q77r0fe#q4mKI'C8Y,nY6W!P5?eUR4E;_OaHN@A$IJpUsl>"F\X[%\=,/:1$_-^I_oZI=?8.R&imR3'Kqt;)J'Z*;,c/a211HUKWdN^750J0<Z&cuA#d0]a6o&#O>\NIMeOl9RPo>PO+s.A@=V#B%!*=\`2KF!9F$KF+2]K%\hTkI@]GOEihRtXD.-'4iiY"Xq$=nTH8?9LegIfBK$!/[3E#@'Ih*u0Y/T9Qrrbsu9W*`m@t>lI_qQq7`/042BfE-VV`3p&o>\JXM(R.fW1Oaa!1%4J=2k5qG<-gq*p!6m2u=JR1(f8\=$3X\IX"eec0E<~>endstream
+Gb!TZlYkN;'#;9FYF$tiE-H)c%m@N1%W14&/\5f-nY*b7J>#N@buU.CP+6@&gu!QJb'H$E*8/WJ\CPL;M6A'_r,H>i:a#P,qYsq(n7DfU[hL6Cd1iNnQn\@B_pQS5-Zkp.F:F.S[Khi[)&B\T/;M=M$q;i'[DCe>F,:4fli_+!<<H@R!\7nK*E>+pWbP"&D,d?m6Kel^?GAK^KD0@6"$]RZ3;7Log<Tn\)0<T#jiPBc70ol[VBVMipG,>3(GP[iUL0_0=WPZ`-[sc[k=sV=Y5b0UY04<YL<1lgpk'X?L/mntWh49e>h+bhE0VbQmcQ9SiUA]U=&FV`gC?pU+R]PV&U]@L0hkOH$^&_&.I\)Z=Y8SW)'"90?(a/U\!ZEtM;]2eO.GbW`Ta&(kn"fJ>b&aDNWkfACG9W^I#-_GE=#1d5\gSY+Un`9kF/E%U.c$E8$,X[)D.[JkmVkS+r7/L8Of)r-PZT@W;2=W=-dE"2ZG^@hgliG_-:61mU\[6Q[(J#R=?4[I9C;V2H["IJ!q^BI[7(`5\.mo>IL\Bh0dNsCLl`Ie8t(iJIj[KQALRlXIQ,Y+,1sZXHoQGfFMr,Zhma*%r/-+qu&gmm!e(r"EGs2]kmTJ7%0jIKE_k`?k,,EZkB<#;0!&RI\rA<V$J@_aeLpoI>3,%+Hl8=9W3('p#UN;<..ShWVY2\OlBE;+Q?5l')X_BC#mTP=E[Wea&GW)TKg[iqP@MH/TZjQT]OTH3gGg]i%bp[0aC94Q0A@'l<c)[f7!:(^5TB<A=c(AM<dT/F[@Z$):+8>f8jd<mFl=np_F[XlPY`ZBa_Z)HEeFn6&V,/PZVcERE0?Q@/;CV1`R7R_-o)N/>IsC6@`#]D1YpVP5;Ff8OE,#LXTeDH^3ZPBA!*HUu',dF>(`eDpRsIT!r&emd<)!Nk7#.qQVH)HR4,uSO2e86uNJ"_7n#g+dh5Ql;fI!9kmRjDS<eEC?M.>)BlN'e/P+j+4Yd3D;;rYpQ1-4&0.b;nKr(r:H\61-9gC70DGn7hOX.73%`_]pr0#q17K5ClQ"FB<C)jh08O0.I7n&sYnTTrK0#F]pG_oJM@H+Q^tPuKoe)W9r_`k>PbN';TEH-(Om>P!mT&K:hY)7Gm%>^GD1iZ,JZ5K$Fg!<31grA_atl#`9U&79R<h4d;h:XJ:t%>5;=C1DK"[NDp/SiD&faZIm=Uj\gP4OhUoE)-*a1Sl_\-OOpW?TA5"^&)<@4f;OA4KO.>GMSR]=naCT[=*31WdjcBsFPZnOJ+WEf5_*@Uf"G$">VGMI#B=QVAqE<TSWcR-Qg3LUktbj\u`R@s%;B34nK462u-*!Dt;NFCZ.4O9AIX2.%(L-Pd*5(3sZ>*OTQP_2eER97P1SmLca-3l#Qb]4S3")<pKZ3UXDdJo&mI(dStq<<[8c_'ifhEQn$R7L(3`@Oqe2:m:V:\))<)jsa3bYS6UI3*Q6oUT&/]tZ&ra:g;jbX(F-k%g5:mq3Opl[],'Bqqm'a%[M5`f4d'6X__:!fKN@7tcSQ*i8VdYTUAe)pUXO+C+=*]>0#c`%ep\?pRK3epuG2$e&YJPWU0CVD@k?mBCj4'>iaGm1p]FMs`+dpon.D\b#4q$Xr]sKK`utVoneQWTaDC]%(;BK6X5dp2&Yp%"3[iYedh8>3pr5Tn3#ba6_Ah1Ud*927Uh5mB<([JZEAq'EhMg73M1`(it(e-b1=!Ou8@')^tNeps;0#n6"1[Sc.Jd<`LgkDWJm7#Yp-b+ljeC0##'c^lqragD=_+d4IJjb#Qdo<.mf8UD)hhGdY$s.8EYPQbaYrB:h@T\6;@:=kCJ)&Vp<b-LNP`D33_Bqh0_m[kgM-.ZCjZo(6h+h+F\"e3PB3%>Q0+LRVVN!IkAt3%eu^&*g*6F9h)=I^^i`XK!!dB,Y'S_e?(oG6i=`20j_E9"HLm#(_4mlFd.=rnQRK..cuNduJr+d"A4hT#$hX4hMlX1g!1qg.1ZIq`:CIDYAmb@@l52RKB[>q*ifcJMSd&GJ?WE6>RIE7b-D4#@\0WjU,)ZfWJHcKUcT;JoFVlU!s*>-]=s?=>HfdTFRrM,XZ<\&+P!'#;4>o`W3@0p/P*:Hl!3iZeJ)mFWrZRJddE<AGSPA'j9HboeP`F[tru7oY+YcTO^Qgs#ki$]08t^U1R/)k:BBS@-UC-1oAQZr&C'&`iD(N'fRO8-K@?.E;g'ijL.8498+J0=cC>'mpI;OWLabGNjXj5%*.D4q!GFQ'5<5pI\W`LJqpt?;2>+cUI`61eeL=0UY3*Z<3SWCi%$&EnDJ(#:;fQF*]cOi,;+^XcIE!k"d3Sr=Vp7f5E[-`.?Pd]_XGR-%(BhRf[JR<*.8mArn,5Y$$Ni]CRDRo6EuHjJHHD7C:.)hQ`KFCAojZUIYWH`O[sQS7q9B9_eWcrb<TDhd:Z>:hMmJ8IjW/g[]OoA3erH!H%2^Z&YT.;q/HW>1n$NN!3#9KIn\F6/?@$eGWI0e;2RuP92&CB#APco/LG6foYWcC,LiO8'9d;.3Edk>;^n.IfpCVe&M2BV>QsBup&Eg\g$hhh06OmB\*)cLfgA9-#1$>c1j!qS^g)8XYB=I/TI_9tD3b`D#b:4-3jlr$m]dp]o_bB`Ub%tZ95M;YFAWjL.%l%IG[jH]&oH`m\d`hM2e:I$Qqh9^N@'_.,N:n:W7U0Y7=*KI\m8FV9Xj]MHCHd%Wr>1V,*tK?R("rCdRGK]piWYA*Msp.9_:P>dbD+K!\bY*jH8i<6g;l;'2':o_==<>3=R43=*>P$ha+UV7I<.T8_gL,i$IShO,R]j5$n=N#R.5lHn)X9gY9RC,gEJps*>ud&>dIZiN-qfQj6^[@@]bnVXCX1VG\(?-7@qN3&<Shg4DFkE+YPN=_,-keiG?A7;Q>"V';*Hq?bFAc<0?'kL$o`]6BG^K'P?1Q+2rB6a`sGB9t[&K@"Y(oB-<a3D+WSO)5DkPZ-?!lD\I%#[]G_-1/'>@TEjWY*2j*WnU<)KE!pG<&ni9l;K8&=(b+<H%Mu`-W-90<_b[oek%D2;r9te0g*_g,eer5ntQ$"+L^B.%n=%nX=Cg1@ObHbO&XU]AUs1!=8n'%M$!NHlkoT'H.$:-.ZZELZ"Ton#Q4>``,LX(Wih>2*;ijP]>2r[J,QtZp#Y:(I<2f@Te?;1^C*:bhGkH8p/6ltjm1p;F0h*[;'hFN.S3pO\@10`/7+R_`SKTEEq,kreeaF;aneGo>hh)P,Sr,VA9F0IOf0>%,^in,RAaJWancKd,?6rEM3RR?:JkE#*h&ipD6qjpFH5pcR=jJ^Bb[QeeO)-JWU::sV58[<UO9"]r2Do"nm?s7Q@J~>endstream
+endobj
+294 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3380
+>>
+stream
+Gb!TYlYkN;'#;9FY8Ag0]C'"tU0^lYi6Zf!-@9UYY2-_g&0OWh[&m;nFJ9Ifm_f"j2^J'hS;3ZDkQ+b[Z,P<'3PuqO,WT8ma,tl3%D]"^=K``a#gAUmGbt_P[r=AiqU^kY[.Japof^pGg9Ko%:[Eke2OMGQK5gmgCI_mhK5u+!@?82K-3<#t9Kre,0Q9hi-%k=*7qNHDT+K5fo<AgTg\uFk\t3H6oaAfPE*,?^Mbrjql01Z!\q]pP>mYMTWRfT0%\9NXp]Grp[H`XH^^i>>%:`&KO?7&o+`M;IDiGo(WgD1;fJ1E#gYaag6=JLm7&Cr;FIk(IQr\J=al42^Y$q%1)#Y\.H3oTFR-rTKIuU+87B;kA/0_n'G3"(2M"b]n7@n$)LWe'sUEuGG%8CV]q<UDX,]M"I*.F1.BjR,\6^_q_`1J+`k1RK54&PcQPKYPc,G5ubi"L9I3ff/;*g"/sS]@uipSh"FSh*uE,r@KF3TitK['E2L:!6g:mW0996g8#?[M&fSQl]/BNB1kq55Dcld#(!GW3$m3;.rEkl<n:7MifpbJ=6a"<'/QN#uUn"GpQ8k,@V=<Y2m.UfTW&KG&4aLNhIoe7M>)o39_1c.;0gWcP(==P8r61f>Sl:UA]Q/#>XS$K9\_nl0HbhDOh#%VfeDKgr5A?X/e6TY@>!e5mYUfd/@%1_d=S-hsAZK2*9(F8WMmp:QrcZ1UqP3:R,!<"jO_gR:Q)ZAZT.mG!4s^Vk6M)Kp/oUYpdX+a,SH^Of*cn3c6A=>?=h@T3E(h9noY`'Yc3M-uI?UYndZ/Cm/u$N&"Q_H"Mm;$*TMZ>E3E%k[W---Mb,^?>_f`BQ`n3o]!Qs*rW%O<\-HQ.bWD&=]1g'q<+/P.-7JF:L6i"/nS`tB4k;Dqk<!G:@$C'n)tljcE16Qh)MU'ND9Id>aMtI_H*"u2m.#P4g7DEo`2,&XBE\m@uN$&D#X=4o*[BbA'i6l>,-p+)VM93)n$^Fke/5=`elNYe1ou[XVmSBaNFoM.hgKlWH-W<eN1P<&KS8-:edCtCHS;0H(D)U)Tm4U>nUI-HNCcEo!/G1's."K+\(o=2H&\%ZS]c@cAonEH>>^Si%Fe8]Ecc0ff:u@<ha)j[k0S%Q^U\H_<JS*)1I'S3`1h$D[&rQK?<%jE.[DErnZ_=me78+4#lXE+O_VRd-aE$2^YXgr6LL^S)kt/)bB.g*45&/s3Jm1LI6=NKl65!:Zgc'DHL\N"iI`C`5I6#R!Rjm'4r9(/dW[l[:[bZG0K8gJH`h&N(X*p!00IBoDGHjPW#M$F^:hO*eH*:)qH%);b2.6--I'coEqu7bd/eNnCjqk!jJJ&>@J875t+#E_6bVdm"V?tdF%Q\4d"iY(i&Q-K[eopA#Y%B_)7.O8+M6ILRM0fNl%LM75fb<EPfL!T;"eXp.P<;$U*6]&)77U.O*[.:J4a-CKT"1AW,_*Tim[_@LIBJ*YgO29NMXO]&s#fMOu$E#j_0)*\GPTLL0-_AsILnqqg&hj_(XK#c$Y-=-L`f<itu4=Zs5hn[bdM.sP;G7E$i87dh>6.W$ZVXcb7j2Hq+eB%P&\1=+qAk5&M5p!=uFhLi`].JY$$^1DD+5(bd?6g'sH7tFg"l[rLon_&.]VjROHE,XMq\6f=4kQkjZQ>sU;;hW[1__BL]4X=OmR+6b<ghsSJ/l'Zlo!U#^`[)&;]NeSiTq]p:;L*D]PdU3@b)O(-OFK$\-N2`\C`m*Q9X<J[0Y[eMEci/(%EnU%'1qaL8C(1-Oa8ODjkHkPp\W_0ms%/*O#3Pkiqf$ZLP,.?=%ZJ<f;]/C`d^99q#kRpSuc,ferrej=!+qdXM]l;]iJt>(oQ0Z(FRlfVhh#^bc(=<&Xt-:4%=%(khNet</gZ"nX>)WGl.`%Y2e7ApCgu)\;f_=-OK'`mf`B??P@-9&5cOQi#j3W<i3?V(%]"I[)N3U;uc=Q(1'qE?%.IYaU7@EK#eIdiNDu!h-U?h0C]IBj;G-[KtKVJ"=/XaE#ECU0JbK&jF8"9Cm0eOdnfErbg%lubA7stco?@ZT9Ptj30&hT%RZ1Y\?5G7LD.R17*NtZWnAE.-UPI/B>$NY&5^+e-.3$rMDGka)Y\%ULa3X<\s73dVX6f_*5QHlBTA:3o-s$H7AYm4a_]Y%rE3PW,gOr9'!6B:K^fHT@.Jc>L6\-l]4n02@#daX4@a3N;]m\Q-BW_8#)#U1CI^1o+Zer$l3/*\EM\j4PJ#9&3Eq_W1dbTjN)j2;#S'!p(3-2+,kCXTW["t[%ZBLR1;p?$,n(cq-Rf8b9WYZ^1@]b1+!M10Bi*FD-$o,V;V_\_9>43&,Y]HJ\NQA[_\+>Ip%$"GB?`UuY;^N'EhK?7Ko*%=f`qeR2,U_W[h(:>g$IO!3RBDL$X*lhEA/76b@l&QgNKrgc<5H%,)T"hk]'S_c.W$9Ys@[>n_5GsKWk"@>W=ipe\lpW_a0Xc&GH\MMI$rGLYg?n#BR*GmP5grr=*$-(uEY,6oO3F^YHp&;s1@lDjoF6)#?K6nnA"\gn>'<nAg9L)!gZUcuD^)q\?&(L75)D\^f^?`aURj\3i`'CQlAUC.8TFc7?:;-mEA3-Y\'0.:>?+9<l<eCoF9#DETZfqb,j:5U+P&5*)!$9GI2XP\*#,]-pc1=+I1;$P(SIWB0#nfQA3kC_[lJGR16BJ_OF_L5MsQ2PdsHHoKF_#c9-3.!>EC?6rTmet2sN(aLg+%'%KK9GA<'(b%8R<J]%L!V.?ueJ*?"#=>CscrHKP;,u"BPbTc3LSXg?j'XA4BUjPPFCHJ$ZONdF.=VDC1s+X;41`p[`#VhNJ>X@B4k%7*?Dp>C*';=h5)-QBesOg)NksM0`To'No9C@EFO1V)P2NURKlPB/%)8n`@]bffO&5Ze9R8\;PD`:uWERjuUaf$cmMJrGFWcTOTs2a-H(NU("1`tC>"TBF$S02A`''4CN/UAud8LTFp*<PEq[N<GJ>3)im^-^&b2^,KGIh>KZ=S)>iXnL;YEE^uLDd2Lcm$np;bYeGfc1+ml>A?*1^$`ResodNUGtffld#t(H(+5Fo9;RL1W]dGFHA>J2FsP,m\"_b7ncu`l?)FR]884&ied7*^_1=peYdMVZQQB\LiAKhg@NtEVG=21B\I6qV.Sapnc/9E3E@d[N!&toiqJhM^'h]h3C6AV[J)X=rHemO+GFP(ZGrbWes>$i%-pkahcVkPGH@so*jk.NYjZ]%WZ9&rSi=h.rM;Eb'6qb`#-(CAWO3n#h7O7@g[ph9)p]kU@slt,^V$lQg4\0honnW-V$bpk%o\%q'NIG'X^4rRW`;>hX^4HDW`;>hX^3[.W`?m\$JL.*lW:T%/pjgG?%'1]p0c^fqJM_f_4!7S+6<`frX1s4<Gh~>endstream
+endobj
+295 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3792
+>>
+stream
+Gb!SnD/\/u')q<+Ym?Gld[1a+.4$ZoNpWY02/sQc`>.RQTZED*1!*F^U_VeGm^M)tY..`jOsMJE%_)e,jPALuH$Q!L'j]h7bE_O16--)5)8:9Nl]K;J\:GZ^a\Uu6Eq%,#]9WjlgCFDD-W+Q4p^P5/[mOuX%AQcgCu6+kS:HFk5m\cF0-m5)fO5JRM$6h(6r5Z9p:q`1@73fUE=ftmpiOC#aOB0S`u^WnA&jW')]AnjXO7RNS/;aAf20d2onLJ]I2@%>0o0ut,=e@?oEd14CUNJ!m<\MKlbf]M>AFp[C6YdDjFU8V"\dqg4;?!q[cKo0+3KP=8^.EIfeYDZ81*6Rm(^?:>JYG,gE2-E03RM5:?n_1^-i+pc8bT^-/R#a=`RQo'tG=>dR90AEg,Pn]mR82>qbd9GSGYT\ei!k.>9Y.S>FgJ//C5'rU)ZEU-nL?hH<*>@JWAK)Va9WQZ0F85c\FaVUitCitP'ZXX1W2;QX\rLj&%!h+__TQ=rCh?*sjjFkgut&j(UlpW#>]pHNl.b[;A#ph8tY`kaU(G<MM%J/t\H[!aS9?t]$`"<oVj*7"X-E]rWM$Y(0ZLCFa8\k15$nh/"EmD-CghX:<e!"T9%p*eX9IU@uQiGOF2!e6sd!/sT7kQP0D+bTBmP>cLJEI.<Ln`9!-m+9"D^2C]#o3Zf@9PA^h">:/P%SP.gm6`LSkXb:"WbK$mH-YT^HB<.m1.qt?1Q#%5Z%#[24hlAf8BsD$?;.Ar-orjhAqChpTZ*-&;?;AGKco"Qgu4;=-O*7uUUkn*pV*TlAbBLl"D::WqIu@=6&!QtRb:riLGu=2/t;eaX+!:]'+M84PZ8GM=IH7#C[`/5!MV.BrQ*@);n]TS\Z_=d&K_4K*BtC$+``D2IJ4eu/-/jdp4Cd%9%$07eD^o;>r(#?3"Qc6#>.E&6'kj+">N_?/k"&9&R_9J]%;Rr7.5;MRuCL5XHFPEOIBh(/\1Mh/1GK;!BRQk4=@3U8_"]"fh?Hf/^T^sD^@!UG+p[FKdJ<*i+7?fpP0]oG\Ka2:)?LTS\pSQX<Pb!:(7\5F5of;#LfKC3@h('-I>oD's5&B?;dh1EHQ_n!2!:LmMNFXb.3hU'9jA3RNlVHn<0FlG=X*MZ?j(<_bAEl!M=F:;PDnYV4bRG1eALZAd,Sbqci<tQ?6I*DK8)JRk_h$=U+!k'$g$G(jhoqY9J?oC6>h5?@4'Hkj7-/k]FB`REo;#3;4^%99RkbQV"?lV;:(NBU.,"_<r(HZ]^Noq4oZ3`A/%5^"&<p!e.e7[!",q&mJ;S;02>5CIW#=eNDBo\DBq.Tf99pY>-JhjHT':+S?]hY`GUp7!pYph=:K+YEe0WU:BBr!7qNn2r%><F36b.$f0VY'9'TT+?e6XYu:HOQEaa<T9J<G?tkhVNIVR"DsEkaCEiT9lpDTXN6`E2PGY)<aY^!=F&F8S+3t7Ki"Li,6e#$i(C;TBke2O\XcmHo$"s)6ME['X]RPftTm(d)raGBHq>&o%X<Vu][o9jb&`4+C7,U%PQpSkln5$N(#5LFag5k\uoS.m>=]5<;Mh:H+'kV:=#c^gi_.pePZ[b^P'grm*a\)<!6JG_Fk1?uIjt[fVZ$HEp>lpZY!d^$8Un7Xn?p@Ql$W.e-'3i1lq910%8^[(_nJne1g,e1-/%D=EgR$%t[*3UU&^R:<=NV.*jTh?4FpAE1JJ`iIE$4KsCXPD7i`T@gaoCn&&e8$(2!S2aV2+?G8XCT&Y4K$^BeiJM^b+\?@@4+Z[0B)jk/hNPa`%*dcBT\56;@\>lYU=pdmELKq%5;&Jj7=V4MLn3A+!mU'=g)Nqfcba=`.=NWkS\B["]dr8HK"2HeFf\n;gPsb*l'Yj]q-%$kcL?2.N@YM$H_0I!YSs$+MK)5,EOgd0u3AWSIpF&/5T:mq`-CNEp<Q<"m.]AMp39E/fY:b4j[,[NA^`Xndj"5hhOcQJih<aiRWqn6_<A)iPf1!S<=++F_N=K]$>:OtAJ8;:qc@HS2:\rse`WUGZ/&QEVA#bS(7X%Z*4s]?je0kr&>-2p6%2Z*H,ce_bK20@2`2:.L$H?I0k*;/$0`E5ffhnEf00e]Gp;=tb-oIFH%0SW;s=8d4P3Y,buHPkMtg)Tm.qb>\iW(UkksNE:;nEVjU*-87(_2fedZ"Er?%5,/0/(\k;38P(P]>;.^Z/TJ+<kfZ9F$W76;8T9dO-8M!UIV(99$(9cc,nD^nL9R"hRjV.'moogp<\'Z>/]-[I68'_sk,a;9_:(in@(99R$DEba..\T.[UtUm!_u\DqtbE#Om?IQYgQGA:g&V.]@kA[4R1l<#R]s9-."(SJ3n%Y`$u&#U6#CUUUR+",]eDKdtD4q/oo8<@lW1^*)a9!:iLX+9CI>8eb5-72($jU5JTT4XLliH/q@C-4CZ_H!]be$CHKfY_-L%q$48jT^-[QSjT/BjA9nV4&&bGM_fQ<`b6Fc<#`[hW.<uA'8^IW*D5j79(u-Pg(E!sFo9L6XWC2:i^]5=r)Ci73"]WL'Bp+H>CQl(dli:FU,$D>S@B.4e9EN5NE^fTH6N@XAf-[,^$1NdaAI0$ZepK40%IhA`?a9HH7rb$ir<_(Y=F6!:gPnFmp420nrZc0=1"6d)D?tE6D^,BTd@KiC$NssNNAj^9@*,H0\F%E8f>P.Z@FF?.q9!ji(f'WAgq'Y0$4pH.:0_;[dn\@<+:u%a7=CG&+Ij+d-8Ug*i4)DUoh.0l8>1&^'f+g'')oe\f-_pnjR`\/@'D"^do:ql1-r"=lhq6U,o^Hr\EM;NPd)u3!K<>O)?Pr?MIgJ"iO`6Z5n!`NNdeW#J(L_rk*-tPMhPJ5;mQ8`m18AcYqkS:_\,V6+2.LL9s;)?kuB3F7pl>sG^K+^$,NkDjoB:)?kXVig_.8^L-0H&0-$6_8\6Kea#rOaZjT,H<!o$cV*UYPA`=BO*=!o]kYpAq5V3(2D!-QJ?8/a7SfNg%T)hX[!;tABZ(]ZTjUFI+(Uk%#]DF-^E-2E"*!Bb5GR>a[(2<(r?M<g1qQ&GQ*B'Uk)t3RX?k65-Ei=<JT!6p#pbcL1)7@T-T*;8?HT_-E=H+C/X-#R9G/J(]DS5r*-a>h;aKYtF-=-$N!t$iT3k7^l7c,\@WJK$mj,.DBZL@J/ru9\*g&p_343CDBIl-!jG4/U_K2JM1cB,ZhaCdi1JUijHR<L$GSCO?2AUL5VVJe_bHeRO5Nnhl_AU_6%NeHq_AH+C+)&+#I/V/:fGN29(nCK/-?2'I3[R%F0%c<G:>[P_g;1)^'o)3+iZVdhaAD5P;,ul)/Mnp:SCTIX;V8]#kn2u!d7#0*P_^Ekh9;>P05iC.7*Tn8c$^P/+RMO8I7=K]8roDs`<9+uOP^!.@.2)b-!q=6!8eK/*<jCZX,Fsj<R:B$f,$>N5H`-<OY_9YN?=-6m!:mO:cJ7E'?,UgS8>&m>'A[eIG,-\?PA4rY":!VUW-9<.(*5`K(2@BWo`FDmEcSm;g[M@^\]pc2++:cP$f4jg.*(m9`Oc+Np407=gS8"XQGn+Eg+00\jK*94]:U?1Z!OI'&1[Ybs$%RW,P;Jl."Zq'I#^<RoZ?th#B6W,Idj?#*XKVIF)k\OgJk8.g/^_Oa?J/*%:0Rt0Uls#HMti7/j?#(T(u6iF:EO32[\8oG1JF[6-FM8dj?>4VJFO6J`F/a`@..W@Dhn"DV+-F`6lipYqDeE2721'e0)Fr<C>NCT'S5D<C>NC*oA`a<C>L]6'cE^b.mDDfBK9c1dJ*7Vl*Wa6>P$6WR[*WH?=I*eIoX<(HM7Df`ana~>endstream
+endobj
+296 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3356
+>>
+stream
+Gb"/j>BAQ-&qJm</,#rB3YhmLpRLbqACjT)PKPd\V_=Ld:_Y00(,+bqY0X<?Jfm?Wf$.7\T$4^97Q,,l//B=N!Jgfn+'S[0LB*ZN(u.r\%)r[JL1\6r4^=&or]HrU8]0&"e'N4k%F#['@6Mg]TJ:1bNWkkH>_a/X0$b`CJRpYC9O_\4A\$1.7N&!A(-e@(Y)@F=cs4K,3qu9?a'ktpURK`5Bt;leUM@(DRC7_W*E<cZY^90F=dIiH&_2_&=KGOU.@&'tW)gq^)]Ggn.Xkn[Wb.+I\Af[M_n[%OZN+&W)sY+pk(3!_E=0P['o]oCpa=JcDtqdPT[_D3a)k&g1s3MEaEEKGYWQob;ac#oGEBa/P\2]7h/b6'$i'"h$U/jD;_GCuc$&H;jGr4Dof:1ef7AF`8!lS9c(qLjdNIS?D[906FDQO?c/'t&mZ>4?Ds$qFO7d/Uf-')Oj_EI=Xn!kJnlg/(rWm9_Y3*kZBTu?FU7`C6aE:RdqW#V%,]bX%HYg&I+NpUM.A_3VAjj!?ed]&UBXV0/Ra+S/qc<\B8-D(F(e#qf89=,q[TJDe^"tbK8ZF4:J\d&g&lu@Jo>lg#OCW+Y_SZ_'M]5ZTWcNoCfYT4khCXUN347;2K[s`[CbG#!]caun6q+iPnE0*W2"urM(c%1R13j$:h,<(m>o.4FiL1!)8`ONP:D5C=Wj31VYHalpmue;M6j(Z=iVIb1:N:'D/0IRC-DA$eYn<RnTi9c"4136&,^VZkE*qWR/+N+=^alAd0*qjS+No!HW-3KLQNqLe&-[Y:&,^6/2)7G/ncnJfrk)'UMpp%r07FpiqH,*;IZPXE*aa$d=m(U'?!K;ZNrs`j+65Ps(qh$jroWUXP?C:>IPH:5RZ7n'Uh/]Cf6;*#XVk-S8e=sL%]Rgq3FlHpOOEa\.*L)V(RbCYK7(Y3S9n817_udHZ^3^T3n<kdn70uC&NqV\"?WEj&06LdAWU([\@s8:W8S@ok*4Sc@6]?,4AFl.0R6@4XN,^a8@eB$bg:t)rX'EIYibQ/E.pb!kHG49`P5a=q7#4D_iJ01rrpN*&;3WF[K+ubUbOd@MF0QuM^[TLi%@cC#M5ukBR"fFomu;,GlG.=%Bf5>Q.O=&r%pt8Ck*1oo#2"@[Hin`;SG\I[d"6gW_>W-pVff6^[0hO)`ghsD\cV7(@KoX52?W3NQ/jjgr/_&0"nY/iH@=eE@s?S_%^TTWb5cQT#3mZ/i%m9aQYK"d)_58cE(.*B)REbU.3$r/P_W7,fj5nS&%h:*#)<D89SZm4V_X(\;&IUGaY&(Z%&/\G&=YuN(=C.`3nHiRZN:\Sq?/i(X>pT^rEmAffI2TQl!`?*UoB<PV9<2Ii8^*:XUEh+71R/)_Xc;b_!i*(21CF<uM>M6=+SU`b%.Wbd98e]K-Qej;M"-C2Ffdc5!plK"ea2$$.ITZVf3n+IP-9Wlrp(W<?W;84RWt-26(PKMI3t_P*lI#Xd).mc1e7:`-9P<PS<9r`XqWOlnk*?>.:$rJP>"NJ8;ZNJbXmN"HgS(T&rrN2_*e8N1]+(X_$U?NML7LK8oFQ/23*Po%9]jTnl/oFIltnV[S&W6Sin6q^PLZ;`Df)ULc>j.2$<+jkjI:g=Va.q+':.t7&j-'Ucgnn8MQ[,1-ER"QLd]T)td&hG,]R7?I_@E("&7s\8jQr05*CiogKbq[Zq/QdHlY)_K)qa6*$&PX&o-TW6,a]*9./p\(D+*KaTVB9b>%Ri_HBp"LNZU]`r-_iu:m703#05,%G5dm<6r,\"IXm`@s^6\u52jesd'd`kZ#gkE.m7V/k'oh8/>?C;-UFjfl+;_$%M,ft5`(@3dc\Z0Mh(j\6d6JEkStnXC6:[\j(fY<nhCM8U;(i#n;i9e!#KrA\NiH-<[21J]*_'R>&t\fno$OV,"e*d-"JYOEcptQEB`1nk`-b2@dusTEi$%e=h4PSR..HH33kp!ld-&$W&$tui7i/XY],_Tl55oH'Au_(^1tse)C+ad1ZDA9ZD&gEeb2P89SOhutQu@^NU(Ite$13@)G8>0n6QlkLTS[Kh$1nhmqdI?HIK+lJ0edlpGghiP>UX#?RkL\M:IGMqb^\t9pL/=<]`<^G`c7=ha5_fZnDQ-CfGS'm^O!'6Df3hr,,"RJi;Hdi0+,GMF0Vp7E$P,qDhAqmI]G8Qb&&iOU722E0pf`/([&kcj^#(r"HG$O-n1l3qH\m.-oKh_Wj++SRQf,T_b<RUn_N%*X0-cDF?)dM9T(a"=5cV[*qG%N=A@U),$IE&T#6/TK.DmPgdHNJR6sI'4>'FC-kd:WLX4Se1p$8R+T"*9MVEd]H-pH*O1ctXmEE4c@idR1e+)TE,,H>u>quetIj#QU8M@9*s/YFG5@#@#&@J&,Z,"XZlo'n:4i0?J]>.FK5OEi0r5YfDDgi!jmcUcH*s>*iJ+jF.T!lsNB7(Rb)$Eh$.u?XI!:>_pD)jXc\MK$g(nkR'1T=W9b&cNXQ=\WL([]VfTWJNQ-bWP\>i-$Sl>+sncfG'Q(]Ss&;StWE71,!&Q?0e.4M<c7`D'"r1GY9]f%.>smUhM+/.rUJbdFN(Y@)OIZFpP_<'Q\:;A,ffLT">>P-#rkr,bE5O[icVkeU&]kiH)u^&b*:TofLm*5N/FNJU43oKCRKb2b&lE<_Q!V\)<g3q_Fkn>c$SY*_MKnPjImbkYWG-6$0A6o;?<ki:#lK'gIf:TFE$qb@>a,k:^4p!`#5l;.A#EImCd=1]h[Z-YLM,@#/?LL/??DELfWF+)P>QH:#t=M$^6C/(N&m3\e1^k`^kKoMG^c@T]/h%Gbpga95)gT*?qEMlLL2r$aq\i_Bj0?TWJCiR/i]"*bd5NL5q9@IWETBH?[9.UIJMRSoM39lFJ7[R#srYt[^*[i3XI3.r-J+<\1SD`R[T@aSLS&*Nplpn]CCr+Q,h4kua.ES=(c65*nhprb=H9",#QU@n.MlV,ATl6-_/YmRB$!0eZ+#($@"CB`+_hL[cP9.6phW[LQaU(._ka&.FCAq29'fb/O?rh/r:24<+)jQDTfKnYs(YKpPjFt6',*b+M;&fd;q1ub20_par0i`=@K7n.fj0/7XQSZmK?PIH1r6NAY#Gp\Sq99e;l`TpJLp6^7J4s(_W:^m]:_g(\M+fF@AQmPJ<Fos(.ZngF[+_3QYJ25'gM%:(m82!)+8K!7<'mW"ZUk$??^>F>>,;W9EiZ\AZ;d$l<>SlO9tDPn.bQQp>#-YA-Ig_G_n,]2#q?l!Dfi;.KK@jA3go!R3_QrADJs*<b/WPpl'>#AZe;3YY`:3o[o?Pa1-oWsfhdq)E-b)gC>/qhcQqaKCTE,W7FIUP<XCX9UbeRA`,F`JSG`mohaG3~>endstream
+endobj
+297 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2852
+>>
+stream
+Gb"/)D/\/g')nJ0_(WE>2_1=MHL8O.FON)6U.r4YHZoi#0P$T[e]<nTP+Bd_qs?J@,YCi0,26gX5[0qE`?@6/cHO0DOq\LQW;7IW&GiMi\o0!k%/%YsRb1%,pZT8>o%+1"CRQ%$QH;/XCi%4#cjn,"@7Dj'[1VQ>F,>b%a[lmmCsPKb0sP<E*\sB]L/NTB^RS]XK,+s6SnUIuGSA8C=k1f,%^m<.D:5khBfiiHe+V_+<D*fjLN)>0_<sT/RI)%D/+pQ-A>S)#LQ0`%<tqAmMhYUnn3FD(I#'O"p;hJ<Z<`3maiLAn7C=.6OKLg#DA\OOKRQ%b3pOA97q(?=8W(C4$e53.qS1,.s+%$05cKaRCUqJ>]$C8%O_n\Rm>HKt+2Qr7gnB!+`d*;V3qpKe;%G8WBH_8"CuicUNZH_3MXP\n8-8lTK.%.G[kKUpKe;RM7h%5q`<-=UM\V]]-_Q7"&=G`k![Hkq_[f[UmUqrD-R*D9+#R!`&F.p_@;:+A_2C@_l0KW`RO26@C4!3jm-ViV(*)R+Nan1V;`+3c8;pk!5Di:GR%[&E[+TU0@LHrqn=u([Kstnl?F,N#6\n?+W,o[DP75)-q9.,,bl&eP2p?H,ejG/n5>B%!N_U4^f[%G\p*4[:^]RKl3<.2B1lfGp<;H]=TPI3CJ.Y7MM(F74L3kgu!1n"j;sl&"VKkAO??Wq)^]J&8qs`m.;S'"q&%eSJ7%/h@T2$Ou=&oU54:JMJ`M>TdF2+bGo?VE>cEo9ShY[9Jl;E%SIP+q?On;\.X=/udb^1F=?*=t)]!Km.b_2V1)M>@lY?,K?0h@VDGF/:&K6QLNFea),Z=#.OMb*L:=8gtCCiQbuf=4o8q'2s;=K0i\SY:=tr"g'*LA+laa(g*\nu8SP8T63N@?TF&0ZGk)?OW\`Rl7>M7`W+0LSKbfnF0k7\J=^^f)0cGJ8E@h()i#d>_37A1o[kc%$<qW,Dck`XMNBkRD@<oQ-/A1G,f6VNCaOJ&PJl7W=LT>CJkZeJd2&Cjon6SntQc_"U"h#DN6N(L64\*;e?JG5a+%8bGQk#<?L$Uk/3V$@?t3I*bdo7cV<R:@O^K<)T"Ql+##uk;A/V0VKEn:X+_On$a.'+H%Q#cCGj?kHC]S(":C;\S;6V;-0*%P-fG8`TPH]!ENR?uNrosp>tkc#V75ECp;rFcXU6$Y>Qb0e6nHd.]oao/oB>%u9III(JHfIT92IMiJE<A_B\Q1cQn*O9]bFSe?44=Ji+pEa$t-bFTbuq91-m\gALcnBk0QJU#m5Ke17_cL=epD-ohErbHEpfedu=Fp<PjF1e6=0%knK?/C6]A#EWF;T?ij*"eqp_/DdYJ1!@")OqmV:n(7IXF-G`#Kol%/T1o-H'6.=`b?4T64]@-'Or=qAtQmYc"ipF]7]ViRg8B3l\.f*ndU2#4^/Sft\D2Kc+8i."X3poDiSI3`q.2jid@1F-TKn`1B175'-+6`'kZn:TP:[odq1;mN"4!/K.cRht$>1S]Wm"0hN)IYa3A9llA"WAqa&Htkt=mJXV^h0\?julRl;J`d,!CG?E$q]L,(r3rB=9ARR"elV::1_?U#k6TM`.MtJ-2o"F!o&\Bm@EO)f7#SIkH95HDHT$sO;c#*(l]Y+akD#dKBG%:3d7)Dm!^-S2n="VH>c+Oi9^/ZDN\b'^;>272Z,ZP=Z@$*AZCD;87jZ?#4V.md4_&;1G3J+DXU-BkhOBGG#sG;OD2Yd4A#.1c<^$h:?SdjY3Yoqn+I%+?@2-1?>4UfI@<0,D%-FYX#D[iF.t]o?\X8Y`UIZ;IY,sDr#/N#GDADKn-<:FGC)?&<,J\&F1EU3hT`7e&DPD,QrHV#6:3sN;&Fp$3NKR7<3LI.oOm`-S^nUH.2''(/IR_eSK3B'&1p@<B)T82X*q^.CSpB;4*!#j<sl8A3IGT:P;G,U,S$!^_3)`s#01Ap%0haTdt[nXo(IVDXV`[C_\N4RW:VsaIr5(RZaY:b7]2T"2n9"e^%h=lj%dZIB/06(_<C6f\I"5K5S<Ur0CDLTAF=uBV@"4Bi;khZ6&`@Y"<CkXWi^,h%BRH-+BFSL=JVa>X:TRpnkn"!1*I9R[0[aF2[>?]p_jR5&br<b5%-@fjM$D+bsr`8)h<u.pH8e([RZj!3S8$HPglL9.sibT6]OIVmjG<m!cfm$;Q9&$5E]EM3$R/_En-;*#is6arO#X!:6nIn6B>!C[Y)Kg\5oQHS0Ki#L`4Yb=p/=[(3p9eWYmuJ.^9G01l%uK#"X[H_&%ao(5FUs>q>./k[Hkdo`"IZcY%/7kDGq<mftSUjCg.=@46-)B.dC"itA4L$fbH:U)FE-0eW]"f8JT(J;u[E8g(THMAX.ihH3+5,nHqQYmf`fN39Q>:4X@pSiRMAk2`t!jRI"PjW9DD-[D9QD7b8g/P]TB-U)Y6Pe)XG>K#TIF';c1>ALRI]e8G0Ec^Ki8k2E!le3OT[g2s%?hOHjiV^S."N72Wo(Zs<Vr#eR;L-Odcg]!3m^Q?Co57M^h9$6$#*meK$L"09LY[(3"D'&6\U!_G()ekN9h(%+1a,4b)'P<>@dL]\T8#'EQl6ZC5HTR$hr4U%'C6L$7pR)53Uh20[lF5+E<;ljkrZ_fqC8KBN6l]5Eocng=]q^R,t3Zb'kMOJZGE!dF:hZL2gV0^QZ,pt;A\P'W6?jCot@Ac0$n_Xj:T@B]!>(:T^.tuPrC293d&9-nZN[oXH%ttio77cK2`OajPiXNK3T*iA9mRQ6'S"1Ui&(LM5m3m(Y=umjJ&:kb<*iUUAWLdFUblQ<!=">>qU"keb90:OVN:%[9>#8XD"Y36`Z!Dkc.KI.u13>9%Wi*4m:sFH[UC0~>endstream
+endobj
+298 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3384
+>>
+stream
+Gb"/)D/\/g')nJ0_,#:#[ZX(mX$Q08p<p=+?JA2f>8/c!cn]HR.na&C[[[6g4/=-Z8ebL7MkjHkNQ*luiK0LrLX1p9OT@*dre;qV?B3D%2+H4dUH-3"DPPT@F?)DXiriF.D+D&TgTjZ6l43gsEmSYGh8G?>]1BDi^c-(o02<.AE!%%>L93P?)^#Te1f7#qr212k#XH6oH=/fW!Ukd'qkfVL!o6p'?)+kS%Wkd7oR-Gf9@C)MW\K%kpQDjGgsUuf\*mcXf?s!'6qo%ZTnb`R*!D&==ao*P]q:B'fdR3P"tpfo]:L0Ncb/:_(34h%QgVk#V%f4ZN+$k('hi*]O1Xg"nL"GQ%GiG<-mV6MUM+h.7_b_G:OMkCi72MVf[VS2nW-Q>W?B0Kh64\LnHOZb&LuYd/]uKi.2Ws6DCEWS3SKR>9uj1+l8;j?pO)EX]q<_q*`C?&`_lMRLGIV'F9`'-;4C5eH:rgZU?*&kYN*N":e%<jW)6K_Vi4'LQDIfSCMZT5gT%l5Uf"4'!s^GJ\dcGf"VM.=04g^!83qHEVK<ctf7Qt:HYUc;Y,5,3k[#-]\n*o\XA"$%fSg$3@9VSL(=m=q.-AoYM%-&OW_(LSa4ogj?K/cmFec.1"+"@&@/'.de#XX,CP0&s5!6AEWO"KE)I0H:PX55@,[X6B,bAOgM8lFYU!g_iCr,9Y/P%G%YlGAjBM?;fO2@j*6!9f)emT/e8L]#^X6E>d'8DV-6?(LYJSTL\Eis7fb7iTr7?Ohk_]]J3$4Fr]]FAS_U`mjSi@JGsXs,mP+<b"7O:R.L&VY%WF^k][5_dDsr]<ns\_\&Mc@>iciOrnAr2Y3Ld.FuabdqGX7)euPB.<hWeQXI_^Uj?q,FE=8GBQEDa['5-2nfA7)*eCsTq$&r"[E>dj(MJ_jdB@[7_sDs:^W0nL,#eo5=5gq`i$\&EpW#-ki1E>oHjHf_BhbhJ4u78VP%(\(NS#i0H*FfeaM=eKq,s1]q$!lpHhDGR?jX%UU3K&\UpDl@X*$'59cUG49&&p!`!2.#Jc15l'D8J33c362>=upnC-**>8qZEb;pJ8`e3Bt/5I5*eI::'>oOK<[NZ]L--]MEHgWdaB(-!7%gR7+/AB`qL(O7W)mgF/N)lNV+r.\A:ee=pK2eC4jnQY5UbYR.mmjB'9seW!XpAeE3i<;?P%dTmBr2)jjH.!(KR*Y25j3cHWCA()>NF1*$WBt+L.DuT36_?bUF:RboP([U9mm<FQj.(LrS[uihqnqg&D*JC"O`jT&42T*KLGWH!FG<]qDE*Z!iBe)B.D'jAL17>BjtE%cI"BHs0j)Gr++=B#8LAK63$)Ie]dT'''Ae,G`_\%n&GMl0R)Q.`@D)'nXtE2T5cB/])gV0OM%j7jTUg`#+qnpo1YhX$&%B&L0kNqO=4PVD0[^;:ZI6_6'Fk$cuqto3Ikp:'Q_4G"WibL+3.gtMeIB.An;1BAUo'K)AY0eO!D(H49:AFD;9EXf.d5$+Me$d4qNC]l&D\3(a#Eflm]sUbI@*nRX5%#e0<tTrQ&ORcLLP)a@S-iDC-6*V6c>!KYV.;eimBG@@33sM1k&bF:LSJ'-8gDLD8>XnB%%W&BBE)(Y?HI?N0e8!_4Xd4\lT)XhDlbE/Zj]g>iAY?aVpRF;]ce4bj9H+2-TkW+2hhXok^7U&34&"fdQ]Or1L!ZQXr5!f^$DY,9!1RU*hr-C&RI[Glr!Ubg.J01Ch3"NV2qCLBl@\K"M*ntE]o"cpaT$u^N>VCWpM1(#:BMqE?pckL^\MWo`WN>pAR#kfCG<\B_mC"B@s490SQ##9t4lur6GH\u[?!M%#@RY-gKUA:>A%@^jIZre+6c.Vj4,V@'jK>IEj>iAAa5NtXqdl`[6Vdr47IbbOIMW.,/?<-<>LtYpEKnlg`Hf1@WG;I8Ei>OrH-M.g,JS2YgM`1K,8Q!k47]SNdWXOLY;hd!%Pm%;@Ln&`aBq`&s]+<MWX-*)&WA*^r'!q<2)?`5Bc/)fOU7'e[Wu%Ao"K:_`jgt_!p4Jt$in]1X&CB`40>?4#^O6.T!Sb'../FAo,s)4iaoS1Y&d3s2DRiOW0a)loW)\A`GJL.>SPMeJo2<r>6l_Xp\-4KP,crOPJ*o]NgAJP`VE\ddC1(hs^q_fKTR!nHk:603rZQJ(dg_;!A"*sYTn9VQ'GO\V?p@/onGB=:it'-VJ6p?=dj2Z<;d-eO\m9i"!k$mUdI&6U/ud%cOu`S/D5_HHigOS.2%=k"F>P/Sm7J<.V56F5\_C>:BrRrU;TOCd^9j-f`@sL>>K1^u=pf:n+8e%.)>c^"I^ZH"hf-kdP`Q`FELJOuIY=.-'3O$Lo-"jT<hW29,b2Vu2&T\,9J1[b/Ilr&bl4I;$6.\-/P<m)bul/C`Y_G%a]DkXcXh=2:c(gR7$8<uhkQEjIIG6T>3l=[jHK]#6qImrVJ(?FOMROG#r799n2\FSQE0c)86(I#*N-@dLD\M1qkUG5P5?l3pE6D2bASTkGn&'M02Q@k\He8(4s;QV0Qf8M@R"TUQK\mag-iP4>)a=%2aj\r`hO"UL'Yq"()>5OU(phHcIOe:s2<;38f"?TdL51=[!TED'Y[XQ)u*T'(IZK4:sShN<[1-P2\!o;.5]qHla`3VVTB%P**@/-r0Z?'f+MOg9@BV&TQhK\_g)b$C=GEo#%?s^?:s,mKMDAp)B-%(h7Yna??fQ)hs>nV*q%h6JQ;`UD?^@i0W$:j/TPgbZ41Yb_*9[Rq]IJJR'%jPjjOVR^FQ#kV(/Zt#u9j@qWk'(21HV(HFY--!b40,mJ&^"IhC!4H*mtf!1>&F3!R\mSKeb+P]JH"#4f2XJ;)+0U/XDp.8T-P34aoQG&Dk<"cGJ_1uYcPhUeQF1U3#Y=R9E1/Hfr;#])Ueh>%/JG@YtKpA*%.-%XXuX@M^/W-lh+<-NWOR*5s8fJn['@F#+lHN5e;T&W!7cQ")03r7oCSQXPH&FEND<W5`r(AlVq'&k,L*XQ6Ur\@j0R"Lk*j]mi%&m!AoI3s.1[R\H_13PI.*][=/937aPQ1NY;#EDOANapUfUX.-Rkugs0)U&M,.$uic+YUuZp;F[7=[m&MgI+bLYIG76Z8A2>bXiMDR^6cnLI80OSUQ=n^Rs_=H#_J\iL^AD^1fSC]"U4VF`-;Hnl9ajR"(+C-fqr7WZ"jG)J+ij/))!$8t]ZPfjqJdQ!#fLWbYhh/5:be"iI<EhV#!Na9FZEFH,S>@l:,tOCN+EX=iF2A"&.4rHBmGB^`lQUr68Y<D#*th>BILd`K8T?0.>qV6b!:]?>!W8pArbGF)C_Q0trOmcO8mPtq<YG)7a5C8Ya,)[c4A/g@\q',`BKWE-,1A@/G7N0*0V>..<u8E1O=9?@d\L_i,J$Y4BRF8~>endstream
+endobj
+299 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2987
+>>
+stream
+Gb"/ilZ:f='#;9ZYJ@&pdY\_[I.g%YEEup(mDX?Q]kO@dBP8$eR8B\O;L[D.Ig^i2+do3@fl?FIU5;;>==f86r4!,d+:K>ir=,)!rA$a(IhG-tR[k[4R227i)]d67r]VHI9?T5]D)$bN_57U,+:$F6R?Z?ak9,sshnp5P0+LmAE*V;mOGtj@FrVSAcm_CD8*<)VR(a(d/i%ju"r[3U[c^L6l.Dl.8NM+#,dq.BR\UHY#>*Xnfh9V2*-4>9k.>S:XebCqPf%`5NaQM`oFTp6:XF/A9Nh=YK&AERJS'lDiQ?`8*VWuM<mN%Ndtj'L,0CQ*oK$2C2\`g>!RHmH<ZR0+VbnE<AX9)NHAQ7+dHh+cqg8+F)@1=Vk1SU$'V1OU\M!;OiBV_uZhOe@-i=mbZ8aED1`tQE+@f@P'dRQYIsJ5(l7g][gdgTlc.70]6"cS'iKkTs(+^Z!J3,sW-F8kR.8X;dpk6mcIm4[\#gU<6#TVkeb9Gt-..4&#nr6\D8MKZTJkQQV`I,Y0iBp_NU7gR1*i[r6Z:n>7h<^SdT'Pf$"f<f:T?4$K_8rW`JuiWR0dYa4K_gs;Z0#epd2:D&WZTWWhUf=Vp/ZN@[J'n!DJ?fYHS0K2M;O[%bE^Ol?kYVn7sm/*DJ)A:DnH13Nn8PW^bS>@]ios:c`b`d3\Dng1.[Mr"]Y<7(k&r.L4r'oUD;*P(p)^PO:oT`:j2s7J?*:fS]Q6r.0.`"(h%<YnZj]I`D;[(%o!PV<rm\CGWgulF?#-:U>X3soeT3m1="=)BFktk*#92siX'j&0N#aeq)lii!KNI33W8@;m7C;3H6L$UGW+@tA5eZr+^a;PWoRf2B,_<2Bj=D_J$o('i@b9K3ec,3[gK*ZW`<hbCp/ECf!M2qQIXpUUEE.Tal1W%q@R"Fl[iJU8Q<o@R]=JDYiJ=`)?g:,>#nd4rW>T/cGNPLUQp,nbqN]*XBB(\ZK04b<nV5Y<6!\;&l%=@ZG^qR``S]g&n/Vj1bg_-+2S[)Z\JPb"K^QQ;'m*"6W%Ae4k=Kdfuu8>N[]V]8>![]pdBLt/M?$>OsgX>GTL+?oA=O0E.2K>Dg6r@[*3:B#&@Xo$DU%&6,AaEKr9FNP7maNE)O1<(c]JY>$FD-2<3YF?L=U$`0UA\7Lt2J<tNmNkU.(7'j7gH%#LZ,rHHM=5%Ym:Fa+e":ci;(*[@#a[aCUCW^=Oa-<f)$)6OcIeER;):*dg.!3#J,=QN\m%L7Tb<Vr:o!^h,oiV*LS"W@TS1iWCLSJr9_nt6Q61C%tjC!l$gJR^uL80/#+U+@("]#kh3nC%/cE<RDu<3`V4Ujs*gX(!.7X7H\j;hFQ;j]F^&O/PL#&'#iNo@BmOV"=^g:A6?XV"T6@MO*X-h?-2Zjn,,/i5;`;/W)t.I@_K#hMn+5;plP)M4**m1Wt"=UQH]VX/sYlB\VU27&h;iL3/ZZ7h&JY*Au=JQQS2?7K977_QXN'=gn"E$k3a`ng.)T#;Jp$qhtriJ2^br_4qk06LqSr_]1e+8JT-ZJBU1cZX)&9bqS;WSN6&g?s"MZ=?C]j<g+e8o#W?nfgl#^=l%/6BC1.YBbp,ClI+11^oA2sPV(op?ZDjQ`nNqgH#6k499\+&Pb:Z?%b#5=7RdR-@h-$pg;9IsV-sr"q"(H;Nb0(3RCa\4Q<QBJ'YFQE$A5-N+B7W]&/"muCjJPpC,c+p>?<!bUs-bEH)TnX&Ce;b"*-\8[d=L])Q''1o.8?.9X]-ehYqinp5Ku+<#F9]RI*`6.tCMd-HJq+FS@dTb0IIP%rgkcSlQnjZMYn;j%rBNC/9.jgkFFEhis<?G;]C=l:&mc#ueqir&IQYlcJ[2]+9$DS$Y*bB`'mg9AUB/5Lm\NNOR:Or`.:gV^]U',)"p[]Wf=Cqdd&>V+aoeC=a8&;e"G?enJZO];6lm?76M[VS[NF:M'_(aDa?GmcEJFbI#rFMO(ofbbD@s.3i2t&G*#j#eWG_8d?jI>kN>mGhKWB!M/$n4QU)3>Ut*Q#(8W4DcKj?B]0!rBdDJ.2(1,!cI#?4<g`*T:86M>/57:;*Wpd_'VIeP?37a"Rab7T/WU/Y'fO[_J/s)5k;-S1])GW<&p!c@iLC2RW+48lHZBiCM<Woia='6h%!IBD5*N>H<V_H"CdZ(9=?f5qs44WXN:!*Q.M0@WP4p\S,<9L@MnV"@knuR3rMGQh`UDhOh[Mn*Kj:Q8$gl'5%p,eSLHlIQ5/?R#NcU1WFp6QS%b3nYdZ>"0>%b*;?cSusWi1uP`+;$e_EK79/Ft"D``^[V.KjHFJ>sesIf:ofmG=IkWWk1,Hbdq"RO/TQm%Ijg/N#805[Nj<c3MDA_/"\?L\lA16G<]+h]AWpd>"3/IQ[\*`4#BrP+2hrJ8GsN$h3S4*D)%RI$F10Yg\m$0]h\[?J0kl@b58IaWP\C#od6I.*PS.4(7M?MRkn+/Id1AUBimhS?:d`I7N(\dQV7Zdt%5AB1)9/I36pgK\n*$"%([5_X#kOm"o<`#&>"cLhCF72!`lDonU6YXeG#::^*IFWm.Jg=g[4:3+57CHM$V:idZQf(Gt1KQ-9UnYNJ$o1F#GRlk[I!^XiK;K(AX8)6f.-#@N1s9WOJ/c5,4tVA4g>B:m*sb[(fHhu@\@14)1]\G0@O%<t6WmDrmdq"]Ka-Nu0kID\`5p5EaQ;Jp28[Z50A[!S#t:F%NGiH&so%$eXF/UroGAWg8^#G=IQUI!TZlWnK-%K:i@0Kj^BdrXH>$f<":2FAQm*Pa73CM.pZm1E/tOJ#P>_!Y)XCs'"6X(l3KgHdF>fqU%8)_JFGi(;[nop#E^"^4./Z's^AFXpIb[1^#=ICN1`C(%CL(8f?U8D1!pka[RV@H5To_Q?d[E*8O-$CY^L3a&Kt5FX-J!*Q@e"\lBeAZSnT!``MH-J#5uJu2]k(tL1Uc_d^'"0C$Q^UK/S2[lINYH\2d0T+FJf`5q-6u/LY+)_u`[<Q&,d)#_^Ad)qI~>endstream
+endobj
+300 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3191
+>>
+stream
+Gb"/j>Ar7U(4b<6.u6;=S=)k/7Fr<p+R(I6QsQZ[4:GW5:h8;2<0fY0S8<ARs*YDHMkV3EQL%<!`MQ,jRcNGdjm^aX+[lrs%k7Je('n1U;?%Y&KVIE>&^rG]n5o7*Gk0Gm=dLrsK39O2aDq_cr"%j2)^BtJbB@`50^Q@&7-X%`"pp%s_aYD"%El1CF:OR6P]AVZiPb4JOE$B@R23lZ2mutX.S8WMr^tVYD'a&BJYIoj>+Tf&*4$+K+A$1u[C/+K$s+rNl8Z26[65A0G*:L[O&'O__VBH%>>#_X)[4(5hugqjj26T@d0HPh^a)%[.h,7$U_H[,9V?OG"]RjO0HR151Q%'95KAsAnFInoiT(CVs$XaH7.%b*Vp[hdD(sR^O&:"iqtV_rY/5qafJARcnWD_&AJ3".L.8k'm\a`KDZ+7f7qZ'!;O\PalPubq3a&9[#G"-p#%)R&1U1Ln"P2!USP4(<Tg2UTZO,"?*2\=#r_3roqt0e5\IE%t^.aa4.`fLQDIF`S?@uYFf`W0>OH4YoL$`*M>#,!cmkDu6C2DKVf#Xsn9a,L/mWF5P$H&"lcsY?YTl%b%JS3K-QkD(n5Sp;OC9d]f@_ERkSYU!5j_7TK2BN\fgV+iH$3;!KQ3p;B-u8,$L?1=,C6Z'#*kHh%fToT6>\sa@7o#*`6D^up/(ApX8s9Z!3:amb`f#5Wo]$dJW9k^A6>446>]jH(]-J6Rd2C(NIl3_Y4:U=R-3`9*:7X,H*#HR_H$G-#cc-I1dl&(P:8)a#kKE4'^X!"7KDMDT?[]Y+8Ddd/rCNAfHkEB)HEf,>\1\2B=WRcMT,>'K-Kb'qLAs)1/PXZIT+?C]rq*HdlMX)!c$2"B\$O9jr>]&lH-skAq-hPbKBlktIXci)XC\Qo0HU_,Y/eHY#gk3;H$u$VY>(Ac<c-=kW*8)^<6OlYZHE)iK(@?mbfslle?V$XYfoHVEWG*TfoDS:6WO%29R.a9rA^1^F%6W^_M76B,=W]UjFb0&A:p@_*="In&?';hT+Yng0uu0#Ne*Y\H0)t-6g]@'C9V't#rP&X+jFA5PeiIQ%/Cdh>aVPG)p<[HBIqchduY@%dk[G9U5YuA#q5rqO4"hm1s/W!`nd4AC5ODsYgZKF^]rNFKVrG7-nQPH9;HG%"DjaDCUTlFo,><h,A@7'Zq20*r\$ee](u)^`j2,jgES1kim"S#*6qBB9K4N!!Bcc0ajHqf;Gilb2WoJ@T-\rXNQtk(b+5Q(SR!6c"#]mL8gbCJLAa<#7BP"=38B;SN4)@C;ka`UNE_iaZunj-l$/3%kVLr,5I;#<:N3;(';_//c(ir\):LJSNGqn_-@V?=GN+RY(7)8e$o'mR/".$i2OuJf8CJj?%iLS@*EAD@VI9\+4:gRflA#tD]L:ku;)9A4n`tGbVi/I$j]B@YkDDk#oX\2ed%hjZR\;/m;l3t+X"Hd><lIhMW)$cl.^M<eEE^T1;O)bMJc]irf^o@.0#HhQ0P*dR76Z4sFS_UFS>f!L=O+"'WB`u=h]^AsPUF!`<TA?4,OOAV*$m<PV8!,\aCZM])EBflU2$&(jOD\)Z_!rnbfkO7R+0sZ2)'#8ZNVl&-k(bl_^q;c[HD;[<>2\]=`Q>*Vc.#N=VLr7UO+glP6L_V<On>IP;GeaaO%Oj<q4+(n$i0b/sAKI.jXhnLPN?^dLVhf#2dZmkZ=a3.f(mCmATTDIbX+bNTN%q^*EJ/DdV;q@$bVLQ1)Qs1X/DtJ'WC$3R>QlD&t#^?q"#kKUXnim734d>Fs5#2D'O<@Pp(1V5bR6K3au.(gbs&Sghh:9b#gN^lecKh@C7ail8g@m>\qtZX&Kp^s=7IL+'^rlgT,;OZ6V@OZ7HtTLB"]"o=VAN[V<mn,R%#oTnANdRrNRmc7o.Na^/Ca47W1k]e+%8Y"*3*s`a6+LHDIGGXBXZp52Z'<l63J/-=n:B:T.OD>>.(^JH'!gG0boE%TS9Co1kC5>S6''MS(n-nIQ-KFsjII2(fK0$A]Zc^X].Q6JhjKRf+:cj9^7A>NBTVV:q/T>M*Wrj_,X\[#0$I1rd&_BlG/s%B7"M&K\+IBSBdoMMNj8q?qp(Yu=H>nek6:u3lqdhcX0s`PZ'I7mj[Se_+_t`&2<ds(BfAFG9dGqBk<:X*B+K;JscBfa3W*.QCo`?u#e+a2NX[Dgn;-@4Tn>uS^HU,aDrh##*Fb#pXo*M*[*;@jO5JdEH*P=U']D6o/3j$(grT41_8([,01Z92>LD_g<j'h"70E\)tr4hSnGQ32)11pRBU't6*\0QD<]ROI1O&VJ93dZ55Gd;;9MDND5lASUui5-u!oF9(dif]/PlC;)URKs+ng4HN'FuOli,B7_#UgLM6$uE@3]-PpdW8k$lbiZ5Ikc;'R-2NGH(]fsHL9BGJ+JZ)jgNm!rpZ@!!D7qL*R2&tIpOgR2NW&1Y,p(s(iFtHHc+!mM!@12Oa+]'KVUo23+_FsrCikD\6jl4cV8E"<nn!s]rp"nXnEjV[Fm5g'[P0b:Wh@UlT2eF_2m/btJr4+P%E_G4a]TO@K60/)JRK@25Fu,cHPu7-nZ'99&t]sP8i_+'C$<80['h]);`rq!DOpC6?oJ$Ur]n<TO+h!B:%eWZ\6nN(.S^5I\#'^_?0mV\RiI@P*B2\L"nWp-+n,s*]AhT1!?iK_0GZ#Pn9#+nRABR=04jM'giq]13OFac=d\+8-X<MA.0FqAQ_]X^m@_"F>fm%,qn]%Ef7)8C?JG%YrMi.d$Sp/MNVn?8<9jmM]jRLJc]8E^idQ(L<lXh@):*7)3*s%D,9a\NnpWQm</edhI0uAX4Vc8PG%Dc7X$qNT@jLnPND91D_6/;Y=\0e<a.d1RMs2O-FC4+j.?A%:D[C92->;8*aBo$KYsk?cZ]lR5Fj#0o7qu,KaEFKL(\mmjM;cV/i`mH%3:Q<5Ahir>r<WnWSbB5IU3]O/-:I'$HQdF'$C9pYVA6WsXf>b\dTE8:`3g4]4bU'1I5kA*Q(ZYpCpSMcD-]a[BVhYe9=IHXWY2[:-DomoA$T(!co;f#c,TDt@?iBN%+VXo6CBF^rmW^B:R+qmi2L?)$"^R0f_(Yr#q?mc6abLfKJHcG"0,qUKJHcGkc&.:"I39*c)G=l$"^PmAQ-d<$#3#DHHV3')mbT@1U#P'3RP>plWOTPaga7h=p[(&\2N*A`,EU"Sbs;E2mn/~>endstream
+endobj
+301 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1769
+>>
+stream
+Gb"/'?Z4[W&:aGP\<dY"(XXEUajPoOkW61dd<96`0%^^X:aF1aCPs)Wa31sLOg6CWFjd??qGbXp7,EFamRNfs\9LmB5?S*d2M]Cq$C&@h"6pI/k-&2O+8n!i4&4*Lh"Nc5T*L&0,K_1_"i@2[KE2YP7\T.!>)WfQ@(o,Jpo[-b+Gdh,HDgsW:IZUe:hC%[npH\<]Bb4qZ]^p7Q_Q`jo,p?A4;.9Tc+"A)f^M5I2H&-pb!(ZGUO>W02EH7D;Ud<:,pCLaW.r,fY>b]<0oEt(M_n5h=t7VB,FEt2q%Kn/*F>9?8oXl!5CAE`o/a$5e_MPRjEDj;0dbb7/X/"Dl3]/a[j"jl!]TXa,;,&F[*&MGVW%/EG0f8>,m%p1X$$3&O"nuRM,0o2UOn`<fJ?o8%!$rRKR]Br;8q-YiWq2\._1G%;r0KRqN1@5C_H$].%igf/284!RX;O\Rkft=EK=+h0f1)]YrYiY[H=$kScLT`C63D9GkB4=1^_$c\VstFE)*oU%-tdbM2dR)2e=j\IL[a-MdrBBJ3QlU6T]ilU>YXB8b!rb&7?(5fQn]ES*c6RGd^JT_U=''/["Xg]+S\L[W'??.28K\YnBX1&->ljMBjh7,d2-I_<a@M93KFW\Z4[P_'D6ll7r&(aJc<uZhJ9^Ki,Bm7Sb2OngJITLj=Ql.A%N&Q??J65>NUM+TaeWA%YOScGrL]k*%X*.^@:$SoG@o\L](r+g:/nW@!k>'?lG\15P2Hb^(Ma3j)7bScA629T=O<D@7U`L5r^,9p+$TDlilUJ68u6U;!WrEq8S]l.+PAr+bs%fmoj?Obi=4($sH-MZK&:gU+Yh5[E62#2Lql^C]->=Z?WG;Lpn31=P"RaW<cKbN'o9g7+"+&pjGt/t!gJkA3e<EH-8GCmCm._IPrDKnQHoX@(3AX@iU@8gVq\+tBOX!fsTaWZ'k@=\<7n[X#R1$]#rn[/T%TLk&4IASfZtD$"q'#:6iu/%!\=U-Ve3Nk)XEbX2mq;2rOeW#Ue,b[m[Y#tk*sk;nr*j]6KOg2JJf(O;-$O-[)3eONIu]*P]iYu.GY`e-;>X[\VMk!JsR^^)D;0//@8b2d>^$B21K.S&GA2$s[n_kn%q\MHT4+r>#&ren&Yg=]q?&&[e+]l/_]R,;HN<H/sb]Ya.GE#Z]mm!mqOg>VDi\F#";+o`!ZgMr&h"Omlg^?oF?c2s(rKf(9-P$)B<%#f8ZmBY5!@RgBA/4V8S<e:,J/H=M[*$uO"NoaUUbIbHqa?@'IhVfTC>:,!e@'SM4+3&E,=?]Q#+/Zfi^CMP%2XOigi!8"&6n[nK3.!Bs:"o<pcZRhK2A7T#[lrm-ZF.$N3M\MgSZlNeW67pG3NN^788+nMj_Y[0l.rSARKd*Q`>K^Ym-ucWleQ\gR\q+uGW_>#NKWGgL'O%*?j'1Kh'4fkH]\`sYi=7$@18H>>ori\l.4[amlUBXI1Q]B*F8;[pU'gciZNji"XLIi@gip'EC:oP)!^C5F/Xc0,K4j&Q-%WGhI+@$E.*Z/%.U3\COL#/V'gPf%u=E.7:g3\'l2%gA,(EE-`j,lFa4BgJQ6#oeg3L5PRrOi/W4_6X99`K8=!@l"i>sQ#&M@L;/$#/\r<ZGX-#`n#U&om-(f"<EM6PC7#;qEnKs:AIHPf:0!Gh>F,EfSS=-s3hOCta;Pol$^IA\fl!Lfi)@L2aB.m%nkC<n?6CUt!6Sqn+R?D?%G'+m6OnAq^4UK^i0,E@oTft@n74M9K=GR7["V7C.!(a-!I/~>endstream
 endobj
 xref
-0 177
+0 302
 0000000000 65535 f 
 0000000061 00000 n 
 0000000133 00000 n 
 0000000240 00000 n 
 0000000352 00000 n 
 0000000467 00000 n 
-0000000755 00000 n 
-0000001043 00000 n 
-0000001331 00000 n 
-0000001619 00000 n 
-0000001696 00000 n 
-0000001985 00000 n 
-0000002274 00000 n 
-0000002563 00000 n 
-0000002852 00000 n 
-0000003140 00000 n 
-0000003428 00000 n 
-0000003716 00000 n 
-0000004004 00000 n 
-0000004296 00000 n 
-0000004588 00000 n 
-0000004880 00000 n 
-0000005172 00000 n 
-0000005437 00000 n 
-0000005702 00000 n 
-0000005967 00000 n 
-0000006253 00000 n 
-0000006539 00000 n 
-0000006825 00000 n 
-0000007111 00000 n 
-0000007406 00000 n 
-0000007701 00000 n 
-0000007996 00000 n 
-0000008291 00000 n 
-0000008375 00000 n 
-0000008670 00000 n 
-0000008965 00000 n 
-0000009260 00000 n 
-0000009555 00000 n 
-0000009850 00000 n 
-0000010145 00000 n 
-0000010440 00000 n 
-0000010735 00000 n 
-0000011205 00000 n 
-0000011500 00000 n 
-0000011795 00000 n 
-0000012090 00000 n 
-0000012385 00000 n 
-0000012678 00000 n 
-0000012971 00000 n 
-0000013264 00000 n 
-0000013557 00000 n 
-0000013850 00000 n 
-0000014143 00000 n 
-0000014436 00000 n 
-0000014729 00000 n 
-0000015022 00000 n 
-0000015315 00000 n 
-0000015608 00000 n 
-0000015901 00000 n 
-0000016203 00000 n 
-0000016505 00000 n 
-0000016807 00000 n 
-0000017109 00000 n 
-0000017411 00000 n 
-0000017690 00000 n 
-0000017969 00000 n 
-0000018248 00000 n 
-0000018527 00000 n 
-0000018806 00000 n 
-0000019085 00000 n 
-0000019364 00000 n 
-0000019643 00000 n 
-0000019938 00000 n 
-0000020233 00000 n 
-0000020528 00000 n 
-0000020823 00000 n 
-0000021111 00000 n 
-0000021399 00000 n 
-0000021687 00000 n 
-0000021975 00000 n 
-0000022273 00000 n 
-0000022571 00000 n 
-0000022869 00000 n 
-0000023167 00000 n 
-0000023686 00000 n 
-0000023968 00000 n 
-0000024250 00000 n 
-0000024532 00000 n 
-0000024814 00000 n 
-0000025108 00000 n 
-0000025402 00000 n 
-0000025696 00000 n 
-0000025990 00000 n 
-0000026284 00000 n 
-0000026578 00000 n 
-0000026872 00000 n 
-0000027166 00000 n 
-0000027443 00000 n 
-0000027720 00000 n 
-0000027997 00000 n 
-0000028275 00000 n 
-0000028556 00000 n 
-0000028837 00000 n 
-0000029118 00000 n 
-0000029399 00000 n 
-0000029669 00000 n 
-0000029939 00000 n 
-0000030209 00000 n 
-0000030479 00000 n 
-0000030781 00000 n 
-0000031083 00000 n 
-0000031385 00000 n 
-0000031687 00000 n 
-0000031989 00000 n 
-0000032291 00000 n 
-0000032593 00000 n 
-0000032895 00000 n 
-0000033197 00000 n 
-0000033499 00000 n 
-0000033801 00000 n 
-0000034103 00000 n 
-0000034402 00000 n 
-0000034701 00000 n 
-0000035000 00000 n 
-0000035299 00000 n 
-0000035598 00000 n 
-0000035897 00000 n 
-0000036196 00000 n 
-0000036495 00000 n 
-0000037065 00000 n 
-0000037364 00000 n 
-0000037663 00000 n 
-0000037962 00000 n 
-0000038261 00000 n 
-0000038560 00000 n 
-0000038859 00000 n 
-0000039158 00000 n 
-0000039457 00000 n 
-0000039747 00000 n 
-0000040037 00000 n 
-0000040327 00000 n 
-0000040617 00000 n 
-0000040907 00000 n 
-0000041197 00000 n 
-0000041487 00000 n 
-0000041777 00000 n 
-0000042079 00000 n 
-0000042381 00000 n 
-0000042683 00000 n 
-0000042985 00000 n 
-0000043287 00000 n 
-0000043590 00000 n 
-0000043893 00000 n 
-0000044196 00000 n 
-0000044499 00000 n 
-0000044802 00000 n 
-0000045103 00000 n 
-0000045404 00000 n 
-0000045705 00000 n 
-0000046006 00000 n 
-0000046307 00000 n 
-0000046603 00000 n 
-0000046899 00000 n 
-0000047195 00000 n 
-0000047491 00000 n 
-0000047787 00000 n 
-0000048083 00000 n 
-0000048379 00000 n 
-0000048675 00000 n 
-0000049217 00000 n 
-0000049289 00000 n 
-0000049613 00000 n 
-0000049698 00000 n 
-0000052726 00000 n 
-0000055853 00000 n 
-0000059296 00000 n 
+0000000750 00000 n 
+0000001033 00000 n 
+0000001316 00000 n 
+0000001599 00000 n 
+0000001676 00000 n 
+0000001960 00000 n 
+0000002244 00000 n 
+0000002528 00000 n 
+0000002812 00000 n 
+0000003101 00000 n 
+0000003390 00000 n 
+0000003679 00000 n 
+0000003968 00000 n 
+0000004261 00000 n 
+0000004554 00000 n 
+0000004847 00000 n 
+0000005140 00000 n 
+0000005405 00000 n 
+0000005670 00000 n 
+0000005935 00000 n 
+0000006221 00000 n 
+0000006507 00000 n 
+0000006793 00000 n 
+0000007079 00000 n 
+0000007367 00000 n 
+0000007655 00000 n 
+0000007943 00000 n 
+0000008231 00000 n 
+0000008524 00000 n 
+0000008817 00000 n 
+0000009110 00000 n 
+0000009403 00000 n 
+0000009699 00000 n 
+0000009995 00000 n 
+0000010291 00000 n 
+0000010587 00000 n 
+0000011057 00000 n 
+0000011342 00000 n 
+0000011627 00000 n 
+0000011912 00000 n 
+0000012197 00000 n 
+0000012482 00000 n 
+0000012767 00000 n 
+0000013052 00000 n 
+0000013337 00000 n 
+0000013545 00000 n 
+0000013753 00000 n 
+0000013961 00000 n 
+0000014169 00000 n 
+0000014370 00000 n 
+0000014571 00000 n 
+0000014795 00000 n 
+0000015019 00000 n 
+0000015354 00000 n 
+0000015594 00000 n 
+0000015834 00000 n 
+0000016074 00000 n 
+0000016320 00000 n 
+0000016566 00000 n 
+0000016812 00000 n 
+0000017065 00000 n 
+0000017318 00000 n 
+0000017571 00000 n 
+0000017866 00000 n 
+0000018161 00000 n 
+0000018456 00000 n 
+0000018751 00000 n 
+0000019046 00000 n 
+0000019341 00000 n 
+0000019636 00000 n 
+0000019931 00000 n 
+0000020220 00000 n 
+0000020509 00000 n 
+0000020798 00000 n 
+0000021087 00000 n 
+0000021171 00000 n 
+0000021544 00000 n 
+0000021842 00000 n 
+0000022140 00000 n 
+0000022438 00000 n 
+0000022736 00000 n 
+0000022960 00000 n 
+0000023184 00000 n 
+0000023408 00000 n 
+0000023632 00000 n 
+0000023856 00000 n 
+0000024080 00000 n 
+0000024304 00000 n 
+0000024528 00000 n 
+0000024752 00000 n 
+0000024976 00000 n 
+0000025200 00000 n 
+0000025424 00000 n 
+0000025726 00000 n 
+0000026028 00000 n 
+0000026331 00000 n 
+0000026634 00000 n 
+0000026937 00000 n 
+0000027233 00000 n 
+0000027529 00000 n 
+0000027825 00000 n 
+0000028121 00000 n 
+0000028417 00000 n 
+0000028713 00000 n 
+0000029009 00000 n 
+0000029305 00000 n 
+0000029746 00000 n 
+0000030066 00000 n 
+0000030386 00000 n 
+0000030706 00000 n 
+0000031026 00000 n 
+0000031346 00000 n 
+0000031642 00000 n 
+0000031938 00000 n 
+0000032234 00000 n 
+0000032530 00000 n 
+0000032826 00000 n 
+0000033122 00000 n 
+0000033418 00000 n 
+0000033714 00000 n 
+0000034010 00000 n 
+0000034306 00000 n 
+0000034602 00000 n 
+0000034898 00000 n 
+0000035194 00000 n 
+0000035490 00000 n 
+0000035786 00000 n 
+0000036082 00000 n 
+0000036376 00000 n 
+0000036670 00000 n 
+0000036964 00000 n 
+0000037258 00000 n 
+0000037552 00000 n 
+0000037846 00000 n 
+0000038140 00000 n 
+0000038434 00000 n 
+0000038728 00000 n 
+0000039022 00000 n 
+0000039316 00000 n 
+0000039610 00000 n 
+0000039908 00000 n 
+0000040206 00000 n 
+0000040504 00000 n 
+0000040802 00000 n 
+0000041328 00000 n 
+0000041608 00000 n 
+0000041888 00000 n 
+0000042168 00000 n 
+0000042448 00000 n 
+0000042728 00000 n 
+0000043008 00000 n 
+0000043288 00000 n 
+0000043568 00000 n 
+0000043864 00000 n 
+0000044160 00000 n 
+0000044456 00000 n 
+0000044752 00000 n 
+0000045033 00000 n 
+0000045314 00000 n 
+0000045595 00000 n 
+0000045876 00000 n 
+0000046177 00000 n 
+0000046478 00000 n 
+0000046779 00000 n 
+0000047080 00000 n 
+0000047381 00000 n 
+0000047664 00000 n 
+0000047947 00000 n 
+0000048230 00000 n 
+0000048513 00000 n 
+0000048808 00000 n 
+0000049103 00000 n 
+0000049398 00000 n 
+0000049693 00000 n 
+0000049988 00000 n 
+0000050283 00000 n 
+0000050578 00000 n 
+0000050873 00000 n 
+0000051151 00000 n 
+0000051429 00000 n 
+0000051707 00000 n 
+0000051985 00000 n 
+0000052511 00000 n 
+0000052792 00000 n 
+0000053073 00000 n 
+0000053354 00000 n 
+0000053635 00000 n 
+0000053905 00000 n 
+0000054175 00000 n 
+0000054445 00000 n 
+0000054715 00000 n 
+0000055017 00000 n 
+0000055319 00000 n 
+0000055621 00000 n 
+0000055923 00000 n 
+0000056225 00000 n 
+0000056527 00000 n 
+0000056829 00000 n 
+0000057131 00000 n 
+0000057500 00000 n 
+0000057869 00000 n 
+0000058238 00000 n 
+0000058607 00000 n 
+0000058976 00000 n 
+0000059345 00000 n 
+0000059728 00000 n 
+0000060111 00000 n 
+0000060494 00000 n 
+0000060877 00000 n 
+0000061260 00000 n 
+0000061643 00000 n 
+0000062026 00000 n 
+0000062401 00000 n 
+0000062776 00000 n 
+0000063151 00000 n 
+0000063526 00000 n 
+0000063901 00000 n 
+0000064276 00000 n 
+0000064651 00000 n 
+0000064991 00000 n 
+0000065331 00000 n 
+0000065671 00000 n 
+0000066011 00000 n 
+0000066351 00000 n 
+0000066691 00000 n 
+0000067260 00000 n 
+0000067559 00000 n 
+0000067858 00000 n 
+0000068157 00000 n 
+0000068456 00000 n 
+0000068755 00000 n 
+0000069054 00000 n 
+0000069353 00000 n 
+0000069652 00000 n 
+0000069951 00000 n 
+0000070250 00000 n 
+0000070549 00000 n 
+0000070848 00000 n 
+0000071147 00000 n 
+0000071446 00000 n 
+0000071745 00000 n 
+0000072044 00000 n 
+0000072334 00000 n 
+0000072624 00000 n 
+0000072914 00000 n 
+0000073204 00000 n 
+0000073494 00000 n 
+0000073784 00000 n 
+0000074074 00000 n 
+0000074364 00000 n 
+0000074666 00000 n 
+0000074968 00000 n 
+0000075270 00000 n 
+0000075572 00000 n 
+0000075874 00000 n 
+0000076177 00000 n 
+0000076480 00000 n 
+0000076783 00000 n 
+0000077086 00000 n 
+0000077389 00000 n 
+0000077690 00000 n 
+0000077991 00000 n 
+0000078292 00000 n 
+0000078593 00000 n 
+0000078894 00000 n 
+0000079190 00000 n 
+0000079486 00000 n 
+0000079782 00000 n 
+0000080078 00000 n 
+0000080374 00000 n 
+0000080670 00000 n 
+0000080966 00000 n 
+0000081262 00000 n 
+0000081871 00000 n 
+0000082173 00000 n 
+0000082475 00000 n 
+0000082777 00000 n 
+0000083079 00000 n 
+0000083381 00000 n 
+0000083683 00000 n 
+0000083985 00000 n 
+0000084287 00000 n 
+0000084589 00000 n 
+0000084891 00000 n 
+0000085192 00000 n 
+0000085264 00000 n 
+0000085588 00000 n 
+0000085712 00000 n 
+0000089135 00000 n 
+0000092608 00000 n 
+0000096493 00000 n 
+0000099942 00000 n 
+0000102887 00000 n 
+0000106364 00000 n 
+0000109444 00000 n 
+0000112728 00000 n 
 trailer
 <<
 /ID 
-[<0707cbbfd72c099f151c6f89ddbd54a1><0707cbbfd72c099f151c6f89ddbd54a1>]
+[<164d863d6fca0d60128e80848a564230><164d863d6fca0d60128e80848a564230>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 171 0 R
-/Root 170 0 R
-/Size 177
+/Info 291 0 R
+/Root 290 0 R
+/Size 302
 >>
 startxref
-62543
+114590
 %%EOF

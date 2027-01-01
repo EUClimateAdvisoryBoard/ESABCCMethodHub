@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-03T09:47:49.725Z",
+  "generatedAt": "2027-01-01T14:32:55.563Z",
   "indicators": [
     {
       "id": "esabcc-o2-pec",
@@ -11,15 +11,19 @@
       "newPoints": [
         {
           "year": 2022,
-          "value": 14644.7
+          "value": 14643.2
         },
         {
           "year": 2023,
-          "value": 14045.2
+          "value": 14036.6
         },
         {
           "year": 2024,
-          "value": 13883
+          "value": 13970.8
+        },
+        {
+          "year": 2025,
+          "value": 14103
         }
       ]
     },
@@ -33,15 +37,19 @@
       "newPoints": [
         {
           "year": 2022,
-          "value": 10704.7
+          "value": 10696.7
         },
         {
           "year": 2023,
-          "value": 10388.7
+          "value": 10378.6
         },
         {
           "year": 2024,
-          "value": 10471.8
+          "value": 10407.9
+        },
+        {
+          "year": 2025,
+          "value": 10432.8
         }
       ]
     },
@@ -55,7 +63,7 @@
       "newPoints": [
         {
           "year": 2022,
-          "value": 22.93
+          "value": 22.94
         },
         {
           "year": 2023,
@@ -63,7 +71,11 @@
         },
         {
           "year": 2024,
-          "value": 23.44
+          "value": 23.3
+        },
+        {
+          "year": 2025,
+          "value": 23.64
         }
       ]
     },
@@ -77,15 +89,19 @@
       "newPoints": [
         {
           "year": 2022,
-          "value": 33.62
+          "value": 33.65
         },
         {
           "year": 2023,
-          "value": 33.59
+          "value": 33.61
         },
         {
           "year": 2024,
-          "value": 34.02
+          "value": 33.84
+        },
+        {
+          "year": 2025,
+          "value": 34.4
         }
       ]
     },
@@ -99,15 +115,19 @@
       "newPoints": [
         {
           "year": 2022,
-          "value": 11.4
+          "value": 11.5
         },
         {
           "year": 2023,
-          "value": 12.1
+          "value": 11.9
         },
         {
           "year": 2024,
-          "value": 12.2
+          "value": 12.3
+        },
+        {
+          "year": 2025,
+          "value": 11.8
         }
       ]
     },
@@ -121,11 +141,15 @@
       "newPoints": [
         {
           "year": 2023,
-          "value": 2.26
+          "value": 2.25
         },
         {
           "year": 2024,
-          "value": 2.24
+          "value": 2.25
+        },
+        {
+          "year": 2025,
+          "value": 2.23
         }
       ]
     },
@@ -139,15 +163,19 @@
       "newPoints": [
         {
           "year": 2022,
-          "value": 15751.6
+          "value": 15755.9
         },
         {
           "year": 2023,
-          "value": 15111.2
+          "value": 15119.1
         },
         {
           "year": 2024,
-          "value": 15023.9
+          "value": 15191.1
+        },
+        {
+          "year": 2025,
+          "value": 15209.8
         }
       ]
     },
@@ -161,15 +189,19 @@
       "newPoints": [
         {
           "year": 2022,
-          "value": 2638.9
+          "value": 2634
         },
         {
           "year": 2023,
-          "value": 2501.3
+          "value": 2498.1
         },
         {
           "year": 2024,
-          "value": 2506.3
+          "value": 2483.2
+        },
+        {
+          "year": 2025,
+          "value": 2408.7
         }
       ]
     },
@@ -183,15 +215,19 @@
       "newPoints": [
         {
           "year": 2022,
-          "value": 4512.2
+          "value": 4509.1
         },
         {
           "year": 2023,
-          "value": 4306.2
+          "value": 4304.1
         },
         {
           "year": 2024,
-          "value": 4326.8
+          "value": 4339.3
+        },
+        {
+          "year": 2025,
+          "value": 4449.3
         }
       ]
     },
@@ -205,15 +241,19 @@
       "newPoints": [
         {
           "year": 2022,
-          "value": 43.83
+          "value": 43.84
         },
         {
           "year": 2023,
-          "value": 42.08
+          "value": 42.04
         },
         {
           "year": 2024,
-          "value": 41.74
+          "value": 41.2
+        },
+        {
+          "year": 2025,
+          "value": 40.69
         }
       ]
     },
@@ -227,15 +267,19 @@
       "newPoints": [
         {
           "year": 2022,
-          "value": 34.45
+          "value": 34.46
         },
         {
           "year": 2023,
-          "value": 33.33
+          "value": 33.5
         },
         {
           "year": 2024,
-          "value": 32.85
+          "value": 33.13
+        },
+        {
+          "year": 2025,
+          "value": 32.35
         }
       ]
     },
@@ -244,16 +288,56 @@
       "sourceTitle": "LeadIT Green Steel Tracker · project database (2026 Q1) · cumulative EU-27 count",
       "sourceUrl": "https://www.industrytransition.org/green-steel-tracker/",
       "note": "Cumulative count of EU-27 projects by announcement year, from the tracker’s own XLSX export. Reproduces the report’s 2023 count to within 8% (52 vs 48); spliced so the report baseline is unchanged.",
+      "status": "error",
+      "message": "Cannot find package 'jszip' imported from /home/runner/work/ESABCCMethodHub/ESABCCMethodHub/scripts/esabcc-indicators/refresh-from-sources.mjs"
+    },
+    {
+      "id": "esabcc-i2-cement-use",
+      "sourceTitle": "Cement Europe (formerly Cembureau), Key Facts & Figures · \"Cement Production And Consumption EU 27 & Cement Europe 2000-2024\" · CONSUMPTION EU27 dataset",
+      "sourceUrl": "https://www.cementeurope.eu/about-us/key-facts-figures/",
+      "note": "Direct — the chart’s inline dataset IS the report’s series, extended: it reproduces every year the report carries to the tonne (2005 = 232,290,000 t vs the report’s 232.3 Mt; 2013 = 142.2; 2020 = 159.2; 2021 = 170.5). The 2024 value (148.1 Mt) is the figure Cement Europe states in prose in its 2025 Activity Report. Still no CSV/XLSX/API — the numbers are a Chart.js dataset in the page HTML — so the parse is anchored on the dataset label, not its position.",
+      "status": "updated",
+      "baseYear": 2021,
+      "newPoints": [
+        {
+          "year": 2022,
+          "value": 163.8
+        },
+        {
+          "year": 2023,
+          "value": 150.8
+        },
+        {
+          "year": 2024,
+          "value": 148.1
+        }
+      ]
+    },
+    {
+      "id": "esabcc-i7b-cement-projects",
+      "sourceTitle": "Cement Europe, Map of Innovation Projects · EU-27 projects in the page’s inline `markers` array",
+      "sourceUrl": "https://www.cementeurope.eu/innovation-projects/",
+      "note": "Snapshot, not a rebuilt series: the map carries no announcement date (its only year is the plant’s Operational Date), so the count is stamped with the run year. The report’s 62-in-2023 cannot be reproduced from the current map, and the step to this value is part growth and part re-curation.",
       "status": "updated",
       "baseYear": 2023,
       "newPoints": [
         {
-          "year": 2024,
-          "value": 54
-        },
+          "year": 2027,
+          "value": 142
+        }
+      ]
+    },
+    {
+      "id": "esabcc-i7c-chemicals-projects",
+      "sourceTitle": "Cefic, Low-Carbon Technologies Projects Map · /wp-json/wp/v2/gips, projects with at least one EU-27 country tag",
+      "sourceUrl": "https://cefic.org/solutions-explained/low-carbon-technologies-projects/",
+      "note": "Snapshot, not a rebuilt series: the only date on a record is its website posting date, and those cluster in the twice-yearly batches Cefic republishes the map in, so they date the curation and not the announcement. Counted as projects carrying at least one EU-27 country tag (several are multi-country).",
+      "status": "updated",
+      "baseYear": 2023,
+      "newPoints": [
         {
-          "year": 2025,
-          "value": 56
+          "year": 2027,
+          "value": 215
         }
       ]
     },
@@ -314,26 +398,8 @@
       "sourceTitle": "Eurofer, European Steel in Figures (newest edition) · apparent steel consumption, chart data labels",
       "sourceUrl": "https://www.eurofer.eu/publications/brochures-booklets-and-factsheets/european-steel-in-figures-2026",
       "note": "Direct — the chart’s data labels are the published figures (’000 t → Mt), and the 2021 anchor reproduces the report at 1.009×. The series row is identified by matching the report’s own 2016-2020 values, so an edition that reorders the page cannot silently swap in real consumption. Edition discovered from the publications listing each run.",
-      "status": "updated",
-      "baseYear": 2021,
-      "newPoints": [
-        {
-          "year": 2022,
-          "value": 138.4
-        },
-        {
-          "year": 2023,
-          "value": 130.1
-        },
-        {
-          "year": 2024,
-          "value": 128.7
-        },
-        {
-          "year": 2025,
-          "value": 134.4
-        }
-      ]
+      "status": "error",
+      "message": "Cannot find package 'pdfjs-dist' imported from /home/runner/work/ESABCCMethodHub/ESABCCMethodHub/scripts/esabcc-indicators/refresh-from-sources.mjs"
     },
     {
       "id": "esabcc-a2-dairy-ghg",
@@ -384,26 +450,8 @@
       "sourceTitle": "Dairy-cattle GHG (see A2 dairy) ÷ Eurostat apro_mk_farm raw milk available · EU27_2020",
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO",
       "note": "Spliced ratio: Mt CO₂eq ÷ thousand t cancels in the year-on-year ratio, so only the intensity trend is applied to the report baseline.",
-      "status": "updated",
-      "baseYear": 2020,
-      "newPoints": [
-        {
-          "year": 2021,
-          "value": 0.5999
-        },
-        {
-          "year": 2022,
-          "value": 0.5952
-        },
-        {
-          "year": 2023,
-          "value": 0.5886
-        },
-        {
-          "year": 2024,
-          "value": 0.5728
-        }
-      ]
+      "status": "error",
+      "message": "Eurostat apro_mk_farm → HTTP 200 but 0 values for filters {\"geo\":\"EU27_2020\",\"dairyprod\":\"D1100A\",\"milkitem\":\"PRO\"}"
     },
     {
       "id": "esabcc-a2-bovine-ghg-intensity",
@@ -436,128 +484,48 @@
       "sourceTitle": "FAOSTAT Food Balance Sheets · bovine meat, food use, EU-27 sum",
       "sourceUrl": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip",
       "note": "EU-27 summed from member states (FAOSTAT publishes no EU aggregate; Cyprus comes from the Asia file). 1000 t → Mt. Spliced (anchor 2020 1.029×).",
-      "status": "updated",
-      "baseYear": 2020,
-      "newPoints": [
-        {
-          "year": 2021,
-          "value": 6.132
-        },
-        {
-          "year": 2022,
-          "value": 6.081
-        },
-        {
-          "year": 2023,
-          "value": 5.867
-        }
-      ]
+      "status": "error",
+      "message": "Cannot find package 'jszip' imported from /home/runner/work/ESABCCMethodHub/ESABCCMethodHub/scripts/esabcc-indicators/refresh-from-sources.mjs"
     },
     {
       "id": "esabcc-a4-dairy-consumption",
       "sourceTitle": "FAOSTAT Food Balance Sheets · milk excl. butter, food use, EU-27 sum",
       "sourceUrl": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip",
       "note": "As A4 bovine. The report’s dairy boundary is narrower than FBS “Milk – Excluding Butter” (anchor 2020 1.149×), so the splice applies the trend only.",
-      "status": "updated",
-      "baseYear": 2020,
-      "newPoints": [
-        {
-          "year": 2021,
-          "value": 88.831
-        },
-        {
-          "year": 2022,
-          "value": 90.426
-        },
-        {
-          "year": 2023,
-          "value": 91.162
-        }
-      ]
+      "status": "error",
+      "message": "Cannot find package 'jszip' imported from /home/runner/work/ESABCCMethodHub/ESABCCMethodHub/scripts/esabcc-indicators/refresh-from-sources.mjs"
     },
     {
       "id": "esabcc-a4-pig-consumption",
       "sourceTitle": "FAOSTAT Food Balance Sheets · pigmeat, food use, EU-27 sum",
       "sourceUrl": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip",
       "note": "As A4 bovine. 1000 t → Mt. Spliced (anchor 2020 1.017×).",
-      "status": "updated",
-      "baseYear": 2020,
-      "newPoints": [
-        {
-          "year": 2021,
-          "value": 17.92
-        },
-        {
-          "year": 2022,
-          "value": 17.436
-        },
-        {
-          "year": 2023,
-          "value": 17.397
-        }
-      ]
+      "status": "error",
+      "message": "Cannot find package 'jszip' imported from /home/runner/work/ESABCCMethodHub/ESABCCMethodHub/scripts/esabcc-indicators/refresh-from-sources.mjs"
     },
     {
       "id": "esabcc-a5-bovine-consumption",
       "sourceTitle": "FAOSTAT Food Balance Sheets · bovine meat, kcal/capita/day, EU-27",
       "sourceUrl": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip",
       "note": "Total EU-27 kcal ÷ total EU-27 population ÷ 365 — computed on the aggregate, not as an unweighted mean of national per-capita figures. Spliced (anchor 2020 1.119×).",
-      "status": "updated",
-      "baseYear": 2020,
-      "newPoints": [
-        {
-          "year": 2021,
-          "value": 52.02
-        },
-        {
-          "year": 2022,
-          "value": 51.41
-        },
-        {
-          "year": 2023,
-          "value": 49.48
-        }
-      ]
+      "status": "error",
+      "message": "Cannot find package 'jszip' imported from /home/runner/work/ESABCCMethodHub/ESABCCMethodHub/scripts/esabcc-indicators/refresh-from-sources.mjs"
     },
     {
       "id": "esabcc-a5-dairy-consumption",
       "sourceTitle": "FAOSTAT Food Balance Sheets · milk excl. butter, kcal/capita/day, EU-27",
       "sourceUrl": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip",
       "note": "As A5 bovine (anchor 2021 0.765× — the report’s dairy calorie boundary is wider than the FBS milk item, so only the trend is used).",
-      "status": "updated",
-      "baseYear": 2021,
-      "newPoints": [
-        {
-          "year": 2022,
-          "value": 560.36
-        },
-        {
-          "year": 2023,
-          "value": 569.13
-        }
-      ]
+      "status": "error",
+      "message": "Cannot find package 'jszip' imported from /home/runner/work/ESABCCMethodHub/ESABCCMethodHub/scripts/esabcc-indicators/refresh-from-sources.mjs"
     },
     {
       "id": "esabcc-a5-pig-consumption",
       "sourceTitle": "FAOSTAT Food Balance Sheets · pigmeat, kcal/capita/day, EU-27",
       "sourceUrl": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_Europe.zip",
       "note": "As A5 bovine (anchor 2020 0.920×).",
-      "status": "updated",
-      "baseYear": 2020,
-      "newPoints": [
-        {
-          "year": 2021,
-          "value": 209.42
-        },
-        {
-          "year": 2022,
-          "value": 203.41
-        },
-        {
-          "year": 2023,
-          "value": 201.99
-        }
-      ]
+      "status": "error",
+      "message": "Cannot find package 'jszip' imported from /home/runner/work/ESABCCMethodHub/ESABCCMethodHub/scripts/esabcc-indicators/refresh-from-sources.mjs"
     },
     {
       "id": "esabcc-t6b-foodcrop-biofuels",
@@ -634,18 +602,8 @@
       "sourceTitle": "Eurostat avia_paoc · passengers carried on national + intra-EU27 flights · EU27_2020",
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?format=JSON&geo=EU27_2020&unit=PAS&tra_meas=PAS_CRD&tra_cov=INTL_IEU27_2020&schedule=TOT",
       "note": "Passenger-km proxied by passengers carried: the pocketbook’s published 2022/2023 Gpkm are kept and 2024/2025 derived from the year-on-year change in intra-EU passengers (constant average stage length). Validated on the overlap — passenger growth 2022→2023 (+14.7%) matches the pocketbook’s Gpkm growth (+13.7%) to ~1 pp. Double counting of intra-EU legs is constant and cancels in the ratio.",
-      "status": "updated",
-      "baseYear": 2023,
-      "newPoints": [
-        {
-          "year": 2024,
-          "value": 625.9
-        },
-        {
-          "year": 2025,
-          "value": 637.8
-        }
-      ]
+      "status": "error",
+      "message": "all sum legs failed"
     },
     {
       "id": "esabcc-e1-energy-supply-ghg",
@@ -805,11 +763,15 @@
       "newPoints": [
         {
           "year": 2023,
-          "value": 31.42
+          "value": 31.43
         },
         {
           "year": 2024,
-          "value": 28.11
+          "value": 28.03
+        },
+        {
+          "year": 2025,
+          "value": 28.94
         }
       ]
     },
@@ -823,11 +785,15 @@
       "newPoints": [
         {
           "year": 2023,
-          "value": 40.4
+          "value": 40.39
         },
         {
           "year": 2024,
-          "value": 43.21
+          "value": 43.34
+        },
+        {
+          "year": 2025,
+          "value": 42.62
         }
       ]
     },
@@ -841,11 +807,11 @@
       "newPoints": [
         {
           "year": 2023,
-          "value": 208.7
+          "value": 208.8
         },
         {
           "year": 2024,
-          "value": 187.4
+          "value": 188
         }
       ]
     },
@@ -886,10 +852,6 @@
         {
           "year": 2023,
           "value": 6513
-        },
-        {
-          "year": 2024,
-          "value": 9831
         }
       ]
     },
@@ -903,15 +865,19 @@
       "newPoints": [
         {
           "year": 2022,
-          "value": 93.41
+          "value": 93.33
         },
         {
           "year": 2023,
-          "value": 92.91
+          "value": 92.82
         },
         {
           "year": 2024,
-          "value": 93.17
+          "value": 92.99
+        },
+        {
+          "year": 2025,
+          "value": 92.43
         }
       ]
     },
@@ -969,15 +935,19 @@
       "newPoints": [
         {
           "year": 2022,
-          "value": 1811.9
+          "value": 1810.7
         },
         {
           "year": 2023,
-          "value": 1766.3
+          "value": 1765.5
         },
         {
           "year": 2024,
-          "value": 1761.2
+          "value": 1756.6
+        },
+        {
+          "year": 2025,
+          "value": 1765.3
         }
       ]
     },
@@ -999,6 +969,10 @@
         },
         {
           "year": 2023,
+          "value": 128
+        },
+        {
+          "year": 2024,
           "value": 129
         }
       ]
@@ -1017,15 +991,15 @@
         },
         {
           "year": 2022,
-          "value": 1.029
+          "value": 1.03
         },
         {
           "year": 2023,
-          "value": 1.033
+          "value": 1.034
         },
         {
           "year": 2024,
-          "value": 1.036
+          "value": 1.038
         },
         {
           "year": 2025,
@@ -1103,7 +1077,7 @@
         },
         {
           "year": 2025,
-          "value": 21.59
+          "value": 20.56
         }
       ]
     },
@@ -1125,7 +1099,7 @@
         },
         {
           "year": 2025,
-          "value": 22.95
+          "value": 21.91
         }
       ]
     },
@@ -1161,19 +1135,19 @@
       "newPoints": [
         {
           "year": 2022,
-          "value": -26.955
+          "value": -26.935
         },
         {
           "year": 2023,
-          "value": -23.706
+          "value": -23.716
         },
         {
           "year": 2024,
-          "value": -23.78
+          "value": -23.788
         },
         {
           "year": 2025,
-          "value": -30.891
+          "value": -31.001
         }
       ]
     },
@@ -1302,52 +1276,16 @@
       "sourceTitle": "Eurostat apro_mk_farm · raw milk total available on farms · EU27_2020",
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO",
       "note": "Spliced: raw-milk-available scope differs slightly from the report dairy-production boundary (anchor 2020 0.983×); 1000 t → Mt.",
-      "status": "updated",
-      "baseYear": 2020,
-      "newPoints": [
-        {
-          "year": 2021,
-          "value": 162.6
-        },
-        {
-          "year": 2022,
-          "value": 162.8
-        },
-        {
-          "year": 2023,
-          "value": 163.7
-        },
-        {
-          "year": 2024,
-          "value": 164.6
-        }
-      ]
+      "status": "error",
+      "message": "Eurostat apro_mk_farm → HTTP 200 but 0 values for filters {\"geo\":\"EU27_2020\",\"dairyprod\":\"D1100A\",\"milkitem\":\"PRO\"}"
     },
     {
       "id": "esabcc-a4-dairy-production",
       "sourceTitle": "Eurostat apro_mk_farm · raw milk total available on farms · EU27_2020",
       "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apro_mk_farm?format=JSON&geo=EU27_2020&dairyprod=D1100A&milkitem=PRO",
       "note": "Same series as esabcc-a2-dairy-production.",
-      "status": "updated",
-      "baseYear": 2020,
-      "newPoints": [
-        {
-          "year": 2021,
-          "value": 162.6
-        },
-        {
-          "year": 2022,
-          "value": 162.8
-        },
-        {
-          "year": 2023,
-          "value": 163.7
-        },
-        {
-          "year": 2024,
-          "value": 164.6
-        }
-      ]
+      "status": "error",
+      "message": "Eurostat apro_mk_farm → HTTP 200 but 0 values for filters {\"geo\":\"EU27_2020\",\"dairyprod\":\"D1100A\",\"milkitem\":\"PRO\"}"
     },
     {
       "id": "esabcc-a4-bovine-herd-size",
@@ -1528,56 +1466,6 @@
         {
           "year": 2024,
           "value": 15.32
-        }
-      ]
-    },
-    {
-      "id": "esabcc-i2-cement-use",
-      "sourceTitle": "Cement Europe (formerly Cembureau), Key Facts & Figures · \"Cement Production And Consumption EU 27 & Cement Europe 2000-2024\" · CONSUMPTION EU27 dataset",
-      "sourceUrl": "https://www.cementeurope.eu/about-us/key-facts-figures/",
-      "note": "Direct — the chart’s inline dataset IS the report’s series, extended: it reproduces every year the report carries to the tonne (2005 = 232,290,000 t vs the report’s 232.3 Mt; 2013 = 142.2; 2020 = 159.2; 2021 = 170.5). The 2024 value (148.1 Mt) is the figure Cement Europe states in prose in its 2025 Activity Report. Still no CSV/XLSX/API — the numbers are a Chart.js dataset in the page HTML — so the parse is anchored on the dataset label, not its position.",
-      "status": "updated",
-      "baseYear": 2021,
-      "newPoints": [
-        {
-          "year": 2022,
-          "value": 163.8
-        },
-        {
-          "year": 2023,
-          "value": 150.8
-        },
-        {
-          "year": 2024,
-          "value": 148.1
-        }
-      ]
-    },
-    {
-      "id": "esabcc-i7b-cement-projects",
-      "sourceTitle": "Cement Europe, Map of Innovation Projects · EU-27 projects in the page’s inline `markers` array",
-      "sourceUrl": "https://www.cementeurope.eu/innovation-projects/",
-      "note": "Snapshot, not a rebuilt series: the map carries no announcement date (its only year is the plant’s Operational Date), so the count is stamped with the run year. The report’s 62-in-2023 cannot be reproduced from the current map, and the step to this value is part growth and part re-curation.",
-      "status": "updated",
-      "baseYear": 2023,
-      "newPoints": [
-        {
-          "year": 2026,
-          "value": 114
-        }
-      ]
-    },
-    {
-      "id": "esabcc-i7c-chemicals-projects",
-      "sourceTitle": "Cefic, Low-Carbon Technologies Projects Map · /wp-json/wp/v2/gips, projects with at least one EU-27 country tag",
-      "sourceUrl": "https://cefic.org/solutions-explained/low-carbon-technologies-projects/",
-      "note": "Snapshot, not a rebuilt series: the only date on a record is its website posting date, and those cluster in the twice-yearly batches Cefic republishes the map in, so they date the curation and not the announcement. Counted as projects carrying at least one EU-27 country tag (several are multi-country).",
-      "status": "updated",
-      "baseYear": 2023,
-      "newPoints": [
-        {
-          "year": 2026,
-          "value": 215
         }
       ]
     }

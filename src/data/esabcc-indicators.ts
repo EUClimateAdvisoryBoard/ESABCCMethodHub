@@ -62,7 +62,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'down',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 17419 }, { year: 2006, value: 17573 }, { year: 2007, value: 17331 }, { year: 2008, value: 17314 }, { year: 2009, value: 16319 }, { year: 2010, value: 16951 }, { year: 2011, value: 16423 }, { year: 2012, value: 16238 }, { year: 2013, value: 16098 }, { year: 2014, value: 15473 }, { year: 2015, value: 15732 }, { year: 2016, value: 15864 }, { year: 2017, value: 16094 }, { year: 2018, value: 16018 }, { year: 2019, value: 15748 }, { year: 2020, value: 14372 }, { year: 2021, value: 15248 }, { year: 2022, value: 14644.7, afterReport: true }, { year: 2023, value: 14045.2, afterReport: true }, { year: 2024, value: 13883, afterReport: true }],
+    data: [{ year: 2005, value: 17419 }, { year: 2006, value: 17573 }, { year: 2007, value: 17331 }, { year: 2008, value: 17314 }, { year: 2009, value: 16319 }, { year: 2010, value: 16951 }, { year: 2011, value: 16423 }, { year: 2012, value: 16238 }, { year: 2013, value: 16098 }, { year: 2014, value: 15473 }, { year: 2015, value: 15732 }, { year: 2016, value: 15864 }, { year: 2017, value: 16094 }, { year: 2018, value: 16018 }, { year: 2019, value: 15748 }, { year: 2020, value: 14372 }, { year: 2021, value: 15248 }, { year: 2022, value: 14643.2, afterReport: true }, { year: 2023, value: 14036.6, afterReport: true }, { year: 2024, value: 13970.8, afterReport: true }, { year: 2025, value: 14103, afterReport: true }],
   },
   {
     id: 'esabcc-o2-fec',
@@ -78,7 +78,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     duplicateOf: 'final-energy-consumption',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 12110 }, { year: 2006, value: 12163 }, { year: 2007, value: 11962 }, { year: 2008, value: 12057 }, { year: 2009, value: 11407 }, { year: 2010, value: 11915 }, { year: 2011, value: 11451 }, { year: 2012, value: 11427 }, { year: 2013, value: 11401 }, { year: 2014, value: 10918 }, { year: 2015, value: 11140 }, { year: 2016, value: 11361 }, { year: 2017, value: 11502 }, { year: 2018, value: 11532 }, { year: 2019, value: 11467 }, { year: 2020, value: 10540 }, { year: 2021, value: 11263 }, { year: 2022, value: 10704.7, afterReport: true }, { year: 2023, value: 10388.7, afterReport: true }, { year: 2024, value: 10471.8, afterReport: true }],
+    data: [{ year: 2005, value: 12110 }, { year: 2006, value: 12163 }, { year: 2007, value: 11962 }, { year: 2008, value: 12057 }, { year: 2009, value: 11407 }, { year: 2010, value: 11915 }, { year: 2011, value: 11451 }, { year: 2012, value: 11427 }, { year: 2013, value: 11401 }, { year: 2014, value: 10918 }, { year: 2015, value: 11140 }, { year: 2016, value: 11361 }, { year: 2017, value: 11502 }, { year: 2018, value: 11532 }, { year: 2019, value: 11467 }, { year: 2020, value: 10540 }, { year: 2021, value: 11263 }, { year: 2022, value: 10696.7, afterReport: true }, { year: 2023, value: 10378.6, afterReport: true }, { year: 2024, value: 10407.9, afterReport: true }, { year: 2025, value: 10432.8, afterReport: true }],
   },
   {
     id: 'esabcc-o3-gross-inland',
@@ -93,7 +93,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'down',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 18652 }, { year: 2006, value: 18809 }, { year: 2007, value: 18570 }, { year: 2008, value: 18524 }, { year: 2009, value: 17430 }, { year: 2010, value: 18131 }, { year: 2011, value: 17597 }, { year: 2012, value: 17372 }, { year: 2013, value: 17200 }, { year: 2014, value: 16610 }, { year: 2015, value: 16842 }, { year: 2016, value: 16982 }, { year: 2017, value: 17338 }, { year: 2018, value: 17228 }, { year: 2019, value: 16960 }, { year: 2020, value: 15585 }, { year: 2021, value: 16534 }, { year: 2022, value: 15751.6, afterReport: true }, { year: 2023, value: 15111.2, afterReport: true }, { year: 2024, value: 15023.9, afterReport: true }],
+    data: [{ year: 2005, value: 18652 }, { year: 2006, value: 18809 }, { year: 2007, value: 18570 }, { year: 2008, value: 18524 }, { year: 2009, value: 17430 }, { year: 2010, value: 18131 }, { year: 2011, value: 17597 }, { year: 2012, value: 17372 }, { year: 2013, value: 17200 }, { year: 2014, value: 16610 }, { year: 2015, value: 16842 }, { year: 2016, value: 16982 }, { year: 2017, value: 17338 }, { year: 2018, value: 17228 }, { year: 2019, value: 16960 }, { year: 2020, value: 15585 }, { year: 2021, value: 16534 }, { year: 2022, value: 15755.9, afterReport: true }, { year: 2023, value: 15119.1, afterReport: true }, { year: 2024, value: 15191.1, afterReport: true }, { year: 2025, value: 15209.8, afterReport: true }],
   },
   {
     id: 'esabcc-e1-energy-supply-ghg',
@@ -125,7 +125,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     duplicateOf: 'fossil-power-share',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 51.83 }, { year: 2006, value: 51.9 }, { year: 2007, value: 52.6 }, { year: 2008, value: 50.92 }, { year: 2009, value: 49.33 }, { year: 2010, value: 47.85 }, { year: 2011, value: 48.01 }, { year: 2012, value: 45.93 }, { year: 2013, value: 43.07 }, { year: 2014, value: 40.55 }, { year: 2015, value: 41.74 }, { year: 2016, value: 42.24 }, { year: 2017, value: 43 }, { year: 2018, value: 40.43 }, { year: 2019, value: 38.31 }, { year: 2020, value: 35.63 }, { year: 2021, value: 36.18 }, { year: 2022, value: 38.76 }, { year: 2023, value: 31.42, afterReport: true }, { year: 2024, value: 28.11, afterReport: true }],
+    data: [{ year: 2005, value: 51.83 }, { year: 2006, value: 51.9 }, { year: 2007, value: 52.6 }, { year: 2008, value: 50.92 }, { year: 2009, value: 49.33 }, { year: 2010, value: 47.85 }, { year: 2011, value: 48.01 }, { year: 2012, value: 45.93 }, { year: 2013, value: 43.07 }, { year: 2014, value: 40.55 }, { year: 2015, value: 41.74 }, { year: 2016, value: 42.24 }, { year: 2017, value: 43 }, { year: 2018, value: 40.43 }, { year: 2019, value: 38.31 }, { year: 2020, value: 35.63 }, { year: 2021, value: 36.18 }, { year: 2022, value: 38.76 }, { year: 2023, value: 31.43, afterReport: true }, { year: 2024, value: 28.03, afterReport: true }, { year: 2025, value: 28.94, afterReport: true }],
   },
   {
     id: 'esabcc-e2-res-noBio-power-share',
@@ -140,7 +140,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'up',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 14.26 }, { year: 2006, value: 14.49 }, { year: 2007, value: 15.05 }, { year: 2008, value: 16.09 }, { year: 2009, value: 17.67 }, { year: 2010, value: 19.14 }, { year: 2011, value: 18.79 }, { year: 2012, value: 21.25 }, { year: 2013, value: 23.89 }, { year: 2014, value: 25.27 }, { year: 2015, value: 25.32 }, { year: 2016, value: 25.59 }, { year: 2017, value: 25.38 }, { year: 2018, value: 27.61 }, { year: 2019, value: 29.08 }, { year: 2020, value: 33.23 }, { year: 2021, value: 32.08 }, { year: 2022, value: 33.76 }, { year: 2023, value: 40.4, afterReport: true }, { year: 2024, value: 43.21, afterReport: true }],
+    data: [{ year: 2005, value: 14.26 }, { year: 2006, value: 14.49 }, { year: 2007, value: 15.05 }, { year: 2008, value: 16.09 }, { year: 2009, value: 17.67 }, { year: 2010, value: 19.14 }, { year: 2011, value: 18.79 }, { year: 2012, value: 21.25 }, { year: 2013, value: 23.89 }, { year: 2014, value: 25.27 }, { year: 2015, value: 25.32 }, { year: 2016, value: 25.59 }, { year: 2017, value: 25.38 }, { year: 2018, value: 27.61 }, { year: 2019, value: 29.08 }, { year: 2020, value: 33.23 }, { year: 2021, value: 32.08 }, { year: 2022, value: 33.76 }, { year: 2023, value: 40.39, afterReport: true }, { year: 2024, value: 43.34, afterReport: true }, { year: 2025, value: 42.62, afterReport: true }],
   },
   {
     id: 'esabcc-e3-grid-co2-intensity',
@@ -155,7 +155,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'down',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 379 }, { year: 2006, value: 377 }, { year: 2007, value: 386 }, { year: 2008, value: 363 }, { year: 2009, value: 350 }, { year: 2010, value: 335 }, { year: 2011, value: 342 }, { year: 2012, value: 339 }, { year: 2013, value: 322 }, { year: 2014, value: 313 }, { year: 2015, value: 313 }, { year: 2016, value: 303 }, { year: 2017, value: 302 }, { year: 2018, value: 289 }, { year: 2019, value: 255 }, { year: 2020, value: 228 }, { year: 2021, value: 238 }, { year: 2022, value: 251 }, { year: 2023, value: 208.7, afterReport: true }, { year: 2024, value: 187.4, afterReport: true }],
+    data: [{ year: 2005, value: 379 }, { year: 2006, value: 377 }, { year: 2007, value: 386 }, { year: 2008, value: 363 }, { year: 2009, value: 350 }, { year: 2010, value: 335 }, { year: 2011, value: 342 }, { year: 2012, value: 339 }, { year: 2013, value: 322 }, { year: 2014, value: 313 }, { year: 2015, value: 313 }, { year: 2016, value: 303 }, { year: 2017, value: 302 }, { year: 2018, value: 289 }, { year: 2019, value: 255 }, { year: 2020, value: 228 }, { year: 2021, value: 238 }, { year: 2022, value: 251 }, { year: 2023, value: 208.8, afterReport: true }, { year: 2024, value: 188, afterReport: true }],
   },
   {
     id: 'esabcc-e4a-solar-pv-add',
@@ -203,7 +203,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     duplicateOf: 'end-use-electrification',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 21.23 }, { year: 2006, value: 21.61 }, { year: 2007, value: 22.2 }, { year: 2008, value: 22.1 }, { year: 2009, value: 22 }, { year: 2010, value: 22.18 }, { year: 2011, value: 22.79 }, { year: 2012, value: 22.89 }, { year: 2013, value: 22.72 }, { year: 2014, value: 23.28 }, { year: 2015, value: 23.18 }, { year: 2016, value: 23.01 }, { year: 2017, value: 22.92 }, { year: 2018, value: 22.87 }, { year: 2019, value: 22.74 }, { year: 2020, value: 23.16 }, { year: 2021, value: 22.75 }, { year: 2022, value: 22.93, afterReport: true }, { year: 2023, value: 23.08, afterReport: true }, { year: 2024, value: 23.44, afterReport: true }],
+    data: [{ year: 2005, value: 21.23 }, { year: 2006, value: 21.61 }, { year: 2007, value: 22.2 }, { year: 2008, value: 22.1 }, { year: 2009, value: 22 }, { year: 2010, value: 22.18 }, { year: 2011, value: 22.79 }, { year: 2012, value: 22.89 }, { year: 2013, value: 22.72 }, { year: 2014, value: 23.28 }, { year: 2015, value: 23.18 }, { year: 2016, value: 23.01 }, { year: 2017, value: 22.92 }, { year: 2018, value: 22.87 }, { year: 2019, value: 22.74 }, { year: 2020, value: 23.16 }, { year: 2021, value: 22.75 }, { year: 2022, value: 22.94, afterReport: true }, { year: 2023, value: 23.08, afterReport: true }, { year: 2024, value: 23.3, afterReport: true }, { year: 2025, value: 23.64, afterReport: true }],
   },
   {
     id: 'esabcc-e6-energy-ch4',
@@ -251,7 +251,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     targetYear: 2030,
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2010, value: 10.8 }, { year: 2011, value: 10.3 }, { year: 2012, value: 11.1 }, { year: 2013, value: 11.3 }, { year: 2014, value: 11.2 }, { year: 2015, value: 11.3 }, { year: 2016, value: 11.5 }, { year: 2017, value: 11.5 }, { year: 2018, value: 11.7 }, { year: 2019, value: 12 }, { year: 2020, value: 11.7 }, { year: 2021, value: 11.7 }, { year: 2022, value: 11.4, afterReport: true }, { year: 2023, value: 12.1, afterReport: true }, { year: 2024, value: 12.2, afterReport: true }],
+    data: [{ year: 2010, value: 10.8 }, { year: 2011, value: 10.3 }, { year: 2012, value: 11.1 }, { year: 2013, value: 11.3 }, { year: 2014, value: 11.2 }, { year: 2015, value: 11.3 }, { year: 2016, value: 11.5 }, { year: 2017, value: 11.5 }, { year: 2018, value: 11.7 }, { year: 2019, value: 12 }, { year: 2020, value: 11.7 }, { year: 2021, value: 11.7 }, { year: 2022, value: 11.5, afterReport: true }, { year: 2023, value: 11.9, afterReport: true }, { year: 2024, value: 12.3, afterReport: true }, { year: 2025, value: 11.8, afterReport: true }],
   },
   {
     id: 'esabcc-i4-steel-ghg-intensity',
@@ -311,7 +311,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'down',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 3199.7 }, { year: 2006, value: 3135.2 }, { year: 2007, value: 3189.8 }, { year: 2008, value: 3083.2 }, { year: 2009, value: 2665.4 }, { year: 2010, value: 2836.2 }, { year: 2011, value: 2841.2 }, { year: 2012, value: 2787.7 }, { year: 2013, value: 2753.4 }, { year: 2014, value: 2713.3 }, { year: 2015, value: 2715.7 }, { year: 2016, value: 2765.6 }, { year: 2017, value: 2791.9 }, { year: 2018, value: 2819.9 }, { year: 2019, value: 2782.4 }, { year: 2020, value: 2685.6 }, { year: 2021, value: 2795.2 }, { year: 2022, value: 2638.9, afterReport: true }, { year: 2023, value: 2501.3, afterReport: true }, { year: 2024, value: 2506.3, afterReport: true }],
+    data: [{ year: 2005, value: 3199.7 }, { year: 2006, value: 3135.2 }, { year: 2007, value: 3189.8 }, { year: 2008, value: 3083.2 }, { year: 2009, value: 2665.4 }, { year: 2010, value: 2836.2 }, { year: 2011, value: 2841.2 }, { year: 2012, value: 2787.7 }, { year: 2013, value: 2753.4 }, { year: 2014, value: 2713.3 }, { year: 2015, value: 2715.7 }, { year: 2016, value: 2765.6 }, { year: 2017, value: 2791.9 }, { year: 2018, value: 2819.9 }, { year: 2019, value: 2782.4 }, { year: 2020, value: 2685.6 }, { year: 2021, value: 2795.2 }, { year: 2022, value: 2634, afterReport: true }, { year: 2023, value: 2498.1, afterReport: true }, { year: 2024, value: 2483.2, afterReport: true }, { year: 2025, value: 2408.7, afterReport: true }],
   },
   {
     id: 'esabcc-i6-industry-electrification',
@@ -327,7 +327,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     duplicateOf: 'industry-electrification',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 31.71 }, { year: 2006, value: 32.35 }, { year: 2007, value: 32.22 }, { year: 2008, value: 32.54 }, { year: 2009, value: 32.42 }, { year: 2010, value: 32.64 }, { year: 2011, value: 32.96 }, { year: 2012, value: 33.01 }, { year: 2013, value: 32.92 }, { year: 2014, value: 33.54 }, { year: 2015, value: 33.65 }, { year: 2016, value: 33.48 }, { year: 2017, value: 33.76 }, { year: 2018, value: 33.53 }, { year: 2019, value: 33.54 }, { year: 2020, value: 32.93 }, { year: 2021, value: 33.22 }, { year: 2022, value: 33.62, afterReport: true }, { year: 2023, value: 33.59, afterReport: true }, { year: 2024, value: 34.02, afterReport: true }],
+    data: [{ year: 2005, value: 31.71 }, { year: 2006, value: 32.35 }, { year: 2007, value: 32.22 }, { year: 2008, value: 32.54 }, { year: 2009, value: 32.42 }, { year: 2010, value: 32.64 }, { year: 2011, value: 32.96 }, { year: 2012, value: 33.01 }, { year: 2013, value: 32.92 }, { year: 2014, value: 33.54 }, { year: 2015, value: 33.65 }, { year: 2016, value: 33.48 }, { year: 2017, value: 33.76 }, { year: 2018, value: 33.53 }, { year: 2019, value: 33.54 }, { year: 2020, value: 32.93 }, { year: 2021, value: 33.22 }, { year: 2022, value: 33.65, afterReport: true }, { year: 2023, value: 33.61, afterReport: true }, { year: 2024, value: 33.84, afterReport: true }, { year: 2025, value: 34.4, afterReport: true }],
   },
   {
     id: 'esabcc-t1-transport-ghg',
@@ -469,7 +469,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     duplicateOf: 'zev-share-truck-stock',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2015, value: 71 }, { year: 2016, value: 117 }, { year: 2017, value: 151 }, { year: 2018, value: 227 }, { year: 2019, value: 601 }, { year: 2020, value: 964 }, { year: 2021, value: 2150 }, { year: 2022, value: 3794 }, { year: 2023, value: 6513, afterReport: true }, { year: 2024, value: 9831, afterReport: true }],
+    data: [{ year: 2015, value: 71 }, { year: 2016, value: 117 }, { year: 2017, value: 151 }, { year: 2018, value: 227 }, { year: 2019, value: 601 }, { year: 2020, value: 964 }, { year: 2021, value: 2150 }, { year: 2022, value: 3794 }, { year: 2023, value: 6513, afterReport: true }],
   },
   {
     id: 'esabcc-t6a-fossil-transport-share',
@@ -484,7 +484,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'down',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 97.69 }, { year: 2006, value: 97.25 }, { year: 2007, value: 96.78 }, { year: 2008, value: 96.31 }, { year: 2009, value: 95.72 }, { year: 2010, value: 95.31 }, { year: 2011, value: 95.08 }, { year: 2012, value: 94.66 }, { year: 2013, value: 95 }, { year: 2014, value: 94.8 }, { year: 2015, value: 94.86 }, { year: 2016, value: 95.06 }, { year: 2017, value: 94.84 }, { year: 2018, value: 94.51 }, { year: 2019, value: 94.4 }, { year: 2020, value: 93.22 }, { year: 2021, value: 93.44 }, { year: 2022, value: 93.41, afterReport: true }, { year: 2023, value: 92.91, afterReport: true }, { year: 2024, value: 93.17, afterReport: true }],
+    data: [{ year: 2005, value: 97.69 }, { year: 2006, value: 97.25 }, { year: 2007, value: 96.78 }, { year: 2008, value: 96.31 }, { year: 2009, value: 95.72 }, { year: 2010, value: 95.31 }, { year: 2011, value: 95.08 }, { year: 2012, value: 94.66 }, { year: 2013, value: 95 }, { year: 2014, value: 94.8 }, { year: 2015, value: 94.86 }, { year: 2016, value: 95.06 }, { year: 2017, value: 94.84 }, { year: 2018, value: 94.51 }, { year: 2019, value: 94.4 }, { year: 2020, value: 93.22 }, { year: 2021, value: 93.44 }, { year: 2022, value: 93.33, afterReport: true }, { year: 2023, value: 92.82, afterReport: true }, { year: 2024, value: 92.99, afterReport: true }, { year: 2025, value: 92.43, afterReport: true }],
   },
   {
     id: 'esabcc-t6b-foodcrop-biofuels',
@@ -530,7 +530,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'down',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 4899.7 }, { year: 2006, value: 4928.3 }, { year: 2007, value: 4656.5 }, { year: 2008, value: 4921.5 }, { year: 2009, value: 4894.4 }, { year: 2010, value: 5168.7 }, { year: 2011, value: 4712 }, { year: 2012, value: 4871.4 }, { year: 2013, value: 4929.8 }, { year: 2014, value: 4449.7 }, { year: 2015, value: 4629.8 }, { year: 2016, value: 4721.9 }, { year: 2017, value: 4778.3 }, { year: 2018, value: 4757 }, { year: 2019, value: 4707.6 }, { year: 2020, value: 4625.9 }, { year: 2021, value: 4878.7 }, { year: 2022, value: 4512.2, afterReport: true }, { year: 2023, value: 4306.2, afterReport: true }, { year: 2024, value: 4326.8, afterReport: true }],
+    data: [{ year: 2005, value: 4899.7 }, { year: 2006, value: 4928.3 }, { year: 2007, value: 4656.5 }, { year: 2008, value: 4921.5 }, { year: 2009, value: 4894.4 }, { year: 2010, value: 5168.7 }, { year: 2011, value: 4712 }, { year: 2012, value: 4871.4 }, { year: 2013, value: 4929.8 }, { year: 2014, value: 4449.7 }, { year: 2015, value: 4629.8 }, { year: 2016, value: 4721.9 }, { year: 2017, value: 4778.3 }, { year: 2018, value: 4757 }, { year: 2019, value: 4707.6 }, { year: 2020, value: 4625.9 }, { year: 2021, value: 4878.7 }, { year: 2022, value: 4509.1, afterReport: true }, { year: 2023, value: 4304.1, afterReport: true }, { year: 2024, value: 4339.3, afterReport: true }, { year: 2025, value: 4449.3, afterReport: true }],
   },
   {
     id: 'esabcc-b5a-residential-fossil-share',
@@ -545,7 +545,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'down',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 56.61 }, { year: 2006, value: 55.73 }, { year: 2007, value: 51.74 }, { year: 2008, value: 52.64 }, { year: 2009, value: 51.88 }, { year: 2010, value: 51.87 }, { year: 2011, value: 50.36 }, { year: 2012, value: 49.74 }, { year: 2013, value: 49.65 }, { year: 2014, value: 47.28 }, { year: 2015, value: 47.99 }, { year: 2016, value: 48.44 }, { year: 2017, value: 47.89 }, { year: 2018, value: 46.98 }, { year: 2019, value: 46.53 }, { year: 2020, value: 46.74 }, { year: 2021, value: 45.58 }, { year: 2022, value: 43.83, afterReport: true }, { year: 2023, value: 42.08, afterReport: true }, { year: 2024, value: 41.74, afterReport: true }],
+    data: [{ year: 2005, value: 56.61 }, { year: 2006, value: 55.73 }, { year: 2007, value: 51.74 }, { year: 2008, value: 52.64 }, { year: 2009, value: 51.88 }, { year: 2010, value: 51.87 }, { year: 2011, value: 50.36 }, { year: 2012, value: 49.74 }, { year: 2013, value: 49.65 }, { year: 2014, value: 47.28 }, { year: 2015, value: 47.99 }, { year: 2016, value: 48.44 }, { year: 2017, value: 47.89 }, { year: 2018, value: 46.98 }, { year: 2019, value: 46.53 }, { year: 2020, value: 46.74 }, { year: 2021, value: 45.58 }, { year: 2022, value: 43.84, afterReport: true }, { year: 2023, value: 42.04, afterReport: true }, { year: 2024, value: 41.2, afterReport: true }, { year: 2025, value: 40.69, afterReport: true }],
   },
   {
     id: 'esabcc-b5b-tertiary-fossil-share',
@@ -560,7 +560,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'down',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 46.98 }, { year: 2006, value: 46.65 }, { year: 2007, value: 42.85 }, { year: 2008, value: 43.89 }, { year: 2009, value: 43.26 }, { year: 2010, value: 42.84 }, { year: 2011, value: 40.8 }, { year: 2012, value: 40.9 }, { year: 2013, value: 42.42 }, { year: 2014, value: 39.98 }, { year: 2015, value: 40.36 }, { year: 2016, value: 40.13 }, { year: 2017, value: 38.97 }, { year: 2018, value: 37.71 }, { year: 2019, value: 37.13 }, { year: 2020, value: 37.28 }, { year: 2021, value: 38.74 }, { year: 2022, value: 34.45, afterReport: true }, { year: 2023, value: 33.33, afterReport: true }, { year: 2024, value: 32.85, afterReport: true }],
+    data: [{ year: 2005, value: 46.98 }, { year: 2006, value: 46.65 }, { year: 2007, value: 42.85 }, { year: 2008, value: 43.89 }, { year: 2009, value: 43.26 }, { year: 2010, value: 42.84 }, { year: 2011, value: 40.8 }, { year: 2012, value: 40.9 }, { year: 2013, value: 42.42 }, { year: 2014, value: 39.98 }, { year: 2015, value: 40.36 }, { year: 2016, value: 40.13 }, { year: 2017, value: 38.97 }, { year: 2018, value: 37.71 }, { year: 2019, value: 37.13 }, { year: 2020, value: 37.28 }, { year: 2021, value: 38.74 }, { year: 2022, value: 34.46, afterReport: true }, { year: 2023, value: 33.5, afterReport: true }, { year: 2024, value: 33.13, afterReport: true }, { year: 2025, value: 32.35, afterReport: true }],
   },
   {
     id: 'esabcc-b6-heat-pump-stock',
@@ -753,7 +753,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'down',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 896.4 }, { year: 2006, value: 972.1 }, { year: 2007, value: 1075.9 }, { year: 2008, value: 1192.6 }, { year: 2009, value: 1270.3 }, { year: 2010, value: 1406.2 }, { year: 2011, value: 1374 }, { year: 2012, value: 1504.2 }, { year: 2013, value: 1505.7 }, { year: 2014, value: 1474.3 }, { year: 2015, value: 1515.4 }, { year: 2016, value: 1524.4 }, { year: 2017, value: 1570.7 }, { year: 2018, value: 1642.1 }, { year: 2019, value: 1679 }, { year: 2020, value: 1684.1 }, { year: 2021, value: 1795.7 }, { year: 2022, value: 1811.9, afterReport: true }, { year: 2023, value: 1766.3, afterReport: true }, { year: 2024, value: 1761.2, afterReport: true }],
+    data: [{ year: 2005, value: 896.4 }, { year: 2006, value: 972.1 }, { year: 2007, value: 1075.9 }, { year: 2008, value: 1192.6 }, { year: 2009, value: 1270.3 }, { year: 2010, value: 1406.2 }, { year: 2011, value: 1374 }, { year: 2012, value: 1504.2 }, { year: 2013, value: 1505.7 }, { year: 2014, value: 1474.3 }, { year: 2015, value: 1515.4 }, { year: 2016, value: 1524.4 }, { year: 2017, value: 1570.7 }, { year: 2018, value: 1642.1 }, { year: 2019, value: 1679 }, { year: 2020, value: 1684.1 }, { year: 2021, value: 1795.7 }, { year: 2022, value: 1810.7, afterReport: true }, { year: 2023, value: 1765.5, afterReport: true }, { year: 2024, value: 1756.6, afterReport: true }, { year: 2025, value: 1765.3, afterReport: true }],
   },
   {
     id: 'esabcc-f-fossil-subsidies',
@@ -819,7 +819,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     targetYear: 2030,
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2012, value: 2.02 }, { year: 2013, value: 2.08 }, { year: 2014, value: 2.1 }, { year: 2015, value: 2.11 }, { year: 2016, value: 2.12 }, { year: 2017, value: 2.12 }, { year: 2018, value: 2.15 }, { year: 2019, value: 2.19 }, { year: 2020, value: 2.23 }, { year: 2021, value: 2.31 }, { year: 2022, value: 2.27 }, { year: 2023, value: 2.26, afterReport: true }, { year: 2024, value: 2.24, afterReport: true }],
+    data: [{ year: 2012, value: 2.02 }, { year: 2013, value: 2.08 }, { year: 2014, value: 2.1 }, { year: 2015, value: 2.11 }, { year: 2016, value: 2.12 }, { year: 2017, value: 2.12 }, { year: 2018, value: 2.15 }, { year: 2019, value: 2.19 }, { year: 2020, value: 2.23 }, { year: 2021, value: 2.31 }, { year: 2022, value: 2.27 }, { year: 2023, value: 2.25, afterReport: true }, { year: 2024, value: 2.25, afterReport: true }, { year: 2025, value: 2.23, afterReport: true }],
   },
   {
     id: 'esabcc-f-climate-patents-share',
@@ -899,7 +899,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'up',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2008, value: -19.02 }, { year: 2009, value: 0.1428 }, { year: 2010, value: -2.915 }, { year: 2011, value: -8.426 }, { year: 2012, value: 3.113 }, { year: 2013, value: -3.513 }, { year: 2014, value: -5.43 }, { year: 2015, value: -14.21 }, { year: 2016, value: -16.22 }, { year: 2017, value: -16.43 }, { year: 2018, value: -23.3 }, { year: 2019, value: -18.51 }, { year: 2020, value: -15.18 }, { year: 2021, value: -25.77 }, { year: 2022, value: -26.955, afterReport: true }, { year: 2023, value: -23.706, afterReport: true }, { year: 2024, value: -23.78, afterReport: true }, { year: 2025, value: -30.891, afterReport: true }],
+    data: [{ year: 2008, value: -19.02 }, { year: 2009, value: 0.1428 }, { year: 2010, value: -2.915 }, { year: 2011, value: -8.426 }, { year: 2012, value: 3.113 }, { year: 2013, value: -3.513 }, { year: 2014, value: -5.43 }, { year: 2015, value: -14.21 }, { year: 2016, value: -16.22 }, { year: 2017, value: -16.43 }, { year: 2018, value: -23.3 }, { year: 2019, value: -18.51 }, { year: 2020, value: -15.18 }, { year: 2021, value: -25.77 }, { year: 2022, value: -26.935, afterReport: true }, { year: 2023, value: -23.716, afterReport: true }, { year: 2024, value: -23.788, afterReport: true }, { year: 2025, value: -31.001, afterReport: true }],
   },
   {
     id: 'esabcc-i2-cement-production',
@@ -944,7 +944,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'down',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2006, value: 33.52 }, { year: 2007, value: 36.25 }, { year: 2008, value: 31.12 }, { year: 2009, value: 28.08 }, { year: 2010, value: 30.66 }, { year: 2011, value: 32.08 }, { year: 2012, value: 31.2 }, { year: 2013, value: 29.59 }, { year: 2014, value: 30.58 }, { year: 2015, value: 30.13 }, { year: 2016, value: 30.14 }, { year: 2017, value: 31.96 }, { year: 2018, value: 29.64 }, { year: 2019, value: 28.35 }, { year: 2020, value: 28.01 }, { year: 2021, value: 28.72 }, { year: 2022, value: 26.84 }, { year: 2023, value: 23.07, afterReport: true }, { year: 2024, value: 24.75, afterReport: true }, { year: 2025, value: 21.59, afterReport: true }],
+    data: [{ year: 2006, value: 33.52 }, { year: 2007, value: 36.25 }, { year: 2008, value: 31.12 }, { year: 2009, value: 28.08 }, { year: 2010, value: 30.66 }, { year: 2011, value: 32.08 }, { year: 2012, value: 31.2 }, { year: 2013, value: 29.59 }, { year: 2014, value: 30.58 }, { year: 2015, value: 30.13 }, { year: 2016, value: 30.14 }, { year: 2017, value: 31.96 }, { year: 2018, value: 29.64 }, { year: 2019, value: 28.35 }, { year: 2020, value: 28.01 }, { year: 2021, value: 28.72 }, { year: 2022, value: 26.84 }, { year: 2023, value: 23.07, afterReport: true }, { year: 2024, value: 24.75, afterReport: true }, { year: 2025, value: 20.56, afterReport: true }],
   },
   {
     id: 'esabcc-i2-chemicals-use',
@@ -959,7 +959,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'down',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2006, value: 35.99 }, { year: 2007, value: 39.39 }, { year: 2008, value: 33.35 }, { year: 2009, value: 29.56 }, { year: 2010, value: 32.74 }, { year: 2011, value: 33.95 }, { year: 2012, value: 32.58 }, { year: 2013, value: 30.98 }, { year: 2014, value: 31.76 }, { year: 2015, value: 31.54 }, { year: 2016, value: 31.7 }, { year: 2017, value: 33.75 }, { year: 2018, value: 31.72 }, { year: 2019, value: 31.19 }, { year: 2020, value: 30.39 }, { year: 2021, value: 31.34 }, { year: 2022, value: 29.11 }, { year: 2023, value: 24.31, afterReport: true }, { year: 2024, value: 26.2, afterReport: true }, { year: 2025, value: 22.95, afterReport: true }],
+    data: [{ year: 2006, value: 35.99 }, { year: 2007, value: 39.39 }, { year: 2008, value: 33.35 }, { year: 2009, value: 29.56 }, { year: 2010, value: 32.74 }, { year: 2011, value: 33.95 }, { year: 2012, value: 32.58 }, { year: 2013, value: 30.98 }, { year: 2014, value: 31.76 }, { year: 2015, value: 31.54 }, { year: 2016, value: 31.7 }, { year: 2017, value: 33.75 }, { year: 2018, value: 31.72 }, { year: 2019, value: 31.19 }, { year: 2020, value: 30.39 }, { year: 2021, value: 31.34 }, { year: 2022, value: 29.11 }, { year: 2023, value: 24.31, afterReport: true }, { year: 2024, value: 26.2, afterReport: true }, { year: 2025, value: 21.91, afterReport: true }],
   },
   {
     id: 'esabcc-i2-chemicals-trade-balance',
@@ -1314,7 +1314,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     duplicateOf: 'food-waste-per-capita',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2020, value: 131 }, { year: 2021, value: 129, afterReport: true }, { year: 2022, value: 129, afterReport: true }, { year: 2023, value: 129, afterReport: true }],
+    data: [{ year: 2020, value: 131 }, { year: 2021, value: 129, afterReport: true }, { year: 2022, value: 129, afterReport: true }, { year: 2023, value: 128, afterReport: true }, { year: 2024, value: 129, afterReport: true }],
   },
   {
     id: 'esabcc-b4-dwellings',
@@ -1374,7 +1374,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'up',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2005, value: 1 }, { year: 2006, value: 1.003 }, { year: 2007, value: 1.007 }, { year: 2008, value: 1.01 }, { year: 2009, value: 1.012 }, { year: 2010, value: 1.014 }, { year: 2011, value: 1.012 }, { year: 2012, value: 1.013 }, { year: 2013, value: 1.016 }, { year: 2014, value: 1.019 }, { year: 2015, value: 1.021 }, { year: 2016, value: 1.023 }, { year: 2017, value: 1.025 }, { year: 2018, value: 1.027 }, { year: 2019, value: 1.027 }, { year: 2020, value: 1.028 }, { year: 2021, value: 1.027, afterReport: true }, { year: 2022, value: 1.029, afterReport: true }, { year: 2023, value: 1.033, afterReport: true }, { year: 2024, value: 1.036, afterReport: true }, { year: 2025, value: 1.04, afterReport: true }],
+    data: [{ year: 2005, value: 1 }, { year: 2006, value: 1.003 }, { year: 2007, value: 1.007 }, { year: 2008, value: 1.01 }, { year: 2009, value: 1.012 }, { year: 2010, value: 1.014 }, { year: 2011, value: 1.012 }, { year: 2012, value: 1.013 }, { year: 2013, value: 1.016 }, { year: 2014, value: 1.019 }, { year: 2015, value: 1.021 }, { year: 2016, value: 1.023 }, { year: 2017, value: 1.025 }, { year: 2018, value: 1.027 }, { year: 2019, value: 1.027 }, { year: 2020, value: 1.028 }, { year: 2021, value: 1.027, afterReport: true }, { year: 2022, value: 1.03, afterReport: true }, { year: 2023, value: 1.034, afterReport: true }, { year: 2024, value: 1.038, afterReport: true }, { year: 2025, value: 1.04, afterReport: true }],
   },
   {
     id: 'esabcc-b4-surface-tertiary',
@@ -1512,7 +1512,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'up',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2023, value: 62 }, { year: 2026, value: 114, afterReport: true }],
+    data: [{ year: 2023, value: 62 }, { year: 2027, value: 142, afterReport: true }],
   },
   {
     id: 'esabcc-i7c-chemicals-projects',
@@ -1527,7 +1527,7 @@ export const ESABCC_REPORT_INDICATORS: Indicator[] = [
     direction: 'up',
     group: 'esabcc',
     isSeed: true,
-    data: [{ year: 2023, value: 171 }, { year: 2026, value: 215, afterReport: true }],
+    data: [{ year: 2023, value: 171 }, { year: 2027, value: 215, afterReport: true }],
   },
   {
     id: 'esabcc-b3-residential-renovation-rate',
