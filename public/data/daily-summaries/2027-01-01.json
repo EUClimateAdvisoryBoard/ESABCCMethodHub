@@ -1,18 +1,18 @@
 {
   "date": "2027-01-01",
-  "generatedAt": "2027-01-01T03:33:40.742Z",
+  "generatedAt": "2027-01-01T13:30:22.149Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Friday, 1 January 2027 — Key developments from the last 24 hours",
   "highlights": [
     {
-      "headline": "European offshore wind projects including BP, TotalEnergies risk cancellation, FT reports - Reuters",
-      "summary": "&lt;a href=\"https://news.google.com/rss/articles/CBMiywFBVV95cUxNYjhsaERWdWxEQ2R4UFFIb1lWVTg3ZUNJclNNWEtNVVQ0QkR5RWxfaWdXaldmYTR0a29YNVpxMFJESzNxOTBHYUs1M2lPU3ZHTTVHbk5ZTkFDRkhJR3lvNDVVMnY2Z0Y4MXdqb2hVZGlWdExyZENWbWRWUkdNR3d2WTQ4cDRWZTQxckRzN3UyVjVpeGl6SWRXODFNWEFiMWNia25wNkZ3elROanl2VVljNmVETVNJdXM3Q1psRGFpanRVclBKOE5DY0p3cw?oc=5\" target=\"_blank\"&gt;European offshore wind projects including BP, TotalEnergies risk cancellation, FT reports&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;",
+      "headline": "Nuclear plant could be built in south Wales without UK government signoff",
+      "summary": "&lt;p&gt;Untested area of devolved planning laws in Wales means plans for ‘micro’ plant are under way despite safety concerns&lt;/p&gt;&lt;p&gt;A “micro” nuclear energy plant could be built in south Wales without UK government permission under an untested area of devolution law, raising concerns about national oversight.&lt;/p&gt;&lt;p&gt;Plans for the privately funded plant at Llynfi, a former coal-fired power station between Bridgend and Maesteg, were announced in October 2024 by the US compan",
       "tag": "ENERGY",
       "color": "#E87722"
     },
     {
-      "headline": "Challenging states, datacentres and fossil fuel offenders: a year of climate court wins",
-      "summary": "&lt;p&gt;With Cop31 stalled, legal action is proving more effective in holding polluters to account&lt;/p&gt;&lt;p&gt;The Cop31 climate talks in Antalya &lt;a href=\"https://www.theguardian.com/news/2026/nov/29/how-did-cop31-go-wrong-fossil-fuels-global-north-hypocrisy\"&gt;collapsed&lt;/a&gt; in November after an impasse over the mention of fossil fuels. But while international climate diplomacy may have stalled, litigation has not, now surpassing 3,500 cases filed globally.&lt;/p&gt;&lt;p&gt;Thi",
+      "headline": "Could we fix the climate crisis by 2050? This is what it would take",
+      "summary": "&lt;p&gt;Humanity could turn things around and temperatures could start falling by 2050. But what would that involve, and how could we get there? &lt;strong&gt;Ajit Niranjan&lt;/strong&gt; spoke to experts to find out&lt;/p&gt;&lt;p&gt;Imagine&lt;strong&gt; &lt;/strong&gt;it is 2050 and humanity has kicked its centuries-long addiction to fossil fuels. The planet is 1.6C hotter than in preindustrial times – less hospitable to human life than the present 1.4C but far safer than the &lt;a href=\"htt",
       "tag": "CLIMATE",
       "color": "#2E8B57"
     },
@@ -34,12 +34,28 @@
       "title": "Energy Transition",
       "items": [
         {
-          "title": "European offshore wind projects including BP, TotalEnergies risk cancellation, FT reports - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNYjhsaERWdWxEQ2R4UFFIb1lWVTg3ZUNJclNNWEtNVVQ0QkR5RWxfaWdXaldmYTR0a29YNVpxMFJESzNxOTBHYUs1M2lPU3ZHTTVHbk5ZTkFDRkhJR3lvNDVVMnY2Z0Y4MXdqb2hVZGlWdExyZENWbWRWUkdNR3d2WTQ4cDRWZTQxckRzN3UyVjVpeGl6SWRXODFNWEFiMWNia25wNkZ3elROanl2VVljNmVETVNJdXM3Q1psRGFpanRVclBKOE5DY0p3cw?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiywFBVV95cUxNYjhsaERWdWxEQ2R4UFFIb1lWVTg3ZUNJclNNWEtNVVQ0QkR5RWxfaWdXaldmYTR0a29YNVpxMFJESzNxOTBHYUs1M2lPU3ZHTTVHbk5ZTkFDRkhJR3lvNDVVMnY2Z0Y4MXdqb2hVZGlWdExyZENWbWRWUkdNR3d2WTQ4cDRWZTQxckRzN3UyVjVpeGl6SWRXODFNWEFiMWNia25wNkZ3elROanl2VVljNmVETVNJdXM3Q1psRGFpanRVclBKOE5DY0p3cw?oc=5\" target=\"_blank\"&gt;European offshore wind projects including BP, TotalEnergies risk cancellation, FT reports&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;",
-          "published": "2026-12-31T05:33:44.000Z",
-          "score": 13
+          "title": "Nuclear plant could be built in south Wales without UK government signoff",
+          "link": "https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;Untested area of devolved planning laws in Wales means plans for ‘micro’ plant are under way despite safety concerns&lt;/p&gt;&lt;p&gt;A “micro” nuclear energy plant could be built in south Wales without UK government permission under an untested area of devolution law, raising concerns about national oversight.&lt;/p&gt;&lt;p&gt;Plans for the privately funded plant at Llynfi, a former coal-fired power station between Bridgend and Maesteg, were announced in October 2024 by the US compan",
+          "published": "2027-01-01T13:00:20.000Z",
+          "score": 11
+        },
+        {
+          "title": "Analysis: EVs, data centres and summer heat lifts UK electricity use again in 2026",
+          "link": "https://www.carbonbrief.org/analysis-evs-data-centres-and-summer-heat-lifts-uk-electricity-use-again-in-2026",
+          "source": "Carbon Brief",
+          "description": "UK electricity demand rose for the third year in a row in 2026, after electric vehicle (EV) use surged, data&#8230; The post Analysis: EVs, data centres and summer heat lifts UK electricity use again in 2026 appeared first on Carbon Brief.",
+          "published": "2027-01-01T06:00:00.000Z",
+          "score": 10
+        },
+        {
+          "title": "UK launches tariffs on high-carbon imports to level playing field for domestic firms",
+          "link": "https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Green levies will initially cover aluminium, cement, fertiliser, hydrogen, iron and steel&lt;/p&gt;&lt;p&gt;High-carbon goods imported into the UK are to face financial penalties for the first time, based on their impact on the climate.&lt;/p&gt;&lt;p&gt;However, some experts have warned that developing countries could be placed at a disadvantage by the UK’s new system of green tariffs and say it should be adjusted.&lt;/p&gt; &lt;a href=\"https://www.theguardian.com/environment/2027/jan/",
+          "published": "2027-01-01T08:00:13.000Z",
+          "score": 7
         },
         {
           "title": "Sunny side up: Spain goes all out for solar as it keeps electricity prices low",
@@ -47,22 +63,6 @@
           "source": "The Guardian - Energy",
           "description": "&lt;p&gt;The government has offered innovative tax breaks as home installation of renewables technology has grown rapidly &lt;/p&gt;&lt;p&gt;As wars in Ukraine and Iran continue to drive up energy prices Spain has gone all out on making the most of its greatest resource, sunlight, encouraging the use of solar technology by giving people tax breaks if they green their homes.&lt;/p&gt;&lt;p&gt;Solar &lt;a href=\"https://www.ree.es/en/press-office/press-release/news/press-release/2025/02/solar-pv-ta",
           "published": "2026-12-31T15:38:06.000Z",
-          "score": 7
-        },
-        {
-          "title": "From solar power to alleged spying: Trump strikes threaten China-Cuba ties - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdjlFdWVRTVlieEZvZXZ2bEwxUm55ZVN6S2lJZ0MwR0VXWXA3b2pVMmhKNHl2VnZLMW1DMk1YWWVhWElpV1BxbDcxckU5dTZTdkRuVzVSYnQ1WklVakI5SGpDSUNWR3N3eEo2WFo2UGV5TEEwa1pkaUN6dFM0bHNiaXJ0Y0gxSDdjUVE5eUJmNDNBZk5sYkptaUczN2FTYzEyUW56WkZ3aW83MHdiWTBmeUctYw?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxPdjlFdWVRTVlieEZvZXZ2bEwxUm55ZVN6S2lJZ0MwR0VXWXA3b2pVMmhKNHl2VnZLMW1DMk1YWWVhWElpV1BxbDcxckU5dTZTdkRuVzVSYnQ1WklVakI5SGpDSUNWR3N3eEo2WFo2UGV5TEEwa1pkaUN6dFM0bHNiaXJ0Y0gxSDdjUVE5eUJmNDNBZk5sYkptaUczN2FTYzEyUW56WkZ3aW83MHdiWTBmeUctYw?oc=5\" target=\"_blank\"&gt;From solar power to alleged spying: Trump strikes threaten China-Cuba ties&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2026-12-31T19:17:32.000Z",
-          "score": 7
-        },
-        {
-          "title": "India proposes local battery storage equipment rules, would allow imported cells - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNQ3h6aElEWTJaaEVyMWNXY1RVYjRFdkFLM2I0YjVzVjktTW1VUjR2SHliUmNYVUp1T2VycDJzY3paSk82YkVENTZiUXNHdTFZUF9ZTnptRnFNTUZvRFNWUlBIN19oXzVaWkJWVW4yNXlsX2swTkx2ZElicjliR0h3a2M5MU5waWJsVmFDQW81TFZYOVdfU2FIbENhaks2RmlFSjBDaU5taGQ0OFZLTjliN2lFYUtsMkJiZWlKZmk0TTFWTnhZOU9JZ2lJTQ?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiywFBVV95cUxNQ3h6aElEWTJaaEVyMWNXY1RVYjRFdkFLM2I0YjVzVjktTW1VUjR2SHliUmNYVUp1T2VycDJzY3paSk82YkVENTZiUXNHdTFZUF9ZTnptRnFNTUZvRFNWUlBIN19oXzVaWkJWVW4yNXlsX2swTkx2ZElicjliR0h3a2M5MU5waWJsVmFDQW81TFZYOVdfU2FIbENhaks2RmlFSjBDaU5taGQ0OFZLTjliN2lFYUtsMkJiZWlKZmk0TTFWTnhZOU9JZ2lJTQ?oc=5\" target=\"_blank\"&gt;India proposes local battery storage equipment rules, would allow imported cells&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&l",
-          "published": "2026-12-31T08:25:26.000Z",
           "score": 7
         },
         {
@@ -80,6 +80,14 @@
       "title": "Climate & Environment",
       "items": [
         {
+          "title": "Could we fix the climate crisis by 2050? This is what it would take",
+          "link": "https://www.theguardian.com/environment/2027/jan/01/could-we-fix-the-climate-crisis-by-2050-what-it-would-take",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Humanity could turn things around and temperatures could start falling by 2050. But what would that involve, and how could we get there? &lt;strong&gt;Ajit Niranjan&lt;/strong&gt; spoke to experts to find out&lt;/p&gt;&lt;p&gt;Imagine&lt;strong&gt; &lt;/strong&gt;it is 2050 and humanity has kicked its centuries-long addiction to fossil fuels. The planet is 1.6C hotter than in preindustrial times – less hospitable to human life than the present 1.4C but far safer than the &lt;a href=\"htt",
+          "published": "2027-01-01T07:00:13.000Z",
+          "score": 7
+        },
+        {
           "title": "Challenging states, datacentres and fossil fuel offenders: a year of climate court wins",
           "link": "https://www.theguardian.com/environment/2026/dec/31/challenging-states-datacentres-fossil-fuel-offenders-climate-court-wins-2026",
           "source": "The Guardian - Climate",
@@ -88,36 +96,28 @@
           "score": 7
         },
         {
-          "title": "California storm forces historic Rose Parade postponement",
-          "link": "https://www.dw.com/en/california-storm-forces-historic-rose-parade-postponement/a-80323754?maca=en-rss-en-all-1573-xml-mrss",
-          "source": "Deutsche Welle World",
-          "description": "A powerful storm bringing heavy rain, strong winds and flood risks has forced organisers to postpone the iconic New Year&#039;s Day parade for the first time in its history.",
-          "published": "2026-12-31T06:20:00.000Z",
-          "score": 4
+          "title": "'A flood of emotions' - One year on from deadly Swiss ski resort fire",
+          "link": "https://www.bbc.co.uk/news/videos/cmlyygv2xp23o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC World News",
+          "description": "Survivors and bereaved families gather in Crans-Montana, a year after a blaze which killed 41 people during new year celebrations.",
+          "published": "2027-01-01T12:16:53.000Z",
+          "score": 7
         },
         {
-          "title": "Dozens feared dead after avalanche ‘buries’ Kashmir village",
-          "link": "https://www.theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Rescue teams in Indian-administered Kashmir have so far recovered 28 bodies amid worst winter storm in decades&lt;/p&gt;&lt;p&gt;At least 65 people are feared to have been killed in a massive avalanche that engulfed a village in Indian-administered Kashmir, amid some of the heaviest snowfall in the area in half a century.&lt;/p&gt;&lt;p&gt;Many houses in the village of Gund Gul Sheikh, access ⁠to which has been cut off for a week after heavy snowfall, are likely to have been buried unde",
-          "published": "2026-12-31T14:46:28.000Z",
-          "score": 2
+          "title": "Four dead, 14 missing after flash flood in Indonesia's Central Sulawesi - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPb2M2Njc3NHJpMXcxLWJDMkQ4a3JrR3BSeERhYjNmbHI1TVgtRDNoMl9tYUxQWUZZQXJWSVNvVUE0NFZfTmdPdGFuQnhKTHJRTlVGcTVQTHlMUGxEY3BPYlpaQ2ZvakJ0ekxUT1JWcDBVdlpMZUJMWEotc0swUlJHZzUwX01IcnFVZ3ZCQXMwNnVLZ1g3a3NhLWRJamNRYjJiR3RRLVRWN1lkSkdRVkJtZVBPd3RFdnllWEpJeWRBSnY?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxPb2M2Njc3NHJpMXcxLWJDMkQ4a3JrR3BSeERhYjNmbHI1TVgtRDNoMl9tYUxQWUZZQXJWSVNvVUE0NFZfTmdPdGFuQnhKTHJRTlVGcTVQTHlMUGxEY3BPYlpaQ2ZvakJ0ekxUT1JWcDBVdlpMZUJMWEotc0swUlJHZzUwX01IcnFVZ3ZCQXMwNnVLZ1g3a3NhLWRJamNRYjJiR3RRLVRWN1lkSkdRVkJtZVBPd3RFdnllWEpJeWRBSnY?oc=5\" target=\"_blank\"&gt;Four dead, 14 missing after flash flood in Indonesia's Central Sulawesi&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2027-01-01T10:27:14.000Z",
+          "score": 7
         },
         {
-          "title": "Tornado hits LA as powerful storm upends California New Year celebrations",
-          "link": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "Southern California is bracing for continued excessive rainfall, high winds, and potential flooding.",
-          "published": "2027-01-01T02:52:11.000Z",
-          "score": 2
-        },
-        {
-          "title": "Watch: Rose Parade volunteers react to historic postponement due to weather",
-          "link": "https://www.bbc.co.uk/news/videos/cqj99eprpv42o?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "Officials have postponed the Rose Parade, a nationally televised event in California watched by millions of Americans on New Year's Day, for the first time in its 137-year history.",
-          "published": "2026-12-31T19:11:20.000Z",
-          "score": 2
+          "title": "Risks for economy and environment if datacentre rollout bungled, MP warns",
+          "link": "https://www.theguardian.com/uk-news/2027/jan/01/ai-datacentre-rollout-risk-economy-environment-mp-toby-perkins",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;Exclusive: Toby Perkins says stakes high for growth and green transition as ministers plan increase in AI capacity&lt;/p&gt;&lt;p&gt;Britain’s economic growth and environmental targets could be put at risk if ministers mishandle policies on large datacentres, the head of a new parliamentary committee has said.&lt;/p&gt;&lt;p&gt;MP Toby Perkins, the chair of a cross-party committee scrutinising the government’s policy on hyperscale datacentres in England, urged the government not to allo",
+          "published": "2027-01-01T06:00:11.000Z",
+          "score": 6
         }
       ]
     },
@@ -145,11 +145,11 @@
       "title": "Beyond Climate & EU — World News Highlights",
       "items": [
         {
-          "title": "UK woman trafficked to Epstein ranch, New Mexico investigation alleges",
-          "link": "https://www.bbc.co.uk/news/articles/c39ww88kpjpro?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "The commission is the first state-level legislative inquiry of its kind, and was scathing of past failures by law enforcement related to Epstein.",
-          "published": "2026-12-31T10:11:44.000Z",
+          "title": "Britain becomes first in Europe to enforce generational tobacco sales ban - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSmt3ODRoUnVUUzJDVDY3SDNMa1daZWUwcEJHb292RS0tcnctU3JpNGZNLThsbWhLcGNYaW92dmM5a2RmLTJBNWtRMTFBUW51Z0piMlg5eUxRSEszZGRFclZZN05GRHlabkpDX3ZQWi05X25BYjhMMFVpQzFmUkhVVlhaTTRnLWNJVS1KdUJNWWlqUVQ2czFJMUdQamdDanZ6MkktUHZMTDA5dWpaWmp2VVM4MEdnSGw4Z3hKdU1UekZQSldKeXJ0WVFVU2c5eVZSZkJ6bDdn?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSmt3ODRoUnVUUzJDVDY3SDNMa1daZWUwcEJHb292RS0tcnctU3JpNGZNLThsbWhLcGNYaW92dmM5a2RmLTJBNWtRMTFBUW51Z0piMlg5eUxRSEszZGRFclZZN05GRHlabkpDX3ZQWi05X25BYjhMMFVpQzFmUkhVVlhaTTRnLWNJVS1KdUJNWWlqUVQ2czFJMUdQamdDanZ6MkktUHZMTDA5dWpaWmp2VVM4MEdnSGw4Z3hKdU1UekZQSldKeXJ0WVFVU2c5eVZSZkJ6bDdn?oc=5\" target=\"_blank\"&gt;Britain becomes first in Europe to enforce generational tobacco sales ban&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Re",
+          "published": "2027-01-01T13:13:44.000Z",
           "score": 8
         },
         {
@@ -169,28 +169,28 @@
           "score": 8
         },
         {
+          "title": "EU opposes any unilateral change across Taiwan Strait, spokesperson says - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXpqR182dVFEZVB5ZEVjYjJCMF9tZkp2dkM1ZXVublNBaXdhMWlmSXppWTQ2ZFhCTHlDcHc0M3MzT2ZPLXY4ejZKcE85UFF2S1lIUl9XcTM4SzRxNVJZbV9FTWJjdGtSUElpYzVZa2hMMEhuVXhiMFptZUhYWmt6ZjFFSmp0dVdweGFPLXVkSW9USk9UNzhuX3lJZXpfQ1d6cGJEWkN0TUtEb3JIU2NqblNqVkpJSGtuajk4?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXpqR182dVFEZVB5ZEVjYjJCMF9tZkp2dkM1ZXVublNBaXdhMWlmSXppWTQ2ZFhCTHlDcHc0M3MzT2ZPLXY4ejZKcE85UFF2S1lIUl9XcTM4SzRxNVJZbV9FTWJjdGtSUElpYzVZa2hMMEhuVXhiMFptZUhYWmt6ZjFFSmp0dVdweGFPLXVkSW9USk9UNzhuX3lJZXpfQ1d6cGJEWkN0TUtEb3JIU2NqblNqVkpJSGtuajk4?oc=5\" target=\"_blank\"&gt;EU opposes any unilateral change across Taiwan Strait, spokesperson says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2027-01-01T10:57:43.000Z",
+          "score": 8
+        },
+        {
           "title": "Xcel Energy signs AI data-center power deal with hyperscaler, to invest $8 billion - Reuters",
           "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOWTBBc3NSYUwzdC0tczAwcXdWUVh5TUlaNGRiUGo4LVlSNEIzRUFBSjdCSEktMkVwUzZfYUJSZlo5dEpwSTNHaTc4ckxXWG9NUl9MSXlOd2psMjI1bHQ1SGZYQTV0YUFLYW1BUk9sV2RyN2RoZ3NXOFVZWEdlNVA4NnRnVndSY2xiWEtWZXNuRlRnM05jMTc0cktLRTk4dThpNnMzUm4ycFZiLWpNa0VhT0ppQk14UDd1MzdlelQ1VkI1R0ZEZGFMSmk1Qk5uZw?oc=5",
           "source": "Reuters World (via Google News)",
           "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMizgFBVV95cUxOWTBBc3NSYUwzdC0tczAwcXdWUVh5TUlaNGRiUGo4LVlSNEIzRUFBSjdCSEktMkVwUzZfYUJSZlo5dEpwSTNHaTc4ckxXWG9NUl9MSXlOd2psMjI1bHQ1SGZYQTV0YUFLYW1BUk9sV2RyN2RoZ3NXOFVZWEdlNVA4NnRnVndSY2xiWEtWZXNuRlRnM05jMTc0cktLRTk4dThpNnMzUm4ycFZiLWpNa0VhT0ppQk14UDd1MzdlelQ1VkI1R0ZEZGFMSmk1Qk5uZw?oc=5\" target=\"_blank\"&gt;Xcel Energy signs AI data-center power deal with hyperscaler, to invest $8 billion&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reu",
           "published": "2026-12-31T16:31:45.000Z",
           "score": 7
-        },
-        {
-          "title": "Trump signs legislation to ban Chinese cars from US market",
-          "link": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC World News",
-          "description": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
-          "published": "2026-12-31T07:20:23.000Z",
-          "score": 6
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 373,
+    "totalArticlesScanned": 376,
     "articlesLast24h": 157,
-    "afterDedup": 144,
+    "afterDedup": 140,
     "feedsQueried": 19
   }
 }
