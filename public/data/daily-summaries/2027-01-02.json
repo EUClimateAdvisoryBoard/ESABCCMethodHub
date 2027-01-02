@@ -1,0 +1,181 @@
+{
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T03:10:44.203Z",
+  "title": "EU Climate & Energy Daily Briefing",
+  "subtitle": "Saturday, 2 January 2027 — Key developments from the last 24 hours",
+  "highlights": [
+    {
+      "headline": "Nuclear plant could be built in south Wales without UK government signoff",
+      "summary": "&lt;p&gt;Untested area of devolved planning laws in Wales means plans for ‘micro’ plant are under way despite safety concerns&lt;/p&gt;&lt;p&gt;A “micro” nuclear energy plant could be built in south Wales without UK government permission under an untested area of devolution law, raising concerns about national oversight.&lt;/p&gt;&lt;p&gt;Plans for the privately funded plant at Llynfi, a former coal-fired power station between Bridgend and Maesteg, were announced in October 2024 by the US compan",
+      "tag": "ENERGY",
+      "color": "#E87722"
+    },
+    {
+      "headline": "Could we fix the climate crisis by 2050? This is what it would take",
+      "summary": "&lt;p&gt;Humanity could turn things around and temperatures could start falling by 2050. But what would that involve, and how could we get there? &lt;strong&gt;Ajit Niranjan&lt;/strong&gt; spoke to experts to find out&lt;/p&gt;&lt;p&gt;Imagine&lt;strong&gt; &lt;/strong&gt;it is 2050 and humanity has kicked its centuries-long addiction to fossil fuels. The planet is 1.6C hotter than in preindustrial times – less hospitable to human life than the present 1.4C but far safer than the &lt;a href=\"htt",
+      "tag": "CLIMATE",
+      "color": "#2E8B57"
+    }
+  ],
+  "sections": [
+    {
+      "id": "eu_policy",
+      "title": "EU Policy & Legislation",
+      "items": []
+    },
+    {
+      "id": "energy",
+      "title": "Energy Transition",
+      "items": [
+        {
+          "title": "Nuclear plant could be built in south Wales without UK government signoff",
+          "link": "https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;Untested area of devolved planning laws in Wales means plans for ‘micro’ plant are under way despite safety concerns&lt;/p&gt;&lt;p&gt;A “micro” nuclear energy plant could be built in south Wales without UK government permission under an untested area of devolution law, raising concerns about national oversight.&lt;/p&gt;&lt;p&gt;Plans for the privately funded plant at Llynfi, a former coal-fired power station between Bridgend and Maesteg, were announced in October 2024 by the US compan",
+          "published": "2027-01-01T13:00:20.000Z",
+          "score": 11
+        },
+        {
+          "title": "Analysis: EVs, data centres and summer heat lifts UK electricity use again in 2026",
+          "link": "https://www.carbonbrief.org/analysis-evs-data-centres-and-summer-heat-lifts-uk-electricity-use-again-in-2026",
+          "source": "Carbon Brief",
+          "description": "UK electricity demand rose for the third year in a row in 2026, after electric vehicle (EV) use surged, data&#8230; The post Analysis: EVs, data centres and summer heat lifts UK electricity use again in 2026 appeared first on Carbon Brief.",
+          "published": "2027-01-01T06:00:00.000Z",
+          "score": 10
+        },
+        {
+          "title": "UK launches tariffs on high-carbon imports to level playing field for domestic firms",
+          "link": "https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Green levies will initially cover aluminium, cement, fertiliser, hydrogen, iron and steel&lt;/p&gt;&lt;p&gt;High-carbon goods imported into the UK are to face financial penalties for the first time, based on their impact on the climate.&lt;/p&gt;&lt;p&gt;However, some experts have warned that developing countries could be placed at a disadvantage by the UK’s new system of green tariffs and say it should be adjusted.&lt;/p&gt; &lt;a href=\"https://www.theguardian.com/environment/2027/jan/",
+          "published": "2027-01-01T08:00:13.000Z",
+          "score": 7
+        },
+        {
+          "title": "Another solar eclipse? Five celestial highlights to look forward to in 2027",
+          "link": "https://www.bbc.co.uk/weather/articles/cj7520xvewpwo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "A remarkable solar eclipse, summer shooting stars and an unusually low full Moon are among the astronomical highlights of 2027.",
+          "published": "2027-01-02T01:17:07.000Z",
+          "score": 7
+        },
+        {
+          "title": "Storm Eric brings snow and ice for parts of the UK",
+          "link": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "New ice warnings are issued and the Cheltenham New Year's Day meet was cancelled as snow, wind and rain cause disruption.",
+          "published": "2027-01-02T00:36:58.000Z",
+          "score": 4
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "title": "Climate & Environment",
+      "items": [
+        {
+          "title": "Could we fix the climate crisis by 2050? This is what it would take",
+          "link": "https://www.theguardian.com/environment/2027/jan/01/could-we-fix-the-climate-crisis-by-2050-what-it-would-take",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Humanity could turn things around and temperatures could start falling by 2050. But what would that involve, and how could we get there? &lt;strong&gt;Ajit Niranjan&lt;/strong&gt; spoke to experts to find out&lt;/p&gt;&lt;p&gt;Imagine&lt;strong&gt; &lt;/strong&gt;it is 2050 and humanity has kicked its centuries-long addiction to fossil fuels. The planet is 1.6C hotter than in preindustrial times – less hospitable to human life than the present 1.4C but far safer than the &lt;a href=\"htt",
+          "published": "2027-01-01T07:00:13.000Z",
+          "score": 7
+        },
+        {
+          "title": "Four dead, 14 missing after flash flood in Indonesia's Central Sulawesi - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPb2M2Njc3NHJpMXcxLWJDMkQ4a3JrR3BSeERhYjNmbHI1TVgtRDNoMl9tYUxQWUZZQXJWSVNvVUE0NFZfTmdPdGFuQnhKTHJRTlVGcTVQTHlMUGxEY3BPYlpaQ2ZvakJ0ekxUT1JWcDBVdlpMZUJMWEotc0swUlJHZzUwX01IcnFVZ3ZCQXMwNnVLZ1g3a3NhLWRJamNRYjJiR3RRLVRWN1lkSkdRVkJtZVBPd3RFdnllWEpJeWRBSnY?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxPb2M2Njc3NHJpMXcxLWJDMkQ4a3JrR3BSeERhYjNmbHI1TVgtRDNoMl9tYUxQWUZZQXJWSVNvVUE0NFZfTmdPdGFuQnhKTHJRTlVGcTVQTHlMUGxEY3BPYlpaQ2ZvakJ0ekxUT1JWcDBVdlpMZUJMWEotc0swUlJHZzUwX01IcnFVZ3ZCQXMwNnVLZ1g3a3NhLWRJamNRYjJiR3RRLVRWN1lkSkdRVkJtZVBPd3RFdnllWEpJeWRBSnY?oc=5\" target=\"_blank\"&gt;Four dead, 14 missing after flash flood in Indonesia's Central Sulawesi&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2027-01-01T10:27:14.000Z",
+          "score": 7
+        },
+        {
+          "title": "Risks for economy and environment if datacentre rollout bungled, MP warns",
+          "link": "https://www.theguardian.com/uk-news/2027/jan/01/ai-datacentre-rollout-risk-economy-environment-mp-toby-perkins",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;Exclusive: Toby Perkins says stakes high for growth and green transition as ministers plan increase in AI capacity&lt;/p&gt;&lt;p&gt;Britain’s economic growth and environmental targets could be put at risk if ministers mishandle policies on large datacentres, the head of a new parliamentary committee has said.&lt;/p&gt;&lt;p&gt;MP Toby Perkins, the chair of a cross-party committee scrutinising the government’s policy on hyperscale datacentres in England, urged the government not to allo",
+          "published": "2027-01-01T06:00:11.000Z",
+          "score": 6
+        },
+        {
+          "title": "Kashmir's locals become lifeline for tourists stranded in snowfall",
+          "link": "https://www.bbc.co.uk/news/articles/c5x220xz21k4o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "Tourists stranded by heavy snowfall in Indian-administered Kashmir say they found kindness and support from locals.",
+          "published": "2027-01-01T22:23:24.000Z",
+          "score": 2
+        },
+        {
+          "title": "Rose Bowl halted for first time ever as tornado and heavy rain slam Los Angeles",
+          "link": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "Flooding, evacuations and a tornado threat forced the first-ever postponement of the New Year's Day game in its more than 100-year history.",
+          "published": "2027-01-01T21:48:47.000Z",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Green Finance & Investment",
+      "items": []
+    },
+    {
+      "id": "eu_general",
+      "title": "Beyond Climate — Other Major EU News",
+      "items": []
+    },
+    {
+      "id": "other_world",
+      "title": "Beyond Climate & EU — World News Highlights",
+      "items": [
+        {
+          "title": "Europe&#039;s crucial elections: What to expect in 2027",
+          "link": "https://www.dw.com/en/europe-s-crucial-elections-what-to-expect-in-2027/a-80282488?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Several European countries are holding elections in 2027. Far-right parties could be the big winners. What will this mean for the EU?",
+          "published": "2027-01-01T16:14:00.000Z",
+          "score": 8
+        },
+        {
+          "title": "Britain becomes first in Europe to enforce generational tobacco sales ban - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSmt3ODRoUnVUUzJDVDY3SDNMa1daZWUwcEJHb292RS0tcnctU3JpNGZNLThsbWhLcGNYaW92dmM5a2RmLTJBNWtRMTFBUW51Z0piMlg5eUxRSEszZGRFclZZN05GRHlabkpDX3ZQWi05X25BYjhMMFVpQzFmUkhVVlhaTTRnLWNJVS1KdUJNWWlqUVQ2czFJMUdQamdDanZ6MkktUHZMTDA5dWpaWmp2VVM4MEdnSGw4Z3hKdU1UekZQSldKeXJ0WVFVU2c5eVZSZkJ6bDdn?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSmt3ODRoUnVUUzJDVDY3SDNMa1daZWUwcEJHb292RS0tcnctU3JpNGZNLThsbWhLcGNYaW92dmM5a2RmLTJBNWtRMTFBUW51Z0piMlg5eUxRSEszZGRFclZZN05GRHlabkpDX3ZQWi05X25BYjhMMFVpQzFmUkhVVlhaTTRnLWNJVS1KdUJNWWlqUVQ2czFJMUdQamdDanZ6MkktUHZMTDA5dWpaWmp2VVM4MEdnSGw4Z3hKdU1UekZQSldKeXJ0WVFVU2c5eVZSZkJ6bDdn?oc=5\" target=\"_blank\"&gt;Britain becomes first in Europe to enforce generational tobacco sales ban&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Re",
+          "published": "2027-01-01T15:05:15.000Z",
+          "score": 8
+        },
+        {
+          "title": "EU opposes any unilateral change across Taiwan Strait, spokesperson says - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXpqR182dVFEZVB5ZEVjYjJCMF9tZkp2dkM1ZXVublNBaXdhMWlmSXppWTQ2ZFhCTHlDcHc0M3MzT2ZPLXY4ejZKcE85UFF2S1lIUl9XcTM4SzRxNVJZbV9FTWJjdGtSUElpYzVZa2hMMEhuVXhiMFptZUhYWmt6ZjFFSmp0dVdweGFPLXVkSW9USk9UNzhuX3lJZXpfQ1d6cGJEWkN0TUtEb3JIU2NqblNqVkpJSGtuajk4?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXpqR182dVFEZVB5ZEVjYjJCMF9tZkp2dkM1ZXVublNBaXdhMWlmSXppWTQ2ZFhCTHlDcHc0M3MzT2ZPLXY4ejZKcE85UFF2S1lIUl9XcTM4SzRxNVJZbV9FTWJjdGtSUElpYzVZa2hMMEhuVXhiMFptZUhYWmt6ZjFFSmp0dVdweGFPLXVkSW9USk9UNzhuX3lJZXpfQ1d6cGJEWkN0TUtEb3JIU2NqblNqVkpJSGtuajk4?oc=5\" target=\"_blank\"&gt;EU opposes any unilateral change across Taiwan Strait, spokesperson says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2027-01-01T10:57:43.000Z",
+          "score": 8
+        },
+        {
+          "title": "Trump revives anti-communist Cold War law",
+          "link": "https://www.dw.com/en/trump-revives-anti-communist-cold-war-law/a-80329581?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "US President Trump&#039;s revival of a rarely used anti-communist law has raised concerns over potential curbs on US political dissent. What critics called an attack on free speech, he said is a national security issue.",
+          "published": "2027-01-01T06:10:00.000Z",
+          "score": 6
+        },
+        {
+          "title": "China vows countermeasures over US law banning Chinese cars - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR3JBQXFQTm9Cd1JvemdobEpzV05vQnZqdzZhN2J3T0I1Wkw3VTBSQmQ2UHNvY01VcVJOVU5VTFhiUmRiTnRKLVBNcEtsTWs5OTlXU2pnelN4RGZCbHhzQXpINFZBYUtab2htbERVd3h5YVI2Yk9HdkhvakZZUkkxcmxVdVM2andEa3NVeWJ6NEtXTHRVVy1pVDNidGdVMkNqaUlsYUU1Vl9VUUk?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR3JBQXFQTm9Cd1JvemdobEpzV05vQnZqdzZhN2J3T0I1Wkw3VTBSQmQ2UHNvY01VcVJOVU5VTFhiUmRiTnRKLVBNcEtsTWs5OTlXU2pnelN4RGZCbHhzQXpINFZBYUtab2htbERVd3h5YVI2Yk9HdkhvakZZUkkxcmxVdVM2andEa3NVeWJ6NEtXTHRVVy1pVDNidGdVMkNqaUlsYUU1Vl9VUUk?oc=5\" target=\"_blank\"&gt;China vows countermeasures over US law banning Chinese cars&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2027-01-01T08:40:18.000Z",
+          "score": 6
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "totalArticlesScanned": 371,
+    "articlesLast24h": 139,
+    "afterDedup": 121,
+    "feedsQueried": 19
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "date": "2027-01-01",
-  "generatedAt": "2027-01-01T22:34:25.116Z",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T03:10:44.203Z",
   "title": "EU Climate & Energy Daily Briefing",
-  "subtitle": "Friday, 1 January 2027 — Key developments from the last 24 hours",
+  "subtitle": "Saturday, 2 January 2027 — Key developments from the last 24 hours",
   "highlights": [
     {
       "headline": "Nuclear plant could be built in south Wales without UK government signoff",
@@ -52,20 +52,20 @@
           "score": 7
         },
         {
+          "title": "Another solar eclipse? Five celestial highlights to look forward to in 2027",
+          "link": "https://www.bbc.co.uk/weather/articles/cj7520xvewpwo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "A remarkable solar eclipse, summer shooting stars and an unusually low full Moon are among the astronomical highlights of 2027.",
+          "published": "2027-01-02T01:17:07.000Z",
+          "score": 7
+        },
+        {
           "title": "Storm Eric brings snow and ice for parts of the UK",
           "link": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo?at_medium=RSS&amp;at_campaign=rss",
           "source": "BBC Science & Environment",
-          "description": "New ice warnings are issued and the Cheltenham New Year's Day meet is cancelled as snow, wind and rain cause disruption.",
-          "published": "2027-01-01T19:31:21.000Z",
+          "description": "New ice warnings are issued and the Cheltenham New Year's Day meet was cancelled as snow, wind and rain cause disruption.",
+          "published": "2027-01-02T00:36:58.000Z",
           "score": 4
-        },
-        {
-          "title": "California's Rose Parade postponed for first time ever over relentless storm",
-          "link": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "More than 35,000 customers statewide were without electricity and dozens of flights were delayed Thursday morning.",
-          "published": "2027-01-01T02:43:08.000Z",
-          "score": 2
         }
       ]
     },
@@ -162,20 +162,20 @@
           "score": 6
         },
         {
-          "title": "Trump urges federal probes using Cold War-era law that outlawed Communist Party - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMEhaWXRYdHVSUVJCSUZmb3RkSXZTR0xlakdaaVZ6dWN6ODd6SVBiV2VKTUxLdUhGUWNpZkFJTldBSnVLUFQzXzUtN18tSV95bEVqWjZtYnJNTlI1cldWclJqLXJlVWZ1Q2hXeVRWUWs0LWRkTkliNnVUYURvekRWWEpYNXhQb3AtQ196eDY1bVhDbmExeDNuWi1kb3A3RHNOSWlYYWN3YktUc1JCREREY2k1RTdKbDhLczFj?oc=5",
+          "title": "China vows countermeasures over US law banning Chinese cars - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR3JBQXFQTm9Cd1JvemdobEpzV05vQnZqdzZhN2J3T0I1Wkw3VTBSQmQ2UHNvY01VcVJOVU5VTFhiUmRiTnRKLVBNcEtsTWs5OTlXU2pnelN4RGZCbHhzQXpINFZBYUtab2htbERVd3h5YVI2Yk9HdkhvakZZUkkxcmxVdVM2andEa3NVeWJ6NEtXTHRVVy1pVDNidGdVMkNqaUlsYUU1Vl9VUUk?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMEhaWXRYdHVSUVJCSUZmb3RkSXZTR0xlakdaaVZ6dWN6ODd6SVBiV2VKTUxLdUhGUWNpZkFJTldBSnVLUFQzXzUtN18tSV95bEVqWjZtYnJNTlI1cldWclJqLXJlVWZ1Q2hXeVRWUWs0LWRkTkliNnVUYURvekRWWEpYNXhQb3AtQ196eDY1bVhDbmExeDNuWi1kb3A3RHNOSWlYYWN3YktUc1JCREREY2k1RTdKbDhLczFj?oc=5\" target=\"_blank\"&gt;Trump urges federal probes using Cold War-era law that outlawed Communist Party&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2027-01-01T02:16:00.000Z",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR3JBQXFQTm9Cd1JvemdobEpzV05vQnZqdzZhN2J3T0I1Wkw3VTBSQmQ2UHNvY01VcVJOVU5VTFhiUmRiTnRKLVBNcEtsTWs5OTlXU2pnelN4RGZCbHhzQXpINFZBYUtab2htbERVd3h5YVI2Yk9HdkhvakZZUkkxcmxVdVM2andEa3NVeWJ6NEtXTHRVVy1pVDNidGdVMkNqaUlsYUU1Vl9VUUk?oc=5\" target=\"_blank\"&gt;China vows countermeasures over US law banning Chinese cars&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2027-01-01T08:40:18.000Z",
           "score": 6
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 380,
-    "articlesLast24h": 127,
-    "afterDedup": 111,
+    "totalArticlesScanned": 371,
+    "articlesLast24h": 139,
+    "afterDedup": 121,
     "feedsQueried": 19
   }
 }
