@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "generatedAt": "2027-01-02T03:10:44.203Z",
+  "generatedAt": "2027-01-02T12:02:53.334Z",
   "title": "EU Climate & Energy Daily Briefing",
   "subtitle": "Saturday, 2 January 2027 — Key developments from the last 24 hours",
   "highlights": [
@@ -11,10 +11,16 @@
       "color": "#E87722"
     },
     {
-      "headline": "Could we fix the climate crisis by 2050? This is what it would take",
-      "summary": "&lt;p&gt;Humanity could turn things around and temperatures could start falling by 2050. But what would that involve, and how could we get there? &lt;strong&gt;Ajit Niranjan&lt;/strong&gt; spoke to experts to find out&lt;/p&gt;&lt;p&gt;Imagine&lt;strong&gt; &lt;/strong&gt;it is 2050 and humanity has kicked its centuries-long addiction to fossil fuels. The planet is 1.6C hotter than in preindustrial times – less hospitable to human life than the present 1.4C but far safer than the &lt;a href=\"htt",
+      "headline": "Storm Eric brings snow and ice for parts of the UK",
+      "summary": "Temperatures dropped as low as -5 or -6C (23 or 21F) in rural parts of northern England and Scotland overnight into Saturday, the Met Office has said.",
       "tag": "CLIMATE",
       "color": "#2E8B57"
+    },
+    {
+      "headline": "‘He wanted to help’: how a 2002 report kickstarted the transformation of a Malawi village",
+      "summary": "&lt;p&gt;Guardian charity appeal’s support for Gumbi Education Fund has roots in a visit by journalist John Vidal&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://guardian.ctdonate.org/\"&gt;&lt;strong&gt;Donate to the 2026 Guardian charity appeal here&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;James Gomani had no idea the stranger who walked into his classroom 24 years ago would transform his life.&lt;/p&gt;&lt;p&gt;After all, they never even exchanged a word and G",
+      "tag": "FINANCE",
+      "color": "#7C3AED"
     }
   ],
   "sections": [
@@ -36,19 +42,11 @@
           "score": 11
         },
         {
-          "title": "Analysis: EVs, data centres and summer heat lifts UK electricity use again in 2026",
-          "link": "https://www.carbonbrief.org/analysis-evs-data-centres-and-summer-heat-lifts-uk-electricity-use-again-in-2026",
-          "source": "Carbon Brief",
-          "description": "UK electricity demand rose for the third year in a row in 2026, after electric vehicle (EV) use surged, data&#8230; The post Analysis: EVs, data centres and summer heat lifts UK electricity use again in 2026 appeared first on Carbon Brief.",
-          "published": "2027-01-01T06:00:00.000Z",
-          "score": 10
-        },
-        {
-          "title": "UK launches tariffs on high-carbon imports to level playing field for domestic firms",
-          "link": "https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Green levies will initially cover aluminium, cement, fertiliser, hydrogen, iron and steel&lt;/p&gt;&lt;p&gt;High-carbon goods imported into the UK are to face financial penalties for the first time, based on their impact on the climate.&lt;/p&gt;&lt;p&gt;However, some experts have warned that developing countries could be placed at a disadvantage by the UK’s new system of green tariffs and say it should be adjusted.&lt;/p&gt; &lt;a href=\"https://www.theguardian.com/environment/2027/jan/",
-          "published": "2027-01-01T08:00:13.000Z",
+          "title": "Pay-as-you-go solar soars across sub-Saharan Africa in ‘tipping point’ for energy access",
+          "link": "https://www.theguardian.com/environment/2027/jan/02/pay-as-you-go-solar-power-kenya-sub-saharan-africa-energy-access",
+          "source": "The Guardian - Energy",
+          "description": "&lt;p&gt;Rapid growth of affordable off-grid plans helps bring electricity to millions of homes and businesses in region&lt;/p&gt;&lt;p&gt;In the north-west corner of Kenya, darkness falls in the early evening. For most of those living beyond the stretch of the country’s national electricity grid, the only sources of light are candles, kerosene lamps and the short-lived beams from battery-powered torches.&lt;/p&gt;&lt;p&gt;At a salon run by Conjestina Akal Apetetet, 29, sunset would mean the end",
+          "published": "2027-01-02T10:00:46.000Z",
           "score": 7
         },
         {
@@ -60,12 +58,20 @@
           "score": 7
         },
         {
-          "title": "Storm Eric brings snow and ice for parts of the UK",
-          "link": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo?at_medium=RSS&amp;at_campaign=rss",
-          "source": "BBC Science & Environment",
-          "description": "New ice warnings are issued and the Cheltenham New Year's Day meet was cancelled as snow, wind and rain cause disruption.",
-          "published": "2027-01-02T00:36:58.000Z",
-          "score": 4
+          "title": "India's Modi urges restraint in the Middle East, warns of risks to energy security, trade - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTXBQT050RkxLQkNpTmZJWmZSaTB0dFZyLWxtaFlUcU5WT0ZGMHlYaGxucVVycEdWN04wdXJvemh6SExzMVdQdFpQb1k0WmR3d1JjMEFzVTZTYVc2d2QtdTJzVlI5V29oQmdQdDVEVHVBeGpIb3U0a3gxRVlqekJtNVh5YndaaC1GZ1JHeWJhMGF5WWo1a0ZaRmxnWnY0S05xek1ibzJvM0l2QUVJN1FXMDlHNVZ3aGVHWFJjZU1B?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxQTXBQT050RkxLQkNpTmZJWmZSaTB0dFZyLWxtaFlUcU5WT0ZGMHlYaGxucVVycEdWN04wdXJvemh6SExzMVdQdFpQb1k0WmR3d1JjMEFzVTZTYVc2d2QtdTJzVlI5V29oQmdQdDVEVHVBeGpIb3U0a3gxRVlqekJtNVh5YndaaC1GZ1JHeWJhMGF5WWo1a0ZaRmxnWnY0S05xek1ibzJvM0l2QUVJN1FXMDlHNVZ3aGVHWFJjZU1B?oc=5\" target=\"_blank\"&gt;India's Modi urges restraint in the Middle East, warns of risks to energy security, trade&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&g",
+          "published": "2027-01-02T07:07:49.000Z",
+          "score": 7
+        },
+        {
+          "title": "UN watchdog IAEA says Iran confirms attacks on Fordow nuclear facility - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMirAFBVV95cUxPNTMtMThERjdSTVAtVVVUR1EyWVFHNHAzVFBrUjMyNXFCa2RrZlNyWVozWEpDOWVYOWdSamxRdGV2SmphWkEyd2lhcWZ2WHdCYkFTdjhLVmVpVGowbmIzMTBzenhSTnVFazY4N3dtOGtUaFY5QlVEUGlVWjJKdEUxckRfYW4yOW9mVXJ6UjVMZkRoVHBWb2gySnNDc3VIWTNqQUpGbjMtZ2JpLV9u?oc=5\" target=\"_blank\"&gt;UN watchdog IAEA says Iran confirms attacks on Fordow nuclear facility&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2027-01-02T07:58:45.000Z",
+          "score": 7
         }
       ]
     },
@@ -74,28 +80,20 @@
       "title": "Climate & Environment",
       "items": [
         {
-          "title": "Could we fix the climate crisis by 2050? This is what it would take",
-          "link": "https://www.theguardian.com/environment/2027/jan/01/could-we-fix-the-climate-crisis-by-2050-what-it-would-take",
-          "source": "The Guardian - Climate",
-          "description": "&lt;p&gt;Humanity could turn things around and temperatures could start falling by 2050. But what would that involve, and how could we get there? &lt;strong&gt;Ajit Niranjan&lt;/strong&gt; spoke to experts to find out&lt;/p&gt;&lt;p&gt;Imagine&lt;strong&gt; &lt;/strong&gt;it is 2050 and humanity has kicked its centuries-long addiction to fossil fuels. The planet is 1.6C hotter than in preindustrial times – less hospitable to human life than the present 1.4C but far safer than the &lt;a href=\"htt",
-          "published": "2027-01-01T07:00:13.000Z",
-          "score": 7
+          "title": "Storm Eric brings snow and ice for parts of the UK",
+          "link": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "Temperatures dropped as low as -5 or -6C (23 or 21F) in rural parts of northern England and Scotland overnight into Saturday, the Met Office has said.",
+          "published": "2027-01-02T11:21:44.000Z",
+          "score": 2
         },
         {
-          "title": "Four dead, 14 missing after flash flood in Indonesia's Central Sulawesi - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPb2M2Njc3NHJpMXcxLWJDMkQ4a3JrR3BSeERhYjNmbHI1TVgtRDNoMl9tYUxQWUZZQXJWSVNvVUE0NFZfTmdPdGFuQnhKTHJRTlVGcTVQTHlMUGxEY3BPYlpaQ2ZvakJ0ekxUT1JWcDBVdlpMZUJMWEotc0swUlJHZzUwX01IcnFVZ3ZCQXMwNnVLZ1g3a3NhLWRJamNRYjJiR3RRLVRWN1lkSkdRVkJtZVBPd3RFdnllWEpJeWRBSnY?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxPb2M2Njc3NHJpMXcxLWJDMkQ4a3JrR3BSeERhYjNmbHI1TVgtRDNoMl9tYUxQWUZZQXJWSVNvVUE0NFZfTmdPdGFuQnhKTHJRTlVGcTVQTHlMUGxEY3BPYlpaQ2ZvakJ0ekxUT1JWcDBVdlpMZUJMWEotc0swUlJHZzUwX01IcnFVZ3ZCQXMwNnVLZ1g3a3NhLWRJamNRYjJiR3RRLVRWN1lkSkdRVkJtZVBPd3RFdnllWEpJeWRBSnY?oc=5\" target=\"_blank\"&gt;Four dead, 14 missing after flash flood in Indonesia's Central Sulawesi&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2027-01-01T10:27:14.000Z",
-          "score": 7
-        },
-        {
-          "title": "Risks for economy and environment if datacentre rollout bungled, MP warns",
-          "link": "https://www.theguardian.com/uk-news/2027/jan/01/ai-datacentre-rollout-risk-economy-environment-mp-toby-perkins",
-          "source": "The Guardian - Energy",
-          "description": "&lt;p&gt;Exclusive: Toby Perkins says stakes high for growth and green transition as ministers plan increase in AI capacity&lt;/p&gt;&lt;p&gt;Britain’s economic growth and environmental targets could be put at risk if ministers mishandle policies on large datacentres, the head of a new parliamentary committee has said.&lt;/p&gt;&lt;p&gt;MP Toby Perkins, the chair of a cross-party committee scrutinising the government’s policy on hyperscale datacentres in England, urged the government not to allo",
-          "published": "2027-01-01T06:00:11.000Z",
-          "score": 6
+          "title": "Turbulent times for farming and environment - but what's ahead?",
+          "link": "https://www.bbc.co.uk/news/articles/c6d011gn00njo?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "After enduring a testing year, some of those in the sectors set out hopes and expectations for 2027.",
+          "published": "2027-01-02T06:50:25.000Z",
+          "score": 2
         },
         {
           "title": "Kashmir's locals become lifeline for tourists stranded in snowfall",
@@ -112,18 +110,52 @@
           "description": "Flooding, evacuations and a tornado threat forced the first-ever postponement of the New Year's Day game in its more than 100-year history.",
           "published": "2027-01-01T21:48:47.000Z",
           "score": 2
+        },
+        {
+          "title": "Kashmir avalanches kill at least 72 people",
+          "link": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&amp;at_campaign=rss",
+          "source": "BBC Science & Environment",
+          "description": "The death toll is expected to go up as rescue operations continue at the remote village in Indian-administered Kashmir.",
+          "published": "2027-01-01T18:29:39.000Z",
+          "score": 2
         }
       ]
     },
     {
       "id": "finance",
       "title": "Green Finance & Investment",
-      "items": []
+      "items": [
+        {
+          "title": "‘He wanted to help’: how a 2002 report kickstarted the transformation of a Malawi village",
+          "link": "https://www.theguardian.com/society/2027/jan/02/report-malawi-village-gumbi-education-fund-john-vidal-guardian-charity-appeal",
+          "source": "The Guardian - Climate",
+          "description": "&lt;p&gt;Guardian charity appeal’s support for Gumbi Education Fund has roots in a visit by journalist John Vidal&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;a href=\"https://guardian.ctdonate.org/\"&gt;&lt;strong&gt;Donate to the 2026 Guardian charity appeal here&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;James Gomani had no idea the stranger who walked into his classroom 24 years ago would transform his life.&lt;/p&gt;&lt;p&gt;After all, they never even exchanged a word and G",
+          "published": "2027-01-02T08:00:43.000Z",
+          "score": 2
+        }
+      ]
     },
     {
       "id": "eu_general",
       "title": "Beyond Climate — Other Major EU News",
-      "items": []
+      "items": [
+        {
+          "title": "From asylum rules to citizenship: How Europe has changed for migrants",
+          "link": "https://www.dw.com/en/from-asylum-rules-to-citizenship-how-europe-has-changed-for-migrants/a-80218212?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "Across Europe, the rules on who is granted asylum, who is sent back and who can become a citizen are shifting. DW examines where migrants are still welcome, and on what terms.",
+          "published": "2027-01-02T08:52:00.000Z",
+          "score": 8
+        },
+        {
+          "title": "EU says escalation in the Middle East threatens global peace, urges return to diplomacy - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQWXZHcUxZNHBHTUN6cG9xTk1OMDlOMmducGhSSE8yclNpaUtyN1R0b1lwaUFIUV9NbEtVUkJsUVdDQkJ3Z1J1enZMNFlPMXN5QXc0REtzdXhPNmFqaDhBV3hNcGpTYnM2X0ZwSkYxdGpoVVN0ajllMG5jS01qSF8ySi1iN2RNZUJNc3l5UVJ6UHdhM2h6djdJQll2SGhneXBQMkZIcUJZQkliblRFYnBGclFWZzR1NUU2MW12ek5vTWlpdDBHZ1J1R2ZR?oc=5",
+          "source": "Reuters World (via Google News)",
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiygFBVV95cUxQWXZHcUxZNHBHTUN6cG9xTk1OMDlOMmducGhSSE8yclNpaUtyN1R0b1lwaUFIUV9NbEtVUkJsUVdDQkJ3Z1J1enZMNFlPMXN5QXc0REtzdXhPNmFqaDhBV3hNcGpTYnM2X0ZwSkYxdGpoVVN0ajllMG5jS01qSF8ySi1iN2RNZUJNc3l5UVJ6UHdhM2h6djdJQll2SGhneXBQMkZIcUJZQkliblRFYnBGclFWZzR1NUU2MW12ek5vTWlpdDBHZ1J1R2ZR?oc=5\" target=\"_blank\"&gt;EU says escalation in the Middle East threatens global peace, urges return to diplomacy&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reut",
+          "published": "2027-01-02T10:30:53.000Z",
+          "score": 8
+        }
+      ]
     },
     {
       "id": "other_world",
@@ -146,35 +178,35 @@
           "score": 8
         },
         {
-          "title": "EU opposes any unilateral change across Taiwan Strait, spokesperson says - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXpqR182dVFEZVB5ZEVjYjJCMF9tZkp2dkM1ZXVublNBaXdhMWlmSXppWTQ2ZFhCTHlDcHc0M3MzT2ZPLXY4ejZKcE85UFF2S1lIUl9XcTM4SzRxNVJZbV9FTWJjdGtSUElpYzVZa2hMMEhuVXhiMFptZUhYWmt6ZjFFSmp0dVdweGFPLXVkSW9USk9UNzhuX3lJZXpfQ1d6cGJEWkN0TUtEb3JIU2NqblNqVkpJSGtuajk4?oc=5",
-          "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRXpqR182dVFEZVB5ZEVjYjJCMF9tZkp2dkM1ZXVublNBaXdhMWlmSXppWTQ2ZFhCTHlDcHc0M3MzT2ZPLXY4ejZKcE85UFF2S1lIUl9XcTM4SzRxNVJZbV9FTWJjdGtSUElpYzVZa2hMMEhuVXhiMFptZUhYWmt6ZjFFSmp0dVdweGFPLXVkSW9USk9UNzhuX3lJZXpfQ1d6cGJEWkN0TUtEb3JIU2NqblNqVkpJSGtuajk4?oc=5\" target=\"_blank\"&gt;EU opposes any unilateral change across Taiwan Strait, spokesperson says&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2027-01-01T10:57:43.000Z",
-          "score": 8
-        },
-        {
-          "title": "Trump revives anti-communist Cold War law",
-          "link": "https://www.dw.com/en/trump-revives-anti-communist-cold-war-law/a-80329581?maca=en-rss-en-all-1573-xml-mrss",
+          "title": "Germany news: Industry expects surge in electric vehicle sales",
+          "link": "https://www.dw.com/en/germany-news-industry-expects-surge-in-electric-vehicle-sales/live-80334754?maca=en-rss-en-all-1573-xml-mrss",
           "source": "Deutsche Welle World",
-          "description": "US President Trump&#039;s revival of a rarely used anti-communist law has raised concerns over potential curbs on US political dissent. What critics called an attack on free speech, he said is a national security issue.",
-          "published": "2027-01-01T06:10:00.000Z",
-          "score": 6
+          "description": "Germany&#039;s auto industry forecasts a 31% rise in electric car registrations in 2027. Meanwhile, after new US-Israeli strikes on Iran, Berlin has warned against further escalation. DW has the latest.",
+          "published": "2027-01-02T09:20:00.000Z",
+          "score": 7
         },
         {
-          "title": "China vows countermeasures over US law banning Chinese cars - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR3JBQXFQTm9Cd1JvemdobEpzV05vQnZqdzZhN2J3T0I1Wkw3VTBSQmQ2UHNvY01VcVJOVU5VTFhiUmRiTnRKLVBNcEtsTWs5OTlXU2pnelN4RGZCbHhzQXpINFZBYUtab2htbERVd3h5YVI2Yk9HdkhvakZZUkkxcmxVdVM2andEa3NVeWJ6NEtXTHRVVy1pVDNidGdVMkNqaUlsYUU1Vl9VUUk?oc=5",
+          "title": "South Korea expects limited immediate energy supply impact from Iran war - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQbDhfMjllR1hkRFZBcjY0cS1lM0JfVDhaXzMxYklNeTdiQXp1VXFSb0R0RkpVSjNrMUFPcUpjdXF4a2dnU21obExxWjBaVkhZSkJ2RDdoVFlvYV9UOEVJdzVfZGRWSW1DWlM4OG1kLXQ3OUlFSDMxcTBsLWtvTkxRa1c5TElvc25lcExPcnJzY1VkV3NQcXU0Ujc4LThGZVN6U01xUFpzUXpaRklZWWN1N2Rmb3RWQnE1QllMczlXS1Q?oc=5",
           "source": "Reuters World (via Google News)",
-          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR3JBQXFQTm9Cd1JvemdobEpzV05vQnZqdzZhN2J3T0I1Wkw3VTBSQmQ2UHNvY01VcVJOVU5VTFhiUmRiTnRKLVBNcEtsTWs5OTlXU2pnelN4RGZCbHhzQXpINFZBYUtab2htbERVd3h5YVI2Yk9HdkhvakZZUkkxcmxVdVM2andEa3NVeWJ6NEtXTHRVVy1pVDNidGdVMkNqaUlsYUU1Vl9VUUk?oc=5\" target=\"_blank\"&gt;China vows countermeasures over US law banning Chinese cars&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
-          "published": "2027-01-01T08:40:18.000Z",
-          "score": 6
+          "description": "&lt;a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxQbDhfMjllR1hkRFZBcjY0cS1lM0JfVDhaXzMxYklNeTdiQXp1VXFSb0R0RkpVSjNrMUFPcUpjdXF4a2dnU21obExxWjBaVkhZSkJ2RDdoVFlvYV9UOEVJdzVfZGRWSW1DWlM4OG1kLXQ3OUlFSDMxcTBsLWtvTkxRa1c5TElvc25lcExPcnJzY1VkV3NQcXU0Ujc4LThGZVN6U01xUFpzUXpaRklZWWN1N2Rmb3RWQnE1QllMczlXS1Q?oc=5\" target=\"_blank\"&gt;South Korea expects limited immediate energy supply impact from Iran war&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color=\"#6f6f6f\"&gt;Reuters&lt;/font&gt;",
+          "published": "2027-01-02T07:20:29.000Z",
+          "score": 7
+        },
+        {
+          "title": "India news: Modi calls for de-escalation amid renewed Iran war",
+          "link": "https://www.dw.com/en/india-news-modi-calls-for-de-escalation-amid-renewed-iran-war/live-80334337?maca=en-rss-en-all-1573-xml-mrss",
+          "source": "Deutsche Welle World",
+          "description": "PM Narendra Modi called for restrain as a conflict in the Middle East could raise energy costs, threaten millions of migrant workers and hit key export industries in one of the world&#039;s largest economies. DW has more.",
+          "published": "2027-01-02T08:00:00.000Z",
+          "score": 4
         }
       ]
     }
   ],
   "stats": {
-    "totalArticlesScanned": 371,
-    "articlesLast24h": 139,
+    "totalArticlesScanned": 372,
+    "articlesLast24h": 141,
     "afterDedup": 121,
     "feedsQueried": 19
   }
